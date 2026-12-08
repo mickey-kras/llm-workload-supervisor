@@ -335,7 +335,10 @@ def dependency_problems(worker):
         if actual != EXPECTED:
             missing, unexpected = sorted(EXPECTED - actual), sorted(actual - EXPECTED)
             return [f"dependency deviations changed: missing={missing}, unexpected={unexpected}; {worker.SYNC}"]
-        for name, floor in {"python-dotenv": ">=1.2.2", "fsspec": ">=2026.6.0", "pillow": ">=13"}.items():
+        for name, floor in {
+            "python-dotenv": ">=1.2.2", "fsspec": ">=2026.6.0", "pillow": ">=13",
+            "filelock": ">=4.3.0", "opentelemetry-api": ">=1.45.2",
+        }.items():
             if not Requirement(name + floor).specifier.contains(metadata.version(name)):
                 return [f"security floor not met: {name}; {worker.SYNC}"]
     except ValueError as error:
