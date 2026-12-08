@@ -344,7 +344,10 @@ class RuntimeTests(unittest.TestCase):
                 self.assertEqual(checker.lock_problems(locked, distributions, supported, "SYNC"), [])
 
     def test_dependency_problems_carry_one_remedy_each(self):
-        versions = {"python-dotenv": "1.2.2", "fsspec": "2026.6.0", "pillow": "13.0"}
+        versions = {
+            "python-dotenv": "1.2.2", "fsspec": "2026.6.0", "pillow": "13.0",
+            "filelock": "4.3.0", "opentelemetry-api": "1.45.2",
+        }
 
         def raising(error):
             def verify():
