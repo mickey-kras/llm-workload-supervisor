@@ -12,5 +12,9 @@
   },
   "devDependencies": {
     "aislop": "0.18.0"
+  },
+  "overrides": {
+    "tar": "8.1.5",
+    "ws": "8.23.1"
   }
 }
