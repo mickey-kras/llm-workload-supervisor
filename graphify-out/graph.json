@@ -37497,7 +37497,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_probetests_test_probe_inserts_the_runtime_site_and_reports_torch_failures",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1101",
+      "source_location": "L1104",
       "target": "tests_training_test_environment_cuda_facts",
       "weight": 1.0
     },
@@ -37509,7 +37509,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_report",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L679",
+      "source_location": "L682",
       "target": "tests_training_test_environment_fake_popen",
       "weight": 1.0
     },
@@ -37521,7 +37521,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_damaged_lock_is_an_internal_error_with_the_restore_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L870",
+      "source_location": "L873",
       "target": "tests_training_test_environment_runtimetests_repository_input",
       "weight": 1.0
     },
@@ -37533,7 +37533,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_damaged_lock_is_an_internal_error_with_the_restore_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L871",
+      "source_location": "L874",
       "target": "tests_training_test_environment_runtimetests_main",
       "weight": 1.0
     },
@@ -37545,7 +37545,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_damaged_worker_is_an_internal_error_with_the_restore_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L939",
+      "source_location": "L942",
       "target": "tests_training_test_environment_runtimetests_repository_input",
       "weight": 1.0
     },
@@ -37557,7 +37557,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_damaged_worker_is_an_internal_error_with_the_restore_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L940",
+      "source_location": "L943",
       "target": "tests_training_test_environment_runtimetests_main",
       "weight": 1.0
     },
@@ -37569,7 +37569,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_deleted_working_directory_still_gives_a_json_report",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L652",
+      "source_location": "L655",
       "target": "tests_training_test_environment_runtimetests_main",
       "weight": 1.0
     },
@@ -37581,7 +37581,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_failed_scan_fails_both_site_checks",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L781",
+      "source_location": "L784",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -37593,7 +37593,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_failed_scan_fails_both_site_checks",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L781",
+      "source_location": "L784",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -37605,7 +37605,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_missing_lock_is_an_internal_error_with_the_install_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L844",
+      "source_location": "L847",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -37617,7 +37617,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_missing_lock_is_an_internal_error_with_the_install_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L844",
+      "source_location": "L847",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -37629,7 +37629,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_missing_lock_is_an_internal_error_with_the_install_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L850",
+      "source_location": "L853",
       "target": "tests_training_test_environment_runtimetests_main",
       "weight": 1.0
     },
@@ -37641,7 +37641,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_missing_or_damaged_probe_is_an_internal_error_with_the_restore_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L929",
+      "source_location": "L932",
       "target": "tests_training_test_environment_runtimetests_repository_input",
       "weight": 1.0
     },
@@ -37653,7 +37653,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_missing_or_damaged_probe_is_an_internal_error_with_the_restore_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L930",
+      "source_location": "L933",
       "target": "tests_training_test_environment_runtimetests_main",
       "weight": 1.0
     },
@@ -37665,7 +37665,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_missing_packaging_module_is_an_installation_problem",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1011",
+      "source_location": "L1014",
       "target": "tests_training_test_environment_runtimetests_main",
       "weight": 1.0
     },
@@ -37677,7 +37677,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_missing_worker_is_an_internal_error_with_the_restore_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L878",
+      "source_location": "L881",
       "target": "tests_training_test_environment_runtimetests_repository_input",
       "weight": 1.0
     },
@@ -37689,7 +37689,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_missing_worker_is_an_internal_error_with_the_restore_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L879",
+      "source_location": "L882",
       "target": "tests_training_test_environment_runtimetests_main",
       "weight": 1.0
     },
@@ -37701,7 +37701,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library_hiding",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L758",
+      "source_location": "L761",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -37713,7 +37713,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library_hiding",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L759",
+      "source_location": "L762",
       "target": "tests_training_test_environment_fakeprocess",
       "weight": 1.0
     },
@@ -37725,7 +37725,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library_planting",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L753",
+      "source_location": "L756",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -37737,7 +37737,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library_planting",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L754",
+      "source_location": "L757",
       "target": "tests_training_test_environment_fakeprocess",
       "weight": 1.0
     },
@@ -37749,7 +37749,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_timeout_stops_the_whole_probe_process_group",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L498",
+      "source_location": "L501",
       "target": "tests_training_test_environment_alive",
       "weight": 1.0
     },
@@ -37761,7 +37761,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_worker_import_failure_is_a_checker_bug",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L963",
+      "source_location": "L966",
       "target": "tests_training_test_environment_runtimetests_repository_input",
       "weight": 1.0
     },
@@ -37773,7 +37773,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_a_worker_import_failure_is_a_checker_bug",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L964",
+      "source_location": "L967",
       "target": "tests_training_test_environment_runtimetests_main",
       "weight": 1.0
     },
@@ -37785,7 +37785,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_both_failed_scans_report_one_error",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L790",
+      "source_location": "L793",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -37797,7 +37797,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_both_failed_scans_report_one_error",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L790",
+      "source_location": "L793",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -37821,7 +37821,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_dependency_problems_carry_one_remedy_each",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L356",
+      "source_location": "L359",
       "target": "tests_training_test_environment_runtimetests_test_dependency_problems_carry_one_remedy_each_raising",
       "weight": 1.0
     },
@@ -37833,7 +37833,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_every_check_has_its_pinned_cpu_smoke_severity",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L716",
+      "source_location": "L719",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -37845,7 +37845,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_every_check_has_its_pinned_cpu_smoke_severity",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L716",
+      "source_location": "L719",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -37857,7 +37857,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_fifo_outputs_never_block_the_checker_fifo_result",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L506",
+      "source_location": "L509",
       "target": "tests_training_test_environment_fakeprocess",
       "weight": 1.0
     },
@@ -37869,7 +37869,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_fifo_outputs_never_block_the_checker_fifo_stderr",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L515",
+      "source_location": "L518",
       "target": "tests_training_test_environment_fakeprocess",
       "weight": 1.0
     },
@@ -37905,7 +37905,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_main_passes_the_loaded_bytes_to_the_report",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L959",
+      "source_location": "L962",
       "target": "tests_training_test_environment_runtimetests_main",
       "weight": 1.0
     },
@@ -37929,7 +37929,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_packaging_is_loaded_before_the_probe_runs",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L830",
+      "source_location": "L833",
       "target": "tests_training_test_environment_fake_popen",
       "weight": 1.0
     },
@@ -37941,7 +37941,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_packaging_is_loaded_before_the_probe_runs",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L830",
+      "source_location": "L833",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -37953,7 +37953,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_packaging_is_loaded_before_the_probe_runs",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L837",
+      "source_location": "L840",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -37965,7 +37965,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_packaging_is_loaded_before_the_probe_runs_probe",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L834",
+      "source_location": "L837",
       "target": "tests_training_test_environment_fake_popen_popen",
       "weight": 1.0
     },
@@ -37977,7 +37977,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_probe_failures_map_to_actionable_problems",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L426",
+      "source_location": "L429",
       "target": "tests_training_test_environment_fake_popen",
       "weight": 1.0
     },
@@ -37989,7 +37989,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_probe_failures_map_to_actionable_problems",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L428",
+      "source_location": "L431",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38001,7 +38001,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_probe_failures_map_to_actionable_problems",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L430",
+      "source_location": "L433",
       "target": "tests_training_test_environment_cuda_facts",
       "weight": 1.0
     },
@@ -38013,7 +38013,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_probe_results_map_to_check_problems",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L595",
+      "source_location": "L598",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38025,7 +38025,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_probe_results_map_to_check_problems",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L599",
+      "source_location": "L602",
       "target": "tests_training_test_environment_cuda_facts",
       "weight": 1.0
     },
@@ -38037,7 +38037,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_probe_stdlib_problems_reach_the_standard_library_check",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L800",
+      "source_location": "L803",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38049,7 +38049,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_probe_stdlib_problems_reach_the_standard_library_check",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L800",
+      "source_location": "L803",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -38061,7 +38061,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_real_probe_child_runs_isolated_with_a_fake_worker",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L585",
+      "source_location": "L588",
       "target": "tests_training_test_environment_runtimetests_real_probe",
       "weight": 1.0
     },
@@ -38073,7 +38073,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_real_probe_child_runs_isolated_with_a_fake_worker",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L587",
+      "source_location": "L590",
       "target": "tests_training_test_environment_cuda_facts",
       "weight": 1.0
     },
@@ -38085,7 +38085,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_computes_the_shared_results_once",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L743",
+      "source_location": "L746",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38097,7 +38097,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_computes_the_shared_results_once",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L743",
+      "source_location": "L746",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -38109,7 +38109,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_gives_lock_problems_the_tags_of_this_interpreter",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L813",
+      "source_location": "L816",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38121,7 +38121,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_gives_lock_problems_the_tags_of_this_interpreter",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L813",
+      "source_location": "L816",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -38133,7 +38133,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_keeps_stable_keys_and_accepts_a_clean_cpu_smoke",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L703",
+      "source_location": "L706",
       "target": "tests_training_test_environment_cuda_facts",
       "weight": 1.0
     },
@@ -38145,7 +38145,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_keeps_stable_keys_and_accepts_a_clean_cpu_smoke",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L703",
+      "source_location": "L706",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38157,7 +38157,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_keeps_stable_keys_and_accepts_a_clean_cpu_smoke",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L704",
+      "source_location": "L707",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -38169,7 +38169,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_passes_the_quantized_mode_to_the_probe",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L699",
+      "source_location": "L702",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38181,7 +38181,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_passes_the_quantized_mode_to_the_probe",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L699",
+      "source_location": "L702",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -38193,7 +38193,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_rejects_presets_with_preset_only_problems",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L726",
+      "source_location": "L729",
       "target": "tests_training_test_environment_cuda_facts",
       "weight": 1.0
     },
@@ -38205,7 +38205,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_rejects_presets_with_preset_only_problems",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L726",
+      "source_location": "L729",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38217,7 +38217,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_rejects_presets_with_preset_only_problems",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L726",
+      "source_location": "L729",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -38229,7 +38229,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_report_without_a_probe_result_has_null_runtime_fields",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L984",
+      "source_location": "L987",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -38241,7 +38241,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_result_file_is_bounded_and_not_followed_through_a_link",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L533",
+      "source_location": "L536",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38253,7 +38253,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_result_file_is_bounded_and_not_followed_through_a_link_linked",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L549",
+      "source_location": "L552",
       "target": "tests_training_test_environment_fakeprocess",
       "weight": 1.0
     },
@@ -38265,7 +38265,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_run_probe_uses_a_runner_like_child_and_the_result_file",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L399",
+      "source_location": "L402",
       "target": "tests_training_test_environment_fake_popen",
       "weight": 1.0
     },
@@ -38277,7 +38277,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_run_probe_uses_a_runner_like_child_and_the_result_file",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L399",
+      "source_location": "L402",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38289,7 +38289,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_schema_accepts_the_limits",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L444",
+      "source_location": "L447",
       "target": "tests_training_test_environment_cuda_facts",
       "weight": 1.0
     },
@@ -38301,7 +38301,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_schema_accepts_the_limits",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L444",
+      "source_location": "L447",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38313,7 +38313,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_stderr_wins_over_stdout_and_bad_bytes_are_replaced",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L453",
+      "source_location": "L456",
       "target": "tests_training_test_environment_fake_popen",
       "weight": 1.0
     },
@@ -38325,7 +38325,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L906",
+      "source_location": "L909",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38337,7 +38337,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L922",
+      "source_location": "L925",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -38349,19 +38349,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts_read_then_tamper",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L913",
-      "target": "tests_training_test_environment_probe_result",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "tests_training_test_environment_runtimetests_test_the_probe_gets_a_private_copy_of_the_hashed_worker_bytes",
-      "source_file": "tests/training/test_environment.py",
-      "source_location": "L895",
+      "source_location": "L916",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38374,6 +38362,18 @@
       "source": "tests_training_test_environment_runtimetests_test_the_probe_gets_a_private_copy_of_the_hashed_worker_bytes",
       "source_file": "tests/training/test_environment.py",
       "source_location": "L898",
+      "target": "tests_training_test_environment_probe_result",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "tests_training_test_environment_runtimetests_test_the_probe_gets_a_private_copy_of_the_hashed_worker_bytes",
+      "source_file": "tests/training/test_environment.py",
+      "source_location": "L901",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -38385,7 +38385,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_probe_gets_a_private_copy_of_the_hashed_worker_bytes_popen",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L891",
+      "source_location": "L894",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38397,7 +38397,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_probe_gets_a_private_copy_of_the_hashed_worker_bytes_popen",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L892",
+      "source_location": "L895",
       "target": "tests_training_test_environment_fakeprocess",
       "weight": 1.0
     },
@@ -38409,7 +38409,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_process_group_is_always_stopped_and_a_gone_group_is_not_an_error",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L469",
+      "source_location": "L472",
       "target": "tests_training_test_environment_fake_popen",
       "weight": 1.0
     },
@@ -38421,7 +38421,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_process_group_is_always_stopped_and_a_gone_group_is_not_an_error",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L469",
+      "source_location": "L472",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38433,7 +38433,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_process_group_is_always_stopped_and_a_gone_group_is_not_an_error",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L476",
+      "source_location": "L479",
       "target": "tests_training_test_environment_fakeprocess",
       "weight": 1.0
     },
@@ -38445,7 +38445,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_worker_hash_uses_the_loaded_bytes",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L974",
+      "source_location": "L977",
       "target": "tests_training_test_environment_probe_result",
       "weight": 1.0
     },
@@ -38457,7 +38457,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_worker_hash_uses_the_loaded_bytes",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L974",
+      "source_location": "L977",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -38469,7 +38469,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_worker_hash_uses_the_loaded_bytes",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L976",
+      "source_location": "L979",
       "target": "tests_training_test_environment_fake_popen",
       "weight": 1.0
     },
@@ -38481,7 +38481,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_timeouts_kill_the_process_group_without_blocking",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L463",
+      "source_location": "L466",
       "target": "tests_training_test_environment_fake_popen",
       "weight": 1.0
     },
@@ -38493,7 +38493,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_worker_messages_carry_their_remedy",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L379",
+      "source_location": "L382",
       "target": "tests_training_test_environment_distribution",
       "weight": 1.0
     },
@@ -38865,7 +38865,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_build_checks",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L637",
+      "source_location": "L640",
       "target": "training_axolotl_check_environment_build_checks_guard",
       "weight": 1.0
     },
@@ -38877,7 +38877,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_build_checks",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L638",
+      "source_location": "L641",
       "target": "training_axolotl_check_environment_layout_problems",
       "weight": 1.0
     },
@@ -38889,7 +38889,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_build_checks",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L638",
+      "source_location": "L641",
       "target": "training_axolotl_check_environment_runtime_root",
       "weight": 1.0
     },
@@ -38901,7 +38901,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_build_checks",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L639",
+      "source_location": "L642",
       "target": "training_axolotl_check_environment_picked",
       "weight": 1.0
     },
@@ -38913,7 +38913,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_build_checks",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L641",
+      "source_location": "L644",
       "target": "training_axolotl_check_environment_dependency_problems",
       "weight": 1.0
     },
@@ -38925,7 +38925,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_build_checks_guard",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L634",
+      "source_location": "L637",
       "target": "training_axolotl_check_environment_guarded",
       "weight": 1.0
     },
@@ -38937,7 +38937,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_build_checks_versions",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L631",
+      "source_location": "L634",
       "target": "training_axolotl_check_environment_lock_problems",
       "weight": 1.0
     },
@@ -38949,7 +38949,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_check",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L538",
+      "source_location": "L541",
       "target": "training_axolotl_check_environment_mask",
       "weight": 1.0
     },
@@ -38985,7 +38985,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_decode_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L452",
+      "source_location": "L455",
       "target": "json",
       "weight": 1.0
     },
@@ -38997,7 +38997,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_decode_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L455",
+      "source_location": "L458",
       "target": "training_axolotl_check_environment_valid_probe",
       "weight": 1.0
     },
@@ -39057,7 +39057,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_digest",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L579",
+      "source_location": "L582",
       "target": "hashlib",
       "weight": 1.0
     },
@@ -39069,7 +39069,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_exit_failure",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L460",
+      "source_location": "L463",
       "target": "signal",
       "weight": 1.0
     },
@@ -39081,7 +39081,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_guarded",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L558",
+      "source_location": "L561",
       "target": "training_axolotl_check_environment_remedy_for",
       "weight": 1.0
     },
@@ -39093,7 +39093,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_guarded",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L560",
+      "source_location": "L563",
       "target": "training_axolotl_check_environment_check",
       "weight": 1.0
     },
@@ -39105,7 +39105,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_internal_error",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L725",
+      "source_location": "L728",
       "target": "json",
       "weight": 1.0
     },
@@ -39117,7 +39117,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_internal_error",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L725",
+      "source_location": "L728",
       "target": "training_axolotl_check_environment_mask",
       "weight": 1.0
     },
@@ -39129,7 +39129,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_internal_error",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L725",
+      "source_location": "L728",
       "target": "training_axolotl_check_environment_skeleton",
       "weight": 1.0
     },
@@ -39249,7 +39249,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_main",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L696",
+      "source_location": "L699",
       "target": "training_axolotl_check_environment_load_presets",
       "weight": 1.0
     },
@@ -39261,7 +39261,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_main",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L699",
+      "source_location": "L702",
       "target": "training_axolotl_check_environment_internal_error",
       "weight": 1.0
     },
@@ -39273,7 +39273,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_main",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L699",
+      "source_location": "L702",
       "target": "training_axolotl_check_environment_remedy_for",
       "weight": 1.0
     },
@@ -39285,7 +39285,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_main",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L700",
+      "source_location": "L703",
       "target": "argparse",
       "weight": 1.0
     },
@@ -39297,7 +39297,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_main",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L710",
+      "source_location": "L713",
       "target": "training_axolotl_check_environment_load_worker",
       "weight": 1.0
     },
@@ -39309,7 +39309,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_main",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L716",
+      "source_location": "L719",
       "target": "training_axolotl_check_environment_report",
       "weight": 1.0
     },
@@ -39321,7 +39321,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_main",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L720",
+      "source_location": "L723",
       "target": "json",
       "weight": 1.0
     },
@@ -39393,7 +39393,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_parse_lock",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L585",
+      "source_location": "L588",
       "target": "training_axolotl_check_environment_locked_versions",
       "weight": 1.0
     },
@@ -39405,7 +39405,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_parse_lock",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L587",
+      "source_location": "L590",
       "target": "training_axolotl_check_environment_inputerror",
       "weight": 1.0
     },
@@ -39417,7 +39417,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_probe_with_rescan",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L593",
+      "source_location": "L596",
       "target": "training_axolotl_check_environment_attempt",
       "weight": 1.0
     },
@@ -39429,7 +39429,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_probe_with_rescan",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L595",
+      "source_location": "L598",
       "target": "training_axolotl_check_environment_run_probe",
       "weight": 1.0
     },
@@ -39441,7 +39441,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_probe_with_rescan",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L598",
+      "source_location": "L601",
       "target": "training_axolotl_check_environment_remedy_for",
       "weight": 1.0
     },
@@ -39489,7 +39489,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_read_result",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L435",
+      "source_location": "L438",
       "target": "os",
       "weight": 1.0
     },
@@ -39501,7 +39501,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_read_result",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L440",
+      "source_location": "L443",
       "target": "stat",
       "weight": 1.0
     },
@@ -39513,7 +39513,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L650",
+      "source_location": "L653",
       "target": "training_axolotl_check_environment_load_packaging",
       "weight": 1.0
     },
@@ -39525,7 +39525,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L651",
+      "source_location": "L654",
       "target": "training_axolotl_check_environment_read_input",
       "weight": 1.0
     },
@@ -39537,7 +39537,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L652",
+      "source_location": "L655",
       "target": "training_axolotl_check_environment_read_probe",
       "weight": 1.0
     },
@@ -39549,7 +39549,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L652",
+      "source_location": "L655",
       "target": "training_axolotl_check_environment_sources",
       "weight": 1.0
     },
@@ -39561,7 +39561,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L653",
+      "source_location": "L656",
       "target": "training_axolotl_check_environment_parse_lock",
       "weight": 1.0
     },
@@ -39573,7 +39573,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L654",
+      "source_location": "L657",
       "target": "importlib_metadata",
       "weight": 1.0
     },
@@ -39585,7 +39585,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L659",
+      "source_location": "L662",
       "target": "training_axolotl_check_environment_stdlib_names",
       "weight": 1.0
     },
@@ -39597,7 +39597,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L665",
+      "source_location": "L668",
       "target": "training_axolotl_check_environment_probe_with_rescan",
       "weight": 1.0
     },
@@ -39609,7 +39609,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L666",
+      "source_location": "L669",
       "target": "training_axolotl_check_environment_attempt",
       "weight": 1.0
     },
@@ -39621,7 +39621,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L666",
+      "source_location": "L669",
       "target": "training_axolotl_check_environment_probe_checks",
       "weight": 1.0
     },
@@ -39633,7 +39633,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L667",
+      "source_location": "L670",
       "target": "training_axolotl_check_environment_build_checks",
       "weight": 1.0
     },
@@ -39645,7 +39645,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L667",
+      "source_location": "L670",
       "target": "training_axolotl_check_environment_inputs",
       "weight": 1.0
     },
@@ -39657,7 +39657,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L672",
+      "source_location": "L675",
       "target": "training_axolotl_check_environment_skeleton",
       "weight": 1.0
     },
@@ -39669,7 +39669,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L674",
+      "source_location": "L677",
       "target": "training_axolotl_check_environment_digest",
       "weight": 1.0
     },
@@ -39681,7 +39681,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report_scan",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L662",
+      "source_location": "L665",
       "target": "training_axolotl_check_environment_owned_startup_files",
       "weight": 1.0
     },
@@ -39693,7 +39693,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_report_scan",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L663",
+      "source_location": "L666",
       "target": "training_axolotl_check_environment_site_problems",
       "weight": 1.0
     },
@@ -39705,7 +39705,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_run_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L478",
+      "source_location": "L481",
       "target": "tempfile",
       "weight": 1.0
     },
@@ -39717,7 +39717,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_run_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L485",
+      "source_location": "L488",
       "target": "training_axolotl_check_environment_write_private",
       "weight": 1.0
     },
@@ -39729,7 +39729,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_run_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L491",
+      "source_location": "L494",
       "target": "training_axolotl_check_environment_probe_environment",
       "weight": 1.0
     },
@@ -39741,7 +39741,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_run_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L492",
+      "source_location": "L495",
       "target": "training_axolotl_check_environment_wait_for_probe",
       "weight": 1.0
     },
@@ -39753,7 +39753,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_run_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L495",
+      "source_location": "L498",
       "target": "training_axolotl_check_environment_tail",
       "weight": 1.0
     },
@@ -39765,7 +39765,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_run_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L496",
+      "source_location": "L499",
       "target": "training_axolotl_check_environment_read_result",
       "weight": 1.0
     },
@@ -39777,7 +39777,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_run_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L498",
+      "source_location": "L501",
       "target": "training_axolotl_check_environment_exit_failure",
       "weight": 1.0
     },
@@ -39789,7 +39789,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_run_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L499",
+      "source_location": "L502",
       "target": "training_axolotl_check_environment_decode_probe",
       "weight": 1.0
     },
@@ -39813,7 +39813,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_stop_group",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L410",
+      "source_location": "L413",
       "target": "contextlib",
       "weight": 1.0
     },
@@ -39825,7 +39825,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_valid_facts",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L385",
+      "source_location": "L388",
       "target": "training_axolotl_check_environment_valid_facts_text",
       "weight": 1.0
     },
@@ -39837,7 +39837,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_valid_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L403",
+      "source_location": "L406",
       "target": "training_axolotl_check_environment_valid_facts",
       "weight": 1.0
     },
@@ -39849,7 +39849,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_valid_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L404",
+      "source_location": "L407",
       "target": "training_axolotl_check_environment_valid_probe_message",
       "weight": 1.0
     },
@@ -39861,7 +39861,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_wait_for_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L421",
+      "source_location": "L424",
       "target": "training_axolotl_check_environment_stop_group",
       "weight": 1.0
     },
@@ -39873,7 +39873,7 @@
       "relation": "calls",
       "source": "training_axolotl_check_environment_write_private",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L470",
+      "source_location": "L473",
       "target": "os",
       "weight": 1.0
     },
@@ -168153,7 +168153,7 @@
       "relation": "contains",
       "source": "docs_training_environment_and_backend_decision",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L240",
+      "source_location": "L242",
       "target": "docs_training_runtime_check",
       "weight": 1.0
     },
@@ -168164,7 +168164,7 @@
       "relation": "contains",
       "source": "docs_training_experimental_llm_training_runner",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L423",
+      "source_location": "L425",
       "target": "docs_training_resource_peaks",
       "weight": 1.0
     },
@@ -168274,7 +168274,7 @@
       "relation": "contains",
       "source": "docs_training_llm_training_qualification",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L290",
+      "source_location": "L292",
       "target": "docs_training_immutable_asset_candidates",
       "weight": 1.0
     },
@@ -168285,7 +168285,7 @@
       "relation": "contains",
       "source": "docs_training_llm_training_qualification",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L313",
+      "source_location": "L315",
       "target": "docs_training_materialize_and_inspect",
       "weight": 1.0
     },
@@ -168296,7 +168296,7 @@
       "relation": "contains",
       "source": "docs_training_llm_training_qualification",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L338",
+      "source_location": "L340",
       "target": "docs_training_private_host_inputs_and_evidence",
       "weight": 1.0
     },
@@ -168329,7 +168329,7 @@
       "relation": "contains",
       "source": "docs_training_training",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L397",
+      "source_location": "L399",
       "target": "docs_training_experimental_llm_training_runner",
       "weight": 1.0
     },
@@ -168340,7 +168340,7 @@
       "relation": "contains",
       "source": "docs_training_training",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L452",
+      "source_location": "L454",
       "target": "docs_training_llm_artifact_import_preparation",
       "weight": 1.0
     },
@@ -168351,7 +168351,7 @@
       "relation": "contains",
       "source": "docs_training_training",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L474",
+      "source_location": "L476",
       "target": "docs_training_trainer_binding_inspection",
       "weight": 1.0
     },
@@ -205212,8 +205212,8 @@
       "relation": "contains",
       "source": "tests_training_test_environment",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1059",
-      "target": "tests_training_test_environment_probetests",
+      "source_location": "L106",
+      "target": "tests_training_test_environment_cuda_facts",
       "weight": 1.0
     },
     {
@@ -205223,8 +205223,8 @@
       "relation": "contains",
       "source": "tests_training_test_environment",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L106",
-      "target": "tests_training_test_environment_cuda_facts",
+      "source_location": "L1062",
+      "target": "tests_training_test_environment_probetests",
       "weight": 1.0
     },
     {
@@ -205333,7 +205333,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_probetests_test_probe_inserts_the_runtime_site_and_reports_torch_failures",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1088",
+      "source_location": "L1091",
       "target": "tests_training_test_environment_probetests_test_probe_inserts_the_runtime_site_and_reports_torch_failures_fail",
       "weight": 1.0
     },
@@ -205344,7 +205344,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L658",
+      "source_location": "L661",
       "target": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate_broken",
       "weight": 1.0
     },
@@ -205355,7 +205355,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L664",
+      "source_location": "L667",
       "target": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate_interrupted",
       "weight": 1.0
     },
@@ -205366,7 +205366,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L670",
+      "source_location": "L673",
       "target": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate_missing",
       "weight": 1.0
     },
@@ -205377,7 +205377,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_a_missing_packaging_module_is_an_installation_problem",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1005",
+      "source_location": "L1008",
       "target": "tests_training_test_environment_runtimetests_test_a_missing_packaging_module_is_an_installation_problem_missing",
       "weight": 1.0
     },
@@ -205388,7 +205388,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L751",
+      "source_location": "L754",
       "target": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library_planting",
       "weight": 1.0
     },
@@ -205399,7 +205399,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L756",
+      "source_location": "L759",
       "target": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library_hiding",
       "weight": 1.0
     },
@@ -205410,7 +205410,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_dependency_problems_carry_one_remedy_each",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L349",
+      "source_location": "L352",
       "target": "tests_training_test_environment_runtimetests_test_dependency_problems_carry_one_remedy_each_raising",
       "weight": 1.0
     },
@@ -205421,7 +205421,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_dependency_problems_carry_one_remedy_each_raising",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L350",
+      "source_location": "L353",
       "target": "tests_training_test_environment_runtimetests_test_dependency_problems_carry_one_remedy_each_raising_verify",
       "weight": 1.0
     },
@@ -205432,7 +205432,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_fifo_outputs_never_block_the_checker",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L504",
+      "source_location": "L507",
       "target": "tests_training_test_environment_runtimetests_test_fifo_outputs_never_block_the_checker_fifo_result",
       "weight": 1.0
     },
@@ -205443,7 +205443,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_fifo_outputs_never_block_the_checker",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L508",
+      "source_location": "L511",
       "target": "tests_training_test_environment_runtimetests_test_fifo_outputs_never_block_the_checker_fifo_stderr",
       "weight": 1.0
     },
@@ -205454,7 +205454,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_packaging_is_loaded_before_the_probe_runs",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L832",
+      "source_location": "L835",
       "target": "tests_training_test_environment_runtimetests_test_packaging_is_loaded_before_the_probe_runs_probe",
       "weight": 1.0
     },
@@ -205465,7 +205465,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_report_computes_the_shared_results_once",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L739",
+      "source_location": "L742",
       "target": "tests_training_test_environment_runtimetests_test_report_computes_the_shared_results_once_site",
       "weight": 1.0
     },
@@ -205476,7 +205476,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_report_without_a_probe_result_has_null_runtime_fields",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L988",
+      "source_location": "L991",
       "target": "tests_training_test_environment_runtimetests_test_report_without_a_probe_result_has_null_runtime_fields_explode",
       "weight": 1.0
     },
@@ -205487,7 +205487,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_report_without_a_probe_result_has_null_runtime_fields",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L996",
+      "source_location": "L999",
       "target": "tests_training_test_environment_runtimetests_test_report_without_a_probe_result_has_null_runtime_fields_broken",
       "weight": 1.0
     },
@@ -205498,7 +205498,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_result_file_is_bounded_and_not_followed_through_a_link",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L547",
+      "source_location": "L550",
       "target": "tests_training_test_environment_runtimetests_test_result_file_is_bounded_and_not_followed_through_a_link_linked",
       "weight": 1.0
     },
@@ -205509,7 +205509,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L910",
+      "source_location": "L913",
       "target": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts_read_then_tamper",
       "weight": 1.0
     },
@@ -205520,7 +205520,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L916",
+      "source_location": "L919",
       "target": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts_checking",
       "weight": 1.0
     },
@@ -205531,7 +205531,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_the_probe_gets_a_private_copy_of_the_hashed_worker_bytes",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L888",
+      "source_location": "L891",
       "target": "tests_training_test_environment_runtimetests_test_the_probe_gets_a_private_copy_of_the_hashed_worker_bytes_popen",
       "weight": 1.0
     },
@@ -205542,7 +205542,7 @@
       "relation": "contains",
       "source": "tests_training_test_environment_runtimetests_test_the_process_group_is_always_stopped_and_a_gone_group_is_not_an_error",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L473",
+      "source_location": "L476",
       "target": "tests_training_test_environment_runtimetests_test_the_process_group_is_always_stopped_and_a_gone_group_is_not_an_error_gone",
       "weight": 1.0
     },
@@ -205927,7 +205927,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L356",
+      "source_location": "L359",
       "target": "training_axolotl_check_environment_probe_environment",
       "weight": 1.0
     },
@@ -205938,7 +205938,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L372",
+      "source_location": "L375",
       "target": "training_axolotl_check_environment_tail",
       "weight": 1.0
     },
@@ -205949,7 +205949,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L380",
+      "source_location": "L383",
       "target": "training_axolotl_check_environment_valid_facts",
       "weight": 1.0
     },
@@ -205960,7 +205960,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L396",
+      "source_location": "L399",
       "target": "training_axolotl_check_environment_valid_probe",
       "weight": 1.0
     },
@@ -205971,7 +205971,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L408",
+      "source_location": "L411",
       "target": "training_axolotl_check_environment_stop_group",
       "weight": 1.0
     },
@@ -205982,7 +205982,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L414",
+      "source_location": "L417",
       "target": "training_axolotl_check_environment_wait_for_probe",
       "weight": 1.0
     },
@@ -206004,7 +206004,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L431",
+      "source_location": "L434",
       "target": "training_axolotl_check_environment_read_result",
       "weight": 1.0
     },
@@ -206015,7 +206015,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L447",
+      "source_location": "L450",
       "target": "training_axolotl_check_environment_decode_probe",
       "weight": 1.0
     },
@@ -206026,7 +206026,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L458",
+      "source_location": "L461",
       "target": "training_axolotl_check_environment_exit_failure",
       "weight": 1.0
     },
@@ -206037,7 +206037,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L469",
+      "source_location": "L472",
       "target": "training_axolotl_check_environment_write_private",
       "weight": 1.0
     },
@@ -206048,7 +206048,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L475",
+      "source_location": "L478",
       "target": "training_axolotl_check_environment_run_probe",
       "weight": 1.0
     },
@@ -206059,7 +206059,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L505",
+      "source_location": "L508",
       "target": "training_axolotl_check_environment_probe_checks",
       "weight": 1.0
     },
@@ -206070,7 +206070,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L530",
+      "source_location": "L533",
       "target": "training_axolotl_check_environment_check",
       "weight": 1.0
     },
@@ -206081,7 +206081,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L542",
+      "source_location": "L545",
       "target": "training_axolotl_check_environment_remedy_for",
       "weight": 1.0
     },
@@ -206092,7 +206092,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L553",
+      "source_location": "L556",
       "target": "training_axolotl_check_environment_guarded",
       "weight": 1.0
     },
@@ -206103,7 +206103,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L563",
+      "source_location": "L566",
       "target": "training_axolotl_check_environment_attempt",
       "weight": 1.0
     },
@@ -206114,7 +206114,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L571",
+      "source_location": "L574",
       "target": "training_axolotl_check_environment_picked",
       "weight": 1.0
     },
@@ -206125,7 +206125,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L578",
+      "source_location": "L581",
       "target": "training_axolotl_check_environment_digest",
       "weight": 1.0
     },
@@ -206136,7 +206136,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L582",
+      "source_location": "L585",
       "target": "training_axolotl_check_environment_parse_lock",
       "weight": 1.0
     },
@@ -206147,7 +206147,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L590",
+      "source_location": "L593",
       "target": "training_axolotl_check_environment_probe_with_rescan",
       "weight": 1.0
     },
@@ -206158,7 +206158,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L610",
+      "source_location": "L613",
       "target": "training_axolotl_check_environment_inputs",
       "weight": 1.0
     },
@@ -206169,7 +206169,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L621",
+      "source_location": "L624",
       "target": "training_axolotl_check_environment_build_checks",
       "weight": 1.0
     },
@@ -206180,7 +206180,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L649",
+      "source_location": "L652",
       "target": "training_axolotl_check_environment_report",
       "weight": 1.0
     },
@@ -206191,7 +206191,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L681",
+      "source_location": "L684",
       "target": "training_axolotl_check_environment_skeleton",
       "weight": 1.0
     },
@@ -206202,7 +206202,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L691",
+      "source_location": "L694",
       "target": "training_axolotl_check_environment_main",
       "weight": 1.0
     },
@@ -206213,7 +206213,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L724",
+      "source_location": "L727",
       "target": "training_axolotl_check_environment_internal_error",
       "weight": 1.0
     },
@@ -206235,7 +206235,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment_build_checks",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L624",
+      "source_location": "L627",
       "target": "training_axolotl_check_environment_build_checks_python",
       "weight": 1.0
     },
@@ -206246,7 +206246,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment_build_checks",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L628",
+      "source_location": "L631",
       "target": "training_axolotl_check_environment_build_checks_versions",
       "weight": 1.0
     },
@@ -206257,7 +206257,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment_build_checks",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L633",
+      "source_location": "L636",
       "target": "training_axolotl_check_environment_build_checks_guard",
       "weight": 1.0
     },
@@ -206268,7 +206268,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L661",
+      "source_location": "L664",
       "target": "training_axolotl_check_environment_report_scan",
       "weight": 1.0
     },
@@ -206279,7 +206279,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment_valid_facts",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L381",
+      "source_location": "L384",
       "target": "training_axolotl_check_environment_valid_facts_text",
       "weight": 1.0
     },
@@ -206290,7 +206290,7 @@
       "relation": "contains",
       "source": "training_axolotl_check_environment_valid_probe",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L397",
+      "source_location": "L400",
       "target": "training_axolotl_check_environment_valid_probe_message",
       "weight": 1.0
     },
@@ -207731,7 +207731,7 @@
       "relation": "inherits",
       "source": "training_axolotl_check_environment_inputs",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L610",
+      "source_location": "L613",
       "target": "namedtuple",
       "weight": 1.0
     },
@@ -222647,7 +222647,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_probetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1060",
+      "source_location": "L1063",
       "target": "tests_training_test_environment_probetests_test_native_standard_library_modules_load",
       "weight": 1.0
     },
@@ -222658,7 +222658,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_probetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1068",
+      "source_location": "L1071",
       "target": "tests_training_test_environment_probetests_test_bitsandbytes_library_and_package_load_for_the_torch_cuda_build",
       "weight": 1.0
     },
@@ -222669,7 +222669,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_probetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1086",
+      "source_location": "L1089",
       "target": "tests_training_test_environment_probetests_test_probe_inserts_the_runtime_site_and_reports_torch_failures",
       "weight": 1.0
     },
@@ -222680,7 +222680,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1004",
+      "source_location": "L1007",
       "target": "tests_training_test_environment_runtimetests_test_a_missing_packaging_module_is_an_installation_problem",
       "weight": 1.0
     },
@@ -222691,7 +222691,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1015",
+      "source_location": "L1018",
       "target": "tests_training_test_environment_runtimetests_test_check_writes_no_bytecode_in_an_isolated_runtime",
       "weight": 1.0
     },
@@ -222834,7 +222834,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L377",
+      "source_location": "L380",
       "target": "tests_training_test_environment_runtimetests_test_worker_messages_carry_their_remedy",
       "weight": 1.0
     },
@@ -222845,7 +222845,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L383",
+      "source_location": "L386",
       "target": "tests_training_test_environment_runtimetests_test_probe_environment_has_exactly_the_runner_values",
       "weight": 1.0
     },
@@ -222856,7 +222856,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L398",
+      "source_location": "L401",
       "target": "tests_training_test_environment_runtimetests_test_run_probe_uses_a_runner_like_child_and_the_result_file",
       "weight": 1.0
     },
@@ -222867,7 +222867,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L412",
+      "source_location": "L415",
       "target": "tests_training_test_environment_runtimetests_test_probe_failures_map_to_actionable_problems",
       "weight": 1.0
     },
@@ -222878,7 +222878,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L443",
+      "source_location": "L446",
       "target": "tests_training_test_environment_runtimetests_test_schema_accepts_the_limits",
       "weight": 1.0
     },
@@ -222889,7 +222889,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L447",
+      "source_location": "L450",
       "target": "tests_training_test_environment_runtimetests_test_stderr_wins_over_stdout_and_bad_bytes_are_replaced",
       "weight": 1.0
     },
@@ -222900,7 +222900,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L456",
+      "source_location": "L459",
       "target": "tests_training_test_environment_runtimetests_test_timeouts_kill_the_process_group_without_blocking",
       "weight": 1.0
     },
@@ -222911,7 +222911,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L467",
+      "source_location": "L470",
       "target": "tests_training_test_environment_runtimetests_test_the_process_group_is_always_stopped_and_a_gone_group_is_not_an_error",
       "weight": 1.0
     },
@@ -222922,7 +222922,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L485",
+      "source_location": "L488",
       "target": "tests_training_test_environment_runtimetests_test_a_timeout_stops_the_whole_probe_process_group",
       "weight": 1.0
     },
@@ -222933,7 +222933,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L503",
+      "source_location": "L506",
       "target": "tests_training_test_environment_runtimetests_test_fifo_outputs_never_block_the_checker",
       "weight": 1.0
     },
@@ -222944,7 +222944,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L530",
+      "source_location": "L533",
       "target": "tests_training_test_environment_runtimetests_test_result_file_is_bounded_and_not_followed_through_a_link",
       "weight": 1.0
     },
@@ -222955,7 +222955,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L553",
+      "source_location": "L556",
       "target": "tests_training_test_environment_runtimetests_test_failing_child_process_maps_to_an_actionable_problem",
       "weight": 1.0
     },
@@ -222966,7 +222966,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L565",
+      "source_location": "L568",
       "target": "tests_training_test_environment_runtimetests_real_probe",
       "weight": 1.0
     },
@@ -222977,7 +222977,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L584",
+      "source_location": "L587",
       "target": "tests_training_test_environment_runtimetests_test_real_probe_child_runs_isolated_with_a_fake_worker",
       "weight": 1.0
     },
@@ -222988,7 +222988,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L592",
+      "source_location": "L595",
       "target": "tests_training_test_environment_runtimetests_test_probe_results_map_to_check_problems",
       "weight": 1.0
     },
@@ -222999,7 +222999,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L612",
+      "source_location": "L615",
       "target": "tests_training_test_environment_runtimetests_test_check_status_bounds_and_masks_problems",
       "weight": 1.0
     },
@@ -223010,7 +223010,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L644",
+      "source_location": "L647",
       "target": "tests_training_test_environment_runtimetests_test_a_deleted_working_directory_still_gives_a_json_report",
       "weight": 1.0
     },
@@ -223021,7 +223021,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L657",
+      "source_location": "L660",
       "target": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate",
       "weight": 1.0
     },
@@ -223032,7 +223032,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L678",
+      "source_location": "L681",
       "target": "tests_training_test_environment_runtimetests_report",
       "weight": 1.0
     },
@@ -223043,7 +223043,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L696",
+      "source_location": "L699",
       "target": "tests_training_test_environment_runtimetests_test_report_passes_the_quantized_mode_to_the_probe",
       "weight": 1.0
     },
@@ -223054,7 +223054,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L702",
+      "source_location": "L705",
       "target": "tests_training_test_environment_runtimetests_test_report_keeps_stable_keys_and_accepts_a_clean_cpu_smoke",
       "weight": 1.0
     },
@@ -223065,7 +223065,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L714",
+      "source_location": "L717",
       "target": "tests_training_test_environment_runtimetests_test_every_check_has_its_pinned_cpu_smoke_severity",
       "weight": 1.0
     },
@@ -223076,7 +223076,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L725",
+      "source_location": "L728",
       "target": "tests_training_test_environment_runtimetests_test_report_rejects_presets_with_preset_only_problems",
       "weight": 1.0
     },
@@ -223087,7 +223087,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L734",
+      "source_location": "L737",
       "target": "tests_training_test_environment_runtimetests_test_report_computes_the_shared_results_once",
       "weight": 1.0
     },
@@ -223098,7 +223098,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L747",
+      "source_location": "L750",
       "target": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library",
       "weight": 1.0
     },
@@ -223109,7 +223109,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L778",
+      "source_location": "L781",
       "target": "tests_training_test_environment_runtimetests_test_a_failed_scan_fails_both_site_checks",
       "weight": 1.0
     },
@@ -223120,7 +223120,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L789",
+      "source_location": "L792",
       "target": "tests_training_test_environment_runtimetests_test_both_failed_scans_report_one_error",
       "weight": 1.0
     },
@@ -223131,7 +223131,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L798",
+      "source_location": "L801",
       "target": "tests_training_test_environment_runtimetests_test_probe_stdlib_problems_reach_the_standard_library_check",
       "weight": 1.0
     },
@@ -223142,7 +223142,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L809",
+      "source_location": "L812",
       "target": "tests_training_test_environment_runtimetests_test_report_gives_lock_problems_the_tags_of_this_interpreter",
       "weight": 1.0
     },
@@ -223153,7 +223153,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L819",
+      "source_location": "L822",
       "target": "tests_training_test_environment_runtimetests_test_load_packaging_imports_every_submodule",
       "weight": 1.0
     },
@@ -223164,7 +223164,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L828",
+      "source_location": "L831",
       "target": "tests_training_test_environment_runtimetests_test_packaging_is_loaded_before_the_probe_runs",
       "weight": 1.0
     },
@@ -223175,7 +223175,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L842",
+      "source_location": "L845",
       "target": "tests_training_test_environment_runtimetests_test_a_missing_lock_is_an_internal_error_with_the_install_remedy",
       "weight": 1.0
     },
@@ -223186,7 +223186,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L856",
+      "source_location": "L859",
       "target": "tests_training_test_environment_runtimetests_repository_input",
       "weight": 1.0
     },
@@ -223197,7 +223197,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L867",
+      "source_location": "L870",
       "target": "tests_training_test_environment_runtimetests_test_a_damaged_lock_is_an_internal_error_with_the_restore_remedy",
       "weight": 1.0
     },
@@ -223208,7 +223208,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L877",
+      "source_location": "L880",
       "target": "tests_training_test_environment_runtimetests_test_a_missing_worker_is_an_internal_error_with_the_restore_remedy",
       "weight": 1.0
     },
@@ -223219,7 +223219,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L885",
+      "source_location": "L888",
       "target": "tests_training_test_environment_runtimetests_test_the_probe_gets_a_private_copy_of_the_hashed_worker_bytes",
       "weight": 1.0
     },
@@ -223230,7 +223230,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L902",
+      "source_location": "L905",
       "target": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts",
       "weight": 1.0
     },
@@ -223241,7 +223241,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L926",
+      "source_location": "L929",
       "target": "tests_training_test_environment_runtimetests_test_a_missing_or_damaged_probe_is_an_internal_error_with_the_restore_remedy",
       "weight": 1.0
     },
@@ -223252,7 +223252,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L936",
+      "source_location": "L939",
       "target": "tests_training_test_environment_runtimetests_test_a_damaged_worker_is_an_internal_error_with_the_restore_remedy",
       "weight": 1.0
     },
@@ -223263,7 +223263,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L946",
+      "source_location": "L949",
       "target": "tests_training_test_environment_runtimetests_test_the_loader_runs_the_bytes_it_read_not_the_file",
       "weight": 1.0
     },
@@ -223274,7 +223274,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L956",
+      "source_location": "L959",
       "target": "tests_training_test_environment_runtimetests_test_main_passes_the_loaded_bytes_to_the_report",
       "weight": 1.0
     },
@@ -223285,7 +223285,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L962",
+      "source_location": "L965",
       "target": "tests_training_test_environment_runtimetests_test_a_worker_import_failure_is_a_checker_bug",
       "weight": 1.0
     },
@@ -223296,7 +223296,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L970",
+      "source_location": "L973",
       "target": "tests_training_test_environment_runtimetests_test_the_worker_hash_uses_the_loaded_bytes",
       "weight": 1.0
     },
@@ -223307,7 +223307,7 @@
       "relation": "method",
       "source": "tests_training_test_environment_runtimetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L983",
+      "source_location": "L986",
       "target": "tests_training_test_environment_runtimetests_test_report_without_a_probe_result_has_null_runtime_fields",
       "weight": 1.0
     },
@@ -225959,7 +225959,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_probetests_test_probe_inserts_the_runtime_site_and_reports_torch_failures",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1091",
+      "source_location": "L1094",
       "target": "tests_training_test_environment_probetests_test_probe_inserts_the_runtime_site_and_reports_torch_failures_fail",
       "weight": 1.0
     },
@@ -225971,7 +225971,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_probetests_test_probe_inserts_the_runtime_site_and_reports_torch_failures",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1097",
+      "source_location": "L1100",
       "target": "tests_training_test_environment_runtimetests_test_packaging_is_loaded_before_the_probe_runs_probe",
       "weight": 1.0
     },
@@ -225983,7 +225983,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L661",
+      "source_location": "L664",
       "target": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate_broken",
       "weight": 1.0
     },
@@ -225995,7 +225995,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L668",
+      "source_location": "L671",
       "target": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate_interrupted",
       "weight": 1.0
     },
@@ -226007,7 +226007,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L673",
+      "source_location": "L676",
       "target": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate_missing",
       "weight": 1.0
     },
@@ -226019,7 +226019,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_a_missing_packaging_module_is_an_installation_problem",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1008",
+      "source_location": "L1011",
       "target": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate_missing",
       "weight": 1.0
     },
@@ -226031,7 +226031,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L767",
+      "source_location": "L770",
       "target": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library_planting",
       "weight": 1.0
     },
@@ -226043,7 +226043,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L768",
+      "source_location": "L771",
       "target": "tests_training_test_environment_runtimetests_test_a_site_packages_change_during_the_probe_fails_the_standard_library_hiding",
       "weight": 1.0
     },
@@ -226055,7 +226055,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_dependency_problems_carry_one_remedy_each_raising",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L353",
+      "source_location": "L356",
       "target": "tests_training_test_environment_runtimetests_test_dependency_problems_carry_one_remedy_each_raising_verify",
       "weight": 1.0
     },
@@ -226067,7 +226067,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_packaging_is_loaded_before_the_probe_runs",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L837",
+      "source_location": "L840",
       "target": "tests_training_test_environment_runtimetests_test_packaging_is_loaded_before_the_probe_runs_probe",
       "weight": 1.0
     },
@@ -226079,7 +226079,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_report_computes_the_shared_results_once",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L743",
+      "source_location": "L746",
       "target": "tests_training_test_environment_runtimetests_test_report_computes_the_shared_results_once_site",
       "weight": 1.0
     },
@@ -226091,7 +226091,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_report_without_a_probe_result_has_null_runtime_fields",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1000",
+      "source_location": "L1003",
       "target": "tests_training_test_environment_runtimetests_test_a_broken_check_is_a_failure_entry_but_interrupts_propagate_broken",
       "weight": 1.0
     },
@@ -226103,7 +226103,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_report_without_a_probe_result_has_null_runtime_fields",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L992",
+      "source_location": "L995",
       "target": "tests_training_test_environment_runtimetests_test_report_without_a_probe_result_has_null_runtime_fields_explode",
       "weight": 1.0
     },
@@ -226115,7 +226115,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_result_file_is_bounded_and_not_followed_through_a_link",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L551",
+      "source_location": "L554",
       "target": "tests_training_test_environment_runtimetests_test_result_file_is_bounded_and_not_followed_through_a_link_linked",
       "weight": 1.0
     },
@@ -226127,7 +226127,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L921",
+      "source_location": "L924",
       "target": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts_read_then_tamper",
       "weight": 1.0
     },
@@ -226139,7 +226139,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L922",
+      "source_location": "L925",
       "target": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts_checking",
       "weight": 1.0
     },
@@ -226151,7 +226151,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_the_probe_gets_a_private_copy_of_the_hashed_worker_bytes",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L895",
+      "source_location": "L898",
       "target": "tests_training_test_environment_fake_popen_popen",
       "weight": 1.0
     },
@@ -226163,7 +226163,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_the_process_group_is_always_stopped_and_a_gone_group_is_not_an_error",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L477",
+      "source_location": "L480",
       "target": "tests_training_test_environment_runtimetests_test_the_process_group_is_always_stopped_and_a_gone_group_is_not_an_error_gone",
       "weight": 1.0
     },
@@ -226223,7 +226223,7 @@
       "relation": "indirect_call",
       "source": "training_axolotl_check_environment_build_checks",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L637",
+      "source_location": "L640",
       "target": "training_axolotl_check_environment_build_checks_python",
       "weight": 1.0
     },
@@ -226235,7 +226235,7 @@
       "relation": "indirect_call",
       "source": "training_axolotl_check_environment_build_checks",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L642",
+      "source_location": "L645",
       "target": "training_axolotl_check_environment_build_checks_versions",
       "weight": 1.0
     },
@@ -226247,7 +226247,7 @@
       "relation": "indirect_call",
       "source": "training_axolotl_check_environment_report",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L665",
+      "source_location": "L668",
       "target": "training_axolotl_check_environment_report_scan",
       "weight": 1.0
     },
@@ -226259,7 +226259,7 @@
       "relation": "indirect_call",
       "source": "training_axolotl_check_environment_report_scan",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L663",
+      "source_location": "L666",
       "target": "tests_training_test_environment_runtimetests_test_report_computes_the_shared_results_once_site",
       "weight": 1.0
     },
@@ -226283,7 +226283,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_probetests_test_probe_inserts_the_runtime_site_and_reports_torch_failures",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1096",
+      "source_location": "L1099",
       "target": "tests_training_test_environment_cuda_facts",
       "weight": 1.0
     },
@@ -279863,7 +279863,7 @@
       "relation": "calls",
       "source": "tests_training_test_environment_runtimetests_test_the_child_runs_the_probe_bytes_read_before_it_starts_read_then_tamper",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L912",
+      "source_location": "L915",
       "target": "training_axolotl_check_environment_read_probe",
       "weight": 1.0
     },
@@ -280463,7 +280463,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_fifo_outputs_never_block_the_checker",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L518",
+      "source_location": "L521",
       "target": "tests_training_test_environment_runtimetests_test_fifo_outputs_never_block_the_checker_fifo_result",
       "weight": 1.0
     },
@@ -280475,7 +280475,7 @@
       "relation": "indirect_call",
       "source": "tests_training_test_environment_runtimetests_test_fifo_outputs_never_block_the_checker",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L519",
+      "source_location": "L522",
       "target": "tests_training_test_environment_runtimetests_test_fifo_outputs_never_block_the_checker_fifo_stderr",
       "weight": 1.0
     },
@@ -280721,10 +280721,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "ef2b980cbf71c827e88013448bf22329175759a0f9d8e6930fc7529ba327674a",
+    "content_sha256": "58e0ac7cd5dc12263d3491de940bdb20ca0d1e9dbde9c931ee85d2788b251a80",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "cebfb08bd899fa0c0ebdcb5609c2e50b81a94b5fd7dc0a5936febe78a8719111",
+    "source_sha256": "9993d445bdfd6cedb73395ee706b2a84eee17110ba5b1867bb94b3177c4f26ec",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -287112,7 +287112,7 @@
       },
       "norm_label": "probetests",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1059"
+      "source_location": "L1062"
     },
     {
       "_callable": true,
@@ -287208,7 +287208,7 @@
       "label": "Inputs",
       "norm_label": "inputs",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L610"
+      "source_location": "L613"
     },
     {
       "_callable": true,
@@ -339178,7 +339178,7 @@
       "label": ".test_bitsandbytes_library_and_package_load_for_the_torch_cuda_build()",
       "norm_label": ".test_bitsandbytes_library_and_package_load_for_the_torch_cuda_build()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1068"
+      "source_location": "L1071"
     },
     {
       "_callable": true,
@@ -339189,7 +339189,7 @@
       "label": ".test_native_standard_library_modules_load()",
       "norm_label": ".test_native_standard_library_modules_load()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1060"
+      "source_location": "L1063"
     },
     {
       "_callable": true,
@@ -339200,7 +339200,7 @@
       "label": ".test_probe_inserts_the_runtime_site_and_reports_torch_failures()",
       "norm_label": ".test_probe_inserts_the_runtime_site_and_reports_torch_failures()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1086"
+      "source_location": "L1089"
     },
     {
       "_callable": true,
@@ -339211,7 +339211,7 @@
       "label": "fail()",
       "norm_label": "fail()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1088"
+      "source_location": "L1091"
     },
     {
       "_callable": true,
@@ -339233,7 +339233,7 @@
       "label": ".real_probe()",
       "norm_label": ".real_probe()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L565"
+      "source_location": "L568"
     },
     {
       "_callable": true,
@@ -339244,7 +339244,7 @@
       "label": ".report()",
       "norm_label": ".report()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L678"
+      "source_location": "L681"
     },
     {
       "_callable": true,
@@ -339255,7 +339255,7 @@
       "label": ".repository_input()",
       "norm_label": ".repository_input()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L856"
+      "source_location": "L859"
     },
     {
       "_callable": true,
@@ -339266,7 +339266,7 @@
       "label": ".test_a_broken_check_is_a_failure_entry_but_interrupts_propagate()",
       "norm_label": ".test_a_broken_check_is_a_failure_entry_but_interrupts_propagate()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L657"
+      "source_location": "L660"
     },
     {
       "_callable": true,
@@ -339277,7 +339277,7 @@
       "label": "broken()",
       "norm_label": "broken()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L658"
+      "source_location": "L661"
     },
     {
       "_callable": true,
@@ -339288,7 +339288,7 @@
       "label": "interrupted()",
       "norm_label": "interrupted()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L664"
+      "source_location": "L667"
     },
     {
       "_callable": true,
@@ -339299,7 +339299,7 @@
       "label": "missing()",
       "norm_label": "missing()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L670"
+      "source_location": "L673"
     },
     {
       "_callable": true,
@@ -339310,7 +339310,7 @@
       "label": ".test_a_damaged_lock_is_an_internal_error_with_the_restore_remedy()",
       "norm_label": ".test_a_damaged_lock_is_an_internal_error_with_the_restore_remedy()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L867"
+      "source_location": "L870"
     },
     {
       "_callable": true,
@@ -339321,7 +339321,7 @@
       "label": ".test_a_damaged_worker_is_an_internal_error_with_the_restore_remedy()",
       "norm_label": ".test_a_damaged_worker_is_an_internal_error_with_the_restore_remedy()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L936"
+      "source_location": "L939"
     },
     {
       "_callable": true,
@@ -339332,7 +339332,7 @@
       "label": ".test_a_deleted_working_directory_still_gives_a_json_report()",
       "norm_label": ".test_a_deleted_working_directory_still_gives_a_json_report()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L644"
+      "source_location": "L647"
     },
     {
       "_callable": true,
@@ -339343,7 +339343,7 @@
       "label": ".test_a_failed_scan_fails_both_site_checks()",
       "norm_label": ".test_a_failed_scan_fails_both_site_checks()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L778"
+      "source_location": "L781"
     },
     {
       "_callable": true,
@@ -339354,7 +339354,7 @@
       "label": ".test_a_missing_lock_is_an_internal_error_with_the_install_remedy()",
       "norm_label": ".test_a_missing_lock_is_an_internal_error_with_the_install_remedy()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L842"
+      "source_location": "L845"
     },
     {
       "_callable": true,
@@ -339365,7 +339365,7 @@
       "label": ".test_a_missing_or_damaged_probe_is_an_internal_error_with_the_restore_remedy()",
       "norm_label": ".test_a_missing_or_damaged_probe_is_an_internal_error_with_the_restore_remedy()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L926"
+      "source_location": "L929"
     },
     {
       "_callable": true,
@@ -339376,7 +339376,7 @@
       "label": ".test_a_missing_packaging_module_is_an_installation_problem()",
       "norm_label": ".test_a_missing_packaging_module_is_an_installation_problem()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1004"
+      "source_location": "L1007"
     },
     {
       "_callable": true,
@@ -339387,7 +339387,7 @@
       "label": "missing()",
       "norm_label": "missing()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1005"
+      "source_location": "L1008"
     },
     {
       "_callable": true,
@@ -339398,7 +339398,7 @@
       "label": ".test_a_missing_worker_is_an_internal_error_with_the_restore_remedy()",
       "norm_label": ".test_a_missing_worker_is_an_internal_error_with_the_restore_remedy()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L877"
+      "source_location": "L880"
     },
     {
       "_callable": true,
@@ -339409,7 +339409,7 @@
       "label": ".test_a_site_packages_change_during_the_probe_fails_the_standard_library()",
       "norm_label": ".test_a_site_packages_change_during_the_probe_fails_the_standard_library()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L747"
+      "source_location": "L750"
     },
     {
       "_callable": true,
@@ -339420,7 +339420,7 @@
       "label": "hiding()",
       "norm_label": "hiding()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L756"
+      "source_location": "L759"
     },
     {
       "_callable": true,
@@ -339431,7 +339431,7 @@
       "label": "planting()",
       "norm_label": "planting()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L751"
+      "source_location": "L754"
     },
     {
       "_callable": true,
@@ -339442,7 +339442,7 @@
       "label": ".test_a_timeout_stops_the_whole_probe_process_group()",
       "norm_label": ".test_a_timeout_stops_the_whole_probe_process_group()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L485"
+      "source_location": "L488"
     },
     {
       "_callable": true,
@@ -339453,7 +339453,7 @@
       "label": ".test_a_worker_import_failure_is_a_checker_bug()",
       "norm_label": ".test_a_worker_import_failure_is_a_checker_bug()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L962"
+      "source_location": "L965"
     },
     {
       "_callable": true,
@@ -339464,7 +339464,7 @@
       "label": ".test_both_failed_scans_report_one_error()",
       "norm_label": ".test_both_failed_scans_report_one_error()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L789"
+      "source_location": "L792"
     },
     {
       "_callable": true,
@@ -339486,7 +339486,7 @@
       "label": ".test_check_status_bounds_and_masks_problems()",
       "norm_label": ".test_check_status_bounds_and_masks_problems()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L612"
+      "source_location": "L615"
     },
     {
       "_callable": true,
@@ -339497,7 +339497,7 @@
       "label": ".test_check_writes_no_bytecode_in_an_isolated_runtime()",
       "norm_label": ".test_check_writes_no_bytecode_in_an_isolated_runtime()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L1015"
+      "source_location": "L1018"
     },
     {
       "_callable": true,
@@ -339519,7 +339519,7 @@
       "label": "raising()",
       "norm_label": "raising()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L349"
+      "source_location": "L352"
     },
     {
       "_callable": true,
@@ -339530,7 +339530,7 @@
       "label": "verify()",
       "norm_label": "verify()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L350"
+      "source_location": "L353"
     },
     {
       "_callable": true,
@@ -339541,7 +339541,7 @@
       "label": ".test_every_check_has_its_pinned_cpu_smoke_severity()",
       "norm_label": ".test_every_check_has_its_pinned_cpu_smoke_severity()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L714"
+      "source_location": "L717"
     },
     {
       "_callable": true,
@@ -339552,7 +339552,7 @@
       "label": ".test_failing_child_process_maps_to_an_actionable_problem()",
       "norm_label": ".test_failing_child_process_maps_to_an_actionable_problem()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L553"
+      "source_location": "L556"
     },
     {
       "_callable": true,
@@ -339563,7 +339563,7 @@
       "label": ".test_fifo_outputs_never_block_the_checker()",
       "norm_label": ".test_fifo_outputs_never_block_the_checker()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L503"
+      "source_location": "L506"
     },
     {
       "_callable": true,
@@ -339574,7 +339574,7 @@
       "label": "fifo_result()",
       "norm_label": "fifo_result()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L504"
+      "source_location": "L507"
     },
     {
       "_callable": true,
@@ -339585,7 +339585,7 @@
       "label": "fifo_stderr()",
       "norm_label": "fifo_stderr()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L508"
+      "source_location": "L511"
     },
     {
       "_callable": true,
@@ -339629,7 +339629,7 @@
       "label": ".test_load_packaging_imports_every_submodule()",
       "norm_label": ".test_load_packaging_imports_every_submodule()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L819"
+      "source_location": "L822"
     },
     {
       "_callable": true,
@@ -339662,7 +339662,7 @@
       "label": ".test_main_passes_the_loaded_bytes_to_the_report()",
       "norm_label": ".test_main_passes_the_loaded_bytes_to_the_report()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L956"
+      "source_location": "L959"
     },
     {
       "_callable": true,
@@ -339684,7 +339684,7 @@
       "label": ".test_packaging_is_loaded_before_the_probe_runs()",
       "norm_label": ".test_packaging_is_loaded_before_the_probe_runs()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L828"
+      "source_location": "L831"
     },
     {
       "_callable": true,
@@ -339695,7 +339695,7 @@
       "label": "probe()",
       "norm_label": "probe()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L832"
+      "source_location": "L835"
     },
     {
       "_callable": true,
@@ -339717,7 +339717,7 @@
       "label": ".test_probe_environment_has_exactly_the_runner_values()",
       "norm_label": ".test_probe_environment_has_exactly_the_runner_values()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L383"
+      "source_location": "L386"
     },
     {
       "_callable": true,
@@ -339728,7 +339728,7 @@
       "label": ".test_probe_failures_map_to_actionable_problems()",
       "norm_label": ".test_probe_failures_map_to_actionable_problems()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L412"
+      "source_location": "L415"
     },
     {
       "_callable": true,
@@ -339739,7 +339739,7 @@
       "label": ".test_probe_results_map_to_check_problems()",
       "norm_label": ".test_probe_results_map_to_check_problems()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L592"
+      "source_location": "L595"
     },
     {
       "_callable": true,
@@ -339750,7 +339750,7 @@
       "label": ".test_probe_stdlib_problems_reach_the_standard_library_check()",
       "norm_label": ".test_probe_stdlib_problems_reach_the_standard_library_check()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L798"
+      "source_location": "L801"
     },
     {
       "_callable": true,
@@ -339761,7 +339761,7 @@
       "label": ".test_real_probe_child_runs_isolated_with_a_fake_worker()",
       "norm_label": ".test_real_probe_child_runs_isolated_with_a_fake_worker()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L584"
+      "source_location": "L587"
     },
     {
       "_callable": true,
@@ -339772,7 +339772,7 @@
       "label": ".test_report_computes_the_shared_results_once()",
       "norm_label": ".test_report_computes_the_shared_results_once()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L734"
+      "source_location": "L737"
     },
     {
       "_callable": true,
@@ -339783,7 +339783,7 @@
       "label": "site()",
       "norm_label": "site()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L739"
+      "source_location": "L742"
     },
     {
       "_callable": true,
@@ -339794,7 +339794,7 @@
       "label": ".test_report_gives_lock_problems_the_tags_of_this_interpreter()",
       "norm_label": ".test_report_gives_lock_problems_the_tags_of_this_interpreter()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L809"
+      "source_location": "L812"
     },
     {
       "_callable": true,
@@ -339805,7 +339805,7 @@
       "label": ".test_report_keeps_stable_keys_and_accepts_a_clean_cpu_smoke()",
       "norm_label": ".test_report_keeps_stable_keys_and_accepts_a_clean_cpu_smoke()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L702"
+      "source_location": "L705"
     },
     {
       "_callable": true,
@@ -339816,7 +339816,7 @@
       "label": ".test_report_passes_the_quantized_mode_to_the_probe()",
       "norm_label": ".test_report_passes_the_quantized_mode_to_the_probe()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L696"
+      "source_location": "L699"
     },
     {
       "_callable": true,
@@ -339827,7 +339827,7 @@
       "label": ".test_report_rejects_presets_with_preset_only_problems()",
       "norm_label": ".test_report_rejects_presets_with_preset_only_problems()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L725"
+      "source_location": "L728"
     },
     {
       "_callable": true,
@@ -339838,7 +339838,7 @@
       "label": ".test_report_without_a_probe_result_has_null_runtime_fields()",
       "norm_label": ".test_report_without_a_probe_result_has_null_runtime_fields()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L983"
+      "source_location": "L986"
     },
     {
       "_callable": true,
@@ -339849,7 +339849,7 @@
       "label": "broken()",
       "norm_label": "broken()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L996"
+      "source_location": "L999"
     },
     {
       "_callable": true,
@@ -339860,7 +339860,7 @@
       "label": "explode()",
       "norm_label": "explode()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L988"
+      "source_location": "L991"
     },
     {
       "_callable": true,
@@ -339871,7 +339871,7 @@
       "label": ".test_result_file_is_bounded_and_not_followed_through_a_link()",
       "norm_label": ".test_result_file_is_bounded_and_not_followed_through_a_link()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L530"
+      "source_location": "L533"
     },
     {
       "_callable": true,
@@ -339882,7 +339882,7 @@
       "label": "linked()",
       "norm_label": "linked()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L547"
+      "source_location": "L550"
     },
     {
       "_callable": true,
@@ -339893,7 +339893,7 @@
       "label": ".test_run_probe_uses_a_runner_like_child_and_the_result_file()",
       "norm_label": ".test_run_probe_uses_a_runner_like_child_and_the_result_file()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L398"
+      "source_location": "L401"
     },
     {
       "_callable": true,
@@ -339915,7 +339915,7 @@
       "label": ".test_schema_accepts_the_limits()",
       "norm_label": ".test_schema_accepts_the_limits()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L443"
+      "source_location": "L446"
     },
     {
       "_callable": true,
@@ -339937,7 +339937,7 @@
       "label": ".test_stderr_wins_over_stdout_and_bad_bytes_are_replaced()",
       "norm_label": ".test_stderr_wins_over_stdout_and_bad_bytes_are_replaced()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L447"
+      "source_location": "L450"
     },
     {
       "_callable": true,
@@ -339948,7 +339948,7 @@
       "label": ".test_the_child_runs_the_probe_bytes_read_before_it_starts()",
       "norm_label": ".test_the_child_runs_the_probe_bytes_read_before_it_starts()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L902"
+      "source_location": "L905"
     },
     {
       "_callable": true,
@@ -339959,7 +339959,7 @@
       "label": "checking()",
       "norm_label": "checking()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L916"
+      "source_location": "L919"
     },
     {
       "_callable": true,
@@ -339970,7 +339970,7 @@
       "label": "read_then_tamper()",
       "norm_label": "read_then_tamper()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L910"
+      "source_location": "L913"
     },
     {
       "_callable": true,
@@ -339981,7 +339981,7 @@
       "label": ".test_the_loader_runs_the_bytes_it_read_not_the_file()",
       "norm_label": ".test_the_loader_runs_the_bytes_it_read_not_the_file()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L946"
+      "source_location": "L949"
     },
     {
       "_callable": true,
@@ -339992,7 +339992,7 @@
       "label": ".test_the_probe_gets_a_private_copy_of_the_hashed_worker_bytes()",
       "norm_label": ".test_the_probe_gets_a_private_copy_of_the_hashed_worker_bytes()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L885"
+      "source_location": "L888"
     },
     {
       "_callable": true,
@@ -340003,7 +340003,7 @@
       "label": "popen()",
       "norm_label": "popen()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L888"
+      "source_location": "L891"
     },
     {
       "_callable": true,
@@ -340014,7 +340014,7 @@
       "label": ".test_the_process_group_is_always_stopped_and_a_gone_group_is_not_an_error()",
       "norm_label": ".test_the_process_group_is_always_stopped_and_a_gone_group_is_not_an_error()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L467"
+      "source_location": "L470"
     },
     {
       "_callable": true,
@@ -340025,7 +340025,7 @@
       "label": "gone()",
       "norm_label": "gone()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L473"
+      "source_location": "L476"
     },
     {
       "_callable": true,
@@ -340036,7 +340036,7 @@
       "label": ".test_the_worker_hash_uses_the_loaded_bytes()",
       "norm_label": ".test_the_worker_hash_uses_the_loaded_bytes()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L970"
+      "source_location": "L973"
     },
     {
       "_callable": true,
@@ -340047,7 +340047,7 @@
       "label": ".test_timeouts_kill_the_process_group_without_blocking()",
       "norm_label": ".test_timeouts_kill_the_process_group_without_blocking()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L456"
+      "source_location": "L459"
     },
     {
       "_callable": true,
@@ -340058,7 +340058,7 @@
       "label": ".test_worker_messages_carry_their_remedy()",
       "norm_label": ".test_worker_messages_carry_their_remedy()",
       "source_file": "tests/training/test_environment.py",
-      "source_location": "L377"
+      "source_location": "L380"
     },
     {
       "_callable": true,
@@ -340564,7 +340564,7 @@
       "label": "attempt()",
       "norm_label": "attempt()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L563"
+      "source_location": "L566"
     },
     {
       "_callable": true,
@@ -340575,7 +340575,7 @@
       "label": "build_checks()",
       "norm_label": "build_checks()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L621"
+      "source_location": "L624"
     },
     {
       "_callable": true,
@@ -340586,7 +340586,7 @@
       "label": "guard()",
       "norm_label": "guard()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L633"
+      "source_location": "L636"
     },
     {
       "_callable": true,
@@ -340597,7 +340597,7 @@
       "label": "python()",
       "norm_label": "python()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L624"
+      "source_location": "L627"
     },
     {
       "_callable": true,
@@ -340608,7 +340608,7 @@
       "label": "versions()",
       "norm_label": "versions()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L628"
+      "source_location": "L631"
     },
     {
       "_callable": true,
@@ -340630,7 +340630,7 @@
       "label": "check()",
       "norm_label": "check()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L530"
+      "source_location": "L533"
     },
     {
       "_callable": true,
@@ -340663,7 +340663,7 @@
       "label": "decode_probe()",
       "norm_label": "decode_probe()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L447"
+      "source_location": "L450"
     },
     {
       "_callable": true,
@@ -340696,7 +340696,7 @@
       "label": "digest()",
       "norm_label": "digest()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L578"
+      "source_location": "L581"
     },
     {
       "_callable": true,
@@ -340707,7 +340707,7 @@
       "label": "exit_failure()",
       "norm_label": "exit_failure()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L458"
+      "source_location": "L461"
     },
     {
       "_callable": true,
@@ -340718,7 +340718,7 @@
       "label": "guarded()",
       "norm_label": "guarded()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L553"
+      "source_location": "L556"
     },
     {
       "_callable": true,
@@ -340740,7 +340740,7 @@
       "label": "internal_error()",
       "norm_label": "internal_error()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L724"
+      "source_location": "L727"
     },
     {
       "_callable": true,
@@ -340817,7 +340817,7 @@
       "label": "main()",
       "norm_label": "main()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L691"
+      "source_location": "L694"
     },
     {
       "_callable": true,
@@ -340861,7 +340861,7 @@
       "label": "parse_lock()",
       "norm_label": "parse_lock()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L582"
+      "source_location": "L585"
     },
     {
       "_callable": true,
@@ -340872,7 +340872,7 @@
       "label": "picked()",
       "norm_label": "picked()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L571"
+      "source_location": "L574"
     },
     {
       "_callable": true,
@@ -340883,7 +340883,7 @@
       "label": "probe_checks()",
       "norm_label": "probe_checks()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L505"
+      "source_location": "L508"
     },
     {
       "_callable": true,
@@ -340894,7 +340894,7 @@
       "label": "probe_environment()",
       "norm_label": "probe_environment()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L356"
+      "source_location": "L359"
     },
     {
       "_callable": true,
@@ -340905,7 +340905,7 @@
       "label": "probe_with_rescan()",
       "norm_label": "probe_with_rescan()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L590"
+      "source_location": "L593"
     },
     {
       "_callable": true,
@@ -340938,7 +340938,7 @@
       "label": "read_result()",
       "norm_label": "read_result()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L431"
+      "source_location": "L434"
     },
     {
       "_callable": true,
@@ -340949,7 +340949,7 @@
       "label": "remedy_for()",
       "norm_label": "remedy_for()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L542"
+      "source_location": "L545"
     },
     {
       "_callable": true,
@@ -340960,7 +340960,7 @@
       "label": "report()",
       "norm_label": "report()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L649"
+      "source_location": "L652"
     },
     {
       "_callable": true,
@@ -340971,7 +340971,7 @@
       "label": "scan()",
       "norm_label": "scan()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L661"
+      "source_location": "L664"
     },
     {
       "_callable": true,
@@ -340982,7 +340982,7 @@
       "label": "run_probe()",
       "norm_label": "run_probe()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L475"
+      "source_location": "L478"
     },
     {
       "_callable": true,
@@ -341015,7 +341015,7 @@
       "label": "skeleton()",
       "norm_label": "skeleton()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L681"
+      "source_location": "L684"
     },
     {
       "_callable": true,
@@ -341070,7 +341070,7 @@
       "label": "stop_group()",
       "norm_label": "stop_group()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L408"
+      "source_location": "L411"
     },
     {
       "_callable": true,
@@ -341081,7 +341081,7 @@
       "label": "tail()",
       "norm_label": "tail()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L372"
+      "source_location": "L375"
     },
     {
       "_callable": true,
@@ -341092,7 +341092,7 @@
       "label": "valid_facts()",
       "norm_label": "valid_facts()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L380"
+      "source_location": "L383"
     },
     {
       "_callable": true,
@@ -341103,7 +341103,7 @@
       "label": "text()",
       "norm_label": "text()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L381"
+      "source_location": "L384"
     },
     {
       "_callable": true,
@@ -341114,7 +341114,7 @@
       "label": "valid_probe()",
       "norm_label": "valid_probe()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L396"
+      "source_location": "L399"
     },
     {
       "_callable": true,
@@ -341125,7 +341125,7 @@
       "label": "message()",
       "norm_label": "message()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L397"
+      "source_location": "L400"
     },
     {
       "_callable": true,
@@ -341136,7 +341136,7 @@
       "label": "wait_for_probe()",
       "norm_label": "wait_for_probe()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L414"
+      "source_location": "L417"
     },
     {
       "_callable": true,
@@ -341147,7 +341147,7 @@
       "label": "write_private()",
       "norm_label": "write_private()",
       "source_file": "training/axolotl/check_environment.py",
-      "source_location": "L469"
+      "source_location": "L472"
     },
     {
       "_callable": true,
@@ -354094,7 +354094,7 @@
       "node_kind": "heading",
       "norm_label": "experimental llm training runner",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L397"
+      "source_location": "L399"
     },
     {
       "_origin": "ast",
@@ -354116,7 +354116,7 @@
       "node_kind": "heading",
       "norm_label": "immutable asset candidates",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L290"
+      "source_location": "L292"
     },
     {
       "_origin": "ast",
@@ -354138,7 +354138,7 @@
       "node_kind": "heading",
       "norm_label": "llm artifact import preparation",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L452"
+      "source_location": "L454"
     },
     {
       "_origin": "ast",
@@ -354171,7 +354171,7 @@
       "node_kind": "heading",
       "norm_label": "materialize and inspect",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L313"
+      "source_location": "L315"
     },
     {
       "_origin": "ast",
@@ -354193,7 +354193,7 @@
       "node_kind": "heading",
       "norm_label": "private host inputs and evidence",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L338"
+      "source_location": "L340"
     },
     {
       "_origin": "ast",
@@ -354237,7 +354237,7 @@
       "node_kind": "heading",
       "norm_label": "resource peaks",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L423"
+      "source_location": "L425"
     },
     {
       "_origin": "ast",
@@ -354248,7 +354248,7 @@
       "node_kind": "heading",
       "norm_label": "runtime check",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L240"
+      "source_location": "L242"
     },
     {
       "_origin": "ast",
@@ -354259,7 +354259,7 @@
       "node_kind": "heading",
       "norm_label": "trainer binding inspection",
       "source_file": "docs/TRAINING.md",
-      "source_location": "L474"
+      "source_location": "L476"
     },
     {
       "_origin": "ast",
