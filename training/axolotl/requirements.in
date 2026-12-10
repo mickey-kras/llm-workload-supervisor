@@ -55,7 +55,7 @@ fla-core==0.5.2 ; platform_machine != 'aarch64'
 flash-linear-attention==0.5.2 ; platform_machine != 'aarch64'
 torch==2.14.0
 # The Qwen3.5 processor loads a video processor, which needs torchvision.
-torchvision==0.29.0
+torchvision==0.29.2
 setuptools>=64
 wheel
 setuptools-scm>=8
