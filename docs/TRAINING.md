@@ -225,6 +225,10 @@ uv pip compile training/axolotl/requirements.in \
   --output-file training/axolotl/requirements.txt
 ```
 
+Dependabot updates the lock with pip-compile. Thus the lock has the pip-compile layout. Extras and markers stay. The `setuptools` pin is last, below the comment about unsafe packages.
+
+After a manual compile, put the `setuptools` pin below that comment again. Without the comment, Dependabot deletes the pin and the Axolotl build fails.
+
 Install the noneditable Axolotl 0.21.0 at the pinned commit with `--no-deps`. Preserve genuine VCS `direct_url.json`. Inventoried regular `bin/python3` and `lib/pythonX.Y/site-packages` are necessary, not a symlinked virtualenv. Separately record interpreter, stdlib and shared-library hashes and provenance.
 
 Source review dated 2026-10-22 identifies constraints, not a performance winner:
