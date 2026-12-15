@@ -24331,6 +24331,18 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "internal_setup_owned_backstops_test_testsetupownedbackstopsupgraderollbackandpeerremoval",
+      "source_file": "internal/setup/owned_backstops_test.go",
+      "source_location": "L35",
+      "target": "internal_setup_owned_backstops_test_checkbackstopslegacyunitsrestored",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_setup_owned_crash_window_test_testresumereplaysdeletesfromcrashwindow",
       "source_file": "internal/setup/owned_crash_window_test.go",
       "source_location": "L36",
@@ -122436,7 +122448,7 @@
       "relation": "references",
       "source": "internal_setup_owned_backstops_test_backstopsinstallacceptedlegacycatalog",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L53",
+      "source_location": "L54",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -122448,7 +122460,7 @@
       "relation": "references",
       "source": "internal_setup_owned_backstops_test_backstopsinstallacceptedlegacycatalog",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L53",
+      "source_location": "L54",
       "target": "internal_setup_owned_backstops_test_go_request",
       "weight": 1.0
     },
@@ -122460,7 +122472,7 @@
       "relation": "references",
       "source": "internal_setup_owned_backstops_test_backstopswritethenrollback",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L93",
+      "source_location": "L94",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_catalogsnapshot",
       "weight": 1.0
     },
@@ -122472,7 +122484,7 @@
       "relation": "references",
       "source": "internal_setup_owned_backstops_test_backstopswritethenrollback",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L93",
+      "source_location": "L94",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -122484,7 +122496,7 @@
       "relation": "references",
       "source": "internal_setup_owned_backstops_test_backstopswritethenrollback",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L93",
+      "source_location": "L94",
       "target": "internal_setup_owned_backstops_test_go_backend",
       "weight": 1.0
     },
@@ -122496,7 +122508,7 @@
       "relation": "references",
       "source": "internal_setup_owned_backstops_test_backstopswritethenrollback",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L93",
+      "source_location": "L94",
       "target": "internal_setup_owned_backstops_test_go_request",
       "weight": 1.0
     },
@@ -122506,21 +122518,9 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
-      "source": "internal_setup_owned_backstops_test_checkbackstopsupgradepreview",
+      "source": "internal_setup_owned_backstops_test_checkbackstopslegacyunitsrestored",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L78",
-      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "relation": "references",
-      "source": "internal_setup_owned_backstops_test_checkbackstopsupgradepreview",
-      "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L78",
+      "source_location": "L109",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -122532,7 +122532,31 @@
       "relation": "references",
       "source": "internal_setup_owned_backstops_test_checkbackstopsupgradepreview",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L78",
+      "source_location": "L79",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_owned_backstops_test_checkbackstopsupgradepreview",
+      "source_file": "internal/setup/owned_backstops_test.go",
+      "source_location": "L79",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_owned_backstops_test_checkbackstopsupgradepreview",
+      "source_file": "internal/setup/owned_backstops_test.go",
+      "source_location": "L79",
       "target": "setup_preview",
       "weight": 1.0
     },
@@ -122544,7 +122568,7 @@
       "relation": "references",
       "source": "internal_setup_owned_backstops_test_testsetupownedbackstopspeerandexternalunits",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L114",
+      "source_location": "L119",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -157812,7 +157836,7 @@
       "relation": "references",
       "source": "internal_setup_owned_backstops_test_backstopsinstallacceptedlegacycatalog",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L53",
+      "source_location": "L54",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_catalogsnapshot",
       "weight": 1.0
     },
@@ -196875,7 +196899,18 @@
       "relation": "contains",
       "source": "internal_setup_owned_backstops_test",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L114",
+      "source_location": "L109",
+      "target": "internal_setup_owned_backstops_test_checkbackstopslegacyunitsrestored",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_owned_backstops_test",
+      "source_file": "internal/setup/owned_backstops_test.go",
+      "source_location": "L119",
       "target": "internal_setup_owned_backstops_test_testsetupownedbackstopspeerandexternalunits",
       "weight": 1.0
     },
@@ -196897,7 +196932,7 @@
       "relation": "contains",
       "source": "internal_setup_owned_backstops_test",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L53",
+      "source_location": "L54",
       "target": "internal_setup_owned_backstops_test_backstopsinstallacceptedlegacycatalog",
       "weight": 1.0
     },
@@ -196908,7 +196943,7 @@
       "relation": "contains",
       "source": "internal_setup_owned_backstops_test",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L78",
+      "source_location": "L79",
       "target": "internal_setup_owned_backstops_test_checkbackstopsupgradepreview",
       "weight": 1.0
     },
@@ -196919,7 +196954,7 @@
       "relation": "contains",
       "source": "internal_setup_owned_backstops_test",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L93",
+      "source_location": "L94",
       "target": "internal_setup_owned_backstops_test_backstopswritethenrollback",
       "weight": 1.0
     },
@@ -262606,7 +262641,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_backstops_test_backstopswritethenrollback",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L99",
+      "source_location": "L100",
       "target": "internal_setup_owned_units_newownedunitjournal",
       "weight": 1.0
     },
@@ -262618,7 +262653,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_backstops_test_checkbackstopsupgradepreview",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L80",
+      "source_location": "L81",
       "target": "internal_setup_transaction_digest",
       "weight": 1.0
     },
@@ -262630,7 +262665,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_backstops_test_testsetupownedbackstopspeerandexternalunits",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L115",
+      "source_location": "L120",
       "target": "internal_setup_backend_test_fixture",
       "weight": 1.0
     },
@@ -262642,7 +262677,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_backstops_test_testsetupownedbackstopspeerandexternalunits",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L116",
+      "source_location": "L121",
       "target": "internal_setup_owned_test_ownedfixtureprofile",
       "weight": 1.0
     },
@@ -262654,7 +262689,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_backstops_test_testsetupownedbackstopspeerandexternalunits",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L126",
+      "source_location": "L131",
       "target": "internal_setup_backend_decode",
       "weight": 1.0
     },
@@ -262666,7 +262701,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_backstops_test_testsetupownedbackstopspeerandexternalunits",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L133",
+      "source_location": "L138",
       "target": "internal_setup_owned_prepareownedbackstops",
       "weight": 1.0
     },
@@ -262714,7 +262749,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_backstops_test_testsetupownedbackstopsupgraderollbackandpeerremoval",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L37",
+      "source_location": "L38",
       "target": "internal_setup_owned_prepareownedbackstops",
       "weight": 1.0
     },
@@ -262726,7 +262761,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_backstops_test_testsetupownedbackstopsupgraderollbackandpeerremoval",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L38",
+      "source_location": "L39",
       "target": "internal_setup_owned_test_ownedfixtureprofile",
       "weight": 1.0
     },
@@ -262738,7 +262773,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_backstops_test_testsetupownedbackstopsupgraderollbackandpeerremoval",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L39",
+      "source_location": "L40",
       "target": "internal_setup_transaction_digest",
       "weight": 1.0
     },
@@ -284956,10 +284991,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "63e2569f50559ce90521f515f0db5fb2312b7bdfa3d3d488c9e6ab372b47064f",
+    "content_sha256": "e59850b0046cd7865fa745ffe3eca411347a96e95b33484dab05e58c5c6d41cc",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "0225aae76288acd96cb1ea14cef6277f9c376de6c3d6290e0c24fbf5dce0a7b5",
+    "source_sha256": "ac325ab926dc56698ba89f9429d7f985078282a327f72976807b4e8b5955e5ec",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -321382,7 +321417,7 @@
       "label": "backstopsInstallAcceptedLegacyCatalog()",
       "norm_label": "backstopsinstallacceptedlegacycatalog()",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L53"
+      "source_location": "L54"
     },
     {
       "_callable": true,
@@ -321393,7 +321428,18 @@
       "label": "backstopsWriteThenRollBack()",
       "norm_label": "backstopswritethenrollback()",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L93"
+      "source_location": "L94"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_owned_backstops_test_checkbackstopslegacyunitsrestored",
+      "label": "checkBackstopsLegacyUnitsRestored()",
+      "norm_label": "checkbackstopslegacyunitsrestored()",
+      "source_file": "internal/setup/owned_backstops_test.go",
+      "source_location": "L109"
     },
     {
       "_callable": true,
@@ -321404,7 +321450,7 @@
       "label": "checkBackstopsUpgradePreview()",
       "norm_label": "checkbackstopsupgradepreview()",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L78"
+      "source_location": "L79"
     },
     {
       "_callable": true,
@@ -321415,7 +321461,7 @@
       "label": "TestSetupOwnedBackstopsPeerAndExternalUnits()",
       "norm_label": "testsetupownedbackstopspeerandexternalunits()",
       "source_file": "internal/setup/owned_backstops_test.go",
-      "source_location": "L114"
+      "source_location": "L119"
     },
     {
       "_callable": true,
