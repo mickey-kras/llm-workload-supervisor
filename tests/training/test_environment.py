@@ -7,6 +7,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -317,11 +318,24 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(owned, {"coloredlogs.pth", "distutils-precedence.pth"})
 
     def test_locked_versions_read_hash_locked_requirements(self):
-        text = "Torch==2.14.0 \\\n    --hash=sha256:abc\nnvidia_cublas==13.1.1.3 \\\n    --hash=sha256:def\n# comment==1\nmarker==1.0 ; sys_platform != 'darwin'\n"
-        self.assertEqual(checker.locked_versions(text), {"torch": Version("2.14.0"), "nvidia-cublas": Version("13.1.1.3"), "marker": Version("1.0")})
-        locked = checker.locked_versions(checker.LOCK.read_text(encoding="utf-8"))
+        text = "Torch==2.14.0 \\\n    --hash=sha256:abc\nnvidia_cublas==13.1.1.3 \\\n    --hash=sha256:def\n# comment==1\nmarker==1.0 ; sys_platform != 'darwin'\nfsspec[http]==2026.6.0 \\\n    --hash=sha256:abc\ncuda-toolkit[cublas,cudart]==13.0.3.0 ; sys_platform != \"darwin\" \\\n"
+        self.assertEqual(checker.locked_versions(text), {
+            "torch": Version("2.14.0"), "nvidia-cublas": Version("13.1.1.3"), "marker": Version("1.0"),
+            "fsspec": Version("2026.6.0"), "cuda-toolkit": Version("13.0.3.0"),
+        })
+        lock = checker.LOCK.read_text(encoding="utf-8")
+        locked = checker.locked_versions(lock)
         self.assertEqual(locked["torch"], Version("2.14.0"))
         self.assertNotIn("axolotl", locked)
+        self.assertEqual(len(locked), len(re.findall(r"^[^\s#]", lock, re.MULTILINE)), "every requirement in the lock has a version")
+
+    def test_lock_keeps_the_pip_compile_layout_for_dependabot(self):
+        # Dependabot recompiles the lock with pip-compile, which writes setuptools last,
+        # below this comment. Dependabot deletes that tail when the old lock has no comment.
+        lock = checker.LOCK.read_text(encoding="utf-8")
+        note = "\n\n# The following packages are considered to be unsafe in a requirements file:\n"
+        self.assertEqual(lock.count(note), 1)
+        self.assertRegex(lock.split(note)[1], r"\Asetuptools==\S+ \\\n(?:    --hash=sha256:[0-9a-f]{64}(?: \\)?\n)+\Z")
 
     def test_installed_wheels_match_the_lock_and_this_interpreter(self):
         supported = {Tag("py3", "none", "any"), Tag("cp312", "cp312", "manylinux_2_28_x86_64")}

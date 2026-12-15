@@ -300,7 +300,8 @@ def locked_versions(text):
 
     return {
         canonical(match.group(1)): Version(match.group(2))
-        for match in re.finditer(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==([^\s;\\]+)", text, re.MULTILINE)
+        # pip-compile, which Dependabot runs, keeps the extras of a requirement.
+        for match in re.finditer(r"^([A-Za-z0-9][A-Za-z0-9._-]*)(?:\[[^\]\s]*\])?==([^\s;\\]+)", text, re.MULTILINE)
     }
 
 
