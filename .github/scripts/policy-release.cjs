@@ -209,7 +209,15 @@ function inspectReleaseEntry(files, workflows, failures, checks, admitted = new 
   }
 }
 
+// Transitional for the product rename (#813): the trusted base accepts the old
+// or the new product name. The GoReleaser project name selects one name, and
+// each check then requires exactly that name. Remove with the rename.
+function productPrefix(files) {
+  return /^project_name: llm-workload-supervisor$/m.test(files['.goreleaser.yaml'] || '') ? 'llm' : 'gpu';
+}
+
 function inspectReleasePublish(files, workflows, failures, checks, inspectGoReleaser) {
+  const product = `${productPrefix(files)}-workload-supervisor`;
   const { step } = checks;
   const release = '.github/workflows/release.yml';
   step(release, 'publish', 'Release App token', { uses: 'actions/create-github-app-token' });
@@ -234,20 +242,20 @@ function inspectReleasePublish(files, workflows, failures, checks, inspectGoRele
   });
   step(release, 'publish', 'Build desktop packages', {
     run: ['for arch in amd64 arm64; do',
-      'artifact="gpu-workload-supervisor_${VERSION}_linux_${arch}.deb"',
+      `artifact="${product}_\${VERSION}_linux_\${arch}.deb"`,
       'test -s "dist/$artifact"', 'bash scripts/check-desktop-package.sh "dist/$artifact"',
       'cp "dist/$artifact" "release-assets/$artifact"'],
     expectedIf: "steps.state.outputs.published != 'true'",
   });
   checks.exactRun(release, 'publish', 'Build desktop packages', [
     'set -euo pipefail', 'for arch in amd64 arm64; do',
-    'artifact="gpu-workload-supervisor_${VERSION}_linux_${arch}.deb"',
+    `artifact="${product}_\${VERSION}_linux_\${arch}.deb"`,
     'test -s "dist/$artifact"', 'bash scripts/check-desktop-package.sh "dist/$artifact"',
     'cp "dist/$artifact" "release-assets/$artifact"', 'done',
   ]);
   step(release, 'publish', 'Checksum all release assets', {
-    run: ['sha256sum gpu-workload-supervisor*.tar.gz sbom.cdx.json > SHA256SUMS',
-      'sha256sum gpu-workload-supervisor*.deb >> SHA256SUMS', 'sha256sum --check SHA256SUMS'],
+    run: [`sha256sum ${product}*.tar.gz sbom.cdx.json > SHA256SUMS`,
+      `sha256sum ${product}*.deb >> SHA256SUMS`, 'sha256sum --check SHA256SUMS'],
     expectedIf: "steps.state.outputs.published != 'true'",
   });
   step(release, 'publish', 'Attest release assets', {
@@ -259,4 +267,4 @@ function inspectReleasePublish(files, workflows, failures, checks, inspectGoRele
   });
 }
 
-module.exports = { inspectReleaseEntry, inspectReleasePublish, VALIDATION_SCRIPT, RELEASE_DIGEST_MANIFEST };
+module.exports = { inspectReleaseEntry, inspectReleasePublish, productPrefix, VALIDATION_SCRIPT, RELEASE_DIGEST_MANIFEST };

@@ -2,7 +2,7 @@ const YAML = require('yaml');
 const { FORBIDDEN_INPUTS, LOCKFILES, inspectLockfiles } = require('./policy-lockfiles.cjs');
 const { POLICY_SOURCES, reviewedHead, readPolicyConstant } = require('./policy-admission.cjs');
 const { createHash } = require('node:crypto');
-const { inspectReleaseEntry, inspectReleasePublish } = require('./policy-release.cjs');
+const { inspectReleaseEntry, inspectReleasePublish, productPrefix } = require('./policy-release.cjs');
 const { normalizeParallelCi, AGGREGATE_RUN } = require('./policy-ci-parallel.cjs');
 const { normalizeScopedValidation } = require('./policy-pr-scope.cjs');
 const { normalizeCiReuse } = require('./policy-ci-reuse.cjs');
@@ -327,7 +327,8 @@ function inspectAdditionalWorkflows(files, workflows, failures, checks, admitted
   try {
     const releaseConfig = YAML.parse(files['.goreleaser.yaml']);
     const targets = releaseConfig.builds || [];
-    if (!['./cmd/gpu-mode', './cmd/gpu-workload-proxy'].every(target => targets.some(build =>
+    const prefix = productPrefix(files);
+    if (![`./cmd/${prefix}-mode`, `./cmd/${prefix}-workload-proxy`].every(target => targets.some(build =>
       build.main === target && build.goos?.includes('linux') &&
       build.goarch?.includes('amd64') && build.goarch?.includes('arm64'))) ||
       releaseConfig.archives?.[0]?.name_template !== '{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}' ||
@@ -426,9 +427,10 @@ function inspectCoverageConfig(files, failures) {
     const doc = YAML.parseDocument(files['.testcoverage.yml'], { uniqueKeys: true });
     if (doc.errors.length) throw doc.errors[0];
     const config = doc.toJS();
+    const prefix = productPrefix(files);
     const floors = new Map([
       ['^internal/control$', 78], ['^internal/store$', 85],
-      ['^cmd/gpu-mode$', 93], ['^cmd/gpu-workload-proxy$', 90],
+      [`^cmd/${prefix}-mode$`, 93], [`^cmd/${prefix}-workload-proxy$`, 90],
       ['^internal/lock$', 94],
       ['^internal/proxy$', 97], ['^internal/runtime$', 95],
       ['^internal/supervisor$', 93],
