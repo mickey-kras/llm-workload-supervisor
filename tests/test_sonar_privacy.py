@@ -344,6 +344,62 @@ class SonarPrivacyTests(unittest.TestCase):
                     text.index("SonarSource/sonarqube-quality-gate-action@"),
                 )
 
+    def test_finding_searches_use_parameters_the_server_accepts(self) -> None:
+        searches: dict[str, dict[str, object]] = {}
+
+        class Client:
+            def __init__(self, base_url: str, token: str) -> None:
+                pass
+
+            def get(self, path: str, **params: object) -> dict[str, object]:
+                if path == "/api/ce/task":
+                    return {"task": {"analysisId": "analysis-1"}}
+                return {"projectStatus": {"status": "ERROR", "conditions": []}}
+
+            def paged(
+                self, path: str, collection: str, **params: object
+            ) -> list[dict[str, object]]:
+                searches[path] = params
+                if collection == "hotspots":
+                    return []
+                return [{"key": "issue-1", "component": "project:src/app.py", "rule": "go:S107"}]
+
+        class Tracker:
+            def __init__(self, owner: str) -> None:
+                pass
+
+            def upsert(self, finding: object) -> str:
+                return "#1"
+
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "report-task.txt"
+            report.write_text("projectKey=project\nceTaskId=task-1\n", encoding="utf-8")
+            environment = {
+                "GITHUB_REPOSITORY_OWNER": "owner",
+                "GITHUB_SHA": "abc123",
+                "GITHUB_SERVER_URL": "https://github.com",
+                "GITHUB_REPOSITORY": "owner/repo",
+                "GITHUB_RUN_ID": "42",
+                "SONAR_HOST_URL": "https://sonar.example/private",
+                "SONAR_TOKEN": "token",
+            }
+            with (
+                patch.dict(os.environ, environment),
+                patch.object(sync, "SonarClient", Client),
+                patch.object(sync, "GitHubTracker", Tracker),
+                patch.object(sys, "argv", ["sync-sonar-findings.py", str(report)]),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(sync.main(), 0)
+        self.assertEqual(
+            searches["/api/hotspots/search"],
+            {"project": "project", "status": "TO_REVIEW", "inNewCodePeriod": True},
+        )
+        self.assertEqual(
+            searches["/api/issues/search"],
+            {"componentKeys": "project", "inNewCodePeriod": True, "resolved": False},
+        )
+
     def test_all_public_finding_kinds_keep_diagnostics_without_server_links(self) -> None:
         public_context = {
             "GITHUB_SHA": "abc123",

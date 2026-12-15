@@ -367,9 +367,9 @@ def main() -> int:
         client,
         "/api/hotspots/search",
         "hotspots",
-        projectKey=project_key,
+        project=project_key,
         status="TO_REVIEW",
-        sinceLeakPeriod=True,
+        inNewCodePeriod=True,
     )
     findings = tracked_findings(
         gate,
