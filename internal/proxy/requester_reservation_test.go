@@ -120,37 +120,43 @@ func (s *reservationRaceStore) ReserveDemand(ctx context.Context, d store.Demand
 
 func TestRequesterAdmissionRaceCancelsDemand(t *testing.T) {
 	for _, race := range []string{"closed admission", "stale fence"} {
-		t.Run(race, func(t *testing.T) {
-			f := newContractFixture(t)
-			s := &reservationRaceStore{Store: f.store, change: func(ctx context.Context) error {
-				state, err := f.store.State(ctx)
-				if err != nil {
-					return err
-				}
-				if race == "closed admission" {
-					state.Admission = control.AdmissionClosed
-				} else {
-					_, err = f.store.RotateFenceAndCloseAdmission(ctx, state.Version)
-					return err
-				}
-				_, err = f.store.UpdateState(ctx, state.Version, state)
-				return err
-			}}
-			_, server := reservationHTTP(t, s, requesterConfig())
-			expected := 503
-			if race == "stale fence" {
-				expected = 409
-			}
-			if status, body := demandHTTPStatus(t, server, http.MethodPost, "/execute"); status != expected {
-				t.Fatalf("%d %s", status, body)
-			}
-			assertDemandReservation(t, f, "cancelled", 0)
-			if status, body := demandHTTPStatus(t, server, http.MethodDelete, "/execute"); status != 204 {
-				t.Fatalf("cancel %d %s", status, body)
-			}
-			assertDemandReservation(t, f, "cancelled", 0)
-		})
+		t.Run(race, func(t *testing.T) { testRequesterAdmissionRace(t, race) })
 	}
+}
+
+func reservationRaceChange(f *contractFixture, race string) func(context.Context) error {
+	return func(ctx context.Context) error {
+		state, err := f.store.State(ctx)
+		if err != nil {
+			return err
+		}
+		if race == "closed admission" {
+			state.Admission = control.AdmissionClosed
+		} else {
+			_, err = f.store.RotateFenceAndCloseAdmission(ctx, state.Version)
+			return err
+		}
+		_, err = f.store.UpdateState(ctx, state.Version, state)
+		return err
+	}
+}
+
+func testRequesterAdmissionRace(t *testing.T, race string) {
+	f := newContractFixture(t)
+	s := &reservationRaceStore{Store: f.store, change: reservationRaceChange(f, race)}
+	_, server := reservationHTTP(t, s, requesterConfig())
+	expected := 503
+	if race == "stale fence" {
+		expected = 409
+	}
+	if status, body := demandHTTPStatus(t, server, http.MethodPost, "/execute"); status != expected {
+		t.Fatalf("%d %s", status, body)
+	}
+	assertDemandReservation(t, f, "cancelled", 0)
+	if status, body := demandHTTPStatus(t, server, http.MethodDelete, "/execute"); status != 204 {
+		t.Fatalf("cancel %d %s", status, body)
+	}
+	assertDemandReservation(t, f, "cancelled", 0)
 }
 
 func TestRequesterInvalidComfyBodyCancelsDemand(t *testing.T) {

@@ -68,16 +68,7 @@ func TestOwnedSandboxReadback(t *testing.T) {
 	}
 	for _, key := range []string{"Type", "ProtectSystem", "PrivateUsers", "MountFlags", "ReadOnlyPaths", "ReadWritePaths", "BindReadOnlyPaths", "RuntimeDirectory", "RuntimeDirectoryMode"} {
 		t.Run(key, func(t *testing.T) {
-			if !slices.Contains(strings.Fields(command), "--property="+key) {
-				t.Fatalf("missing %s in systemctl show", key)
-			}
-			for _, changed := range []string{"Missing=", key + "=unexpected "} {
-				r.outputs[command] = []byte(strings.Replace(good, "\n"+key+"=", "\n"+changed, 1))
-				if err := m.Healthy(ctx, p.ID); !errors.Is(err, ErrLaunchChanged) || !strings.Contains(err.Error(), key) {
-					t.Fatalf("health accepted missing or changed %s: %v", key, err)
-				}
-			}
-			r.outputs[command] = []byte(good)
+			checkSandboxReadbackKey(t, m, r, p.ID, command, good, key)
 		})
 	}
 
@@ -89,6 +80,20 @@ func TestOwnedSandboxReadback(t *testing.T) {
 	if !slices.Contains(r.calls, "/usr/bin/true --user stop -- "+p.Unit) {
 		t.Fatal("failed sandbox readback left the started unit running")
 	}
+}
+
+func checkSandboxReadbackKey(t *testing.T, m *SystemdManager, r *fakeRunner, id control.Workload, command, good, key string) {
+	ctx := context.Background()
+	if !slices.Contains(strings.Fields(command), "--property="+key) {
+		t.Fatalf("missing %s in systemctl show", key)
+	}
+	for _, changed := range []string{"Missing=", key + "=unexpected "} {
+		r.outputs[command] = []byte(strings.Replace(good, "\n"+key+"=", "\n"+changed, 1))
+		if err := m.Healthy(ctx, id); !errors.Is(err, ErrLaunchChanged) || !strings.Contains(err.Error(), key) {
+			t.Fatalf("health accepted missing or changed %s: %v", key, err)
+		}
+	}
+	r.outputs[command] = []byte(good)
 }
 
 func TestOwnedSandboxLegacyBindingCanStop(t *testing.T) {

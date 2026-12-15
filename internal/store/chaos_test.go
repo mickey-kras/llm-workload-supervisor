@@ -184,73 +184,93 @@ func TestStoreChaosHarnessHelper(t *testing.T) {
 		chaosHoldOpenTransaction(ctx, s, dir, fail)
 	}
 
-	settleAttempts := 0
-	readyWritten := false
-	for i := 0; iterations == 0 || i < iterations; i++ {
-		switch os.Getenv("GPU_CHAOS_SCENARIO") {
-		case "transition-loop":
-			if err := chaosTransitionIteration(ctx, s, snapshot.Revision, fmt.Sprintf("chaos-%06d", i)); err != nil {
-				fail(fmt.Errorf("iteration %d: %w", i, err))
-			}
-		case "admission-loop":
-			// Settle the state into the admitting configuration first:
-			// a fresh store starts reconciling with admission closed, and
-			// every settle transition toggles the workload. The loop
-			// converges in at most two transitions (media, then text).
-			for {
-				st, err := s.State(ctx)
-				if err != nil {
-					fail(err)
-				}
-				if st.Phase == control.PhaseStable && st.Owner == control.OwnerSupervisor &&
-					st.Admission == control.AdmissionOpen && st.ActiveWorkload == control.WorkloadText {
-					break
-				}
-				settleID := fmt.Sprintf("chaos-settle-%06d-%d", i, settleAttempts)
-				settleAttempts++
-				if err := chaosTransitionIteration(ctx, s, snapshot.Revision, settleID); err != nil {
-					fail(fmt.Errorf("iteration %d settle: %w", i, err))
-				}
-			}
-			st, err := s.State(ctx)
-			if err != nil {
-				fail(err)
-			}
-			requestID := fmt.Sprintf("chaos-req-%06d", i)
-			token, err := s.AdmitWorkToken(ctx, requestID, "", control.WorkloadText, st.LeaseFence)
-			if err != nil {
-				fail(fmt.Errorf("iteration %d admit: %w", i, err))
-			}
-			if err := s.FinishWorkToken(ctx, requestID, control.WorkloadText, st.LeaseFence, token, WorkCompleted); err != nil {
-				fail(fmt.Errorf("iteration %d finish: %w", i, err))
-			}
-			// Acknowledge the fully committed pair; the parent asserts
-			// every acknowledged row is durably completed.
-			if err := writeStoreChaosFile(dir, "ack", []byte(strconv.Itoa(i+1))); err != nil {
-				fail(err)
-			}
-		case "idle":
-			if err := chaosIdleBump(ctx, s); err != nil {
-				fail(err)
-			}
-		default:
-			fail(fmt.Errorf("unknown scenario %q", os.Getenv("GPU_CHAOS_SCENARIO")))
-		}
-		if !readyWritten && i+1 >= readyAfter {
-			state, err := s.State(ctx)
-			if err != nil {
-				fail(err)
-			}
-			if err := writeStoreChaosFile(dir, "ready",
-				[]byte(strconv.FormatUint(state.Version, 10))); err != nil {
-				fail(err)
-			}
-			readyWritten = true
-		}
-	}
+	chaosRunIterations(ctx, s, dir, snapshot.Revision, readyAfter, iterations, fail)
 	// The scripted iterations finished before the parent killed us: park
 	// forever so the kill still lands on a live process holding the store.
 	select {}
+}
+
+func chaosRunIterations(ctx context.Context, s *Store, dir, revision string, readyAfter, iterations int, fail func(error)) {
+	settleAttempts := 0
+	readyWritten := false
+	for i := 0; iterations == 0 || i < iterations; i++ {
+		chaosScenarioIteration(ctx, s, dir, revision, i, &settleAttempts, fail)
+		if !readyWritten && i+1 >= readyAfter {
+			chaosWriteReady(ctx, s, dir, fail)
+			readyWritten = true
+		}
+	}
+}
+
+func chaosScenarioIteration(ctx context.Context, s *Store, dir, revision string, i int, settleAttempts *int, fail func(error)) {
+	switch os.Getenv("GPU_CHAOS_SCENARIO") {
+	case "transition-loop":
+		if err := chaosTransitionIteration(ctx, s, revision, fmt.Sprintf("chaos-%06d", i)); err != nil {
+			fail(fmt.Errorf("iteration %d: %w", i, err))
+		}
+	case "admission-loop":
+		chaosAdmissionIteration(ctx, s, dir, revision, i, settleAttempts, fail)
+	case "idle":
+		if err := chaosIdleBump(ctx, s); err != nil {
+			fail(err)
+		}
+	default:
+		fail(fmt.Errorf("unknown scenario %q", os.Getenv("GPU_CHAOS_SCENARIO")))
+	}
+}
+
+func chaosAdmissionIteration(ctx context.Context, s *Store, dir, revision string, i int, settleAttempts *int, fail func(error)) {
+	chaosSettleForAdmission(ctx, s, revision, i, settleAttempts, fail)
+	st, err := s.State(ctx)
+	if err != nil {
+		fail(err)
+	}
+	requestID := fmt.Sprintf("chaos-req-%06d", i)
+	token, err := s.AdmitWorkToken(ctx, requestID, "", control.WorkloadText, st.LeaseFence)
+	if err != nil {
+		fail(fmt.Errorf("iteration %d admit: %w", i, err))
+	}
+	if err := s.FinishWorkToken(ctx, requestID, control.WorkloadText, st.LeaseFence, token, WorkCompleted); err != nil {
+		fail(fmt.Errorf("iteration %d finish: %w", i, err))
+	}
+	// Acknowledge the fully committed pair; the parent asserts
+	// every acknowledged row is durably completed.
+	if err := writeStoreChaosFile(dir, "ack", []byte(strconv.Itoa(i+1))); err != nil {
+		fail(err)
+	}
+}
+
+// chaosSettleForAdmission settles the state into the admitting configuration
+// first: a fresh store starts reconciling with admission closed, and every
+// settle transition toggles the workload. The loop converges in at most two
+// transitions (media, then text).
+func chaosSettleForAdmission(ctx context.Context, s *Store, revision string, i int, settleAttempts *int, fail func(error)) {
+	for {
+		st, err := s.State(ctx)
+		if err != nil {
+			fail(err)
+		}
+		if st.Phase == control.PhaseStable && st.Owner == control.OwnerSupervisor &&
+			st.Admission == control.AdmissionOpen && st.ActiveWorkload == control.WorkloadText {
+			return
+		}
+		settleID := fmt.Sprintf("chaos-settle-%06d-%d", i, *settleAttempts)
+		*settleAttempts++
+		if err := chaosTransitionIteration(ctx, s, revision, settleID); err != nil {
+			fail(fmt.Errorf("iteration %d settle: %w", i, err))
+		}
+	}
+}
+
+func chaosWriteReady(ctx context.Context, s *Store, dir string, fail func(error)) {
+	state, err := s.State(ctx)
+	if err != nil {
+		fail(err)
+	}
+	if err := writeStoreChaosFile(dir, "ready",
+		[]byte(strconv.FormatUint(state.Version, 10))); err != nil {
+		fail(err)
+	}
 }
 
 // chaosHoldOpenTransaction stages two observable writes inside one explicit
@@ -530,11 +550,38 @@ func assertStoreInvariantsAfterKill(t *testing.T, dbPath string, readyVersion ui
 		t.Fatalf("killed database state violates invariants: %v", err)
 	}
 
-	// Acknowledged admissions are never torn: the child writes the ack
-	// checkpoint only after the admit and finish both commit, so every
-	// iteration below admissionAck must exist with completed_at set.
-	// Iterations past the ack may be interrupted by the kill and are not
-	// checked.
+	assertChaosAckedAdmissionsDurable(ctx, t, restored, admissionAck)
+	assertChaosInFlightTransitionLegal(ctx, t, restored, state, expectTransition)
+	assertChaosIntegrity(ctx, t, restored)
+	assertChaosTransitionOutcomes(ctx, t, restored, expectTransition)
+
+	// The recovery the supervisor runs after a crash must complete on the
+	// killed database. This is the durability claim in operational terms.
+	final := state
+	final.Phase = control.PhaseReconciling
+	final.Health = control.HealthError
+	final.Admission = control.AdmissionClosed
+	final.ActiveWorkload = control.WorkloadUnknown
+	final.PendingIdleDeadline = nil
+	recovered, err := restored.Recover(ctx, state.Version, final, "chaos-recovery")
+	if err != nil {
+		t.Fatalf("explicit recovery rejected killed database: %v", err)
+	}
+	if err := recovered.Validate(); err != nil {
+		t.Fatalf("recovered state invalid: %v", err)
+	}
+	if runningAfter, err := restored.InProgressTransition(ctx); err != nil || runningAfter != "" {
+		t.Fatalf("recovery left transition in progress %q: %v", runningAfter, err)
+	}
+}
+
+// assertChaosAckedAdmissionsDurable proves acknowledged admissions are never
+// torn: the child writes the ack checkpoint only after the admit and finish
+// both commit, so every iteration below admissionAck must exist with
+// completed_at set. Iterations past the ack may be interrupted by the kill
+// and are not checked.
+func assertChaosAckedAdmissionsDurable(ctx context.Context, t *testing.T, restored *Store, admissionAck uint64) {
+	t.Helper()
 	for j := uint64(0); j < admissionAck; j++ {
 		var completedAt sql.NullString
 		err := restored.db.QueryRowContext(ctx,
@@ -550,7 +597,10 @@ func assertStoreInvariantsAfterKill(t *testing.T, dbPath string, readyVersion ui
 			t.Fatalf("acknowledged admission %d incomplete: completed_at NULL", j)
 		}
 	}
+}
 
+func assertChaosInFlightTransitionLegal(ctx context.Context, t *testing.T, restored *Store, state control.State, expectTransition bool) {
+	t.Helper()
 	var inProgress int
 	if err := restored.db.QueryRowContext(ctx,
 		`SELECT COUNT(*) FROM transitions WHERE status = 'in_progress'`).Scan(&inProgress); err != nil {
@@ -576,7 +626,10 @@ func assertStoreInvariantsAfterKill(t *testing.T, dbPath string, readyVersion ui
 	if expectTransition && running == "" && state.Phase != control.PhaseStable {
 		t.Fatalf("no in-progress transition but phase %q", state.Phase)
 	}
+}
 
+func assertChaosIntegrity(ctx context.Context, t *testing.T, restored *Store) {
+	t.Helper()
 	var integrity string
 	if err := restored.db.QueryRowContext(ctx, "PRAGMA integrity_check").Scan(&integrity); err != nil {
 		t.Fatalf("integrity_check on killed database: %v", err)
@@ -584,10 +637,14 @@ func assertStoreInvariantsAfterKill(t *testing.T, dbPath string, readyVersion ui
 	if integrity != "ok" {
 		t.Fatalf("integrity_check on killed database: %s", integrity)
 	}
+}
 
-	// Committed transitions are never ambiguous: every row the writer
-	// finished is 'committed', the one interrupted by the kill (if any) is
-	// still 'in_progress', and nothing the writer never failed is 'failed'.
+// assertChaosTransitionOutcomes proves committed transitions are never
+// ambiguous: every row the writer finished is 'committed', the one
+// interrupted by the kill (if any) is still 'in_progress', and nothing the
+// writer never failed is 'failed'.
+func assertChaosTransitionOutcomes(ctx context.Context, t *testing.T, restored *Store, expectTransition bool) {
+	t.Helper()
 	var committed, failed int
 	if err := restored.db.QueryRowContext(ctx,
 		`SELECT COUNT(*) FROM transitions WHERE status = 'committed'`).Scan(&committed); err != nil {
@@ -602,24 +659,5 @@ func assertStoreInvariantsAfterKill(t *testing.T, dbPath string, readyVersion ui
 	}
 	if expectTransition && committed == 0 {
 		t.Fatal("killed database lost every committed transition")
-	}
-
-	// The recovery the supervisor runs after a crash must complete on the
-	// killed database. This is the durability claim in operational terms.
-	final := state
-	final.Phase = control.PhaseReconciling
-	final.Health = control.HealthError
-	final.Admission = control.AdmissionClosed
-	final.ActiveWorkload = control.WorkloadUnknown
-	final.PendingIdleDeadline = nil
-	recovered, err := restored.Recover(ctx, state.Version, final, "chaos-recovery")
-	if err != nil {
-		t.Fatalf("explicit recovery rejected killed database: %v", err)
-	}
-	if err := recovered.Validate(); err != nil {
-		t.Fatalf("recovered state invalid: %v", err)
-	}
-	if runningAfter, err := restored.InProgressTransition(ctx); err != nil || runningAfter != "" {
-		t.Fatalf("recovery left transition in progress %q: %v", runningAfter, err)
 	}
 }

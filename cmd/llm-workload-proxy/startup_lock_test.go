@@ -112,50 +112,58 @@ func unusedProxyAddress(t *testing.T) string {
 
 func TestProxyServiceStartupWaitsAndStopsForMaintenance(t *testing.T) {
 	for _, reason := range []string{"cancellation", "timeout"} {
-		t.Run(reason, func(t *testing.T) {
-			statePath := filepath.Join(t.TempDir(), "state.db")
-			holder, err := lock.TryAcquire(statePath + ".proxy.lock")
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer holder.Close()
-			address := unusedProxyAddress(t)
-			p := startProxyService(t, statePath, address, "http://127.0.0.1:1")
-			select {
-			case <-p.done:
-				t.Fatal("proxy did not wait for maintenance")
-			case <-time.After(200 * time.Millisecond):
-			}
-			if _, err := os.Stat(statePath); !os.IsNotExist(err) {
-				t.Fatalf("production startup touched state before lock acquisition: %v", err)
-			}
-			want := "context deadline exceeded"
-			if reason == "cancellation" {
-				want = "context canceled"
-				if err := p.cmd.Process.Signal(syscall.SIGTERM); err != nil {
-					t.Fatal(err)
-				}
-			}
-			wait := 5 * time.Second
-			if reason == "timeout" {
-				wait = proxyStartupLockTimeout + 5*time.Second
-			}
-			if output, err := p.wait(t, wait); err == nil || !strings.Contains(output, want) || !strings.Contains(output, "exclusive maintenance") {
-				t.Fatalf("production startup exit = %v, output = %q", err, output)
-			}
-			if _, err := os.Stat(statePath); !os.IsNotExist(err) {
-				t.Fatalf("failed startup initialized state: %v", err)
-			}
-			if err := holder.Close(); err != nil {
-				t.Fatal(err)
-			}
-			maintenance, err := lock.TryAcquire(statePath + ".proxy.lock")
-			if err != nil {
-				t.Fatalf("failed production startup leaked lock: %v", err)
-			}
-			maintenance.Close()
-		})
+		t.Run(reason, func(t *testing.T) { testProxyServiceStartupMaintenance(t, reason) })
 	}
+}
+
+func proxyStartupStopReason(t *testing.T, p *proxyServiceProcess, reason string) string {
+	t.Helper()
+	want := "context deadline exceeded"
+	if reason == "cancellation" {
+		want = "context canceled"
+		if err := p.cmd.Process.Signal(syscall.SIGTERM); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return want
+}
+
+func testProxyServiceStartupMaintenance(t *testing.T, reason string) {
+	statePath := filepath.Join(t.TempDir(), "state.db")
+	holder, err := lock.TryAcquire(statePath + ".proxy.lock")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer holder.Close()
+	address := unusedProxyAddress(t)
+	p := startProxyService(t, statePath, address, "http://127.0.0.1:1")
+	select {
+	case <-p.done:
+		t.Fatal("proxy did not wait for maintenance")
+	case <-time.After(200 * time.Millisecond):
+	}
+	if _, err := os.Stat(statePath); !os.IsNotExist(err) {
+		t.Fatalf("production startup touched state before lock acquisition: %v", err)
+	}
+	want := proxyStartupStopReason(t, p, reason)
+	wait := 5 * time.Second
+	if reason == "timeout" {
+		wait = proxyStartupLockTimeout + 5*time.Second
+	}
+	if output, err := p.wait(t, wait); err == nil || !strings.Contains(output, want) || !strings.Contains(output, "exclusive maintenance") {
+		t.Fatalf("production startup exit = %v, output = %q", err, output)
+	}
+	if _, err := os.Stat(statePath); !os.IsNotExist(err) {
+		t.Fatalf("failed startup initialized state: %v", err)
+	}
+	if err := holder.Close(); err != nil {
+		t.Fatal(err)
+	}
+	maintenance, err := lock.TryAcquire(statePath + ".proxy.lock")
+	if err != nil {
+		t.Fatalf("failed production startup leaked lock: %v", err)
+	}
+	maintenance.Close()
 }
 
 func TestProxyServiceRetainsLockThroughSignalAndHandlerDrain(t *testing.T) {

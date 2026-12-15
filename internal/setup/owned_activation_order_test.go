@@ -161,69 +161,82 @@ func TestApplyVerifiesAcceptedUUIDBindingsBeforeOwnedReplacement(t *testing.T) {
 
 func TestApplyRejectsUnsafeAcceptedRuntimeBeforeOwnedMutation(t *testing.T) {
 	for _, failure := range []string{"busy retained workload", "busy removed workload", "loaded binding changed", "tampered unit"} {
-		t.Run(failure, func(t *testing.T) {
-			backend, home, request := fixture(t)
-			backend.runCommand = fakeOwnedCommandFor(home)
-			a := uuidOwnedFixture(t, home, "a", 9100)
-			z := uuidOwnedFixture(t, home, "z", 9200)
-			request.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{a, z}}
-			if err := backend.Apply(t.Context(), home, request); err != nil {
-				t.Fatal(err)
-			}
-			request.ExpectedRevision = currentRevision(t, request)
-			request.Catalog.Profiles = []control.WorkloadProfile{uuidOwnedFixture(t, home, "a", 9101)}
-			busy := control.Workload("")
-			switch failure {
-			case "busy retained workload":
-				busy = a.ID
-			case "busy removed workload":
-				busy = z.ID
-			}
-			var bindingErr error
-			if failure == "loaded binding changed" {
-				bindingErr = gpuruntime.ErrLaunchChanged
-			}
-			if failure == "tampered unit" {
-				if err := os.WriteFile(a.NativeModel.LaunchFile, []byte("foreign unit"), 0600); err != nil {
-					t.Fatal(err)
-				}
-			}
-			before, err := os.ReadFile(a.NativeModel.LaunchFile)
-			if err != nil {
-				t.Fatal(err)
-			}
-			backend.makeRuntime = func(got Request) (supervisor.Runtime, error) {
-				return bindingReleaseRuntime{catalog: got.Catalog, busy: busy, bindingErr: bindingErr}, nil
-			}
-			writes := 0
-			restore := ownedAtomicWrite
-			ownedAtomicWrite = func(path string, raw []byte) error {
-				writes++
-				return restore(path, raw)
-			}
-			defer func() { ownedAtomicWrite = restore }()
-			commands := 0
-			backend.runCommand = func(context.Context, string, ...string) ([]byte, error) {
-				commands++
-				return nil, errors.New("unexpected mutation command")
-			}
-			if err := backend.Apply(t.Context(), home, request); err == nil {
-				t.Fatal("unsafe accepted runtime applied")
-			}
-			if writes != 0 || commands != 0 {
-				t.Fatalf("accepted failure followed mutation: writes=%d commands=%d", writes, commands)
-			}
-			after, err := os.ReadFile(a.NativeModel.LaunchFile)
-			if err != nil || string(after) != string(before) {
-				t.Fatalf("accepted unit changed: %v", err)
-			}
-			if currentRevision(t, request) != request.ExpectedRevision {
-				t.Fatal("rejected activation changed committed catalog")
-			}
-			if _, present, err := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); err != nil || present {
-				t.Fatalf("rejected activation created journal: %v", err)
-			}
-		})
+		t.Run(failure, func(t *testing.T) { testApplyRejectsUnsafeAcceptedRuntime(t, failure) })
+	}
+}
+
+func testApplyRejectsUnsafeAcceptedRuntime(t *testing.T, failure string) {
+	backend, home, request := fixture(t)
+	backend.runCommand = fakeOwnedCommandFor(home)
+	a := uuidOwnedFixture(t, home, "a", 9100)
+	z := uuidOwnedFixture(t, home, "z", 9200)
+	request.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{a, z}}
+	if err := backend.Apply(t.Context(), home, request); err != nil {
+		t.Fatal(err)
+	}
+	request.ExpectedRevision = currentRevision(t, request)
+	request.Catalog.Profiles = []control.WorkloadProfile{uuidOwnedFixture(t, home, "a", 9101)}
+	busy, bindingErr := unsafeAcceptedRuntimeFault(t, failure, a, z)
+	before, err := os.ReadFile(a.NativeModel.LaunchFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	backend.makeRuntime = func(got Request) (supervisor.Runtime, error) {
+		return bindingReleaseRuntime{catalog: got.Catalog, busy: busy, bindingErr: bindingErr}, nil
+	}
+	writes := 0
+	restore := ownedAtomicWrite
+	ownedAtomicWrite = func(path string, raw []byte) error {
+		writes++
+		return restore(path, raw)
+	}
+	defer func() { ownedAtomicWrite = restore }()
+	commands := 0
+	backend.runCommand = func(context.Context, string, ...string) ([]byte, error) {
+		commands++
+		return nil, errors.New("unexpected mutation command")
+	}
+	if err := backend.Apply(t.Context(), home, request); err == nil {
+		t.Fatal("unsafe accepted runtime applied")
+	}
+	if writes != 0 || commands != 0 {
+		t.Fatalf("accepted failure followed mutation: writes=%d commands=%d", writes, commands)
+	}
+	checkUnsafeAcceptedRuntimeLeftNoTrace(t, home, request, a, before)
+}
+
+func unsafeAcceptedRuntimeFault(t *testing.T, failure string, a, z control.WorkloadProfile) (control.Workload, error) {
+	t.Helper()
+	busy := control.Workload("")
+	switch failure {
+	case "busy retained workload":
+		busy = a.ID
+	case "busy removed workload":
+		busy = z.ID
+	}
+	var bindingErr error
+	if failure == "loaded binding changed" {
+		bindingErr = gpuruntime.ErrLaunchChanged
+	}
+	if failure == "tampered unit" {
+		if err := os.WriteFile(a.NativeModel.LaunchFile, []byte("foreign unit"), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return busy, bindingErr
+}
+
+func checkUnsafeAcceptedRuntimeLeftNoTrace(t *testing.T, home string, request Request, a control.WorkloadProfile, before []byte) {
+	t.Helper()
+	after, err := os.ReadFile(a.NativeModel.LaunchFile)
+	if err != nil || string(after) != string(before) {
+		t.Fatalf("accepted unit changed: %v", err)
+	}
+	if currentRevision(t, request) != request.ExpectedRevision {
+		t.Fatal("rejected activation changed committed catalog")
+	}
+	if _, present, err := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); err != nil || present {
+		t.Fatalf("rejected activation created journal: %v", err)
 	}
 }
 

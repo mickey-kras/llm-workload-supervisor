@@ -22,12 +22,12 @@ function picomatchGraph(rootAdvisory = advisory('GHSA-fc5q-39xc-vjpf')) {
 }
 
 test('clean v2 reports and low-only findings pass', () => {
-  inspectAuditReport(JSON.stringify({ auditReportVersion: 2, vulnerabilities: {} }));
+  assert.doesNotThrow(() => inspectAuditReport(JSON.stringify({ auditReportVersion: 2, vulnerabilities: {} })));
   const lowOnly = advisory('GHSA-0000-0000-0000', { name: 'other', severity: 'low' });
-  inspectAuditReport(JSON.stringify({
+  assert.doesNotThrow(() => inspectAuditReport(JSON.stringify({
     auditReportVersion: 2,
     vulnerabilities: { other: { name: 'other', severity: 'low', via: [lowOnly] } },
-  }));
+  })));
 });
 
 test('unfixed picomatch GHSA-fc5q-39xc-vjpf and its transitive chain pass for the exact advisory range', () => {

@@ -178,17 +178,8 @@ func TestSettingsActionsFailClosedWithoutPolicyStore(t *testing.T) {
 	}
 }
 
-// TestSettingsSurfaceAgainstRealStore drives the full service path over a real
-// SQLite store: seeded Off, a committed enable, a stale revision, and a
-// committed write rotating the opaque settings revision.
-func TestSettingsSurfaceAgainstRealStore(t *testing.T) {
-	ctx := context.Background()
-	path := filepath.Join(t.TempDir(), "state.db")
-	db, err := store.Open(ctx, path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
+func seedSettingsSurfaceStore(ctx context.Context, t *testing.T, db *store.Store) (control.CatalogSnapshot, control.State) {
+	t.Helper()
 	snap, err := db.ReplaceCatalog(ctx, "", control.Catalog{Version: 1, Profiles: []control.WorkloadProfile{{ID: "third", Label: "Third", Adapter: "systemd", Unit: "third.service", Cgroup: "/user/third", HealthURL: "http://localhost:9999"}}})
 	if err != nil {
 		t.Fatal(err)
@@ -203,11 +194,11 @@ func TestSettingsSurfaceAgainstRealStore(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	b := &backendFixture{state: state}
-	svc := Service{StatePath: path, Open: func(context.Context) (Session, error) {
-		return Session{Backend: b, Revision: snap.Revision, Workloads: []Workload{{"idle", "Idle"}, {"third", "Third"}}, PolicyStore: db}, nil
-	}}
+	return snap, state
+}
 
+func seededSettingsResponse(t *testing.T, svc Service) Response {
+	t.Helper()
 	r := svc.Handle(Request{ProtocolVersion: 1, RequestID: "g1", Action: "get-settings"})
 	if r.Code != OK || r.Settings == nil || r.Status != nil {
 		t.Fatalf("get-settings %+v", r)
@@ -215,6 +206,27 @@ func TestSettingsSurfaceAgainstRealStore(t *testing.T) {
 	if r.Settings.Policy.TimeoutMinutes != 0 || r.Settings.SettingsRevision == "" {
 		t.Fatalf("seeded settings %+v", r.Settings)
 	}
+	return r
+}
+
+// TestSettingsSurfaceAgainstRealStore drives the full service path over a real
+// SQLite store: seeded Off, a committed enable, a stale revision, and a
+// committed write rotating the opaque settings revision.
+func TestSettingsSurfaceAgainstRealStore(t *testing.T) {
+	ctx := context.Background()
+	path := filepath.Join(t.TempDir(), "state.db")
+	db, err := store.Open(ctx, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	snap, state := seedSettingsSurfaceStore(ctx, t, db)
+	b := &backendFixture{state: state}
+	svc := Service{StatePath: path, Open: func(context.Context) (Session, error) {
+		return Session{Backend: b, Revision: snap.Revision, Workloads: []Workload{{"idle", "Idle"}, {"third", "Third"}}, PolicyStore: db}, nil
+	}}
+
+	r := seededSettingsResponse(t, svc)
 
 	expected := &Expected{state.LeaseFence.Incarnation, strconv.FormatUint(state.Version, 10), state.Owner, snap.Revision}
 	seeded := r.Settings.SettingsRevision

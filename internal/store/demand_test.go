@@ -123,35 +123,43 @@ func TestDemandIdleTimeoutOrdering(t *testing.T) {
 			tr := idleDrain(t, s, "idle")
 			d := testDemand()
 			if arrivalFirst {
-				if err := s.QueueDemand(ctx, d); err != nil {
-					t.Fatal(err)
-				}
-				if _, err := s.StartIdleTransition(ctx, tr); !errors.Is(err, ErrPolicyPreempted) {
-					t.Fatalf("idle ignored arrival: %v", err)
-				}
+				demandArrivesBeforeIdleTimeout(ctx, t, s, tr, d)
 			} else {
-				if _, err := s.StartIdleTransition(ctx, tr); err != nil {
-					t.Fatal(err)
-				}
-				if err := s.QueueDemand(ctx, d); err != nil {
-					t.Fatal(err)
-				}
-				claim, err := s.ReserveDemand(ctx, d)
-				if err != nil {
-					t.Fatal(err)
-				}
-				state, err := s.State(ctx)
-				if err != nil {
-					t.Fatal(err)
-				}
-				if _, err := s.AdmitWorkToken(WithDemandClaim(ctx, claim), d.RequestID, "", d.Workload, state.LeaseFence); !errors.Is(err, ErrAdmissionClosed) {
-					t.Fatalf("dispatch while idle drains: %v", err)
-				}
+				demandArrivesAfterIdleTimeout(ctx, t, s, tr, d)
 			}
 			if pending, err := s.PendingWork(ctx); err != nil || pending != 0 {
 				t.Fatalf("queued demand mistaken for dispatched work: %d %v", pending, err)
 			}
 		})
+	}
+}
+
+func demandArrivesBeforeIdleTimeout(ctx context.Context, t *testing.T, s *Store, tr Transition, d Demand) {
+	if err := s.QueueDemand(ctx, d); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.StartIdleTransition(ctx, tr); !errors.Is(err, ErrPolicyPreempted) {
+		t.Fatalf("idle ignored arrival: %v", err)
+	}
+}
+
+func demandArrivesAfterIdleTimeout(ctx context.Context, t *testing.T, s *Store, tr Transition, d Demand) {
+	if _, err := s.StartIdleTransition(ctx, tr); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.QueueDemand(ctx, d); err != nil {
+		t.Fatal(err)
+	}
+	claim, err := s.ReserveDemand(ctx, d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state, err := s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.AdmitWorkToken(WithDemandClaim(ctx, claim), d.RequestID, "", d.Workload, state.LeaseFence); !errors.Is(err, ErrAdmissionClosed) {
+		t.Fatalf("dispatch while idle drains: %v", err)
 	}
 }
 
