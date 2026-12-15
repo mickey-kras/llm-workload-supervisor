@@ -270,7 +270,7 @@ func ValidInstanceID(instance string) bool {
 }
 
 // OwnedUnitFilePrefix names supervisor-owned unit files.
-const OwnedUnitFilePrefix = "gws-owned-"
+const OwnedUnitFilePrefix = "lws-owned-"
 
 // AdoptedOwnedFile reports whether an adopted profile still binds a
 // supervisor-owned unit file: an owned profile converted to adopted while

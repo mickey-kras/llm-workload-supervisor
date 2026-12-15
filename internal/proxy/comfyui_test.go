@@ -113,7 +113,7 @@ func comfyUIFixtureHistory(a store.ComfyUIAttempt) string {
 }
 
 func TestComfyUIPromptCorrelationReplacesCallerIdentityWithoutStoringGraph(t *testing.T) {
-	body, attempt, prompt, err := prepareComfyUIPrompt(strings.NewReader(`{"prompt":{"1":{"class_type":"FixtureOutput","inputs":{"value":"private"}}},"prompt_id":"caller","extra_data":{"workflow":{"private":true},"gpu_workload_supervisor":{"attemptId":"forged"}}}`))
+	body, attempt, prompt, err := prepareComfyUIPrompt(strings.NewReader(`{"prompt":{"1":{"class_type":"FixtureOutput","inputs":{"value":"private"}}},"prompt_id":"caller","extra_data":{"workflow":{"private":true},"llm_workload_supervisor":{"attemptId":"forged"}}}`))
 	if err != nil || attempt == "" || prompt == "" || attempt == prompt {
 		t.Fatalf("%s %s %v", attempt, prompt, err)
 	}
@@ -122,7 +122,7 @@ func TestComfyUIPromptCorrelationReplacesCallerIdentityWithoutStoringGraph(t *te
 	if string(result["prompt_id"]) != `"`+prompt+`"` || !strings.Contains(string(body), "private") || strings.Contains(string(body), "forged") {
 		t.Fatal("correlation or graph changed incorrectly")
 	}
-	for _, bad := range []string{`null`, `[]`, `{"prompt":{}}`, `{"prompt":{},"prompt":{}}`, `{"prompt":{"1":{}},"extra_data":null}`, `{"prompt":{"1":{}},"extra_data":{"GPU_workload_supervisor":{}}}`, `{"prompt":{"1":{}}} {}`} {
+	for _, bad := range []string{`null`, `[]`, `{"prompt":{}}`, `{"prompt":{},"prompt":{}}`, `{"prompt":{"1":{}},"extra_data":null}`, `{"prompt":{"1":{}},"extra_data":{"LLM_workload_supervisor":{}}}`, `{"prompt":{"1":{}}} {}`} {
 		if _, _, _, err := prepareComfyUIPrompt(strings.NewReader(bad)); err == nil {
 			t.Fatalf("invalid envelope accepted %s", bad)
 		}
@@ -149,7 +149,7 @@ func TestComfyUICompletionRequiresCorrelatedTerminalAndQueueAbsence(t *testing.T
 		{"prompt-alias", strings.ReplaceAll(valid, `"prompt":`, `"Prompt":`), `{"queue_running":[],"queue_pending":[]}`, false},
 		{"attempt-alias", strings.ReplaceAll(valid, `"attemptId":`, `"AttemptId":`), `{"queue_running":[],"queue_pending":[]}`, false},
 		{"attempt-conflict", strings.ReplaceAll(valid, `"attemptId":`, `"AttemptId":"foreign","attemptId":`), `{"queue_running":[],"queue_pending":[]}`, false},
-		{"metadata-alias", strings.ReplaceAll(valid, `"gpu_workload_supervisor":`, `"GPU_workload_supervisor":`), `{"queue_running":[],"queue_pending":[]}`, false},
+		{"metadata-alias", strings.ReplaceAll(valid, `"llm_workload_supervisor":`, `"LLM_workload_supervisor":`), `{"queue_running":[],"queue_pending":[]}`, false},
 		{"null-status", strings.ReplaceAll(valid, `"status":{`, `"status":null,"ignored":{`), `{"queue_running":[],"queue_pending":[]}`, false},
 		{"null-prompt", strings.ReplaceAll(valid, `"prompt":[`, `"prompt":null,"ignored":[`), `{"queue_running":[],"queue_pending":[]}`, false},
 		{"null-tuple-number", strings.ReplaceAll(valid, `"prompt":[1,`, `"prompt":[null,`), `{"queue_running":[],"queue_pending":[]}`, false},

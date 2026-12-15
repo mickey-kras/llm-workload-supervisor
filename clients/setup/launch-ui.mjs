@@ -49,7 +49,7 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
             const appLabel = applications.find(app => app.id === input.app).label;
             if (input.label === appLabel && input.model) input.label = `${appLabel} - ${input.model}`;
             const generation = draft.generation;
-            const result = JSON.parse(await command(['/usr/bin/gpu-setup', 'render-owned'], JSON.stringify({draft: input})));
+            const result = JSON.parse(await command(['/usr/bin/llm-setup', 'render-owned'], JSON.stringify({draft: input})));
             if (generation !== draft.generation) { status.label = 'Draft changed during preview. Preview the updated launch.'; return; }
             await bind(result.profile, () => generation === draft.generation);
             if (generation !== draft.generation) { status.label = 'Draft changed during preview. Preview the updated launch.'; return; }
@@ -98,7 +98,7 @@ export function addBindingEditor({Adw, Gtk, group, draftGroup, draft, initial, c
             // The submitted profile has no owned launch, whatever the draft holds.
             checkLimits({...input, binding: undefined});
             if (profile.nativeModel) {
-                const result = JSON.parse(await command(['/usr/bin/gpu-setup', 'fingerprint'], JSON.stringify({binding: profile.nativeModel})));
+                const result = JSON.parse(await command(['/usr/bin/llm-setup', 'fingerprint'], JSON.stringify({binding: profile.nativeModel})));
                 recordFingerprint(profile.nativeModel, result);
                 if (generation !== draft.generation) { status.label = 'Draft changed during verification. Verify the updated binding.'; return; }
                 fields.launchSHA256.text = result.sha256;

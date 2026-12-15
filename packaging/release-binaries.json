@@ -1,11 +1,11 @@
 {
   "binaries": [
-    { "name": "gpu-mode", "activated": true },
-    { "name": "gpu-workload-proxy", "activated": true },
-    { "name": "gpu-operator", "activated": true },
-    { "name": "gpu-setup", "activated": true },
-    { "name": "gpu-training-runner", "activated": false },
-    { "name": "gpu-training-candidate", "activated": false },
-    { "name": "gpu-training-import", "activated": false }
+    { "name": "llm-mode", "activated": true },
+    { "name": "llm-workload-proxy", "activated": true },
+    { "name": "llm-operator", "activated": true },
+    { "name": "llm-setup", "activated": true },
+    { "name": "llm-training-runner", "activated": false },
+    { "name": "llm-training-candidate", "activated": false },
+    { "name": "llm-training-import", "activated": false }
   ]
 }

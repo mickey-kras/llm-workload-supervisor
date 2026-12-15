@@ -15,7 +15,7 @@ func TestAcceptanceRemovalRefusesUntrustedOwnership(t *testing.T) {
 	for _, kind := range []string{"missing-root", "public-record", "malformed-record", "wrong-version", "wrong-unit", "wrong-target", "symlink-parent", "regular-link"} {
 		t.Run(kind, func(t *testing.T) {
 			home := t.TempDir()
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			record := filepath.Join(root, "integration.json")
 			wants := filepath.Join(home, ".config/systemd/user/default.target.wants")
 			owned := integration{Version: 1, Unit: reconcileUnit, Target: "/usr/lib/systemd/user/" + reconcileUnit}
@@ -77,7 +77,7 @@ func TestAcceptanceEnablePreservesUserDirectoryAndRecordConflicts(t *testing.T) 
 	for _, kind := range []string{"blocked-user-dir", "blocked-wants", "blocked-record"} {
 		t.Run(kind, func(t *testing.T) {
 			backend, home, _ := fixture(t)
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			if err := os.MkdirAll(root, 0700); err != nil {
 				t.Fatal(err)
 			}
@@ -109,7 +109,7 @@ func TestAcceptanceBackupTupleRejectsMissingOrMismatchedMembers(t *testing.T) {
 			if err := backend.Apply(context.Background(), home, r); err != nil {
 				t.Fatal(err)
 			}
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			profile, err := os.ReadFile(filepath.Join(root, "operator.json"))
 			if err != nil {
 				t.Fatal(err)
@@ -132,7 +132,7 @@ func TestAcceptanceBackupTupleRejectsMissingOrMismatchedMembers(t *testing.T) {
 			case "missing-catalog":
 				os.Remove(filepath.Join(root, "catalog.json"))
 			case "missing-binary":
-				os.Remove(filepath.Join(root, "activated-binaries/gpu-mode"))
+				os.Remove(filepath.Join(root, "activated-binaries/llm-mode"))
 			case "public-destination":
 				for _, name := range append(append([]string{}, binaries...), "operator.json", "manifest.json", "catalog.json", "state.db"+deployment.Suffix) {
 					acceptanceWrite(t, filepath.Join(dest, name), []byte("untrusted"))
@@ -168,7 +168,7 @@ func TestAcceptanceInterruptedActivationRequiresReadableOriginalPlan(t *testing.
 			if err := backend.Apply(ctx, home, r); err == nil {
 				t.Fatal("missing injected failure")
 			}
-			path := filepath.Join(home, ".config/gpu-workload-supervisor/activation.json")
+			path := filepath.Join(home, ".config/llm-workload-supervisor/activation.json")
 			if kind == "missing" {
 				os.Remove(path)
 			} else {

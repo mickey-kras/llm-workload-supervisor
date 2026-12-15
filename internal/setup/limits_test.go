@@ -283,7 +283,7 @@ func TestApplyRefusesLimitsOnAnAcceptedAdoptedUnit(t *testing.T) {
 // state lock. A profile that changed in between is refused.
 func TestSameProfileUnderTheLock(t *testing.T) {
 	home := t.TempDir()
-	dir := filepath.Join(home, ".config/gpu-workload-supervisor")
+	dir := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		t.Fatal(err)
 	}

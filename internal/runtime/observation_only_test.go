@@ -23,7 +23,7 @@ func TestSandboxStartErrorNamesNamespaceFix(t *testing.T) {
 	failed := errors.New("start failed")
 	for status, want := range map[string]bool{"226": true, "1": false} {
 		m := &SystemdManager{runner: statusRunner{status: status}}
-		err := m.sandboxStartError(context.Background(), "gws-owned-x.service", failed)
+		err := m.sandboxStartError(context.Background(), "lws-owned-x.service", failed)
 		if !errors.Is(err, failed) || errors.Is(err, ErrSandboxNamespace) != want {
 			t.Fatalf("status %s: %v", status, err)
 		}

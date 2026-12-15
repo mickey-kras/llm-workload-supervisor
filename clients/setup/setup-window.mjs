@@ -192,7 +192,7 @@ class SetupWindow {
                 const preserveSettings = () => this.refuseAdoptedSourceLimits(replacing ? {...replacing, ...profile, id: replacing.id, requiredMiB: replacing.requiredMiB, bootPolicy: replacing.bootPolicy, ...editor.settingsOverrides()} : {...profile, ...editor.settingsOverrides()}, replacing);
                 if (this.profiles.some(existing => existing !== replacing && (existing.id === profile.id || (profile.unit && existing.unit === profile.unit && existing.nativeModel?.model === profile.nativeModel?.model)))) throw new Error('This installation and model is already configured.');
                 const candidate = JSON.stringify(this.requestFor([...this.profiles.filter(existing => existing !== replacing), preserveSettings()]));
-                await this.command(['/usr/bin/gpu-setup', 'verify-bindings'], candidate);
+                await this.command(['/usr/bin/llm-setup', 'verify-bindings'], candidate);
                 if (replacing && !this.profiles.includes(replacing)) throw new Error('The original workload changed during preview. Reopen Manage workloads.');
                 if (!current()) return;
                 const prepared = preserveSettings();
@@ -251,14 +251,14 @@ class SetupWindow {
                 const snapshot = JSON.parse(candidate.request);
                 for (const profile of snapshot.catalog.profiles) {
                     if (!profile.nativeModel || profile.nativeModel.owned) continue;
-                    const result = JSON.parse(await this.command(['/usr/bin/gpu-setup', 'fingerprint'], JSON.stringify({binding: profile.nativeModel})));
+                    const result = JSON.parse(await this.command(['/usr/bin/llm-setup', 'fingerprint'], JSON.stringify({binding: profile.nativeModel})));
                     recordFingerprint(profile.nativeModel, result);
                 }
                 candidate.request = JSON.stringify(snapshot);
             }
-            const preview = JSON.parse(await this.command(['/usr/bin/gpu-setup', 'validate'], candidate.request));
+            const preview = JSON.parse(await this.command(['/usr/bin/llm-setup', 'validate'], candidate.request));
             this.hostProtection.setStep(preview.hostCap);
-            if (!this.pending) await this.command(['/usr/bin/gpu-setup', 'verify-bindings'], candidate.request);
+            if (!this.pending) await this.command(['/usr/bin/llm-setup', 'verify-bindings'], candidate.request);
             if (!current() || !this.reviewed.accept(candidate)) {
                 this.status.label = 'Configuration changed during review. Review the updated configuration.';
                 return;
@@ -421,7 +421,7 @@ class SetupWindow {
             if (this.drafts.some(draft => !Number.isSafeInteger(draft.requiredMiB ?? 0) || (draft.requiredMiB ?? 0) < 0))
                 throw new Error('VRAM requirements must be nonnegative whole numbers within the supported numeric range.');
             for (const draft of this.drafts) labelledLimitCheck(draft.label || draft.id, () => this.draftEditors.find(editor => editor.id === draft.id)?.checkLimits());
-            const result = JSON.parse(await this.command(['/usr/bin/gpu-setup', 'save-drafts'], JSON.stringify({version: draftsVersion(this.drafts), expectedRevision: this.draftRevision, drafts: this.drafts})));
+            const result = JSON.parse(await this.command(['/usr/bin/llm-setup', 'save-drafts'], JSON.stringify({version: draftsVersion(this.drafts), expectedRevision: this.draftRevision, drafts: this.drafts})));
             this.draftRevision = result.revision; saved = true;
             this.status.label = 'Selections saved. Saved applications still need a check before they can run. They are not selectable in GPU Control until safe start and stop control is set up and checked.';
         } catch (error) { this.reportError(limitSummary(error) ?? 'Selections were not saved. Check the VRAM requirements and resource limits, or reopen Manage workloads to refresh before retrying.', error); }
@@ -452,8 +452,8 @@ class SetupWindow {
         this.draftRows.sensitive = false; this.applicationGroup.sensitive = false; this.back.sensitive = false; this.saveDrafts.sensitive = false; this.later.sensitive = false;
         this.status.label = 'Applying configuration. Keep this window open; interrupted activation can be resumed.';
         try {
-            await this.command(['/usr/bin/gpu-setup', 'apply'], activationRequest);
-            this.status.label = 'Configuration activated. Reconciliation is enabled for future logins. Log out and back in to discover the extension, then enable “GPU Workload Supervisor” in Extensions. GPU Control appears in the top-right Quick Settings menu. No workload was started.';
+            await this.command(['/usr/bin/llm-setup', 'apply'], activationRequest);
+            this.status.label = 'Configuration activated. Reconciliation is enabled for future logins. Log out and back in to discover the extension, then enable “LLM Workload Supervisor” in Extensions. GPU Control appears in the top-right Quick Settings menu. No workload was started.';
         } catch (error) {
             this.reportError(limitSummary(error) ?? 'Setup needs attention. Switch to Idle and finish active jobs before changing configured workloads. Reopen Manage workloads to refresh or resume an interrupted activation. State and backups are preserved.', error);
             this.review.sensitive = true; this.later.sensitive = true;
@@ -471,12 +471,12 @@ class SetupWindow {
             const version = await this.command(['/usr/bin/gnome-shell', '--version']);
             if (!/\b50(?:\.|\s|$)/.test(version) || !GLib.getenv('XDG_CURRENT_DESKTOP')?.includes('GNOME'))
                 throw new Error('This package requires a GNOME Shell 50 desktop session.');
-            const discovery = JSON.parse(await this.command(['/usr/bin/gpu-setup', 'discover']));
+            const discovery = JSON.parse(await this.command(['/usr/bin/llm-setup', 'discover']));
             this.hostProtection.setDiscovery(discovery, true);
             this.request = discovery.request; this.units = discovery.units; this.pending = Boolean(discovery.pending); this.discovered = discovery.applications ?? []; this.gpuUUIDs = discovery.gpuUUIDs ?? []; this.gpuInventoryStatus = discovery.gpuInventoryStatus; this.discoveryErrors = discovery.errors ?? [];
             let draftWarning = '';
             if (!this.pending) {
-                const saved = JSON.parse(await this.command(['/usr/bin/gpu-setup', 'drafts']));
+                const saved = JSON.parse(await this.command(['/usr/bin/llm-setup', 'drafts']));
                 this.draftRevision = saved.revision ?? '';
                 draftWarning = saved.warning ?? '';
                 for (const draft of saved.drafts ?? []) {

@@ -150,7 +150,7 @@ func (b Backend) acceptLimits(ctx context.Context, request Request, accepted con
 // a profile that changed since the first read. The reserve of the runtime
 // then belongs to the same committed setup as the catalog.
 func sameProfile(home string, before []byte) error {
-	data, err := privateRead(filepath.Join(home, ".config/gpu-workload-supervisor/operator.json"))
+	data, err := privateRead(filepath.Join(home, ".config/llm-workload-supervisor/operator.json"))
 	if err != nil {
 		return err
 	}

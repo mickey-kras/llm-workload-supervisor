@@ -12,7 +12,7 @@ const RELEASE_LDFLAG = '-s -w -X github.com/mickey-kras/llm-workload-supervisor/
 
 test('release inventory is unique and matches every cmd/ entry point', () => {
   assert.ok(inventory.every(binary => Object.keys(binary).sort().join() === 'activated,name' &&
-    /^gpu-[a-z-]+$/.test(binary.name) && typeof binary.activated === 'boolean'));
+    /^llm-[a-z-]+$/.test(binary.name) && typeof binary.activated === 'boolean'));
   assert.equal(new Set(names).size, names.length);
   const commands = readdirSync('cmd', { withFileTypes: true }).filter(entry => entry.isDirectory())
     .map(entry => entry.name);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseResponse } from '../gpu-workload-supervisor@local/contract.js';
-import { Model } from '../gpu-workload-supervisor@local/model.js';
+import { parseResponse } from '../llm-workload-supervisor@local/contract.js';
+import { Model } from '../llm-workload-supervisor@local/model.js';
 export const fixture = (
     owner = 'supervisor',
     version = '9007199254740993',

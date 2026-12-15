@@ -23,7 +23,7 @@ import (
 // This contract is source-qualified, not a promise about arbitrary ComfyUI
 // releases or custom nodes. Deployment must verify its runtime against it.
 const ComfyUIContract = "comfyui-a7169322485d0049380fb207fa17e9fb3ec40486"
-const comfyUICorrelationKey = "gpu_workload_supervisor"
+const comfyUICorrelationKey = "llm_workload_supervisor"
 const comfyUIBodyLimit = 16 << 20
 
 type ComfyUIStore interface {

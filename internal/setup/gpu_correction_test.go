@@ -167,7 +167,7 @@ func TestGPUCorrectionRejectsCatalogManagedWithoutOperatorProfile(t *testing.T) 
 		t.Fatal(err)
 	}
 	s.Close()
-	if _, err := os.Stat(filepath.Join(home, ".config/gpu-workload-supervisor/operator.json")); !errors.Is(err, os.ErrNotExist) {
+	if _, err := os.Stat(filepath.Join(home, ".config/llm-workload-supervisor/operator.json")); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("operator profile unexpectedly present: %v", err)
 	}
 	if _, err := b.CorrectGPU(ctx, home, request); err == nil || !strings.Contains(err.Error(), "already managed") {

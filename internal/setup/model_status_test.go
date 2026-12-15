@@ -62,7 +62,7 @@ func statusFixture(t *testing.T) (string, string) {
 
 func writeStatusProfile(t *testing.T, home string, profile Profile) {
 	t.Helper()
-	dir := filepath.Join(home, ".config/gpu-workload-supervisor")
+	dir := filepath.Join(home, ".config/llm-workload-supervisor")
 	raw, _ := json.Marshal(profile)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)

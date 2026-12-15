@@ -186,7 +186,7 @@ func (b Backend) finalizeOwnedUnits(ctx context.Context, home, root string, requ
 // that rewrites a journaled delete drops it only when the digests agree, and
 // divergent content is never deleted or overwritten without proof.
 func (b Backend) resumeOwnedUnitJournal(ctx context.Context, home string, req Request) error {
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	journal, present, err := readOwnedUnitJournal(root)
 	if err != nil || !present {
 		return err

@@ -139,7 +139,7 @@ func TestDiscoveryRetainsConfiguredGenericUnitWithoutApplicationEvidence(t *test
 		{inspectionFailedStatus, errors.New("user bus unavailable")},
 	} {
 		t.Run(tc.status, func(t *testing.T) {
-			p := control.WorkloadProfile{ID: "ci-workload", Label: "CI workload", Adapter: "systemd", Unit: "gws-ci-workload.service"}
+			p := control.WorkloadProfile{ID: "ci-workload", Label: "CI workload", Adapter: "systemd", Unit: "lws-ci-workload.service"}
 			result := Discovery{Request: Request{Catalog: control.Catalog{Profiles: []control.WorkloadProfile{p}}}}
 			b := Backend{runCommand: func(context.Context, string, ...string) ([]byte, error) {
 				return []byte("ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep infinity ; }\n"), tc.err

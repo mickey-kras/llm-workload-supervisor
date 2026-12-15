@@ -20,7 +20,7 @@ type TemporaryCleanupRequest struct {
 
 func temporaryCleanupProfile(home string) (Profile, error) {
 	var p Profile
-	raw, err := privateRead(filepath.Join(home, ".config/gpu-workload-supervisor/operator.json"))
+	raw, err := privateRead(filepath.Join(home, ".config/llm-workload-supervisor/operator.json"))
 	if err != nil {
 		return p, err
 	}

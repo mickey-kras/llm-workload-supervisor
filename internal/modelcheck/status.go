@@ -4,7 +4,7 @@ import "context"
 
 // CheckerVersion is the checker version that StoredStatus accepts. A record
 // of another version reads as not scanned, so a new checker checks each
-// model again. The setup action that runs the checks, gpu-setup
+// model again. The setup action that runs the checks, llm-setup
 // model-check, sets Checker.Version to CheckerVersion.
 const CheckerVersion = "1"
 

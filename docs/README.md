@@ -22,7 +22,7 @@ Start with desktop setup or host deployment. Complete host and adapter qualifica
 - [Local operator protocol](OPERATIONS.md#local-operator-protocol) and [requester ingress](OPERATIONS.md#optional-requester-ingress)
 - [Optional demand activation and inactivity policy](OPERATIONS.md#demand-activation-and-inactivity-idle-plan): defaults to Off. When on, the policy tick stops an inactive workload to Idle
 - [Model checks](MODEL-CHECKS.md): file allowlist, chat template pin, results, and how to run the checks from setup
-- [Resource-limit design](RESOURCE-LIMITS.md): catalog v5 accepts the schema. The runtime checks the limits. `gpu-setup discover` reports the escape routes of the account as warnings. Setup writes unit limits and shows the root step of the host cap
+- [Resource-limit design](RESOURCE-LIMITS.md): catalog v5 accepts the schema. The runtime checks the limits. `llm-setup discover` reports the escape routes of the account as warnings. Setup writes unit limits and shows the root step of the host cap
 
 ## Maintenance
 

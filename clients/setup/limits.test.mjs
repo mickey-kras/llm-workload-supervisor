@@ -9,16 +9,16 @@ const limitsUI = await loadGjsModule('../../setup/limits-ui.mjs', natives);
 const host = await loadGjsModule('../../setup/host-protection.mjs', natives);
 
 const owned = {id: 'vllm-qwen', label: 'Qwen', adapter: 'systemd', bootPolicy: 'stop-to-idle',
-    unit: 'gws-owned-vllm-qwen.service', cgroup: '/user/app.slice/gws-owned-vllm-qwen.service', healthURL: 'http://127.0.0.1:8000/health',
+    unit: 'lws-owned-vllm-qwen.service', cgroup: '/user/app.slice/lws-owned-vllm-qwen.service', healthURL: 'http://127.0.0.1:8000/health',
     nativeModel: {runtime: 'vllm', instance: 'local', model: 'qwen', endpoint: 'http://127.0.0.1:8000',
-        launchFile: '/home/user/.config/systemd/user/gws-owned-vllm-qwen.service', launchSHA256: 'digest', owned: {port: 8000, modelPath: '/models/qwen'}}};
+        launchFile: '/home/user/.config/systemd/user/lws-owned-vllm-qwen.service', launchSHA256: 'digest', owned: {port: 8000, modelPath: '/models/qwen'}}};
 const adopted = {id: 'vllm-adopted', label: 'Adopted', adapter: 'systemd', bootPolicy: 'stop-to-idle', unit: 'vllm.service', cgroup: '/user/vllm.service',
     healthURL: 'http://127.0.0.1:8000/health', nativeModel: {runtime: 'vllm', instance: 'vllm.service', model: 'qwen', endpoint: 'http://127.0.0.1:8000', launchFile: '/units/vllm.service', launchSHA256: 'digest'}};
 const rendered = ({draft}) => ({profile: {...owned, nativeModel: {...owned.nativeModel, owned: draft.binding.owned}}});
-const absent = {status: 'absent', uid: 1000, dropIns: [{path: '/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf', content: '[Slice]\nMemoryMax=20G\n', install: true},
-    {path: '/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf', install: false}],
-commands: ['sudo install -m 0644 cap.conf /etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf', 'sudo systemctl daemon-reload'],
-problems: ['50-gws-host-cap.conf is missing'], reserve: {memoryMiB: 2048, tasks: 512, cpuPercent: 100, ioPercent: 10},
+const absent = {status: 'absent', uid: 1000, dropIns: [{path: '/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf', content: '[Slice]\nMemoryMax=20G\n', install: true},
+    {path: '/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf', install: false}],
+commands: ['sudo install -m 0644 cap.conf /etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf', 'sudo systemctl daemon-reload'],
+problems: ['50-lws-host-cap.conf is missing'], reserve: {memoryMiB: 2048, tasks: 512, cpuPercent: 100, ioPercent: 10},
 usage: {memoryInUseMiB: 4096, pageCacheMiB: 2048, ceilingMiB: 58368}};
 
 function start(profiles = [owned], discovery = {}, responses = {}) {
@@ -132,13 +132,13 @@ test('the host protection page shows the status, usage, root step and escape rou
     await ui.click('Setup settings');
     await ui.click('Host protection');
     const text = visibleText(ui);
-    for (const expected of ['This account has no host protection. An administrator must run one step as root.', '50-gws-host-cap.conf is missing',
+    for (const expected of ['This account has no host protection. An administrator must run one step as root.', '50-lws-host-cap.conf is missing',
         'Memory ceiling: 57 GiB. In use now: 4 GiB, without 2 GiB of page cache that the kernel can free.',
         'Programs from this account can run outside host protection through cron: a crontab exists.',
         'The scan cannot check /etc/polkit-1/rules.d. A route can be open', 'The scan cannot check a source.', 'Not shown: 3 more entries.']) assert.ok(text.includes(expected), expected);
     await ui.click('Copy root step');
-    const copied = ui.widgets.find(widget => widget.title === 'GPU Workload Setup').clipboard;
-    assert.ok(copied.startsWith('# /etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf\n[Slice]\nMemoryMax=20G'));
+    const copied = ui.widgets.find(widget => widget.title === 'LLM Workload Setup').clipboard;
+    assert.ok(copied.startsWith('# /etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf\n[Slice]\nMemoryMax=20G'));
     assert.ok(copied.endsWith('sudo systemctl daemon-reload')); assert.ok(!copied.includes('delegate-io'));
     await ui.click('Done');
     assert.equal(ui.visible(ui.by('Continue')), true);

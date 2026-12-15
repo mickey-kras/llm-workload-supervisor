@@ -1,6 +1,6 @@
 version: 2
 
-project_name: gpu-workload-supervisor
+project_name: llm-workload-supervisor
 
 before:
   hooks:
@@ -11,52 +11,52 @@ before:
 # first build defines the shared settings as YAML anchors and the others alias
 # them, so every binary is built the same way.
 builds:
-  - id: gpu-mode
-    main: ./cmd/gpu-mode
-    binary: gpu-mode
+  - id: llm-mode
+    main: ./cmd/llm-mode
+    binary: llm-mode
     ldflags: &release-ldflags
       - -s -w -X github.com/mickey-kras/llm-workload-supervisor/internal/deployment.Release={{ .Version }}
     env: &static-env [CGO_ENABLED=0]
     goos: &release-goos [linux]
     goarch: &release-goarch [amd64, arm64]
-  - id: gpu-workload-proxy
-    main: ./cmd/gpu-workload-proxy
-    binary: gpu-workload-proxy
+  - id: llm-workload-proxy
+    main: ./cmd/llm-workload-proxy
+    binary: llm-workload-proxy
     ldflags: *release-ldflags
     env: *static-env
     goos: *release-goos
     goarch: *release-goarch
-  - id: gpu-operator
-    main: ./cmd/gpu-operator
-    binary: gpu-operator
+  - id: llm-operator
+    main: ./cmd/llm-operator
+    binary: llm-operator
     ldflags: *release-ldflags
     env: *static-env
     goos: *release-goos
     goarch: *release-goarch
-  - id: gpu-setup
-    main: ./cmd/gpu-setup
-    binary: gpu-setup
+  - id: llm-setup
+    main: ./cmd/llm-setup
+    binary: llm-setup
     ldflags: *release-ldflags
     env: *static-env
     goos: *release-goos
     goarch: *release-goarch
-  - id: gpu-training-runner
-    main: ./cmd/gpu-training-runner
-    binary: gpu-training-runner
+  - id: llm-training-runner
+    main: ./cmd/llm-training-runner
+    binary: llm-training-runner
     ldflags: *release-ldflags
     env: *static-env
     goos: *release-goos
     goarch: *release-goarch
-  - id: gpu-training-candidate
-    main: ./cmd/gpu-training-candidate
-    binary: gpu-training-candidate
+  - id: llm-training-candidate
+    main: ./cmd/llm-training-candidate
+    binary: llm-training-candidate
     ldflags: *release-ldflags
     env: *static-env
     goos: *release-goos
     goarch: *release-goarch
-  - id: gpu-training-import
-    main: ./cmd/gpu-training-import
-    binary: gpu-training-import
+  - id: llm-training-import
+    main: ./cmd/llm-training-import
+    binary: llm-training-import
     ldflags: *release-ldflags
     env: *static-env
     goos: *release-goos
@@ -65,11 +65,11 @@ builds:
 nfpms:
   # No ids filter: the package carries every build above.
   - id: desktop
-    package_name: gpu-workload-supervisor
+    package_name: llm-workload-supervisor
     file_name_template: "{{ .ProjectName }}_{{ .Version }}_linux_{{ .Arch }}"
     formats: [deb]
     bindir: /usr/bin
-    maintainer: gpu-workload-supervisor maintainers <noreply@github.com>
+    maintainer: llm-workload-supervisor maintainers <noreply@github.com>
     homepage: https://github.com/mickey-kras/llm-workload-supervisor
     description: Local GPU workload controls and guided GNOME Shell 50 setup
     license: MIT
@@ -81,64 +81,69 @@ nfpms:
       - gnome-shell (>= 50)
       - gnome-shell (<< 51)
       - systemd
+    # Renamed from gpu-workload-supervisor: apt removes the old package on install.
+    conflicts:
+      - gpu-workload-supervisor
+    replaces:
+      - gpu-workload-supervisor
     contents:
-      - src: clients/gnome/gpu-workload-supervisor@local/*
-        dst: /usr/share/gnome-shell/extensions/gpu-workload-supervisor@local/
+      - src: clients/gnome/llm-workload-supervisor@local/*
+        dst: /usr/share/gnome-shell/extensions/llm-workload-supervisor@local/
       - src: clients/setup/onboarding.mjs
-        dst: /usr/share/gpu-workload-supervisor/onboarding.mjs
+        dst: /usr/share/llm-workload-supervisor/onboarding.mjs
       - src: clients/setup/discovery-inputs.mjs
-        dst: /usr/share/gpu-workload-supervisor/discovery-inputs.mjs
+        dst: /usr/share/llm-workload-supervisor/discovery-inputs.mjs
       - src: clients/setup/launch-ui.mjs
-        dst: /usr/share/gpu-workload-supervisor/launch-ui.mjs
+        dst: /usr/share/llm-workload-supervisor/launch-ui.mjs
       - src: clients/setup/profile-ui.mjs
-        dst: /usr/share/gpu-workload-supervisor/profile-ui.mjs
+        dst: /usr/share/llm-workload-supervisor/profile-ui.mjs
       - src: clients/setup/discovery-ui.mjs
-        dst: /usr/share/gpu-workload-supervisor/discovery-ui.mjs
+        dst: /usr/share/llm-workload-supervisor/discovery-ui.mjs
       - src: clients/setup/review.mjs
-        dst: /usr/share/gpu-workload-supervisor/review.mjs
+        dst: /usr/share/llm-workload-supervisor/review.mjs
       - src: clients/setup/setup-layout.mjs
-        dst: /usr/share/gpu-workload-supervisor/setup-layout.mjs
+        dst: /usr/share/llm-workload-supervisor/setup-layout.mjs
       - src: clients/setup/settings-pages.mjs
-        dst: /usr/share/gpu-workload-supervisor/settings-pages.mjs
+        dst: /usr/share/llm-workload-supervisor/settings-pages.mjs
       - src: clients/setup/setup-window.mjs
-        dst: /usr/share/gpu-workload-supervisor/setup-window.mjs
+        dst: /usr/share/llm-workload-supervisor/setup-window.mjs
       - src: clients/setup/presentation.mjs
-        dst: /usr/share/gpu-workload-supervisor/presentation.mjs
+        dst: /usr/share/llm-workload-supervisor/presentation.mjs
       - src: clients/setup/model-status.mjs
-        dst: /usr/share/gpu-workload-supervisor/model-status.mjs
+        dst: /usr/share/llm-workload-supervisor/model-status.mjs
       - src: clients/setup/model-check-run.mjs
-        dst: /usr/share/gpu-workload-supervisor/model-check-run.mjs
+        dst: /usr/share/llm-workload-supervisor/model-check-run.mjs
       - src: clients/setup/model-reasons.mjs
-        dst: /usr/share/gpu-workload-supervisor/model-reasons.mjs
+        dst: /usr/share/llm-workload-supervisor/model-reasons.mjs
       - src: clients/setup/model-report.mjs
-        dst: /usr/share/gpu-workload-supervisor/model-report.mjs
+        dst: /usr/share/llm-workload-supervisor/model-report.mjs
       - src: clients/setup/limits-ui.mjs
-        dst: /usr/share/gpu-workload-supervisor/limits-ui.mjs
+        dst: /usr/share/llm-workload-supervisor/limits-ui.mjs
       - src: clients/setup/serving-ui.mjs
-        dst: /usr/share/gpu-workload-supervisor/serving-ui.mjs
+        dst: /usr/share/llm-workload-supervisor/serving-ui.mjs
       - src: clients/setup/host-protection.mjs
-        dst: /usr/share/gpu-workload-supervisor/host-protection.mjs
+        dst: /usr/share/llm-workload-supervisor/host-protection.mjs
       - src: clients/setup/host-page.mjs
-        dst: /usr/share/gpu-workload-supervisor/host-page.mjs
+        dst: /usr/share/llm-workload-supervisor/host-page.mjs
       - src: clients/setup/icons/
-        dst: /usr/share/gpu-workload-supervisor/icons/
+        dst: /usr/share/llm-workload-supervisor/icons/
         type: tree
       - src: clients/setup/setup.js
-        dst: /usr/share/gpu-workload-supervisor/setup.js
-      - src: clients/setup/gpu-workload-supervisor-setup.desktop
-        dst: /usr/share/applications/gpu-workload-supervisor-setup.desktop
-      - src: packaging/gpu-workload-supervisor-reconcile.service
-        dst: /usr/lib/systemd/user/gpu-workload-supervisor-reconcile.service
-      - src: packaging/gpu-workload-supervisor-idle.service
-        dst: /usr/lib/systemd/user/gpu-workload-supervisor-idle.service
-      - src: packaging/gpu-workload-supervisor-idle.timer
-        dst: /usr/lib/systemd/user/gpu-workload-supervisor-idle.timer
-      - src: packaging/apparmor/gpu-workload-supervisor-systemd-user
-        dst: /usr/share/gpu-workload-supervisor/apparmor/gpu-workload-supervisor-systemd-user
+        dst: /usr/share/llm-workload-supervisor/setup.js
+      - src: clients/setup/llm-workload-supervisor-setup.desktop
+        dst: /usr/share/applications/llm-workload-supervisor-setup.desktop
+      - src: packaging/llm-workload-supervisor-reconcile.service
+        dst: /usr/lib/systemd/user/llm-workload-supervisor-reconcile.service
+      - src: packaging/llm-workload-supervisor-idle.service
+        dst: /usr/lib/systemd/user/llm-workload-supervisor-idle.service
+      - src: packaging/llm-workload-supervisor-idle.timer
+        dst: /usr/lib/systemd/user/llm-workload-supervisor-idle.timer
+      - src: packaging/apparmor/llm-workload-supervisor-systemd-user
+        dst: /usr/share/llm-workload-supervisor/apparmor/llm-workload-supervisor-systemd-user
       - src: LICENSE
-        dst: /usr/share/doc/gpu-workload-supervisor/copyright
+        dst: /usr/share/doc/llm-workload-supervisor/copyright
       - src: THIRD_PARTY_NOTICES/
-        dst: /usr/share/doc/gpu-workload-supervisor/THIRD_PARTY_NOTICES/
+        dst: /usr/share/doc/llm-workload-supervisor/THIRD_PARTY_NOTICES/
         type: tree
 
 archives:
@@ -148,7 +153,7 @@ archives:
       - LICENSE
       - README.md
       - THIRD_PARTY_NOTICES/**/*
-      - packaging/apparmor/gpu-workload-supervisor-systemd-user
+      - packaging/apparmor/llm-workload-supervisor-systemd-user
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
 
 checksum:

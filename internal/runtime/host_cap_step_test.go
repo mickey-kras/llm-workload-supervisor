@@ -16,7 +16,7 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-const capDropInPath = "/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf"
+const capDropInPath = "/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf"
 
 // fixtureHostCap holds the units of the fixture with their reserve.
 func fixtureHostCap() HostCapValues {
@@ -44,7 +44,7 @@ func TestHostCapStepPresent(t *testing.T) {
 	step, err := f.m.HostCapStep(context.Background(), nil)
 	if err != nil || step.Status != HostCapPresent || step.UID != 1000 || len(step.Commands) != 0 || len(step.Problems) != 0 ||
 		len(step.DropIns) != 2 || step.DropIns[0].Path != capDropInPath || step.DropIns[0].Content != "" ||
-		step.DropIns[1].Path != "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf" ||
+		step.DropIns[1].Path != "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf" ||
 		!slices.Equal(step.IOWeight, []IOWeightOption{{Workload: f.p.ID, Device: "/dev/nvme0n1", Provider: "iocost"}}) {
 		t.Fatalf("step = %+v, %v", step, err)
 	}
@@ -76,10 +76,10 @@ func TestHostCapStepDifferentAndInstalled(t *testing.T) {
 func TestHostCapStepAbsent(t *testing.T) {
 	f := newLimitFixture(t, fixtureLimits(), fixtureLoaded)
 	remove(t, f.host, capDropInPath)
-	remove(t, f.host, "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf")
+	remove(t, f.host, "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf")
 	want := fixtureHostCap()
 	step, err := f.m.HostCapStep(context.Background(), &want)
-	delegate := "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf"
+	delegate := "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf"
 	wantCommands := []string{"sudo install -d -m 0755 /etc/systemd/system/user-1000.slice.d",
 		"sudo install -m 0644 /dev/stdin " + capDropInPath + " <<'EOF'\n" + fixtureCapContent + "EOF",
 		"sudo install -d -m 0755 /etc/systemd/system/user@1000.service.d",
@@ -156,7 +156,7 @@ func TestDelegationDropInMeaning(t *testing.T) {
 		}
 	}
 	f := newLimitFixture(t, fixtureLimits(), fixtureLoaded)
-	f.file(t, "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf", "# local\n[Service]\nDelegate=io cpu\n")
+	f.file(t, "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf", "# local\n[Service]\nDelegate=io cpu\n")
 	f.file(t, capDropInPath, fixtureCapContent)
 	want := fixtureHostCap()
 	if step, err := f.m.HostCapStep(context.Background(), &want); err != nil || step.Status != HostCapPresent || step.DropIns[1].Install || len(step.Commands) != 0 {

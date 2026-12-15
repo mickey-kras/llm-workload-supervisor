@@ -115,7 +115,7 @@ exec /usr/bin/sleep infinity
 		runtimeRoot = fmt.Sprintf("/run/user/%d", os.Geteuid())
 	}
 	runtimeDirectory := systemdCommand(t, "show", "--property=RuntimeDirectory", "--value", unit)
-	if !strings.HasPrefix(runtimeDirectory, "gws-") || strings.ContainsAny(runtimeDirectory, "/\r\n ") {
+	if !strings.HasPrefix(runtimeDirectory, "lws-") || strings.ContainsAny(runtimeDirectory, "/\r\n ") {
 		t.Fatalf("invalid sandbox runtime directory %q", runtimeDirectory)
 	}
 	writable := filepath.Join(runtimeRoot, runtimeDirectory)

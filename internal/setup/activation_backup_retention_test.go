@@ -64,7 +64,7 @@ func TestRepeatedActivationsBoundBackups(t *testing.T) {
 		}
 		r.ExpectedRevision = snapshot.Revision
 	}
-	backups, err := filepath.Glob(filepath.Join(home, ".config/gpu-workload-supervisor/backups/activation-*"))
+	backups, err := filepath.Glob(filepath.Join(home, ".config/llm-workload-supervisor/backups/activation-*"))
 	if err != nil || len(backups) != retainedActivationBackups {
 		t.Fatalf("retained %d backups, want %d: %v", len(backups), retainedActivationBackups, err)
 	}
@@ -81,7 +81,7 @@ func TestFailedActivationBackupLeavesNoPartialTuple(t *testing.T) {
 		t.Fatal(err)
 	}
 	r.ExpectedRevision = snapshot.Revision
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	// copyActivation fails after the tuple directory and state.db exist.
 	if err := os.Remove(filepath.Join(root, "activated-binaries/manifest.json")); err != nil {
 		t.Fatal(err)

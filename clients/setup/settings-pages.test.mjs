@@ -28,7 +28,7 @@ test('configuration details shorten repeated launch wrappers but copy every orig
     assert.ok(!detail.label.includes(prefix)); assert.ok(!detail.label.includes('Open View details'));
     assert.equal(ui.by('Check again').sensitive, true);
     await ui.click('Copy details');
-    const copied = ui.widgets.find(widget => widget.title === 'GPU Workload Setup').clipboard;
+    const copied = ui.widgets.find(widget => widget.title === 'LLM Workload Setup').clipboard;
     for (const diagnostic of diagnostics) assert.ok(copied.includes(diagnostic));
     assert.equal(ui.calls.some(call => ['prepare', 'apply'].includes(call.argv[1])), false);
 });
@@ -42,7 +42,7 @@ for (const [app, label, port] of [['vllm', 'vLLM', 8000]]) {
         const detail = ui.widgets.find(widget => ui.visible(widget) && widget.cssClasses?.includes('monospace') && widget.label?.includes('saved references'));
         assert.equal(detail.label, nextStep);
         await ui.click('Copy details');
-        assert.ok(ui.widgets.find(widget => widget.title === 'GPU Workload Setup').clipboard.includes(nextStep));
+        assert.ok(ui.widgets.find(widget => widget.title === 'LLM Workload Setup').clipboard.includes(nextStep));
         await ui.click('Back'); await ui.click('Change installation…');
         assert.equal(ui.visible(ui.by('Choose installed executable…')), true);
         assert.equal(ui.by('Choose installed executable…').sensitive, true);
@@ -92,7 +92,7 @@ test('details preserve diagnostics, copy them, and recheck repaired service meta
     const diagnostic = ui.widgets.find(widget => widget.label?.includes('Environment variable HOME:'));
     assert.equal(diagnostic.selectable, true); assert.equal(diagnostic.wrap_mode, 2);
     await ui.click('Copy details');
-    assert.ok(ui.widgets.find(widget => widget.title === 'GPU Workload Setup').clipboard.includes(broken.nextStep));
+    assert.ok(ui.widgets.find(widget => widget.title === 'LLM Workload Setup').clipboard.includes(broken.nextStep));
     assert.equal(ui.widgets.filter(widget => widget.label === 'Check again' && ui.visible(widget)).length, 1);
     await ui.click('Check again'); await ui.click('Back');
     assert.equal(ui.by('Use installation').sensitive, true);
@@ -129,14 +129,14 @@ test('multiple setup blockers remain visible and copyable until a fresh check su
     assert.equal(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'HOME uses an unsupported format.'), false);
     await ui.click('View details');
     await ui.click('Copy details');
-    const copied = ui.widgets.find(widget => widget.title === 'GPU Workload Setup').clipboard;
+    const copied = ui.widgets.find(widget => widget.title === 'LLM Workload Setup').clipboard;
     for (const [index, message] of diagnostics.entries()) {
         assert.ok(copied.includes(`${index + 1}. ${message}`));
         assert.equal(copied.split(message).length - 1, 1);
     }
     await ui.click('Check again');
     await ui.click('Copy details');
-    const refreshed = ui.widgets.find(widget => widget.title === 'GPU Workload Setup').clipboard;
+    const refreshed = ui.widgets.find(widget => widget.title === 'LLM Workload Setup').clipboard;
     for (const message of diagnostics) assert.equal(refreshed.includes(message), false);
     await ui.click('Back');
     assert.equal(ui.by('Use installation').sensitive, true);

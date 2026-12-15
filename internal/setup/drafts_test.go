@@ -19,7 +19,7 @@ func TestDraftsPersistOutsideCatalogAndRejectStaleWrite(t *testing.T) {
 	if err != nil || saved.Revision == "" {
 		t.Fatalf("save: %+v %v", saved, err)
 	}
-	if _, err := os.Stat(filepath.Join(home, ".config/gpu-workload-supervisor/catalog.json")); !errors.Is(err, os.ErrNotExist) {
+	if _, err := os.Stat(filepath.Join(home, ".config/llm-workload-supervisor/catalog.json")); !errors.Is(err, os.ErrNotExist) {
 		t.Fatal("draft created catalog")
 	}
 	if _, err := SaveDrafts(home, request); err == nil {
@@ -65,7 +65,7 @@ func TestDraftValidationAndCorruptStorage(t *testing.T) {
 		t.Fatal("version accepted")
 	}
 	home := t.TempDir()
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := mkdirTrusted(root); err != nil {
 		t.Fatal(err)
 	}
@@ -86,7 +86,7 @@ func TestDraftWithRemovedApplicationIsReplaceable(t *testing.T) {
 	for _, app := range []string{"ollama", "llama.cpp"} {
 		t.Run(app, func(t *testing.T) {
 			home := t.TempDir()
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			if err := mkdirTrusted(root); err != nil {
 				t.Fatal(err)
 			}

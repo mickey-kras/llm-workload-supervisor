@@ -28,7 +28,7 @@ func TestLegacyOwnedBackstopsResumeOriginalActivation(t *testing.T) {
 			if err := Validate(request); err != nil {
 				t.Fatal(err)
 			}
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			for _, dir := range []string{root, filepath.Dir(request.Profile.StatePath), ownedUnitDirectory(home)} {
 				if err := os.MkdirAll(dir, 0700); err != nil {
 					t.Fatal(err)
@@ -189,7 +189,7 @@ func TestLegacyOwnedPrefenceIncrementalEditReplaysProvenUnits(t *testing.T) {
 	if len(journal.Writes) != 2 || journal.Writes[a.Unit] != digest(rawA) || journal.Writes[newZ.Unit] != digest(newRawZ) {
 		t.Fatal("incremental plan did not journal unchanged and edited units", journal)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -244,7 +244,7 @@ func TestLegacyOwnedPrefenceJournalProofGuards(t *testing.T) {
 			z, rawZ := preSandboxOwnedFixtureProfile(t, home, "z", 9200)
 			z.NativeModel.Instance = "z"
 			request.Catalog = control.Catalog{Version: 2, Profiles: []control.WorkloadProfile{a, z}}
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			for _, dir := range []string{root, filepath.Dir(request.Profile.StatePath), ownedUnitDirectory(home)} {
 				if err := os.MkdirAll(dir, 0700); err != nil {
 					t.Fatal(err)
@@ -255,7 +255,7 @@ func TestLegacyOwnedPrefenceJournalProofGuards(t *testing.T) {
 			case "missing-unit":
 				delete(journal.Writes, z.Unit)
 			case "extra-unit":
-				journal.Writes["gws-owned-extra.service"] = strings.Repeat("a", 64)
+				journal.Writes["lws-owned-extra.service"] = strings.Repeat("a", 64)
 			case "changed-digest":
 				journal.Writes[a.Unit] = strings.Repeat("a", 64)
 			case "foreign-state":
@@ -348,7 +348,7 @@ func TestLegacyOwnedRetryWithModelPathUnsupportedBySandbox(t *testing.T) {
 			if _, err := backend.Plan(home, request); !errors.Is(err, gpuruntime.ErrOwnedRender) {
 				t.Fatalf("fresh setup allowed a model path that cannot be sandboxed: %v", err)
 			}
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			if err := os.MkdirAll(root, 0700); err != nil {
 				t.Fatal(err)
 			}

@@ -40,7 +40,7 @@ export function addRefreshButton({Gtk, group, draft, status, command, show, repo
         try {
             const service = target.binding?.unit ? await inspectService(target) : null;
             let candidate = service;
-            if (target.endpoint || (target.reference && !target.binding?.unit)) candidate = JSON.parse(await command(['/usr/bin/gpu-setup', 'probe'], JSON.stringify(probe.request)));
+            if (target.endpoint || (target.reference && !target.binding?.unit)) candidate = JSON.parse(await command(['/usr/bin/llm-setup', 'probe'], JSON.stringify(probe.request)));
             if (!candidate) throw new Error('The selected service could not be inspected. Choose another installation or retry.');
             if (service) {
                 const inventory = candidate.inventoryStatus === 'available' && target.endpoint === service.endpoint ? {models: candidate.models, inventoryStatus: candidate.inventoryStatus} : {};

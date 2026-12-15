@@ -259,7 +259,7 @@ UID can forge a result. This is an accepted limit.
 
 The desktop setup shows the status of each workload. The status is on the
 main page of the application settings and in the review summary. The
-`gpu-setup model-status` action reads it from the stored results. This
+`llm-setup model-status` action reads it from the stored results. This
 action changes nothing and runs no check.
 
 | Display | Cause |
@@ -271,7 +271,7 @@ action changes nothing and runs no check.
 | Scan not available for this model | The status is `unsupported` |
 | No backdoor scan available for image models | The workload is a ComfyUI workload |
 | Model files not identified | Setup cannot identify the model files of the workload |
-| Scan status not available | Setup cannot run `gpu-setup model-status`, the action fails, or the report has a version that setup cannot read |
+| Scan status not available | Setup cannot run `llm-setup model-status`, the action fails, or the report has a version that setup cannot read |
 | Reading scan status… | Setup did not get the status yet |
 
 Each state has an icon and a text, so the state does not depend on color.
@@ -347,7 +347,7 @@ each reason code. For an unknown reason code, they show the code.
 ## Running checks
 
 The Model scan card of each accepted LLM workload has the button
-`Run checks`. It runs `gpu-setup model-check` for that workload. The
+`Run checks`. It runs `llm-setup model-check` for that workload. The
 action runs the file allowlist and the chat template check on the model
 directory of the accepted launch. It stores the result with the workload ID
 as the model ID. Setup then shows the new status.
@@ -396,10 +396,10 @@ Setup refuses a run for these workloads:
 - An image workload or a workload that setup cannot identify.
 - A workload that is not in the accepted configuration.
 
-To run the checks yourself, run `gpu-setup model-check` as the desktop
+To run the checks yourself, run `llm-setup model-check` as the desktop
 account. Give the request on standard input, for example
 `{"version":1,"workload":"chat"}`. The action writes one status entry
-object, in the form of an entry of the `gpu-setup model-status` report.
+object, in the form of an entry of the `llm-setup model-status` report.
 
 The request is strict JSON of at most 4 KiB.
 

@@ -42,7 +42,7 @@ function pendingTransport() {
     };
     const source = readFileSync(
         new URL(
-            '../gpu-workload-supervisor@local/transport.js',
+            '../llm-workload-supervisor@local/transport.js',
             import.meta.url,
         ),
         'utf8',

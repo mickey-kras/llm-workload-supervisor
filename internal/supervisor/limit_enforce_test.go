@@ -732,12 +732,12 @@ func twoLimitedUnits(t *testing.T) *limitFixture {
 	t.Helper()
 	catalog := limitedCatalog()
 	audio := catalog.Profiles[2]
-	audio.ID, audio.Label, audio.Unit = "audio", "Audio", "gws-owned-audio.service"
-	audio.Cgroup = "/user.slice/user-1000.slice/user@1000.service/app.slice/gws-owned-audio.service"
+	audio.ID, audio.Label, audio.Unit = "audio", "Audio", "lws-owned-audio.service"
+	audio.Cgroup = "/user.slice/user-1000.slice/user@1000.service/app.slice/lws-owned-audio.service"
 	audio.HealthURL = "http://127.0.0.1:9103/health"
 	model := *audio.NativeModel
 	owned := *model.Owned
-	model.Endpoint, model.LaunchFile = "http://127.0.0.1:9103", "/home/u/.config/systemd/user/gws-owned-audio.service"
+	model.Endpoint, model.LaunchFile = "http://127.0.0.1:9103", "/home/u/.config/systemd/user/lws-owned-audio.service"
 	owned.Port, owned.Alias, model.Model, model.Instance = 9103, "audio-q8", "audio-q8", "audio"
 	model.Owned = &owned
 	audio.NativeModel = &model

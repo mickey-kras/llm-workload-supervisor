@@ -492,30 +492,9 @@ test('scanner policy cannot become empty while workflow remains active', () => {
   assert.ok(inspect(candidate).some(error => error.includes('Semgrep policy was weakened')));
 });
 
-test('the product rename passes only as one consistent name', () => {
-  const rename = source => source.replaceAll('gpu-workload-supervisor', 'llm-workload-supervisor')
-    .replaceAll('gpu-mode', 'llm-mode').replaceAll('gpu-workload-proxy', 'llm-workload-proxy');
-  const guarded = ['.goreleaser.yaml', '.testcoverage.yml', '.github/workflows/release.yml'];
-  const renamed = files();
-  for (const path of guarded) renamed[path] = rename(renamed[path]);
-  assert.deepEqual(inspect(renamed), []);
-  // The old GoReleaser project name selects the old name for the other checks.
-  for (const [path, failure] of [
-    ['.goreleaser.yaml', 'Package coverage policy was weakened'],
-    ['.testcoverage.yml', 'Package coverage policy was weakened'],
-    ['.github/workflows/release.yml', 'changed gate commands: Build desktop packages'],
-  ]) {
-    const mixed = { ...renamed, [path]: files()[path] };
-    assert.ok(inspect(mixed).some(error => error.includes(failure)), path);
-  }
-  const oldBinary = { ...renamed };
-  oldBinary['.goreleaser.yaml'] = renamed['.goreleaser.yaml'].replace('main: ./cmd/llm-mode', 'main: ./cmd/gpu-mode');
-  assert.ok(inspect(oldBinary).some(error => error.includes('GoReleaser lost deployable Linux binaries')));
-});
-
 test('deployable binaries cannot be removed from the release', () => {
   const candidate = files();
-  candidate['.goreleaser.yaml'] = candidate['.goreleaser.yaml'].replace('main: ./cmd/gpu-workload-proxy', 'main: ./cmd/gpu-mode');
+  candidate['.goreleaser.yaml'] = candidate['.goreleaser.yaml'].replace('main: ./cmd/llm-workload-proxy', 'main: ./cmd/llm-mode');
   assert.ok(inspect(candidate).some(error => error.includes('GoReleaser lost deployable')));
 });
 
@@ -649,7 +628,7 @@ test('desktop packages cannot be omitted from staging, checksums, or provenance'
     if (name === 'Build desktop packages') {
       workflow.jobs.publish.steps = workflow.jobs.publish.steps.filter(item => item.name !== name);
     } else if (name === 'Checksum all release assets') {
-      step.run = step.run.replace('sha256sum gpu-workload-supervisor*.deb >> SHA256SUMS', 'true');
+      step.run = step.run.replace('sha256sum llm-workload-supervisor*.deb >> SHA256SUMS', 'true');
     } else {
       step.with['subject-path'] = step.with['subject-path'].replace(/.*\.deb\n/g, '');
     }
@@ -681,8 +660,8 @@ test('release checksums preserve the trusted baseline and append desktop package
   const workflow = YAML.parse(source[path]);
   const step = workflow.jobs.publish.steps.find(item => item.name === 'Checksum all release assets');
   const required = [
-    'sha256sum gpu-workload-supervisor*.tar.gz sbom.cdx.json > SHA256SUMS',
-    'sha256sum gpu-workload-supervisor*.deb >> SHA256SUMS',
+    'sha256sum llm-workload-supervisor*.tar.gz sbom.cdx.json > SHA256SUMS',
+    'sha256sum llm-workload-supervisor*.deb >> SHA256SUMS',
     'sha256sum --check SHA256SUMS',
   ];
   for (const command of required) assert.ok(step.run.includes(command), command);

@@ -220,7 +220,7 @@ func TestApplyRejectsUnsafeAcceptedRuntimeBeforeOwnedMutation(t *testing.T) {
 			if currentRevision(t, request) != request.ExpectedRevision {
 				t.Fatal("rejected activation changed committed catalog")
 			}
-			if _, present, err := readOwnedUnitJournal(filepath.Join(home, ".config/gpu-workload-supervisor")); err != nil || present {
+			if _, present, err := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); err != nil || present {
 				t.Fatalf("rejected activation created journal: %v", err)
 			}
 		})

@@ -76,7 +76,7 @@ test('one diagnostic export uses freshly rechecked installation evidence and kee
     const other = {id: 'other-address', app: 'vllm', label: 'vLLM', endpoint: 'http://127.0.0.1:8000', recognized: false, instanceStatus: 'unreachable', configurationStatus: 'unverified'};
     let discoveries = 0;
     const ui = await launch({deferAction: 'unused', responses: {discover: () => ({request, units: [], applications: [discoveries++ ? repaired : blocked, other]})}});
-    const window = ui.widgets.find(widget => widget.title === 'GPU Workload Setup');
+    const window = ui.widgets.find(widget => widget.title === 'LLM Workload Setup');
     await ui.click('Copy diagnostic report');
     assert.equal(JSON.parse(window.clipboard).installations.find(item => item.application === 'comfyui').qualified, false);
     await ui.click('Settings for ComfyUI'); await ui.click('View details');

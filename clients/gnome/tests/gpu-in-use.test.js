@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {
     CLOSE_ACTION,
     parseResponse,
-} from '../gpu-workload-supervisor@local/contract.js';
-import { Model } from '../gpu-workload-supervisor@local/model.js';
+} from '../llm-workload-supervisor@local/contract.js';
+import { Model } from '../llm-workload-supervisor@local/model.js';
 
 const fixture = (owner) => ({
     protocolVersion: 1,

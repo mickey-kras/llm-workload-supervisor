@@ -7,8 +7,8 @@ const {join} = require('node:path');
 // against it by .github/scripts/release-binaries.test.cjs.
 function releaseBinaries(path = join(__dirname, '..', 'packaging', 'release-binaries.json')) {
   const names = JSON.parse(readFileSync(path, 'utf8')).binaries.map(binary => binary.name);
-  if (!names.length || new Set(names).size !== names.length || names.some(name => !/^gpu-[a-z-]+$/.test(name)))
-    throw new Error('Release binary inventory must list unique gpu-* binaries');
+  if (!names.length || new Set(names).size !== names.length || names.some(name => !/^llm-[a-z-]+$/.test(name)))
+    throw new Error('Release binary inventory must list unique llm-* binaries');
   return names;
 }
 

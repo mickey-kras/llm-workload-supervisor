@@ -14,7 +14,7 @@ import (
 	gpuruntime "github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
 )
 
-const gpuCorrectionName = "zz-gpu-workload-supervisor.conf"
+const gpuCorrectionName = "zz-llm-workload-supervisor.conf"
 
 type GPUCorrectionRequest struct {
 	App         string `json:"app"`
@@ -36,7 +36,7 @@ func (b Backend) CorrectGPU(ctx context.Context, home string, request GPUCorrect
 	}
 	// Existing catalog bindings must not be invalidated by a setup repair.
 	discovery := Discovery{Request: Request{Profile: Profile{StatePath: deployment.DefaultStatePath()}}}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := discoverCurrent(ctx, root, &discovery); err != nil {
 		return GPUCorrection{}, err
 	}

@@ -74,8 +74,8 @@ const candidate = {app: 'vllm', label: 'vLLM', unit: 'example-model.service',
 const comfy = {...candidate, app: 'comfyui', label: 'ComfyUI', unit: 'example-image.service', models: [],
     binding: {...candidate.binding, unit: 'example-image.service', model: ''}};
 const repairUUID = 'GPU-01234567-89ab-cdef-0123-456789abcdef';
-const hostCapStep = {status: 'absent', uid: 1000, dropIns: [{path: '/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf', content: '[Slice]\nMemoryHigh=20G\nMemoryMax=24G\n', install: true}],
-    commands: ['sudo systemctl daemon-reload'], problems: ['50-gws-host-cap.conf is missing'], reserve: {memoryMiB: 2048, tasks: 512, cpuPercent: 100, ioPercent: 10},
+const hostCapStep = {status: 'absent', uid: 1000, dropIns: [{path: '/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf', content: '[Slice]\nMemoryHigh=20G\nMemoryMax=24G\n', install: true}],
+    commands: ['sudo systemctl daemon-reload'], problems: ['50-lws-host-cap.conf is missing'], reserve: {memoryMiB: 2048, tasks: 512, cpuPercent: 100, ioPercent: 10},
     usage: {memoryInUseMiB: 4096, pageCacheMiB: 1024, ceilingMiB: 20480}};
 let repairInventory = [];
 function stateCandidate(state) {

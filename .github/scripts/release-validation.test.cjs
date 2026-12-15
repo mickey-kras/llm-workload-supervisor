@@ -322,11 +322,11 @@ test('main advancement requires the exact frozen candidate and is rechecked afte
 test('published retry after branch cleanup requires complete immutable original-SHA assets', async () => {
   const input = fixture(); input.state.main = OTHER;
   input.state.release = { tag_name: `v${VERSION}`, immutable: true, draft: false, prerelease: false,
-    assets: [`gpu-workload-supervisor-v${VERSION}.tar.gz`,
-      `gpu-workload-supervisor_${VERSION}_linux_amd64.tar.gz`,
-      `gpu-workload-supervisor_${VERSION}_linux_arm64.tar.gz`,
-      `gpu-workload-supervisor_${VERSION}_linux_amd64.deb`,
-      `gpu-workload-supervisor_${VERSION}_linux_arm64.deb`, 'SHA256SUMS', 'sbom.cdx.json']
+    assets: [`llm-workload-supervisor-v${VERSION}.tar.gz`,
+      `llm-workload-supervisor_${VERSION}_linux_amd64.tar.gz`,
+      `llm-workload-supervisor_${VERSION}_linux_arm64.tar.gz`,
+      `llm-workload-supervisor_${VERSION}_linux_amd64.deb`,
+      `llm-workload-supervisor_${VERSION}_linux_arm64.deb`, 'SHA256SUMS', 'sbom.cdx.json']
       .map(name => ({ name, state: 'uploaded', digest: `sha256:${'e'.repeat(64)}` })) };
   await verifyMain(input);
   input.state.release.immutable = false;

@@ -7,7 +7,7 @@
 - [Configure the proxy](#configure-the-execution-proxy), [credentials](#trusted-adapter-ingress), and [limits](#connection-limits)
 - [Qualify an adapter](#contract-for-execution-proxy-adapters), including [ComfyUI](#opt-in-comfyui-asynchronous-execution)
 - [Owned-unit backstops](#orchestrator-decision)
-- [Resource-limit design](RESOURCE-LIMITS.md): catalog v5 accepts the schema. The runtime checks the limits. `gpu-setup discover` reports the escape routes of the account as warnings. Setup writes unit limits and shows the root step of the host cap
+- [Resource-limit design](RESOURCE-LIMITS.md): catalog v5 accepts the schema. The runtime checks the limits. `llm-setup discover` reports the escape routes of the account as warnings. Setup writes unit limits and shows the root step of the host cap
 
 ## State and responsibility
 
@@ -26,7 +26,7 @@ Demand records prove admission. They do not schedule workflows or replay uncerta
 
 ### Model checks
 
-[Model checks](MODEL-CHECKS.md) has the file allowlist, chat template check, result store and launch gate. The checks read only local files. Setup runs the checks of a workload when the operator asks (`gpu-setup model-check`). The [launch gate](MODEL-CHECKS.md#launch-gate) refuses a vLLM launch when a stored result fails or its template differs from the pinned template. [#585](https://github.com/mickey-kras/llm-workload-supervisor/issues/585) plans the behavioral scan and the scan job.
+[Model checks](MODEL-CHECKS.md) has the file allowlist, chat template check, result store and launch gate. The checks read only local files. Setup runs the checks of a workload when the operator asks (`llm-setup model-check`). The [launch gate](MODEL-CHECKS.md#launch-gate) refuses a vLLM launch when a stored result fails or its template differs from the pinned template. [#585](https://github.com/mickey-kras/llm-workload-supervisor/issues/585) plans the behavioral scan and the scan job.
 
 Setup shows the stored status. See [Status display](MODEL-CHECKS.md#status-display). [#583](https://github.com/mickey-kras/llm-workload-supervisor/issues/583) plans the rest of the result display. These checks cannot prove model safety.
 
@@ -53,12 +53,12 @@ The journal records side-effect intent and observation.
 
 | Writer | Responsibility |
 | --- | --- |
-| `gpu-mode` | Transitions |
-| `gpu-workload-proxy` | Admission and completion |
-| `gpu-operator` | Embedded supervisor transitions |
-| `gpu-setup` | Accepted catalog and model checks |
+| `llm-mode` | Transitions |
+| `llm-workload-proxy` | Admission and completion |
+| `llm-operator` | Embedded supervisor transitions |
+| `llm-setup` | Accepted catalog and model checks |
 
-The `model_checks` table holds [model check](MODEL-CHECKS.md) results. `gpu-setup model-check` writes it.
+The `model_checks` table holds [model check](MODEL-CHECKS.md) results. `llm-setup model-check` writes it.
 
 Database schema v19 adds the `limit_stops` table. The [limit stop](RESOURCE-LIMITS.md#limit-stop) of the policy tick writes it. Older binaries reject this schema. See [rollback](OPERATIONS.md#make-a-backup-restore-and-roll-back-state).
 
@@ -139,7 +139,7 @@ Multiple running `retain` profiles fail closed. Healthy retained registrations k
 Accept configuration under the controller gate. Examples abbreviate the [pinned absolute executable](DEPLOYMENT.md#controller-configuration):
 
 ```sh
-gpu-mode -state /absolute/state.db -catalog /absolute/workloads.json configure
+llm-mode -state /absolute/state.db -catalog /absolute/workloads.json configure
 ```
 
 Supply the returned opaque revision as `-configuration-revision REVISION` on updates. Successful updates atomically store catalog, history and revision and advance state version. Stale updates fail. Updates cannot remove or change profiles referenced by active or desired state, unfinished work or unfinished transitions. Reach safe Idle before initial adoption of live legacy state.
@@ -147,9 +147,9 @@ Supply the returned opaque revision as `-configuration-revision REVISION` on upd
 Runtime commands use the durable snapshot, never an implicit catalog-file reload:
 
 ```sh
-gpu-mode -state /absolute/state.db -systemctl /usr/bin/systemctl reconcile
-gpu-mode -state /absolute/state.db -systemctl /usr/bin/systemctl -target speech switch
-gpu-mode -state /absolute/state.db -systemctl /usr/bin/systemctl status
+llm-mode -state /absolute/state.db -systemctl /usr/bin/systemctl reconcile
+llm-mode -state /absolute/state.db -systemctl /usr/bin/systemctl -target speech switch
+llm-mode -state /absolute/state.db -systemctl /usr/bin/systemctl status
 ```
 
 Flags precede the command. Select catalog targets through `switch` with `-target`. Proxies accept configured IDs. SQLite checks the accepted catalog and active allocation. Adding workloads never expands existing principal grants.
@@ -240,7 +240,7 @@ The option allowlist keeps other vLLM options off: remote code, request-supplied
 
 Minimum vLLM: 0.14.1. NVFP4 in `config.json` or `hf_quant_config.json` needs 0.27.0 or later. Other FP4 schemes, such as MXFP4, need only 0.14.1. Readiness reads `/version` and keeps older versions and minimum-version pre-releases unavailable. Setup does not check the version, because vLLM does not run during setup. Use a version without known critical or high advisories.
 
-Managed launches pin `chat_template.jinja` from the model folder. The apply step creates the private key file under `~/.config/gpu-workload-supervisor/vllm/`. Preview and review never create it. Setup keeps a usable key file and never replaces one it cannot use. For an existing launch, setup reads both paths from the launch, and you create the key file. This command creates a usable file:
+Managed launches pin `chat_template.jinja` from the model folder. The apply step creates the private key file under `~/.config/llm-workload-supervisor/vllm/`. Preview and review never create it. Setup keeps a usable key file and never replaces one it cannot use. For an existing launch, setup reads both paths from the launch, and you create the key file. This command creates a usable file:
 
 ```sh
 umask 077 && printf 'VLLM_API_KEY=%s\n' "$(head -c 32 /dev/urandom | base64 | tr '+/' '-_' | tr -d '=\n')" > "$HOME/.config/vllm-api-key.env"
@@ -270,14 +270,14 @@ Non-native workloads can use the [asynchronous adapter](#opt-in-comfyui-asynchro
 Qualify the [adapter contract](#contract-for-execution-proxy-adapters) before enabling execution. Explicit routes distinguish gated execution from non-execution forwarding:
 
 ```sh
-/PINNED/RELEASE/gpu-workload-proxy \
+/PINNED/RELEASE/llm-workload-proxy \
   -state /PRIVATE/DURABLE/STATE/state.db \
   -listen 127.0.0.1:LISTEN_PORT \
   -upstream http://127.0.0.1:PORT \
   -workload media \
   -execute-route POST:/execute \
   -read-only-route GET:/monitor \
-  -completion-path /_gpu-workload-supervisor/v1/work/finish
+  -completion-path /_llm-workload-supervisor/v1/work/finish
 ```
 
 ### Admission
@@ -314,7 +314,7 @@ Submission does not finish work. Trusted upstreams or callers report verified te
 }
 ```
 
-Default path: `POST /_gpu-workload-supervisor/v1/work/finish`. Success returns 204. Unknown IDs return 404.
+Default path: `POST /_llm-workload-supervisor/v1/work/finish`. Success returns 204. Unknown IDs return 404.
 
 Missing or forged tokens or mismatched registered fences or workloads fail. Matching duplicate callbacks return 204 for either valid outcome. The first durable outcome wins, including `abandoned`.
 
@@ -452,7 +452,7 @@ Use adapter ingress, separate credentials, a non-native workload and exactly `-e
 
 The gateway or requester policy with approved exact-body digest authorizes callers and graphs. Review custom nodes and input and output locations. Envelope validation is not graph safety. Automation receives gateway handles, not raw runtime access or ingress credentials. Isolate every caller and alternate channel against bypass.
 
-For supervisor ownership, generate fresh `prompt_id` and `extra_data.gpu_workload_supervisor.attemptId` UUIDs, replacing caller lifecycle values. One transaction stores admission, original fence, token and UUIDs before dispatch. Keep tuples internal. Raw ComfyUI receives graph data and non-secret IDs only. Store no graphs, inputs, outputs, payloads or artifacts.
+For supervisor ownership, generate fresh `prompt_id` and `extra_data.llm_workload_supervisor.attemptId` UUIDs, replacing caller lifecycle values. One transaction stores admission, original fence, token and UUIDs before dispatch. Keep tuples internal. Raw ComfyUI receives graph data and non-secret IDs only. Store no graphs, inputs, outputs, payloads or artifacts.
 
 One process-lifetime reconciler polls `GET /history/{prompt_id}`. Completion requires exact case-sensitive prompt, correlation and status fields: `status_str: "success"`, `completed: true`, original prompt UUID and attemptId, then absence from both well-formed `/queue` lists. Success proves execution termination, not driver release or artifact validity.
 

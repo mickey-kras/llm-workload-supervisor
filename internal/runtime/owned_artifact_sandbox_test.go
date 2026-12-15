@@ -37,10 +37,10 @@ func TestOwnedArtifactSandboxRenderAndParse(t *testing.T) {
 	}
 	for _, line := range []string{
 		"Type=exec", "PrivateUsers=yes", "ProtectSystem=strict", "MountFlags=private", "ReadOnlyPaths=" + model,
-		"ReadWritePaths=%t/gws-02dc23cc3bcc180b37d2c134", "RuntimeDirectory=gws-02dc23cc3bcc180b37d2c134",
-		"RuntimeDirectoryMode=0700", "Environment=TMPDIR=%t/gws-02dc23cc3bcc180b37d2c134",
-		"Environment=VLLM_CACHE_ROOT=%t/gws-02dc23cc3bcc180b37d2c134",
-		"BindReadOnlyPaths=" + model + ":%t/gws-02dc23cc3bcc180b37d2c134/model:rbind",
+		"ReadWritePaths=%t/lws-a5300679297dd25314e5f11f", "RuntimeDirectory=lws-a5300679297dd25314e5f11f",
+		"RuntimeDirectoryMode=0700", "Environment=TMPDIR=%t/lws-a5300679297dd25314e5f11f",
+		"Environment=VLLM_CACHE_ROOT=%t/lws-a5300679297dd25314e5f11f",
+		"BindReadOnlyPaths=" + model + ":%t/lws-a5300679297dd25314e5f11f/model:rbind",
 	} {
 		if !strings.Contains(string(raw), "\n"+line+"\n") || strings.Contains(string(legacy), "\n"+line+"\n") {
 			t.Errorf("sandbox line %q has incorrect placement", line)
@@ -50,7 +50,7 @@ func TestOwnedArtifactSandboxRenderAndParse(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	writable := filepath.Join(runtimeRoot, "gws-02dc23cc3bcc180b37d2c134")
+	writable := filepath.Join(runtimeRoot, "lws-a5300679297dd25314e5f11f")
 	if parsed.loadedProperties["ReadOnlyPaths"] != model || parsed.loadedProperties["ReadWritePaths"] != writable ||
 		parsed.loadedProperties["MountFlags"] != "private" ||
 		parsed.loadedProperties["BindReadOnlyPaths"] != model+":"+writable+"/model:rbind" ||
@@ -77,7 +77,7 @@ func TestOwnedArtifactSandboxRenderAndParse(t *testing.T) {
 
 func TestOwnedArtifactSandboxRejectsModelOverlappingWritablePath(t *testing.T) {
 	root := t.TempDir()
-	model := filepath.Join(root, "gws-02dc23cc3bcc180b37d2c134")
+	model := filepath.Join(root, "lws-a5300679297dd25314e5f11f")
 	if err := os.Mkdir(model, 0700); err != nil {
 		t.Fatal(err)
 	}

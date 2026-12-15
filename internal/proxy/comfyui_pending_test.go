@@ -68,7 +68,7 @@ func TestComfyUICorrelatedPendingPollsAreQuietAndRemainUnfinished(t *testing.T) 
 
 func TestComfyUIUncertainPendingEvidenceStillReported(t *testing.T) {
 	a := comfyUIFixtureAttempt()
-	tuple := `[1,"` + a.PromptID + `",{}, {"gpu_workload_supervisor":{"attemptId":"` + a.AttemptID + `"}},[]]`
+	tuple := `[1,"` + a.PromptID + `",{}, {"llm_workload_supervisor":{"attemptId":"` + a.AttemptID + `"}},[]]`
 	validQueue := `{"queue_running":[],"queue_pending":[` + tuple + `]}`
 	errorHistory := strings.ReplaceAll(strings.ReplaceAll(comfyUIFixtureHistory(a), `"completed":true`, `"completed":false`), `"success"`, `"error"`)
 	for _, tc := range []struct {

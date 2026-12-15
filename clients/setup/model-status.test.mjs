@@ -12,9 +12,9 @@ const stored = {workload, label: 'Chat', kind: 'llm', status: 'not_scanned', sta
 // accepted is the accepted managed vLLM workload that the status entries
 // describe.
 const accepted = {id: workload, label: 'Chat', adapter: 'systemd', bootPolicy: 'stop-to-idle',
-    unit: 'gws-owned-vllm-chat.service', cgroup: '/user/app.slice/gws-owned-vllm-chat.service', healthURL: 'http://127.0.0.1:8000/health',
+    unit: 'lws-owned-vllm-chat.service', cgroup: '/user/app.slice/lws-owned-vllm-chat.service', healthURL: 'http://127.0.0.1:8000/health',
     nativeModel: {runtime: 'vllm', instance: 'local', model: 'chat', endpoint: 'http://127.0.0.1:8000',
-        launchFile: '/home/user/.config/systemd/user/gws-owned-vllm-chat.service', launchSHA256: 'digest', owned: {port: 8000, modelPath: '/models/chat'}}};
+        launchFile: '/home/user/.config/systemd/user/lws-owned-vllm-chat.service', launchSHA256: 'digest', owned: {port: 8000, modelPath: '/models/chat'}}};
 
 // openSettings opens the settings of the accepted workload with a
 // model-status report that holds entry.
@@ -153,7 +153,7 @@ test('a canceled or failed check keeps the last result', { timeout: 5000 }, asyn
     assert.ok(shown(failed, 'The files could not be checked again. The last result is kept.'));
     assert.equal(failed.by('Check files again').focused, true);
     assert.ok(shown(failed, 'File checks passed. Behavioral scan not available yet.'));
-    assert.match(failed.widgets.find(widget => widget.label?.startsWith('Checker revision')).label, /\nError: the status action of gpu-setup failed\.\n/);
+    assert.match(failed.widgets.find(widget => widget.label?.startsWith('Checker revision')).label, /\nError: the status action of llm-setup failed\.\n/);
 });
 
 test('the status shows while it loads and when it cannot be read', async () => {
@@ -166,7 +166,7 @@ test('the status shows while it loads and when it cannot be read', async () => {
     assert.ok(shown(ui, 'Setup could not read the stored check results.'));
     assert.equal(ui.visible(ui.by('Check files again')), false);
     const details = ui.widgets.find(widget => widget.label?.startsWith('Checker revision')).label;
-    assert.match(details, /\nError: the status action of gpu-setup failed\.\n/);
+    assert.match(details, /\nError: the status action of llm-setup failed\.\n/);
     assert.ok(!details.includes('Backend unavailable'), 'the details hold no raw error output');
     const other = await openSettings(null, {responses: {'model-status': {version: 2, models: [stored]}}});
     assert.ok(shown(other, 'Scan status not available'), 'a report of another version is not read');
@@ -247,7 +247,7 @@ test('closing setup stops a running check', async () => {
             ui.by('Cancel check').grab_focus();
         }
         await close(ui); await checking;
-        assert.equal(call.killed, true, 'the gpu-setup process was stopped');
+        assert.equal(call.killed, true, 'the llm-setup process was stopped');
         assert.notEqual(ui.by('Check files again').focused, true, 'a closed setup takes no focus');
     }
 });
@@ -257,7 +257,7 @@ test('closing setup stops the status load', async () => {
     const load = ui.calls.find(call => call.argv[1] === 'model-status');
     ui.widgets.find(widget => widget.widgetType === 'ApplicationWindow').close();
     await settle();
-    assert.equal(load.killed, true, 'the gpu-setup process was stopped');
+    assert.equal(load.killed, true, 'the llm-setup process was stopped');
 });
 
 test('the settings card compares the model, not the pin of the selection', async () => {
@@ -280,11 +280,11 @@ test('a note of a check goes when the card shows another entry', async () => {
 test('a failed status action is written to the log, not to the card', async () => {
     const ui = await openSettings({}, {fail: 'model-status'});
     assert.ok(shown(ui, 'Scan status not available'));
-    assert.deepEqual(ui.logs, ['gpu-setup model-status failed: Backend unavailable']);
+    assert.deepEqual(ui.logs, ['llm-setup model-status failed: Backend unavailable']);
     assert.ok(!ui.widgets.some(widget => widget.label?.includes('Backend unavailable')));
     const failed = await openSettings({}, {responses: {'model-status': input => ({version: 1, models: input.recheck ? [] : [stored]})}});
     await failed.click('Check files again');
-    assert.deepEqual(failed.logs, ['gpu-setup model-status failed: The report has no status for this workload.']);
+    assert.deepEqual(failed.logs, ['llm-setup model-status failed: The report has no status for this workload.']);
     const canceled = await openSettings({}, {deferAction: 'model-status', deferOccurrence: 2});
     const checking = canceled.click('Check files again');
     await canceled.click('Cancel check'); await checking;

@@ -68,7 +68,7 @@ for (const cancel of ['edit', 'remove', 'close']) {
         const preparing = ui.by('Use installation').emit('clicked');
         if (cancel === 'edit') ui.edit(ui.by('Installation display name'), 'text', 'Changed');
         else if (cancel === 'remove') ui.by('Remove this application').emit('clicked');
-        else ui.widgets.find(widget => widget.title === 'GPU Workload Setup').emit('close-request');
+        else ui.widgets.find(widget => widget.title === 'LLM Workload Setup').emit('close-request');
         ui.finish(); await preparing;
         assert.ok(!ui.calls.some(call => ['verify-bindings', 'validate', 'apply'].includes(call.argv[1])));
         assert.equal(ui.by('Finish setup').sensitive, false);
@@ -171,7 +171,7 @@ for (const phase of ['validate', 'final verification']) {
                 if (existing) assert.equal(ui.by('Display name').text, 'Original');
                 if (action === 'remove') ui.by('Remove this application').emit('clicked');
                 else if (action === 'edit') ui.edit(ui.by('Installation display name'), 'text', 'Updated draft');
-                else ui.widgets.find(widget => widget.title === 'GPU Workload Setup').emit('close-request');
+                else ui.widgets.find(widget => widget.title === 'LLM Workload Setup').emit('close-request');
                 ui.finish(); await finishing;
 
                 assert.equal(ui.by('Finish setup').sensitive, false);

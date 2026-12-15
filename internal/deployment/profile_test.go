@@ -13,7 +13,7 @@ import (
 func validProfile() Profile {
 	return Profile{
 		Version:             1,
-		StatePath:           "/var/lib/gpu-workload-supervisor/state.db",
+		StatePath:           "/var/lib/llm-workload-supervisor/state.db",
 		ActivatedRelease:    "v1.2.3-rc_1",
 		SystemctlPath:       "/usr/bin/systemctl",
 		NvidiaSMIPath:       "/usr/bin/nvidia-smi",

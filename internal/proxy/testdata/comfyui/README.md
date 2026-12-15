@@ -19,7 +19,7 @@ These lifecycle fixtures come from source code, not captures from a qualified GP
 
 The fixture replaces graphs with a synthetic `FixtureOutput` node, IDs with
 stable synthetic UUIDs, and removes outputs and client data. The supervisor adds
-the `gpu_workload_supervisor.attemptId` metadata. Tests replay this shape and
+the `llm_workload_supervisor.attemptId` metadata. Tests replay this shape and
 synthetically mutate correlation, status and queue observations. These tests do not qualify custom nodes, graph safety, CUDA release or deployed versions.
 
 Only correlated `success` with `completed: true` and then absence from

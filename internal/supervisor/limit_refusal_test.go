@@ -66,7 +66,7 @@ const thenIdle = "then, to remove the limits through setup, if a workload other 
 
 // afterRecovery is the conditional switch of a supervisor-owned state
 // after recovery.
-const afterRecovery = thenIdle + "run `gpu-mode -target idle switch`"
+const afterRecovery = thenIdle + "run `llm-mode -target idle switch`"
 
 // From a healthy Idle, a refusal needs no next steps: its text has the
 // fix.
@@ -93,7 +93,7 @@ func TestLimitCauseRefusalWithUnreadableState(t *testing.T) {
 	r.launchErr = errLimitCause
 	c.store = failingStore{storeGateway: c.store, stateErr: errors.New("database locked")}
 	err := c.refuseLimitedTarget(ctx, "vision")
-	if !errors.Is(err, ErrLimitedTarget) || !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: first, run `gpu-mode recover`; "+afterRecovery) {
+	if !errors.Is(err, ErrLimitedTarget) || !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: first, run `llm-mode recover`; "+afterRecovery) {
 		t.Fatalf("limit cause refusal with an unreadable state = %v", err)
 	}
 }
@@ -104,10 +104,10 @@ func TestLimitRemedyOfSeveralUnits(t *testing.T) {
 	one := fmt.Errorf("%w: vision: %w", ErrLimitedUnitRejected, errLimitCause)
 	two := fmt.Errorf("%w: audio: %w", ErrLimitedUnitRejected, errLimitCause)
 	err := limitRemedy(errors.Join(errors.Join(nil, one), two), remedyState{latched: true, kept: control.WorkloadIdle})
-	if want := two.Error() + "\nnext steps: first, run `gpu-mode recover`"; !strings.HasSuffix(err.Error(), want) {
+	if want := two.Error() + "\nnext steps: first, run `llm-mode recover`"; !strings.HasSuffix(err.Error(), want) {
 		t.Fatalf("remedy of two units = %q", err)
 	}
-	if err := limitRemedy(errors.Join(nil, one), remedyState{latched: true, kept: control.WorkloadIdle}); !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: first, run `gpu-mode recover`") {
+	if err := limitRemedy(errors.Join(nil, one), remedyState{latched: true, kept: control.WorkloadIdle}); !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: first, run `llm-mode recover`") {
 		t.Fatalf("remedy of one unit = %q", err)
 	}
 }
@@ -120,7 +120,7 @@ type seenState struct {
 
 func (s seenState) State(context.Context) (control.State, error) { return s.state, nil }
 
-// A limit cause refusal gives the gpu-mode commands that work for the
+// A limit cause refusal gives the llm-mode commands that work for the
 // state: recover first for a latched state, also a healthy one in a
 // transition, and the user commands for a user-owned state. A state that
 // needs no recovery gets no next steps.
@@ -130,24 +130,24 @@ func TestLimitCauseRefusalStepsFollowTheState(t *testing.T) {
 		want  string
 	}{
 		"healthy transition": {control.State{Owner: control.OwnerSupervisor, ActiveWorkload: control.WorkloadIdle, Phase: control.PhaseDraining, Health: control.HealthHealthy},
-			causeRemedy + "; next steps: first, run `gpu-mode recover`"},
+			causeRemedy + "; next steps: first, run `llm-mode recover`"},
 		"user owned": {control.State{Owner: control.OwnerUser, ActiveWorkload: control.WorkloadText, Phase: control.PhaseStable, Health: control.HealthHealthy},
-			causeRemedy + "; next steps: " + toIdle + "run `gpu-mode -target idle user-switch`"},
+			causeRemedy + "; next steps: " + toIdle + "run `llm-mode -target idle user-switch`"},
 		"user owned and latched": {control.State{Owner: control.OwnerUser, ActiveWorkload: control.WorkloadText, Phase: control.PhaseReconciling, Health: control.HealthError},
-			"; next steps: first, run `gpu-mode -target text recover-user`; " + thenIdle + "run `gpu-mode -target idle user-switch`"},
+			"; next steps: first, run `llm-mode -target text recover-user`; " + thenIdle + "run `llm-mode -target idle user-switch`"},
 		"user owned idle, latched": {control.State{Owner: control.OwnerUser, ActiveWorkload: control.WorkloadIdle, Phase: control.PhaseReconciling, Health: control.HealthError},
-			"; next steps: first, run `gpu-mode -target idle recover-user`"},
+			"; next steps: first, run `llm-mode -target idle recover-user`"},
 		"user owned idle": {control.State{Owner: control.OwnerUser, ActiveWorkload: control.WorkloadIdle, Phase: control.PhaseStable, Health: control.HealthHealthy},
 			causeRemedy},
 		"user owned, unknown workload": {control.State{Owner: control.OwnerUser, ActiveWorkload: control.WorkloadUnknown, Phase: control.PhaseReconciling, Health: control.HealthError},
-			"; next steps: first, stop the running workload unit outside gpu-mode, then run `gpu-mode -target idle recover-user`"},
+			"; next steps: first, stop the running workload unit outside llm-mode, then run `llm-mode -target idle recover-user`"},
 		"supervisor owned limited unit, latched": {control.State{Owner: control.OwnerSupervisor, ActiveWorkload: "vision", Phase: control.PhaseReconciling, Health: control.HealthError},
-			causeRemedy + "; next steps: first, run `gpu-mode recover`; " + afterRecovery},
+			causeRemedy + "; next steps: first, run `llm-mode recover`; " + afterRecovery},
 		// recover-user with the limited unit as target runs its limit
 		// checks, which can refuse it too. So the unit stops outside
-		// gpu-mode, and the recovery ends in Idle.
+		// llm-mode, and the recovery ends in Idle.
 		"user owned limited unit, latched": {control.State{Owner: control.OwnerUser, ActiveWorkload: "vision", Phase: control.PhaseReconciling, Health: control.HealthError},
-			causeRemedy + "; next steps: first, run `systemctl --user stop gws-owned-vision.service`, then run `gpu-mode -target idle recover-user`"},
+			causeRemedy + "; next steps: first, run `systemctl --user stop lws-owned-vision.service`, then run `llm-mode -target idle recover-user`"},
 	} {
 		c2, r, _ := limitedController(t, limitedCatalog())
 		r.launchErr = errLimitCause
@@ -171,7 +171,7 @@ func TestUserSwitchLimitCauseRefusal(t *testing.T) {
 	}
 	r.launchErr = errLimitCause
 	_, err := c.SwitchUser(ctx, "vision", "test")
-	if !errors.Is(err, ErrLimitedTarget) || !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: "+toIdle+"run `gpu-mode -target idle user-switch`") {
+	if !errors.Is(err, ErrLimitedTarget) || !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: "+toIdle+"run `llm-mode -target idle user-switch`") {
 		t.Fatalf("user switch with a limit cause = %v", err)
 	}
 }
@@ -190,7 +190,7 @@ func TestFailedRecoverAfterRejectionNamesRecover(t *testing.T) {
 	r.visionStopErr = stopErr
 	_, err := c.Recover(ctx)
 	if !errors.Is(err, ErrLimitedUnitRejected) || !errors.Is(err, stopErr) ||
-		!strings.Contains(err.Error(), causeRemedy+"; next steps: first, run `gpu-mode recover`") {
+		!strings.Contains(err.Error(), causeRemedy+"; next steps: first, run `llm-mode recover`") {
 		t.Fatalf("recover with a failed stop after a rejection = %v", err)
 	}
 	if state, err := s.State(ctx); err != nil || state.Health != control.HealthError {
@@ -206,7 +206,7 @@ func TestRecoveryComesBeforeTheCauseRemedy(t *testing.T) {
 	c.store = seenState{storeGateway: c.store, state: control.State{Owner: control.OwnerSupervisor, ActiveWorkload: control.WorkloadIdle,
 		Phase: control.PhaseReconciling, Health: control.HealthError}}
 	err := c.refuseLimitedTarget(context.Background(), "vision")
-	if !errors.Is(err, ErrLimitedTarget) || !strings.HasSuffix(err.Error(), "or remove the limits through setup; next steps: first, run `gpu-mode recover`") {
+	if !errors.Is(err, ErrLimitedTarget) || !strings.HasSuffix(err.Error(), "or remove the limits through setup; next steps: first, run `llm-mode recover`") {
 		t.Fatalf("latched reserve refusal = %v", err)
 	}
 }
@@ -223,7 +223,7 @@ func TestRejectionNamesOneClass(t *testing.T) {
 	r.protectionErr = fmt.Errorf("%w: %w", gpuruntime.ErrLimitCheckFailed, errLimitCause)
 	_, err := c.Reconcile(ctx)
 	if !errors.Is(err, ErrLimitedUnitRejected) || !errors.Is(err, gpuruntime.ErrLimitCheckFailed) || strings.Contains(err.Error(), gpuruntime.ErrLimitCheckFailed.Error()) ||
-		!strings.Contains(err.Error(), "failed a check: vision (gws-owned-vision.service): a resource limit is unset or leaves too little room for the supervisor: use 4096 MiB") {
+		!strings.Contains(err.Error(), "failed a check: vision (lws-owned-vision.service): a resource limit is unset or leaves too little room for the supervisor: use 4096 MiB") {
 		t.Fatalf("reconcile rejection = %v", err)
 	}
 }

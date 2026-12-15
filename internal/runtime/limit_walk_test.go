@@ -68,8 +68,8 @@ func TestRemovedVendorDropIn(t *testing.T) {
 		err      error
 		definite bool
 	}{
-		"still listed": {reread: "DropInPaths=" + vendor + " /etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf\nNeedDaemonReload=no\n", definite: true},
-		"not listed":   {reread: "DropInPaths=/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf\nNeedDaemonReload=no\n"},
+		"still listed": {reread: "DropInPaths=" + vendor + " /etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf\nNeedDaemonReload=no\n", definite: true},
+		"not listed":   {reread: "DropInPaths=/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf\nNeedDaemonReload=no\n"},
 		"needs reload": {reread: "DropInPaths=" + vendor + "\nNeedDaemonReload=yes\n"},
 		"read fails":   {err: errors.New("bus")},
 	} {

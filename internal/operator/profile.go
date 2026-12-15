@@ -76,7 +76,7 @@ func loadProfileFD(fd, uid int) (Profile, error) {
 		unix.Close(fd)
 		return p, e
 	}
-	for _, part := range []string{".config", "gpu-workload-supervisor"} {
+	for _, part := range []string{".config", "llm-workload-supervisor"} {
 		next, e := unix.Openat(fd, part, unix.O_RDONLY|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
 		unix.Close(fd)
 		if e != nil {

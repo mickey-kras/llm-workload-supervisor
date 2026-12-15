@@ -10,11 +10,11 @@ test('release manifest covers archives, SBOM and both desktop packages', () => {
   const workflow = YAML.parse(readFileSync('.github/workflows/release.yml', 'utf8'));
   const checksum = workflow.jobs.publish.steps.find(step => step.name === 'Checksum all release assets');
   const dir = mkdtempSync(join(tmpdir(), 'release-checksums-'));
-  const assets = ['gpu-workload-supervisor-v0.1.0.tar.gz',
-    'gpu-workload-supervisor_0.1.0_linux_amd64.tar.gz',
-    'gpu-workload-supervisor_0.1.0_linux_arm64.tar.gz',
-    'gpu-workload-supervisor_0.1.0_linux_amd64.deb',
-    'gpu-workload-supervisor_0.1.0_linux_arm64.deb', 'sbom.cdx.json'];
+  const assets = ['llm-workload-supervisor-v0.1.0.tar.gz',
+    'llm-workload-supervisor_0.1.0_linux_amd64.tar.gz',
+    'llm-workload-supervisor_0.1.0_linux_arm64.tar.gz',
+    'llm-workload-supervisor_0.1.0_linux_amd64.deb',
+    'llm-workload-supervisor_0.1.0_linux_arm64.deb', 'sbom.cdx.json'];
   try {
     mkdirSync(join(dir, 'release-assets'));
     for (const name of assets) writeFileSync(join(dir, 'release-assets', name), name);

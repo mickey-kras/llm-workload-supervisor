@@ -130,7 +130,7 @@ func TestVendorDropInUnowned(t *testing.T) {
 	f.r.errs[dpkgOwnerManager] = exitStatus(1)
 	err := f.m.VerifyLaunchLimits(context.Background(), f.p.ID)
 	if !errors.Is(err, ErrHostCap) || !DefiniteLimitFailure(err) ||
-		!strings.Contains(err.Error(), "no installed package owns vendor drop-in "+managerVendor+"; remove it, or move its settings into /etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf") {
+		!strings.Contains(err.Error(), "no installed package owns vendor drop-in "+managerVendor+"; remove it, or move its settings into /etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf") {
 		t.Fatalf("launch checks = %v", err)
 	}
 	step := f.vendorStep(t)

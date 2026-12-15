@@ -4,9 +4,9 @@ import {launch} from './harness.mjs';
 
 const draft = {id: 'draft-one', app: 'vllm', label: 'Qwen', model: 'qwen:latest'};
 const owned = {id: 'vllm-qwen-latest', label: 'Qwen', adapter: 'systemd', bootPolicy: 'stop-to-idle',
-    unit: 'gws-owned-vllm-qwen-latest.service', cgroup: '/user/app.slice/gws-owned-vllm-qwen-latest.service', healthURL: 'http://127.0.0.1:8000/health',
+    unit: 'lws-owned-vllm-qwen-latest.service', cgroup: '/user/app.slice/lws-owned-vllm-qwen-latest.service', healthURL: 'http://127.0.0.1:8000/health',
     nativeModel: {runtime: 'vllm', instance: 'local', model: 'qwen:latest', endpoint: 'http://127.0.0.1:8000',
-        launchFile: '/home/user/.config/systemd/user/gws-owned-vllm-qwen-latest.service', launchSHA256: 'derived-digest', owned: {port: 8000}}};
+        launchFile: '/home/user/.config/systemd/user/lws-owned-vllm-qwen-latest.service', launchSHA256: 'derived-digest', owned: {port: 8000}}};
 
 const trainer = {id: 'trainer', label: 'Trainer', adapter: 'systemd', unit: 'trainer.service', cgroup: '/training/trainer.service',
     requiredMiB: 1024, bootPolicy: 'stop-to-idle', trainer: {version: 1, gpuUUID: 'GPU-11111111-1111-1111-1111-111111111111',
@@ -102,7 +102,7 @@ for (const app of ['vllm']) {
 }
 
 test('editing an owned launch replaces its reviewed catalog entry only after preview', async () => {
-    const ui = await launch({profiles: [{...owned, nativeModel: {...owned.nativeModel, owned: {...owned.nativeModel.owned, conflicts: 'gws-owned-media.service'}}, requiredMiB: 12000, bootPolicy: 'retain'}], responses: {'render-owned': {profile: {...owned, label: 'Updated'}}}, deferAction: 'unused'});
+    const ui = await launch({profiles: [{...owned, nativeModel: {...owned.nativeModel, owned: {...owned.nativeModel.owned, conflicts: 'lws-owned-media.service'}}, requiredMiB: 12000, bootPolicy: 'retain'}], responses: {'render-owned': {profile: {...owned, label: 'Updated'}}}, deferAction: 'unused'});
     await ui.by('Edit application').emit('clicked');
     ui.edit(ui.by('Model directory'), 'text', '/models/other');
     await ui.by('Preview managed launch and add for review').emit('clicked');

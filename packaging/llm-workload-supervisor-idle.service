@@ -1,0 +1,7 @@
+[Unit]
+Description=GPU workload supervisor inactivity policy tick
+ConditionPathExists=%h/.config/llm-workload-supervisor/operator.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/llm-setup idle-policy-tick

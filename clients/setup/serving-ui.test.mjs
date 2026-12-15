@@ -8,9 +8,9 @@ const natives = Object.fromEntries(['gi://Gtk?version=4.0', 'gi://Gio', 'gi://Pa
 const servingUI = await loadGjsModule('../../setup/serving-ui.mjs', natives);
 
 const owned = {id: 'vllm-qwen', label: 'Qwen', adapter: 'systemd', bootPolicy: 'stop-to-idle',
-    unit: 'gws-owned-vllm-qwen.service', cgroup: '/user/app.slice/gws-owned-vllm-qwen.service', healthURL: 'http://127.0.0.1:8000/health',
+    unit: 'lws-owned-vllm-qwen.service', cgroup: '/user/app.slice/lws-owned-vllm-qwen.service', healthURL: 'http://127.0.0.1:8000/health',
     nativeModel: {runtime: 'vllm', instance: 'local', model: 'qwen', endpoint: 'http://127.0.0.1:8000',
-        launchFile: '/home/user/.config/systemd/user/gws-owned-vllm-qwen.service', launchSHA256: 'digest', owned: {port: 8000, modelPath: '/models/qwen'}}};
+        launchFile: '/home/user/.config/systemd/user/lws-owned-vllm-qwen.service', launchSHA256: 'digest', owned: {port: 8000, modelPath: '/models/qwen'}}};
 const rendered = ({draft}) => ({profile: {...owned, nativeModel: {...owned.nativeModel, owned: draft.binding.owned}}});
 
 function start(profiles = [owned], responses = {}) {

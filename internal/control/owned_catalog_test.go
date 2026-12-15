@@ -12,15 +12,15 @@ func ownedVLLMProfile() WorkloadProfile {
 		ID:        "vision",
 		Label:     "Vision",
 		Adapter:   "systemd",
-		Unit:      "gws-owned-vision.service",
-		Cgroup:    "/user.slice/user-1000.slice/user@1000.service/app.slice/gws-owned-vision.service",
+		Unit:      "lws-owned-vision.service",
+		Cgroup:    "/user.slice/user-1000.slice/user@1000.service/app.slice/lws-owned-vision.service",
 		HealthURL: "http://127.0.0.1:9100/health",
 		NativeModel: &NativeModel{
 			Runtime:      "vllm",
 			Instance:     "local",
 			Model:        "vision-q8",
 			Endpoint:     "http://127.0.0.1:9100",
-			LaunchFile:   "/home/u/.config/systemd/user/gws-owned-vision.service",
+			LaunchFile:   "/home/u/.config/systemd/user/lws-owned-vision.service",
 			LaunchSHA256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
 			Owned:        &OwnedLaunch{ModelPath: "/models/vision-q8", Port: 9100, MaxModelLen: 8192, Alias: "vision-q8"},
 		},
@@ -53,7 +53,7 @@ func TestOwnedArtifactSandboxRequiresVersion7(t *testing.T) {
 	p.NativeModel.Owned.ArtifactSandbox = true
 	p.NativeModel.ChatTemplate = p.NativeModel.Owned.ModelPath + "/chat_template.jinja"
 	p.NativeModel.ChatTemplateSHA256 = p.NativeModel.LaunchSHA256
-	p.NativeModel.EnvironmentFile = "/home/u/.config/gpu-workload-supervisor/vllm/vision.env"
+	p.NativeModel.EnvironmentFile = "/home/u/.config/llm-workload-supervisor/vllm/vision.env"
 	c := Catalog{Version: CatalogVersionServing, Profiles: []WorkloadProfile{p}}
 	if err := c.Validate(); err == nil {
 		t.Fatal("catalog v6 accepted an artifact sandbox")
@@ -119,10 +119,10 @@ func TestCatalogCloneDeepCopiesOwned(t *testing.T) {
 func TestOwnedPlacementDerivation(t *testing.T) {
 	cases := map[string]func(*WorkloadProfile){
 		"unit renamed":        func(p *WorkloadProfile) { p.Unit = "vision.service" },
-		"unit id mismatch":    func(p *WorkloadProfile) { p.Unit = "gws-owned-other.service" },
+		"unit id mismatch":    func(p *WorkloadProfile) { p.Unit = "lws-owned-other.service" },
 		"cgroup foreign":      func(p *WorkloadProfile) { p.Cgroup = "/workloads/vision" },
-		"cgroup wrong unit":   func(p *WorkloadProfile) { p.Cgroup = "/user.slice/app.slice/gws-owned-other.service" },
-		"launch outside user": func(p *WorkloadProfile) { p.NativeModel.LaunchFile = "/etc/systemd/user/gws-owned-vision.service" },
+		"cgroup wrong unit":   func(p *WorkloadProfile) { p.Cgroup = "/user.slice/app.slice/lws-owned-other.service" },
+		"launch outside user": func(p *WorkloadProfile) { p.NativeModel.LaunchFile = "/etc/systemd/user/lws-owned-vision.service" },
 		"launch name drift":   func(p *WorkloadProfile) { p.NativeModel.LaunchFile = "/home/u/.config/systemd/user/other.service" },
 	}
 	for name, mutate := range cases {
@@ -275,9 +275,9 @@ func TestOwnedEndpointSharingRule(t *testing.T) {
 		second := ownedVLLMProfile()
 		second.ID = "vision2"
 		second.NativeModel.Instance = "remote"
-		second.Unit = "gws-owned-vision2.service"
-		second.Cgroup = "/user.slice/user-1000.slice/user@1000.service/app.slice/gws-owned-vision2.service"
-		second.NativeModel.LaunchFile = "/home/u/.config/systemd/user/gws-owned-vision2.service"
+		second.Unit = "lws-owned-vision2.service"
+		second.Cgroup = "/user.slice/user-1000.slice/user@1000.service/app.slice/lws-owned-vision2.service"
+		second.NativeModel.LaunchFile = "/home/u/.config/systemd/user/lws-owned-vision2.service"
 		c := Catalog{Version: 2, Profiles: []WorkloadProfile{first, second}}
 		if err := c.Validate(); err == nil {
 			t.Fatal("cross-instance owned endpoint collision accepted")
@@ -312,9 +312,9 @@ func TestOwnedEndpointSharingRule(t *testing.T) {
 		second.ID = "vision2"
 		second.NativeModel.Model = "vision-q4"
 		second.NativeModel.Owned.Alias = "vision-q4"
-		second.Unit = "gws-owned-vision2.service"
-		second.Cgroup = "/user.slice/user-1000.slice/user@1000.service/app.slice/gws-owned-vision2.service"
-		second.NativeModel.LaunchFile = "/home/u/.config/systemd/user/gws-owned-vision2.service"
+		second.Unit = "lws-owned-vision2.service"
+		second.Cgroup = "/user.slice/user-1000.slice/user@1000.service/app.slice/lws-owned-vision2.service"
+		second.NativeModel.LaunchFile = "/home/u/.config/systemd/user/lws-owned-vision2.service"
 		c := Catalog{Version: 2, Profiles: []WorkloadProfile{first, second}}
 		if err := c.Validate(); err == nil {
 			t.Fatal("owned vllm endpoint share accepted")
@@ -406,7 +406,7 @@ func TestNativeEndpointNormalizedCollision(t *testing.T) {
 }
 
 func TestOwnedUnitNameDerivation(t *testing.T) {
-	if got := OwnedUnitName("vision"); got != "gws-owned-vision.service" {
+	if got := OwnedUnitName("vision"); got != "lws-owned-vision.service" {
 		t.Fatalf("owned unit %q", got)
 	}
 }

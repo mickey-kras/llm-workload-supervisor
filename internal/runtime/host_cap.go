@@ -80,7 +80,7 @@ func (h limitHost) managerUnit() string {
 }
 
 func (h limitHost) capDropIn() string {
-	return "/etc/systemd/system/" + h.sliceUnit() + ".d/50-gws-host-cap.conf"
+	return "/etc/systemd/system/" + h.sliceUnit() + ".d/50-lws-host-cap.conf"
 }
 
 // setInCap names the fix of a slice file: the setting in the host cap
@@ -90,7 +90,7 @@ func (h limitHost) setInCap(setting string) string {
 }
 
 func (h limitHost) delegateDropIn() string {
-	return "/etc/systemd/system/" + h.managerUnit() + ".d/50-gws-delegate-io.conf"
+	return "/etc/systemd/system/" + h.managerUnit() + ".d/50-lws-delegate-io.conf"
 }
 
 // hostCap holds the effective slice ceilings. cpu is microseconds per second.

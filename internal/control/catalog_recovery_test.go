@@ -94,15 +94,15 @@ func TestHistoricalOwnedOllamaPlacementRemainsStrict(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if historical.Profiles[0].Unit != "gws-owned-ollama-local.service" || len(historical.Profiles) != 2 {
+	if historical.Profiles[0].Unit != "lws-owned-ollama-local.service" || len(historical.Profiles) != 2 {
 		t.Fatal("historical instance naming lost")
 	}
 	for name, change := range map[string]func(*WorkloadProfile){
 		"workload name instead of instance": func(p *WorkloadProfile) { p.Unit = OwnedUnitName(p.ID) },
 		"different instance":                func(p *WorkloadProfile) { p.NativeModel.Instance = "other" },
-		"wrong cgroup":                      func(p *WorkloadProfile) { p.Cgroup = "/user/app.slice/gws-owned-assistant.service" },
+		"wrong cgroup":                      func(p *WorkloadProfile) { p.Cgroup = "/user/app.slice/lws-owned-assistant.service" },
 		"wrong launch file": func(p *WorkloadProfile) {
-			p.NativeModel.LaunchFile = "/home/legacy/.config/systemd/user/gws-owned-assistant.service"
+			p.NativeModel.LaunchFile = "/home/legacy/.config/systemd/user/lws-owned-assistant.service"
 		},
 		"invalid fingerprint":         func(p *WorkloadProfile) { p.NativeModel.LaunchSHA256 = "wrong" },
 		"shared fingerprint mismatch": func(p *WorkloadProfile) { p.NativeModel.LaunchSHA256 = strings.Repeat("b", 64) },

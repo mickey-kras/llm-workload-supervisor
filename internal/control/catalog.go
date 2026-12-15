@@ -22,7 +22,7 @@ import (
 const AdapterMediaUnload = "media-unload"
 
 var ErrOwnedRequiresV2 = errors.New("owned launch profiles require catalog version 2")
-var ErrOwnedCatalogManagedBySetup = errors.New("owned launch profiles are created and removed by gpu-setup apply")
+var ErrOwnedCatalogManagedBySetup = errors.New("owned launch profiles are created and removed by llm-setup apply")
 
 // OwnedUnitName derives the supervisor-owned unit name; it is never user
 // supplied. Each owned workload renders its own unit.

@@ -20,8 +20,8 @@ type integration struct {
 }
 
 const (
-	reconcileUnit = "gpu-workload-supervisor-reconcile.service"
-	idleTimerUnit = "gpu-workload-supervisor-idle.timer"
+	reconcileUnit = "llm-workload-supervisor-reconcile.service"
+	idleTimerUnit = "llm-workload-supervisor-idle.timer"
 )
 
 // unitEnablement describes one packaged user unit's enablement: the unit
@@ -76,7 +76,7 @@ func (b Backend) enableUserUnit(ctx context.Context, home, systemctl string, e u
 		return err
 	}
 	// Record planned ownership before the standard unit manager creates the link.
-	if err := writeJSON(filepath.Join(home, ".config/gpu-workload-supervisor", e.recordName), integration{Version: 1, Unit: e.unit, Target: target, Systemctl: systemctl}); err != nil {
+	if err := writeJSON(filepath.Join(home, ".config/llm-workload-supervisor", e.recordName), integration{Version: 1, Unit: e.unit, Target: target, Systemctl: systemctl}); err != nil {
 		return err
 	}
 	// Subprocess output is untrusted terminal input (control characters, unit
@@ -136,7 +136,7 @@ type pendingRemoval struct {
 // without touching anything; a foreign or modified link is reported, never
 // removed.
 func inspectIntegration(home string, e unitEnablement) (pendingRemoval, error) {
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := TrustedDirectory(root); err != nil {
 		return pendingRemoval{}, err
 	}

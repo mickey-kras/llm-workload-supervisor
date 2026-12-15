@@ -149,7 +149,7 @@ const ownedChatTemplateName = "chat_template.jinja"
 // OwnedEnvironmentFile is the private file that holds the vLLM API key of an owned
 // workload.
 func OwnedEnvironmentFile(home string, id control.Workload) string {
-	return filepath.Join(home, ".config/gpu-workload-supervisor/vllm", string(id)+".env")
+	return filepath.Join(home, ".config/llm-workload-supervisor/vllm", string(id)+".env")
 }
 
 func ownedProfileModel(owned control.OwnedLaunch) string {
@@ -218,7 +218,7 @@ func prepareOwnedBackstopsForActivation(home string, request Request) (Request, 
 	if candidateErr == nil {
 		retries = append(retries, candidate)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	marker, err := deployment.Read(request.Profile.StatePath)
 	if err != nil && !errors.Is(err, os.ErrNotExist) {
 		return request, err

@@ -213,7 +213,7 @@ func TestDraftsVersionFollowsServingOptions(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	path := filepath.Join(home, ".config/gpu-workload-supervisor/drafts.json")
+	path := filepath.Join(home, ".config/llm-workload-supervisor/drafts.json")
 	plainBytes, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)

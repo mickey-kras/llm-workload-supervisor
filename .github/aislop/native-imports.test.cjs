@@ -7,9 +7,9 @@ const test = require('node:test');
 
 const root = path.resolve(__dirname, '../..');
 const files = [
-  'clients/gnome/gpu-workload-supervisor@local/dialogs.js',
-  'clients/gnome/gpu-workload-supervisor@local/extension.js',
-  'clients/gnome/gpu-workload-supervisor@local/transport.js',
+  'clients/gnome/llm-workload-supervisor@local/dialogs.js',
+  'clients/gnome/llm-workload-supervisor@local/extension.js',
+  'clients/gnome/llm-workload-supervisor@local/transport.js',
   'clients/gnome/tests/transport.gjs.js',
   'clients/setup/setup.js',
   'clients/setup/setup-window.mjs',
@@ -64,11 +64,11 @@ test('native import annotations preserve unknown npm import detection', () => {
     writeFileSync(path.join(directory, '.aislop/config.yml'),
       'engines:\n  format: false\n  lint: false\n  code-quality: false\n  architecture: false\n  security: false\ntelemetry:\n  enabled: false\nci:\n  failBelow: 100\n');
     imports.forEach((source, index) => writeFileSync(path.join(directory, `native-${index}.js`), source));
-    const unknown = "import missing from 'gws-undeclared-regression-package';\nexport default missing;\n";
+    const unknown = "import missing from 'lws-undeclared-regression-package';\nexport default missing;\n";
     writeFileSync(path.join(directory, 'native-0.js'), `${imports[0]}\n${unknown}`);
     let findings = scan(directory);
     assert.equal(findings.length, 1);
-    assert.match(findings[0].message, /gws-undeclared-regression-package/);
+    assert.match(findings[0].message, /lws-undeclared-regression-package/);
     // The identical native import without its annotation must still exercise the pinned rule.
     writeFileSync(path.join(directory, 'unannotated.js'), imports[0].split('\n')[1]);
     findings = scan(directory);

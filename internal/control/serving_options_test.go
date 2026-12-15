@@ -90,7 +90,7 @@ func TestServingOptionsRequireCatalogVersion6(t *testing.T) {
 		t.Fatalf("lowest version = %d, want 6", got)
 	}
 	limited := limitedProfile(ResourceLimits{Version: 1, MemoryMaxMiB: 4096})
-	limited.ID, limited.Unit, limited.Cgroup = "other", "gws-owned-other.service", "/user.slice/user-1000.slice/user@1000.service/app.slice/gws-owned-other.service"
+	limited.ID, limited.Unit, limited.Cgroup = "other", "lws-owned-other.service", "/user.slice/user-1000.slice/user@1000.service/app.slice/lws-owned-other.service"
 	if got := LowestCatalogVersion(Catalog{Profiles: []WorkloadProfile{limited, p}}); got != CatalogVersionServing {
 		t.Fatalf("limits with serving lowest version = %d, want 6", got)
 	}
@@ -147,7 +147,7 @@ func TestGPUReservation(t *testing.T) {
 func TestOwnedUnitsConflictWithTheirPeers(t *testing.T) {
 	p := servingProfile(ServingOptions{Version: 1})
 	q := ownedVLLMProfile()
-	q.ID, q.Unit = "other", "gws-owned-other.service"
+	q.ID, q.Unit = "other", "lws-owned-other.service"
 	c := Catalog{Profiles: []WorkloadProfile{p, q}}
 	if c.OwnedConflictUnits(p) != q.Unit || c.OwnedConflictUnits(q) != p.Unit {
 		t.Fatal("owned units lost their conflict backstop")

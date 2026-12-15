@@ -4,7 +4,7 @@ import Adw from 'gi://Adw?version=1';
 import Gio from 'gi://Gio';
 import {createSetupWindow} from './setup-window.mjs';
 
-// The setup application is short-lived. Runtime controls use gpu-operator.
+// The setup application is short-lived. Runtime controls use llm-operator.
 // A canceled command stops its process and rejects.
 function command(argv, input = null, cancellable = null) {
     return new Promise((resolve, reject) => {

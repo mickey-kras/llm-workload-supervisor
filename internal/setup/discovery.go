@@ -50,7 +50,7 @@ func (b Backend) Discover(parent context.Context, home string) (Discovery, error
 	ctx, cancel := context.WithTimeout(parent, 15*time.Second)
 	defer cancel()
 	result := Discovery{Request: Request{Version: 1, Profile: Profile{Version: 1, StatePath: deployment.DefaultStatePath(), SystemctlPath: "/usr/bin/systemctl", NvidiaSMIPath: gpuInventoryExecutable}, Catalog: control.Catalog{Version: 1}}}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if data, err := privateRead(filepath.Join(root, "activation.json")); err == nil {
 		// A pending activation is resumed verbatim; changing it could discard the
 		// only plan capable of completing a catalog commit after interruption.
@@ -174,7 +174,7 @@ func discoverOwnedUnits(home string, catalog control.Catalog) ([]OwnedUnitStatus
 	var owned []OwnedUnitStatus
 	for _, entry := range entries {
 		name := entry.Name()
-		if !strings.HasPrefix(name, "gws-owned-") || !strings.HasSuffix(name, ".service") {
+		if !strings.HasPrefix(name, "lws-owned-") || !strings.HasSuffix(name, ".service") {
 			continue
 		}
 		data, err := privateRead(filepath.Join(ownedUnitDirectory(home), name))

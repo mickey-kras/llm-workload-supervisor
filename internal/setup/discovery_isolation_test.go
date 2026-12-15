@@ -21,13 +21,13 @@ func TestDiscoveryClassifiesBeforeStrictBindingMetadata(t *testing.T) {
 				switch unit {
 				case "unrelated@.service":
 					return []byte("ExecStart=\nExecStartPre={ path=/bin/true ; argv[]=/bin/true ; ignore_errors=no ; start_time=[n/a] ; }\nExecStartPre=\n"), nil
-				case "gpu-workload-supervisor-reconcile.service":
-					return []byte("ExecStart={ path=/usr/bin/gpu-setup ; argv[]=/usr/bin/gpu-setup reconcile ; }\nExecStartPre=garbled unsupported data\n"), nil
+				case "llm-workload-supervisor-reconcile.service":
+					return []byte("ExecStart={ path=/usr/bin/llm-setup ; argv[]=/usr/bin/llm-setup reconcile ; }\nExecStartPre=garbled unsupported data\n"), nil
 				}
 				return originalRun(ctx, name, args...)
 			}
 			result := Discovery{}
-			for _, unit := range []string{"unrelated@.service", "gpu-workload-supervisor-reconcile.service", arbitrary} {
+			for _, unit := range []string{"unrelated@.service", "llm-workload-supervisor-reconcile.service", arbitrary} {
 				b.discoverUnit(context.Background(), &result, unit)
 			}
 			if len(result.Errors) != 0 || len(result.Applications) != 1 || !result.Applications[0].Recognized || result.Applications[0].Unit != arbitrary || result.Applications[0].InstanceStatus != "not-running" {

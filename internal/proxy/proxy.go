@@ -27,7 +27,7 @@ const (
 	DefaultFenceIDHeader           = "X-Workload-Lease-Incarnation"
 	DefaultFenceEpochHeader        = "X-Workload-Lease-Epoch"
 	DefaultRegistrationTokenHeader = "X-Workload-Registration-Token"
-	DefaultCompletionPath          = "/_gpu-workload-supervisor/v1/work/finish"
+	DefaultCompletionPath          = "/_llm-workload-supervisor/v1/work/finish"
 )
 
 type StateStore interface {

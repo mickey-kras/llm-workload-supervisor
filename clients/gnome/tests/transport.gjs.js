@@ -3,7 +3,7 @@
 import Gio from 'gi://Gio';
 // aislop-ignore-next-line ai-slop/hallucinated-import -- GNOME 50 GJS runtime supplies this native module, not npm.
 import GLib from 'gi://GLib';
-import { readBounded, Transport } from '../gpu-workload-supervisor@local/transport.js';
+import { readBounded, Transport } from '../llm-workload-supervisor@local/transport.js';
 
 function assert(condition, message) {
     if (!condition) throw new Error(message);

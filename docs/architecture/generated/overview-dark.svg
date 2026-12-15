@@ -11,7 +11,7 @@
 <rect x="310" y="111" width="222" height="141" rx="12" fill="#122a4f" stroke="#388bfd" stroke-width="3"/>
 <rect x="328" y="97" width="132" height="25" rx="12" fill="#388bfd"/><text x="394" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#0d1117">This repository</text>
 <text x="328" y="152" font-size="20" font-weight="700" fill="#cae3ff">Execution proxy</text>
-<text x="328" y="188" font-size="15" fill="#cae3ff">gpu-workload-proxy</text>
+<text x="328" y="188" font-size="15" fill="#cae3ff">llm-workload-proxy</text>
 <text x="328" y="211" font-size="15" fill="#cae3ff">Admit and forward</text>
 <rect x="588" y="111" width="222" height="141" rx="12" fill="#161b22" stroke="#6e7681" stroke-width="1.5"/>
 <text x="606" y="152" font-size="18" font-weight="700" fill="#c9d1d9">Text / media services</text>
@@ -28,7 +28,7 @@
 <rect x="588" y="332" width="222" height="141" rx="12" fill="#122a4f" stroke="#388bfd" stroke-width="3"/>
 <rect x="606" y="318" width="132" height="25" rx="12" fill="#388bfd"/><text x="672" y="335" text-anchor="middle" font-size="12" font-weight="700" fill="#0d1117">This repository</text>
 <text x="606" y="373" font-size="20" font-weight="700" fill="#cae3ff">Controller</text>
-<text x="606" y="409" font-size="15" fill="#cae3ff">gpu-mode</text>
+<text x="606" y="409" font-size="15" fill="#cae3ff">llm-mode</text>
 <text x="606" y="432" font-size="15" fill="#cae3ff">Stop · verify · start</text>
 <path d="M 260 180 H 301" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M 538 180 H 579" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
