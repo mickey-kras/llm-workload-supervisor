@@ -422,10 +422,10 @@ func TestWeightOnlyUnitNeedsIODelegation(t *testing.T) {
 		"io not delegated": {func(f *limitFixture) { f.cgroup(t, limitManagerRoot, "cgroup.controllers", "cpu memory pids\n") },
 			ErrLimitController, "check the Delegate=io drop-in of the host protection step. After you add or change it, run `sudo systemctl daemon-reload`, then restart user@1000.service from a verified Idle"},
 		"memory not delegated": {func(f *limitFixture) { f.cgroup(t, limitManagerRoot, "cgroup.controllers", "cpu io pids\n") },
-			ErrLimitController, "add memory to Delegate= in /etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf"},
+			ErrLimitController, "add memory to Delegate= in /etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf"},
 		"delegation drop-in not loaded": {func(f *limitFixture) {
-			f.edit(f.managerShow(), "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf", "")
-		}, ErrHostCap, "does not load /etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf"},
+			f.edit(f.managerShow(), "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf", "")
+		}, ErrHostCap, "does not load /etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf"},
 	} {
 		f := newLimitFixture(t, weight, loaded)
 		f.cgroup(t, limitSlice, "io.max", "")

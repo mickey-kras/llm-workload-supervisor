@@ -26,13 +26,13 @@ const (
 
 func DefaultStatePath() string {
 	if root := os.Getenv("XDG_STATE_HOME"); root != "" {
-		return filepath.Join(root, "gpu-workload-supervisor", stateFile)
+		return filepath.Join(root, "llm-workload-supervisor", stateFile)
 	}
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return stateFile
 	}
-	return filepath.Join(home, ".local", "state", "gpu-workload-supervisor", stateFile)
+	return filepath.Join(home, ".local", "state", "llm-workload-supervisor", stateFile)
 }
 
 // Profile is the operator.json schema shared by setup (the writer) and the

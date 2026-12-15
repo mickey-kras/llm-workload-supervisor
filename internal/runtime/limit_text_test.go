@@ -27,7 +27,7 @@ func TestUnitControllerRemedyNamesTheUnit(t *testing.T) {
 	f.cgroup(t, f.p.Cgroup, "cgroup.controllers", "cpu io pids\n")
 	err := f.m.readbackLimits(f.p.Cgroup, fixtureLimits(), "iocost")
 	want := "memory is absent from " + f.p.Cgroup + "/cgroup.controllers; the user manager root has it, so systemd did not enable it for " + f.p.Unit +
-		": run `systemctl --user daemon-reload`, then start the workload again through gpu-mode"
+		": run `systemctl --user daemon-reload`, then start the workload again through llm-mode"
 	if !errors.Is(err, ErrLimitController) || !strings.Contains(err.Error(), want) || strings.Contains(err.Error(), "delegation") {
 		t.Fatalf("unit controller missing = %v", err)
 	}
@@ -47,7 +47,7 @@ func TestLimitRefusalSteps(t *testing.T) {
 			"/dev/nvme0n1 has no request queue; " + wholeDiskRemedy},
 		"stacked": {func(f *limitFixture) { f.file(t, "/sys/dev/block/259:0/slaves/sda", "") }, "/dev/nvme0n1 is a stacked device; " + wholeDiskRemedy},
 		"pids not delegated": {func(f *limitFixture) { f.cgroup(t, limitManagerRoot, "cgroup.controllers", "cpu io memory\n") },
-			"add pids to Delegate= in /etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf, run `sudo systemctl daemon-reload`, then restart user@1000.service from a verified Idle"},
+			"add pids to Delegate= in /etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf, run `sudo systemctl daemon-reload`, then restart user@1000.service from a verified Idle"},
 		"no swap accounting": {func(f *limitFixture) { remove(t, f.cgroups, limitManagerRoot+"/memory.swap.max") },
 			"memory.swap.max is missing (swap accounting is off); enable swap accounting: the kernel command line must not set `cgroup.memory=noswap` (older kernels need `swapaccount=1`), then reboot"},
 		"no iocost": {func(f *limitFixture) { remove(t, f.cgroups, limitManagerRoot+"/io.weight") },
@@ -62,7 +62,7 @@ func TestLimitRefusalSteps(t *testing.T) {
 	f := newLimitFixture(t, fixtureLimits(), fixtureLoaded)
 	f.cgroup(t, f.p.Cgroup, "cgroup.controllers", "cpu io pids\n")
 	err := f.m.readbackLimits(f.p.Cgroup, fixtureLimits(), "iocost")
-	if want := "run `systemctl --user daemon-reload`, then start the workload again through gpu-mode"; err == nil || !strings.Contains(err.Error(), want) ||
+	if want := "run `systemctl --user daemon-reload`, then start the workload again through llm-mode"; err == nil || !strings.Contains(err.Error(), want) ||
 		strings.Contains(err.Error(), "then restart") {
 		t.Errorf("unit controller missing = %v", err)
 	}

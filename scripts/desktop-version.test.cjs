@@ -27,14 +27,14 @@ test('mismatched binaries, package versions and development builds are rejected'
   assert.throws(() => verifyRelease('1.2.3', ['1.2.3']));
 });
 
-test('the release inventory lists every packaged binary, including gpu-training-import', () => {
-  assert.ok(releaseBinaries().includes('gpu-training-import'));
+test('the release inventory lists every packaged binary, including llm-training-import', () => {
+  assert.ok(releaseBinaries().includes('llm-training-import'));
   const dir = mkdtempSync(join(tmpdir(), 'release-binaries-'));
   try {
-    for (const binaries of [[], [{name: 'gpu-mode'}, {name: 'gpu-mode'}], [{name: '../evil'}]]) {
+    for (const binaries of [[], [{name: 'llm-mode'}, {name: 'llm-mode'}], [{name: '../evil'}]]) {
       const path = join(dir, 'inventory.json');
       writeFileSync(path, JSON.stringify({binaries}));
-      assert.throws(() => releaseBinaries(path), /unique gpu-\* binaries/);
+      assert.throws(() => releaseBinaries(path), /unique llm-\* binaries/);
     }
   } finally {
     rmSync(dir, {recursive: true, force: true});

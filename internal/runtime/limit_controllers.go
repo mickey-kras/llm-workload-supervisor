@@ -59,10 +59,10 @@ func (m *SystemdManager) managerControllerRemedy(controller string) string {
 // unitControllerRemedy is the next step for a controller that the unit
 // cgroup lacks. The host protection checks found it at the user manager
 // root, so delegation is not the cause. The supervisor manages the unit,
-// so the unit starts again through gpu-mode, not systemctl.
+// so the unit starts again through llm-mode, not systemctl.
 func unitControllerRemedy(unit string) func(string) string {
 	return func(string) string {
 		return "the user manager root has it, so systemd did not enable it for " + unit +
-			": run `systemctl --user daemon-reload`, then start the workload again through gpu-mode"
+			": run `systemctl --user daemon-reload`, then start the workload again through llm-mode"
 	}
 }

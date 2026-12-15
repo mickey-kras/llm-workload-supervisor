@@ -20,7 +20,7 @@ import (
 //
 // A vLLM workload's stored result is keyed by workload ID and must allow the
 // launch (see modelcheck.Record.AllowLaunch). An unreadable result blocks the
-// launch, as does a missing one: the operator runs gpu-setup model-check
+// launch, as does a missing one: the operator runs llm-setup model-check
 // before the first launch.
 func (c *Controller) refuseModelCheck(ctx context.Context, target control.Workload, startsNothing bool) error {
 	p, ok := c.config.Catalog.Catalog.Profile(target)

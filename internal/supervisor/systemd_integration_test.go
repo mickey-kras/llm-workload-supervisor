@@ -57,7 +57,7 @@ func newSystemdFixtureWithBackstops(t *testing.T, backstops bool) *systemdFixtur
 	}
 	f := &systemdFixture{t: t, path: filepath.Join(t.TempDir(), "state.db"), unitDir: t.TempDir()}
 	unitDir := f.unitDir
-	prefix := fmt.Sprintf("gws-qualification-%d-%d", os.Getpid(), time.Now().UnixNano())
+	prefix := fmt.Sprintf("lws-qualification-%d-%d", os.Getpid(), time.Now().UnixNano())
 	t.Cleanup(func() {
 		for _, unit := range f.units {
 			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)

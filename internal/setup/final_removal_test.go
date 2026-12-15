@@ -104,7 +104,7 @@ process.stdout.write(JSON.stringify(ui.calls.filter(call => ['validate', 'verify
 			t.Fatalf("application file changed: %s %v", path, err)
 		}
 	}
-	backups, _ := filepath.Glob(filepath.Join(home, ".config/gpu-workload-supervisor/backups/activation-*/state.db"))
+	backups, _ := filepath.Glob(filepath.Join(home, ".config/llm-workload-supervisor/backups/activation-*/state.db"))
 	if len(backups) != 1 {
 		t.Fatalf("removal backup missing: %v", backups)
 	}
@@ -162,7 +162,7 @@ func TestFinalRemovalRetainsActivationGuards(t *testing.T) {
 			case "snapshot-over-stable":
 				profile := request.Profile
 				profile.ActivatedRelease = "v0.1.8"
-				acceptanceJSON(t, filepath.Join(home, ".config/gpu-workload-supervisor/operator.json"), profile)
+				acceptanceJSON(t, filepath.Join(home, ".config/llm-workload-supervisor/operator.json"), profile)
 				if err := deployment.Write(request.Profile.StatePath, deployment.Marker{Version: 1, Release: "v0.1.8"}); err != nil {
 					t.Fatal(err)
 				}

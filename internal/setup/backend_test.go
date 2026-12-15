@@ -66,7 +66,7 @@ func TestEnableReconciliationErrorExcludesSubprocessOutput(t *testing.T) {
 	backend.runCommand = func(context.Context, string, ...string) ([]byte, error) {
 		return []byte("sentinel-output\x1b[31m\n"), errors.New("exit status 1")
 	}
-	if err := os.MkdirAll(filepath.Join(home, ".config/gpu-workload-supervisor"), 0700); err != nil {
+	if err := os.MkdirAll(filepath.Join(home, ".config/llm-workload-supervisor"), 0700); err != nil {
 		t.Fatal(err)
 	}
 	err := backend.enableReconciliation(context.Background(), home, r.Profile.SystemctlPath)
@@ -240,7 +240,7 @@ func TestOwnedIntegrationRemovalPreservesUserData(t *testing.T) {
 	if _, err := os.Stat(r.Profile.StatePath); err != nil {
 		t.Fatal("state removed", err)
 	}
-	if _, err := os.Stat(filepath.Join(home, ".config/gpu-workload-supervisor/operator.json")); err != nil {
+	if _, err := os.Stat(filepath.Join(home, ".config/llm-workload-supervisor/operator.json")); err != nil {
 		t.Fatal("profile removed", err)
 	}
 	if err := backend.RemoveIntegration(ctx, home); err != nil {
@@ -414,7 +414,7 @@ func TestRemoveIntegrationStopsActiveIdleTimer(t *testing.T) {
 		t.Fatalf("removal commands: %v", commands)
 	}
 	for _, e := range []unitEnablement{reconcileEnablement, idleTimerEnablement} {
-		if _, err := os.Lstat(filepath.Join(home, ".config/gpu-workload-supervisor", e.recordName)); !errors.Is(err, os.ErrNotExist) {
+		if _, err := os.Lstat(filepath.Join(home, ".config/llm-workload-supervisor", e.recordName)); !errors.Is(err, os.ErrNotExist) {
 			t.Fatalf("record survived: %s", e.recordName)
 		}
 	}
@@ -423,7 +423,7 @@ func TestRemoveIntegrationStopsActiveIdleTimer(t *testing.T) {
 func TestRemoveIntegrationSkipsStopWhenTimerNeverEnabled(t *testing.T) {
 	backend, home, r := fixture(t)
 	ctx := context.Background()
-	if err := os.MkdirAll(filepath.Join(home, ".config/gpu-workload-supervisor"), 0700); err != nil {
+	if err := os.MkdirAll(filepath.Join(home, ".config/llm-workload-supervisor"), 0700); err != nil {
 		t.Fatal(err)
 	}
 	if err := backend.enableReconciliation(ctx, home, r.Profile.SystemctlPath); err != nil {
@@ -449,7 +449,7 @@ func TestRemoveIntegrationSkipsStopWhenTimerNeverEnabled(t *testing.T) {
 func TestRemoveIntegrationFailsLoudlyWhenTimerStopFails(t *testing.T) {
 	backend, home, r := fixture(t)
 	ctx := context.Background()
-	if err := os.MkdirAll(filepath.Join(home, ".config/gpu-workload-supervisor"), 0700); err != nil {
+	if err := os.MkdirAll(filepath.Join(home, ".config/llm-workload-supervisor"), 0700); err != nil {
 		t.Fatal(err)
 	}
 	for _, enable := range []func() error{
@@ -474,7 +474,7 @@ func TestRemoveIntegrationFailsLoudlyWhenTimerStopFails(t *testing.T) {
 	}
 	// All-or-nothing: a failed stop leaves BOTH integrations fully intact.
 	for _, e := range []unitEnablement{reconcileEnablement, idleTimerEnablement} {
-		if _, err := os.Lstat(filepath.Join(home, ".config/gpu-workload-supervisor", e.recordName)); err != nil {
+		if _, err := os.Lstat(filepath.Join(home, ".config/llm-workload-supervisor", e.recordName)); err != nil {
 			t.Fatalf("record lost after failed stop: %s (%v)", e.recordName, err)
 		}
 		if _, err := os.Lstat(filepath.Join(home, ".config/systemd/user", e.wantsDirectory, e.unit)); err != nil {
@@ -486,7 +486,7 @@ func TestRemoveIntegrationFailsLoudlyWhenTimerStopFails(t *testing.T) {
 func TestRemoveIntegrationLeavesEverythingIntactOnMalformedTimerRecord(t *testing.T) {
 	backend, home, r := fixture(t)
 	ctx := context.Background()
-	if err := os.MkdirAll(filepath.Join(home, ".config/gpu-workload-supervisor"), 0700); err != nil {
+	if err := os.MkdirAll(filepath.Join(home, ".config/llm-workload-supervisor"), 0700); err != nil {
 		t.Fatal(err)
 	}
 	if err := backend.enableReconciliation(ctx, home, r.Profile.SystemctlPath); err != nil {
@@ -500,7 +500,7 @@ func TestRemoveIntegrationLeavesEverythingIntactOnMalformedTimerRecord(t *testin
 		t.Fatal(err)
 	}
 	// Corrupt the timer record after enablement.
-	timerRecord := filepath.Join(home, ".config/gpu-workload-supervisor", idleTimerEnablement.recordName)
+	timerRecord := filepath.Join(home, ".config/llm-workload-supervisor", idleTimerEnablement.recordName)
 	if err := os.WriteFile(timerRecord, []byte("garbage"), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -520,7 +520,7 @@ func TestRemoveIntegrationLeavesEverythingIntactOnMalformedTimerRecord(t *testin
 	if _, err := os.Lstat(reconcileLink); err != nil {
 		t.Fatal("reconcile link lost", err)
 	}
-	if _, err := os.Lstat(filepath.Join(home, ".config/gpu-workload-supervisor", reconcileEnablement.recordName)); err != nil {
+	if _, err := os.Lstat(filepath.Join(home, ".config/llm-workload-supervisor", reconcileEnablement.recordName)); err != nil {
 		t.Fatal("reconcile record lost", err)
 	}
 	if _, err := os.Lstat(timerRecord); err != nil {
@@ -577,7 +577,7 @@ func TestRemoveIntegrationIsBoundedByCallerContext(t *testing.T) {
 	}
 	// Nothing was deleted: both integrations remain fully intact.
 	for _, e := range []unitEnablement{reconcileEnablement, idleTimerEnablement} {
-		if _, err := os.Lstat(filepath.Join(home, ".config/gpu-workload-supervisor", e.recordName)); err != nil {
+		if _, err := os.Lstat(filepath.Join(home, ".config/llm-workload-supervisor", e.recordName)); err != nil {
 			t.Fatalf("record lost after bounded stop: %s (%v)", e.recordName, err)
 		}
 	}
@@ -597,8 +597,8 @@ func TestRemoveIntegrationFailsClosedWhenRecordLacksSystemctlPath(t *testing.T) 
 		t.Fatal(err)
 	}
 	// Legacy record without the retained executable.
-	record := filepath.Join(home, ".config/gpu-workload-supervisor", idleTimerEnablement.recordName)
-	if err := os.WriteFile(record, []byte(`{"version":1,"unit":"gpu-workload-supervisor-idle.timer","target":"/usr/lib/systemd/user/gpu-workload-supervisor-idle.timer"}`), 0600); err != nil {
+	record := filepath.Join(home, ".config/llm-workload-supervisor", idleTimerEnablement.recordName)
+	if err := os.WriteFile(record, []byte(`{"version":1,"unit":"llm-workload-supervisor-idle.timer","target":"/usr/lib/systemd/user/llm-workload-supervisor-idle.timer"}`), 0600); err != nil {
 		t.Fatal(err)
 	}
 	stopped := false

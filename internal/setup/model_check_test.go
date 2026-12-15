@@ -282,7 +282,7 @@ func TestModelCheckNeedsThePinnedTemplate(t *testing.T) {
 }
 
 // The write waits for the state gate until the time limit of the action,
-// as the gpu-setup actions set it. A gate that stays busy until then gives
+// as the llm-setup actions set it. A gate that stays busy until then gives
 // ErrStateBusy. A cancel during the wait gives modelcheck.ErrCheckCanceled.
 // Nothing is stored in these cases. A gate that frees during the wait lets
 // the write go on.

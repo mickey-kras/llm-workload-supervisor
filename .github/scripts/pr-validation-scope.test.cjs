@@ -33,7 +33,7 @@ test('only complete Markdown documentation diffs select docs-only validation', (
 });
 
 test('runtime, package, workflow, dependencies, configuration and mixed paths select full', () => {
-  for (const path of ['internal/setup/setup.go', 'cmd/gpu-mode/main.go', 'clients/setup/setup.js',
+  for (const path of ['internal/setup/setup.go', 'cmd/llm-mode/main.go', 'clients/setup/setup.js',
     'packaging/service.md', '.github/workflows/ci.yml', '.github/scripts/pr-validation-scope.cjs',
     'go.mod', 'go.sum', 'clients/gnome/package-lock.json', '.goreleaser.yaml',
     '.semgrep.yml', 'docs/examples/config.yaml', 'SECURITY.md', 'unknown.md']) {

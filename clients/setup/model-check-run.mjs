@@ -22,7 +22,7 @@ function hint(text) {
 }
 
 // CheckRunner adds the launch warning and the Run checks button to the
-// Model scan card of view. The button runs gpu-setup model-check for the
+// Model scan card of view. The button runs llm-setup model-check for the
 // accepted workload of the card.
 export class CheckRunner {
     constructor(view) {
@@ -52,7 +52,7 @@ export class CheckRunner {
         const hadResult = Boolean(ui.modelStatus.entries.get(workload)?.checkedAt);
         await this.view.operate({start: 'Running checks… This can take a long time for large models.', failed: `The checks did not store a result. ${kept(hadResult)}`,
             canceled: `Check canceled. ${kept(hadResult)}`, action: 'model-check', focus: () => (this.button.visible ? this.button : null)}, async cancellable => {
-            const entry = JSON.parse(await ui.command(['/usr/bin/gpu-setup', 'model-check'], JSON.stringify({version: 1, workload}), cancellable));
+            const entry = JSON.parse(await ui.command(['/usr/bin/llm-setup', 'model-check'], JSON.stringify({version: 1, workload}), cancellable));
             if (entry?.workload !== workload) throw new Error('The result is not for this workload.');
             ui.modelStatus.entries.set(workload, entry);
             return runNote(entry);

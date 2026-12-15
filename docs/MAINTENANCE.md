@@ -102,13 +102,13 @@ Archives contain seven executables:
 
 | Executable | Purpose |
 | --- | --- |
-| `gpu-mode` | Runs and journals transitions |
-| `gpu-workload-proxy` | Execution admission and completion |
-| `gpu-operator` | One-request local backend |
-| `gpu-setup` | Setup, discovery, catalog commit |
-| `gpu-training-runner` | Experimental finite-job LLM runner. No enabled preset |
-| `gpu-training-candidate` | Unqualified input preparation. No training |
-| `gpu-training-import` | Unqualified PEFT import preparation |
+| `llm-mode` | Runs and journals transitions |
+| `llm-workload-proxy` | Execution admission and completion |
+| `llm-operator` | One-request local backend |
+| `llm-setup` | Setup, discovery, catalog commit |
+| `llm-training-runner` | Experimental finite-job LLM runner. No enabled preset |
+| `llm-training-candidate` | Unqualified input preparation. No training |
+| `llm-training-import` | Unqualified PEFT import preparation |
 
 Debian packages add the GNOME extension and setup application. Check the downloaded build provenance with `gh attestation verify`.
 

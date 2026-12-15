@@ -56,7 +56,7 @@ Systemd claims below use the source tags v252, v255 and v259. Numbered source li
 No user manager was available during the spike, so no probe ran. The one offline systemd 255 parse check returned 0 without warnings. `MemoryMax=bogus` also returned 0, with a warning. Parsing is not validation: render validated values and compare loaded properties.
 
 ```sh
-systemd-analyze verify ./gws-limits-probe.service
+systemd-analyze verify ./lws-limits-probe.service
 ```
 
 ```ini
@@ -86,7 +86,7 @@ Root's `user-UID.slice` cap bounds even hostile processes inside the slice, with
 
 The slice includes `user@UID.service` and UID session scopes from sshd and display managers. See source [1](#source-1). Delegation permits user writes to `cgroup.procs`, `cgroup.subtree_control`, `cgroup.threads`. V259 adds `memory.oom.group` and `memory.reclaim`. See source [2](#source-2). Systemd does not delegate the slice: root owns its limits, and the kernel prevents child escape above parent limits.
 
-Limits protect against runaway workloads and accidents. They do not contain hostile code that runs as the service UID. Some routes let a program of the account run outside the slice. `gpu-setup discover` reports these routes as warnings. They do not block limits.
+Limits protect against runaway workloads and accidents. They do not contain hostile code that runs as the service UID. Some routes let a program of the account run outside the slice. `llm-setup discover` reports these routes as warnings. They do not block limits.
 
 | Route | Warning |
 | --- | --- |
@@ -98,7 +98,7 @@ Limits protect against runaway workloads and accidents. They do not contain host
 
 ### Escape route report
 
-`gpu-setup discover` returns the report as the `escapeRoutes` list. The **Host protection** page of the desktop setup shows it as warnings. The supervisor and the runtime never run the scan.
+`llm-setup discover` returns the report as the `escapeRoutes` list. The **Host protection** page of the desktop setup shows it as warnings. The supervisor and the runtime never run the scan.
 
 The scan is the last step of discovery and has its own limit of 5 seconds. The other steps cannot use up this limit. When an earlier step fails, no scan runs. When the limit ends the scan, or the caller cancels discovery, the report says that the scan is incomplete. Run discovery again to complete it.
 
@@ -139,7 +139,7 @@ On many hosts, the account cannot read the cron or `at` spools. Then the report 
 One manual root step installs two drop-ins: slice limits and user-manager I/O delegation. UID 1000 example:
 
 ```ini
-# /etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf
+# /etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf
 [Slice]
 MemoryHigh=57344M
 MemoryMax=61440M
@@ -151,7 +151,7 @@ IOWriteBandwidthMax=/dev/nvme0n1 500000000
 ```
 
 ```ini
-# /etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf
+# /etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf
 [Service]
 Delegate=io
 ```
@@ -254,14 +254,14 @@ When the drop-ins match but the checks fail, `problems` says to run `systemctl d
 
 The setup request sets the reserve in `profile.limitReserve`, and setup stores it in `operator.json`. A request without it stores no reserve and removes a stored one. Then each reader uses the proposed values, and the profile has the same bytes as a profile of an earlier release. These programs read the stored reserve:
 
-- `gpu-operator`, through the operator profile
-- `gpu-workload-proxy`, which reads that profile at its start and uses the reserve for the activations of requester ingress
-- `gpu-setup`, also for the boot reconciliation and the idle policy tick. These two read the profile again under the state lock and refuse a profile that changed
-- `gpu-mode`, from the operator profile of the account when that profile has the same absolute state path. It reads the profile under the state lock, except for `verify-host`, which takes no lock
+- `llm-operator`, through the operator profile
+- `llm-workload-proxy`, which reads that profile at its start and uses the reserve for the activations of requester ingress
+- `llm-setup`, also for the boot reconciliation and the idle policy tick. These two read the profile again under the state lock and refuse a profile that changed
+- `llm-mode`, from the operator profile of the account when that profile has the same absolute state path. It reads the profile under the state lock, except for `verify-host`, which takes no lock
 
-Each request of `gpu-operator` and each activation of requester ingress reads the profile again under the state lock. They use its reserve, so the reserve and the catalog come from the same committed setup. A profile that they cannot read again refuses the request with `incompatible_configuration`.
+Each request of `llm-operator` and each activation of requester ingress reads the profile again under the state lock. They use its reserve, so the reserve and the catalog come from the same committed setup. A profile that they cannot read again refuses the request with `incompatible_configuration`.
 
-When `gpu-mode` cannot read the operator profile, each limit check fails with `ErrLimitReadback`, so a unit with limits does not launch. A missing profile, or a profile for another state path, gives the proposed values.
+When `llm-mode` cannot read the operator profile, each limit check fails with `ErrLimitReadback`, so a unit with limits does not launch. A missing profile, or a profile for another state path, gives the proposed values.
 
 | Field | Range | Default |
 | --- | --- | --- |
@@ -270,7 +270,7 @@ When `gpu-mode` cannot read the operator profile, each limit check fails with `E
 | `cpuPercent` | 1 to 10000 | 100 |
 | `ioPercent` | 1 to 50 | 10 |
 
-The swap reserve is always 0. `gpu-operator` and `gpu-workload-proxy` of an older release reject a profile with `limitReserve`. An older `gpu-setup` ignores the field and uses the proposed values. To roll back, remove the reserve through setup, or restore the profile backup of the activation.
+The swap reserve is always 0. `llm-operator` and `llm-workload-proxy` of an older release reject a profile with `limitReserve`. An older `llm-setup` ignores the field and uses the proposed values. To roll back, remove the reserve through setup, or restore the profile backup of the activation.
 
 ## Controller checks
 
@@ -286,7 +286,7 @@ Default delegation is `pids memory cpu` (source [8](#source-8)). I/O requires it
 Fail closed distinctly:
 
 - A controller is not in `cgroup.controllers` at the root of the user manager: delegation failure. Name controller and the step for the delegation drop-in.
-- Controller present at the user manager root but absent from the unit `cgroup.controllers`: systemd did not enable it for the unit. Name controller, `systemctl --user daemon-reload` and a new start of the workload through gpu-mode.
+- Controller present at the user manager root but absent from the unit `cgroup.controllers`: systemd did not enable it for the unit. Name controller, `systemctl --user daemon-reload` and a new start of the workload through llm-mode.
 - Controller present but interface file absent: name file and kernel feature. Systemd tolerates missing `memory.swap.max`. See source [12](#source-12). This design does not for limited units.
 
 Before acceptance, check user-manager root `memory.swap.max`, because `MemoryMax` adds automatic `MemorySwapMax=0`. If absent, reject and instruct enabling swap accounting. A unit with limits needs `MemoryMax`.
@@ -539,7 +539,7 @@ A crash can interrupt the stop. Then each tick fails at once with a running tran
 | A stop that did not run, or a failed write of its record | Nonzero. The next tick tries again |
 | Each tick after the stop started, until `recover` ends the latch | Nonzero. The error names the unit. No failed step, check or read defers it |
 
-`gpu-setup idle-policy-tick` uses a drain timeout of 2 minutes and a readiness timeout of 1 minute. `gpu-mode idle-policy-tick` uses its `-drain-timeout` and `-verify-timeout` flags. Their defaults are 5 minutes.
+`llm-setup idle-policy-tick` uses a drain timeout of 2 minutes and a readiness timeout of 1 minute. `llm-mode idle-policy-tick` uses its `-drain-timeout` and `-verify-timeout` flags. Their defaults are 5 minutes.
 
 ## Desktop
 
@@ -623,18 +623,18 @@ Run as service UID on systemd 252, 255 and 259 with distribution `stress-ng`. Ge
 | Claim | Probe | Expected result |
 | --- | --- | --- |
 | Default delegation | `cat` the `cgroup.controllers` file of the user manager root. Run `systemctl show -p DropInPaths user-UID.slice` | `cpu memory pids`, and `io` after the host cap. `DropInPaths` lists the vendor `10-defaults.conf` |
-| A missing controller is silent | Before the `io` drop-in: `systemd-run --user --unit=gws-q-io -p IOReadBandwidthMax="/dev/DISK 1M" sleep 600` | The unit is active. `io.max` is absent. `systemctl --user show -p IOReadBandwidthMax gws-q-io` gives `IOReadBandwidthMax=/dev/DISK 1048576` |
-| Values apply | `systemd-run --user --unit=gws-q-mem -p MemoryHigh=256M -p MemoryMax=512M -p MemorySwapMax=0 -p TasksMax=64 -p CPUQuota=50% -p OOMPolicy=stop -p OOMScoreAdjust=500 sleep 600` | `memory.high` 268435456, `memory.max` 536870912, `memory.swap.max` 0, `pids.max` 64, `cpu.max` `50000 100000` |
-| Loaded properties | `systemctl --user show -p MemoryMax -p TasksMax -p CPUQuotaPerSecUSec -p OOMPolicy -p OOMScoreAdjust gws-q-mem` | `MemoryMax=536870912`, `TasksMax=64`, `CPUQuotaPerSecUSec=500ms`, `OOMPolicy=stop`, `OOMScoreAdjust=500` |
+| A missing controller is silent | Before the `io` drop-in: `systemd-run --user --unit=lws-q-io -p IOReadBandwidthMax="/dev/DISK 1M" sleep 600` | The unit is active. `io.max` is absent. `systemctl --user show -p IOReadBandwidthMax lws-q-io` gives `IOReadBandwidthMax=/dev/DISK 1048576` |
+| Values apply | `systemd-run --user --unit=lws-q-mem -p MemoryHigh=256M -p MemoryMax=512M -p MemorySwapMax=0 -p TasksMax=64 -p CPUQuota=50% -p OOMPolicy=stop -p OOMScoreAdjust=500 sleep 600` | `memory.high` 268435456, `memory.max` 536870912, `memory.swap.max` 0, `pids.max` 64, `cpu.max` `50000 100000` |
+| Loaded properties | `systemctl --user show -p MemoryMax -p TasksMax -p CPUQuotaPerSecUSec -p OOMPolicy -p OOMScoreAdjust lws-q-mem` | `MemoryMax=536870912`, `TasksMax=64`, `CPUQuotaPerSecUSec=500ms`, `OOMPolicy=stop`, `OOMScoreAdjust=500` |
 | A bus client rejects an invalid value | `systemd-run --user -p MemoryMax=bogus true` | A nonzero exit status and no unit |
-| Memory throttle | `systemd-run --user --unit=gws-q-high -p MemoryHigh=64M -p MemorySwapMax=0 stress-ng --vm 1 --vm-bytes 128M --timeout 30s` | During the run: `ActiveState=active`, `memory.events` `high` above 0 and `oom_kill` 0 |
-| CPU throttle | `systemd-run --user --unit=gws-q-cpu -p CPUQuota=10% stress-ng --cpu 1 --timeout 30s` | During the run: `cpu.stat` `nr_throttled` above 0 |
-| OOM kill | `systemd-run --user --unit=gws-q-oom -p MemoryMax=64M -p MemorySwapMax=0 -p OOMPolicy=stop stress-ng --vm 1 --vm-bytes 256M --timeout 60s` | `Result=oom-kill` and `ActiveState=failed` |
-| OOM kill in the exited state | `systemd-run --user --unit=gws-q-exited -p Type=exec -p RemainAfterExit=yes -p MemoryMax=64M -p MemorySwapMax=0 -p OOMPolicy=stop sh -c 'stress-ng --vm 1 --vm-bytes 256M --timeout 60s & exit 0'` | After the main process exits with status 0: `Result=oom-kill` and `ActiveState=failed` |
-| Task-creation failure | `systemd-run --user --unit=gws-q-pids -p TasksMax=16 sh -c 'for i in $(seq 64); do (sleep 600 &) 2>/dev/null \|\| true; done; exec sleep 600'` | During the run: `ActiveState=active` and `pids.events` `max` above 0 |
+| Memory throttle | `systemd-run --user --unit=lws-q-high -p MemoryHigh=64M -p MemorySwapMax=0 stress-ng --vm 1 --vm-bytes 128M --timeout 30s` | During the run: `ActiveState=active`, `memory.events` `high` above 0 and `oom_kill` 0 |
+| CPU throttle | `systemd-run --user --unit=lws-q-cpu -p CPUQuota=10% stress-ng --cpu 1 --timeout 30s` | During the run: `cpu.stat` `nr_throttled` above 0 |
+| OOM kill | `systemd-run --user --unit=lws-q-oom -p MemoryMax=64M -p MemorySwapMax=0 -p OOMPolicy=stop stress-ng --vm 1 --vm-bytes 256M --timeout 60s` | `Result=oom-kill` and `ActiveState=failed` |
+| OOM kill in the exited state | `systemd-run --user --unit=lws-q-exited -p Type=exec -p RemainAfterExit=yes -p MemoryMax=64M -p MemorySwapMax=0 -p OOMPolicy=stop sh -c 'stress-ng --vm 1 --vm-bytes 256M --timeout 60s & exit 0'` | After the main process exits with status 0: `Result=oom-kill` and `ActiveState=failed` |
+| Task-creation failure | `systemd-run --user --unit=lws-q-pids -p TasksMax=16 sh -c 'for i in $(seq 64); do (sleep 600 &) 2>/dev/null \|\| true; done; exec sleep 600'` | During the run: `ActiveState=active` and `pids.events` `max` above 0 |
 | Host cap holds | As the service UID, write `max` to each capped file of the slice and of `user@UID.service`: `memory.high`, `memory.max`, `memory.swap.max`, `pids.max`, `cpu.max` and `io.max` | Each write fails with `EACCES` |
 | I/O cap holds | On the selected leaf disk, write a file larger than the read cap | The device throttles the write. An `io.max` line alone does not pass |
-| BFQ weight | On a BFQ device: `systemd-run --user --unit=gws-q-bfq -p IOWeight=1000 sleep 600` | `io.weight` `default 1000` and `io.bfq.weight` `default 181` |
+| BFQ weight | On a BFQ device: `systemd-run --user --unit=lws-q-bfq -p IOWeight=1000 sleep 600` | `io.weight` `default 1000` and `io.bfq.weight` `default 181` |
 
 | Test category | Level |
 | --- | --- |

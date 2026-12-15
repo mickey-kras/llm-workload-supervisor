@@ -92,7 +92,7 @@ func TestApplyPreflightsWrittenOwnedAndDriftedAdoptedBeforeCommit(t *testing.T) 
 				if _, err := os.Stat(filepath.Join(ownedUnitDirectory(home), owned.Unit)); !errors.Is(err, os.ErrNotExist) {
 					t.Fatalf("uncommitted owned write not rolled back: %v", err)
 				}
-				if _, present, err := readOwnedUnitJournal(filepath.Join(home, ".config/gpu-workload-supervisor")); err != nil || present {
+				if _, present, err := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); err != nil || present {
 					t.Fatalf("rollback journal survived: %v %v", present, err)
 				}
 			} else if checks < 2 || len(snapshot.Catalog.Profiles) != 2 {

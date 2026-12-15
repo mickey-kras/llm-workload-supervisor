@@ -236,8 +236,8 @@ func (f *limitFixture) writeHost(t *testing.T) {
 	if err := os.Chmod(f.host, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	f.file(t, "/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf", "[Slice]\nMemoryHigh=58368M\n")
-	f.file(t, "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf", "[Service]\nDelegate=io\n")
+	f.file(t, "/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf", "[Slice]\nMemoryHigh=58368M\n")
+	f.file(t, "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf", "[Service]\nDelegate=io\n")
 	f.file(t, "/usr/lib/systemd/system/user-.slice.d/10-defaults.conf", "[Slice]\nTasksMax=33%\n")
 	f.file(t, "/usr/lib/systemd/system/user@.service.d/10-login-barrier.conf", "[Unit]\n")
 	f.file(t, "/sys/dev/block/259:0/uevent", "MAJOR=259\nMINOR=0\nDEVNAME=nvme0n1\nDEVTYPE=disk\n")
@@ -261,15 +261,15 @@ func (f *limitFixture) limitShow() string {
 
 func (f *limitFixture) writeShows(loaded string) {
 	f.r.outputs[f.sliceShow()] = []byte("LoadState=loaded\nControlGroup=" + limitSlice +
-		"\nDropInPaths=/usr/lib/systemd/system/user-.slice.d/10-defaults.conf /etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf\n" +
+		"\nDropInPaths=/usr/lib/systemd/system/user-.slice.d/10-defaults.conf /etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf\n" +
 		"NeedDaemonReload=no\nMemoryHigh=61203283968\nMemoryMax=64424509440\nMemorySwapMax=0\nTasksMax=16384\nCPUQuotaPerSecUSec=14s\n")
 	f.r.outputs[f.managerShow()] = []byte("LoadState=loaded\nDropInPaths=/usr/lib/systemd/system/user@.service.d/10-login-barrier.conf " +
-		"/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf\nNeedDaemonReload=no\n")
+		"/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf\nNeedDaemonReload=no\n")
 	f.r.outputs[f.limitShow()] = []byte(loaded)
 	// The second read of a missing drop-in sees the same list.
-	f.r.outputs[f.dropInReread("user-1000.slice")] = []byte("DropInPaths=/usr/lib/systemd/system/user-.slice.d/10-defaults.conf /etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf\nNeedDaemonReload=no\n")
+	f.r.outputs[f.dropInReread("user-1000.slice")] = []byte("DropInPaths=/usr/lib/systemd/system/user-.slice.d/10-defaults.conf /etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf\nNeedDaemonReload=no\n")
 	f.r.outputs[f.dropInReread("user@1000.service")] = []byte("DropInPaths=/usr/lib/systemd/system/user@.service.d/10-login-barrier.conf " +
-		"/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf\nNeedDaemonReload=no\n")
+		"/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf\nNeedDaemonReload=no\n")
 }
 
 // fixtureLoaded is systemctl show output for fixtureLimits, written by hand
@@ -344,24 +344,24 @@ func TestLimitedUnitDoesNotStartWhenACheckFails(t *testing.T) {
 			remove(t, f.cgroups, limitManagerRoot+"/memory.swap.max")
 		}, ErrLimitInterface},
 		"host cap drop-in absent": {func(t *testing.T, f *limitFixture) {
-			remove(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf")
+			remove(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf")
 		}, ErrHostCap},
 		"host cap drop-in group writable": {func(t *testing.T, f *limitFixture) {
-			chmod(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf", 0o664)
+			chmod(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf", 0o664)
 		}, ErrHostCap},
 		"host cap parent other writable": {func(t *testing.T, f *limitFixture) {
 			chmod(t, f.host, "/etc/systemd/system", 0o757)
 		}, ErrHostCap},
 		"host cap drop-in symlink": {func(t *testing.T, f *limitFixture) {
-			name := filepath.Join(f.host, "etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf")
-			remove(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf")
+			name := filepath.Join(f.host, "etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf")
+			remove(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf")
 			if err := os.Symlink(filepath.Join(f.host, "usr/lib/systemd/system/user-.slice.d/10-defaults.conf"), name); err != nil {
 				t.Fatal(err)
 			}
 		}, ErrHostCap},
 		"host cap drop-in directory": {func(t *testing.T, f *limitFixture) {
-			remove(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf")
-			if err := os.Mkdir(filepath.Join(f.host, "etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf"), 0o755); err != nil {
+			remove(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf")
+			if err := os.Mkdir(filepath.Join(f.host, "etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf"), 0o755); err != nil {
 				t.Fatal(err)
 			}
 		}, ErrHostCap},
@@ -369,7 +369,7 @@ func TestLimitedUnitDoesNotStartWhenACheckFails(t *testing.T) {
 			f.m.host.root = filepath.Join(f.host, "missing")
 		}, ErrHostCap},
 		"host cap not loaded": {func(t *testing.T, f *limitFixture) {
-			f.edit(f.sliceShow(), "/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf", "")
+			f.edit(f.sliceShow(), "/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf", "")
 		}, ErrHostCap},
 		"unknown slice drop-in": {func(t *testing.T, f *limitFixture) {
 			f.edit(f.sliceShow(), "DropInPaths=", "DropInPaths=/run/systemd/system/user-1000.slice.d/50-raise.conf ")
@@ -491,10 +491,10 @@ func TestLimitedUnitDoesNotStartWhenACheckFails(t *testing.T) {
 			f.edit(f.sliceShow(), "MemoryHigh=61203283968", "MemoryHigh=infinity")
 		}, ErrHostCap},
 		"delegation drop-in not loaded": {func(t *testing.T, f *limitFixture) {
-			f.edit(f.managerShow(), "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf", "")
+			f.edit(f.managerShow(), "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf", "")
 		}, ErrHostCap},
 		"delegation drop-in absent": {func(t *testing.T, f *limitFixture) {
-			remove(t, f.host, "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf")
+			remove(t, f.host, "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf")
 		}, ErrHostCap},
 		"memory above reserve": {func(t *testing.T, f *limitFixture) {
 			f.cgroup(t, limitSlice, "memory.high", "9663676416\n")
@@ -643,8 +643,8 @@ func TestLimitedUnitWithoutIO(t *testing.T) {
 	f := newLimitFixture(t, limits, "OOMPolicy=stop\nOOMScoreAdjust=500\nMemoryHigh=infinity\nMemoryMax=8589934592\nMemorySwapMax=0\n"+
 		"TasksMax=4096\nCPUWeight=[not set]\nCPUQuotaPerSecUSec=500ms\nIOWeight=[not set]\n")
 	f.cgroup(t, limitSlice, "io.max", "")
-	remove(t, f.host, "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf")
-	f.edit(f.managerShow(), " /etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf", "")
+	remove(t, f.host, "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf")
+	f.edit(f.managerShow(), " /etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf", "")
 	f.cgroup(t, limitManagerRoot, "cgroup.controllers", "cpu memory pids\n")
 	f.cgroup(t, f.p.Cgroup, "cgroup.controllers", "cpu memory pids\n")
 	f.cgroup(t, f.p.Cgroup, "memory.high", "max\n")
@@ -821,7 +821,7 @@ func TestCheckReserveNamesAllowedValue(t *testing.T) {
 
 func TestTrustedFileRejectsACL(t *testing.T) {
 	f := newLimitFixture(t, fixtureLimits(), fixtureLoaded)
-	name := filepath.Join(f.host, "etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf")
+	name := filepath.Join(f.host, "etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf")
 	// A minimal access ACL: owner rw, one named user r, group r, mask r, other r.
 	acl := []byte{2, 0, 0, 0, 1, 0, 6, 0, 0xff, 0xff, 0xff, 0xff, 2, 0, 4, 0, 0xe8, 3, 0, 0, 4, 0, 4, 0, 0xff, 0xff, 0xff, 0xff,
 		0x10, 0, 4, 0, 0xff, 0xff, 0xff, 0xff, 0x20, 0, 4, 0, 0xff, 0xff, 0xff, 0xff}
@@ -876,7 +876,7 @@ func TestHealthFailsWhenProtectionFails(t *testing.T) {
 	if err := f.start(t); err != nil {
 		t.Fatal(err)
 	}
-	remove(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf")
+	remove(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf")
 	err := f.m.Healthy(context.Background(), f.p.ID)
 	if !errors.Is(err, ErrLimitCheckFailed) || !errors.Is(err, ErrHostCap) || f.stopped() {
 		t.Fatalf("health without host cap = %v: %v", err, f.r.calls)
@@ -976,7 +976,7 @@ func TestVerifyLaunchLimitsBeforeUnload(t *testing.T) {
 	if err := f.m.VerifyLaunchLimits(ctx, control.WorkloadText); err != nil {
 		t.Fatalf("launch checks of an unlimited unit = %v", err)
 	}
-	remove(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf")
+	remove(t, f.host, "/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf")
 	if err := f.m.VerifyLaunchLimits(ctx, f.p.ID); !errors.Is(err, ErrHostCap) || f.started() {
 		t.Fatalf("launch checks without host cap = %v", err)
 	}
@@ -1070,7 +1070,7 @@ func TestHealthRetriesTransientCommandFailure(t *testing.T) {
 
 func TestTrustedFileRejectsFileCapability(t *testing.T) {
 	f := newLimitFixture(t, fixtureLimits(), fixtureLoaded)
-	name := filepath.Join(f.host, "etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf")
+	name := filepath.Join(f.host, "etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf")
 	// A version 2 capability set with no bits.
 	capability := []byte{0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
 	if err := unix.Setxattr(name, "security.capability", capability, 0); err != nil {
@@ -1086,7 +1086,7 @@ func TestTrustedFileRejectsFileCapability(t *testing.T) {
 func TestTrustedFileRejectsReportedFileCapability(t *testing.T) {
 	f := newLimitFixture(t, fixtureLimits(), fixtureLoaded)
 	var target unix.Stat_t
-	if err := unix.Stat(filepath.Join(f.host, "etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf"), &target); err != nil {
+	if err := unix.Stat(filepath.Join(f.host, "etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf"), &target); err != nil {
 		t.Fatal(err)
 	}
 	f.m.host.hasXattr = func(fd int, attribute string) (bool, error) {
@@ -1145,11 +1145,11 @@ func TestDelegationDropInTrustedWithoutIO(t *testing.T) {
 	f.cgroup(t, f.p.Cgroup, "memory.high", "max\n")
 	f.cgroup(t, f.p.Cgroup, "cpu.weight", "100\n")
 	f.cgroup(t, f.p.Cgroup, "cpu.max", "100000 100000\n")
-	chmod(t, f.host, "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf", 0o666)
-	if err := f.start(t); !errors.Is(err, ErrHostCap) || !strings.Contains(err.Error(), "50-gws-delegate-io.conf") || f.started() {
+	chmod(t, f.host, "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf", 0o666)
+	if err := f.start(t); !errors.Is(err, ErrHostCap) || !strings.Contains(err.Error(), "50-lws-delegate-io.conf") || f.started() {
 		t.Fatalf("start with a writable delegation drop-in = %v", err)
 	}
-	chmod(t, f.host, "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf", 0o644)
+	chmod(t, f.host, "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf", 0o644)
 	if err := f.start(t); err != nil || !f.started() {
 		t.Fatalf("start without I/O controls = %v", err)
 	}
@@ -1532,8 +1532,8 @@ func TestHostUnitErrorsNameTheUnit(t *testing.T) {
 		"slice not loaded": {func(f *limitFixture) { f.edit(f.sliceShow(), "LoadState=loaded", "LoadState=not-found") },
 			[]string{"user-1000.slice is not loaded"}},
 		"slice host cap not loaded": {func(f *limitFixture) {
-			f.edit(f.sliceShow(), "/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf", "")
-		}, []string{"user-1000.slice does not load /etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf"}},
+			f.edit(f.sliceShow(), "/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf", "")
+		}, []string{"user-1000.slice does not load /etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf"}},
 		"slice unknown drop-in": {func(f *limitFixture) {
 			f.edit(f.sliceShow(), "DropInPaths=", "DropInPaths=/run/systemd/system/user-1000.slice.d/50-raise.conf ")
 		}, []string{"drop-in of user-1000.slice", "50-raise.conf"}},
@@ -1542,8 +1542,8 @@ func TestHostUnitErrorsNameTheUnit(t *testing.T) {
 		"manager not loaded": {func(f *limitFixture) { f.edit(f.managerShow(), "LoadState=loaded", "LoadState=not-found") },
 			[]string{"user@1000.service is not loaded"}},
 		"manager delegation not loaded": {func(f *limitFixture) {
-			f.edit(f.managerShow(), "/etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf", "")
-		}, []string{"user@1000.service does not load /etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf"}},
+			f.edit(f.managerShow(), "/etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf", "")
+		}, []string{"user@1000.service does not load /etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf"}},
 		"manager unknown drop-in": {func(f *limitFixture) {
 			f.edit(f.managerShow(), "DropInPaths=", "DropInPaths=/run/systemd/system/user@1000.service.d/50-raise.conf ")
 		}, []string{"drop-in of user@1000.service", "50-raise.conf"}},

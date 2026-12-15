@@ -10,7 +10,7 @@ done
 package="$(realpath "$package")"
 name="$(dpkg-deb --field "$package" Package)"
 version="$(dpkg-deb --field "$package" Version)"
-[[ "$name" == gpu-workload-supervisor ]]
+[[ "$name" == llm-workload-supervisor ]]
 [[ "$(dpkg-deb --field "$package" Architecture)" == "$(dpkg --print-architecture)" ]]
 workspace="$(mktemp -d)"
 trap 'rm -rf "$workspace"' EXIT
@@ -30,9 +30,9 @@ dpkg-deb --extract "$package" "$expected"
 [[ -z "$(find "$expected" ! -type d ! -type f -print -quit)" ]]
 # Preserve representative operator data and integration outside package paths.
 for path in \
-  home/operator/.config/gpu-workload-supervisor/profile.json \
-  home/operator/.local/state/gpu-workload-supervisor/state.db \
-  home/operator/.local/state/gpu-workload-supervisor/audit.jsonl \
+  home/operator/.config/llm-workload-supervisor/profile.json \
+  home/operator/.local/state/llm-workload-supervisor/state.db \
+  home/operator/.local/state/llm-workload-supervisor/audit.jsonl \
   home/operator/models/model.bin \
   home/operator/.config/systemd/user/custom-workload.service; do
   mkdir -p "$root/$(dirname "$path")"

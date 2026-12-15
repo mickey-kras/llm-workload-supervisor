@@ -95,7 +95,7 @@ test('account and other non-runtime ownership failures retain diagnostics withou
         configurationStatus: 'inspection-failed', diagnostics: [account]};
     const ui = await launch({deferAction: 'unused', responses: {discover: {request, units: [], applications: [candidate]}}});
     await ui.click('Settings for ComfyUI'); await ui.click('View details'); await ui.click('Copy details');
-    assert.ok(ui.widgets.find(widget => widget.title === 'GPU Workload Setup').clipboard.includes(account));
+    assert.ok(ui.widgets.find(widget => widget.title === 'LLM Workload Setup').clipboard.includes(account));
     assert.equal(ui.widgets.some(widget => ui.visible(widget) && widget.label?.startsWith('Fix the named path')), false);
     await ui.click('Back'); assert.equal(ui.by('Use installation').sensitive, false);
 });

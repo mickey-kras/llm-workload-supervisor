@@ -50,7 +50,7 @@ func TestResumeReplaysDeletesFromCrashWindow(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, stale.Unit), staleRaw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -90,7 +90,7 @@ func TestResumeDefersGenuinePreCommitCrash(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, stale.Unit), staleRaw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -126,7 +126,7 @@ func TestResumeSkipsConflictCheckWhenDeleteAlreadyRan(t *testing.T) {
 	backend.runCommand = fakeOwnedCommandFor(home)
 	profile, _ := ownedFixtureProfile(t, home, "vision", 9100)
 	req := ownedFixtureRequest(t, home, profile)
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -180,7 +180,7 @@ func TestCommitOwnedUnitJournalPinning(t *testing.T) {
 	backend, _, r := fixture(t)
 	home := t.TempDir()
 	backend.runCommand = fakeOwnedCommandFor(home)
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}

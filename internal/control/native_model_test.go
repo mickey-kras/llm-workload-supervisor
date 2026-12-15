@@ -116,7 +116,7 @@ func TestStoredCatalogWithRemovedRuntimeIsRejected(t *testing.T) {
 	if _, err := DecodeCatalogBytes(raw); err != nil {
 		t.Fatalf("supported runtime rejected: %v", err)
 	}
-	owned := `{"version":2,"profiles":[{"id":"vision","label":"Vision","adapter":"systemd","unit":"gws-owned-vision.service","cgroup":"/user.slice/user-1000.slice/user@1000.service/app.slice/gws-owned-vision.service","healthURL":"http://127.0.0.1:9100/health","nativeModel":{"runtime":"llama.cpp","instance":"local","model":"vision","endpoint":"http://127.0.0.1:9100","launchFile":"/home/u/.config/systemd/user/gws-owned-vision.service","launchSHA256":"` + strings.Repeat("a", 64) + `","owned":{"modelPath":"/models/vision.gguf","port":9100,"ctxSize":8192,"gpuLayers":99,"alias":"vision"}}}]}`
+	owned := `{"version":2,"profiles":[{"id":"vision","label":"Vision","adapter":"systemd","unit":"lws-owned-vision.service","cgroup":"/user.slice/user-1000.slice/user@1000.service/app.slice/lws-owned-vision.service","healthURL":"http://127.0.0.1:9100/health","nativeModel":{"runtime":"llama.cpp","instance":"local","model":"vision","endpoint":"http://127.0.0.1:9100","launchFile":"/home/u/.config/systemd/user/lws-owned-vision.service","launchSHA256":"` + strings.Repeat("a", 64) + `","owned":{"modelPath":"/models/vision.gguf","port":9100,"ctxSize":8192,"gpuLayers":99,"alias":"vision"}}}]}`
 	for name, tc := range map[string]struct{ raw, workload, runtime string }{
 		"adopted ollama":    {strings.Replace(string(raw), `"runtime":"vllm"`, `"runtime":"ollama"`, 1), string(c.Profiles[0].ID), "ollama"},
 		"adopted llama.cpp": {strings.Replace(string(raw), `"runtime":"vllm"`, `"runtime":"llama.cpp"`, 1), string(c.Profiles[0].ID), "llama.cpp"},
@@ -146,7 +146,7 @@ func TestStoredCatalogWithRemovedRuntimeIsRejected(t *testing.T) {
 func TestNativeModelHardeningSettings(t *testing.T) {
 	digest := strings.Repeat("b", 64)
 	hardened := func() *NativeModel {
-		return &NativeModel{Runtime: "vllm", Instance: "local", Model: "a", Endpoint: "http://127.0.0.1:8080", LaunchFile: "/units/a.service", LaunchSHA256: strings.Repeat("a", 64), ChatTemplate: "/models/a/chat_template.jinja", ChatTemplateSHA256: digest, EnvironmentFile: "/home/u/.config/gpu-workload-supervisor/vllm/a.env"}
+		return &NativeModel{Runtime: "vllm", Instance: "local", Model: "a", Endpoint: "http://127.0.0.1:8080", LaunchFile: "/units/a.service", LaunchSHA256: strings.Repeat("a", 64), ChatTemplate: "/models/a/chat_template.jinja", ChatTemplateSHA256: digest, EnvironmentFile: "/home/u/.config/llm-workload-supervisor/vllm/a.env"}
 	}
 	c := validCatalog()
 	c.Profiles[0].NativeModel = hardened()

@@ -32,7 +32,7 @@ func TestAcceptanceProfileExactSchema(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			home := t.TempDir()
-			dir := filepath.Join(home, ".config", "gpu-workload-supervisor")
+			dir := filepath.Join(home, ".config", "llm-workload-supervisor")
 			if err := os.MkdirAll(dir, 0700); err != nil {
 				t.Fatal(err)
 			}
@@ -50,7 +50,7 @@ func TestAcceptanceProfileSpecialFilesAndAncestorLinks(t *testing.T) {
 	for _, kind := range []string{"fifo", "directory-link", "wrong-owner"} {
 		t.Run(kind, func(t *testing.T) {
 			home := t.TempDir()
-			dir := filepath.Join(home, ".config", "gpu-workload-supervisor")
+			dir := filepath.Join(home, ".config", "llm-workload-supervisor")
 			if err := os.MkdirAll(dir, 0700); err != nil {
 				t.Fatal(err)
 			}

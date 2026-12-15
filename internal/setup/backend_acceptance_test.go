@@ -38,7 +38,7 @@ func TestAcceptanceActivationRejectsUnsafeInputsBeforeMaintenance(t *testing.T) 
 		t.Run(kind, func(t *testing.T) {
 			backend, home, r := fixture(t)
 			ctx := context.Background()
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			switch kind {
 			case "invalid-request":
 				r.Version = 2
@@ -99,7 +99,7 @@ func TestAcceptanceExistingActivationRejectsUnsafeUpgrade(t *testing.T) {
 				t.Fatal(err)
 			}
 			r.ExpectedRevision = snapshot.Revision
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			switch kind {
 			case "unhealthy-state", "missing-catalog-table-columns":
 				db, err := sql.Open("sqlite", r.Profile.StatePath)
@@ -149,7 +149,7 @@ func TestAcceptanceDiscoveryAndReconciliationRejectDamagedProfiles(t *testing.T)
 		t.Run(kind, func(t *testing.T) {
 			backend, home, r := fixture(t)
 			ctx := context.Background()
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			if kind != "missing" && kind != "malformed" && kind != "public" && kind != "missing-state" {
 				if err := backend.Apply(ctx, home, r); err != nil {
 					t.Fatal(err)
@@ -203,7 +203,7 @@ func TestAcceptanceDiscoveryFailures(t *testing.T) {
 	for _, kind := range []string{"malformed-activation", "malformed-marker"} {
 		t.Run(kind, func(t *testing.T) {
 			backend, home, r := fixture(t)
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			switch kind {
 			case "malformed-activation":
 				acceptanceWrite(t, filepath.Join(root, "activation.json"), []byte("{"))

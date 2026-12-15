@@ -13,11 +13,11 @@ async function verifyPublished({ github, context, version }) {
   const { data: release } = await github.rest.repos.getReleaseByTag({ ...context.repo, tag });
   requireValue(release.immutable === true,
     `Release ${tag} is not verified immutable; preserve its tag and assets, confirm repository release immutability, and reserve an unused version through a normal PR`);
-  const expected = [`gpu-workload-supervisor-${tag}.tar.gz`,
-    `gpu-workload-supervisor_${version}_linux_amd64.tar.gz`,
-    `gpu-workload-supervisor_${version}_linux_arm64.tar.gz`,
-    `gpu-workload-supervisor_${version}_linux_amd64.deb`,
-    `gpu-workload-supervisor_${version}_linux_arm64.deb`, 'SHA256SUMS', 'sbom.cdx.json'];
+  const expected = [`llm-workload-supervisor-${tag}.tar.gz`,
+    `llm-workload-supervisor_${version}_linux_amd64.tar.gz`,
+    `llm-workload-supervisor_${version}_linux_arm64.tar.gz`,
+    `llm-workload-supervisor_${version}_linux_amd64.deb`,
+    `llm-workload-supervisor_${version}_linux_arm64.deb`, 'SHA256SUMS', 'sbom.cdx.json'];
   requireValue(ref.object.type === 'commit' && ref.object.sha === context.sha &&
     release.tag_name === tag && !release.draft && !release.prerelease &&
     release.assets.length === expected.length &&

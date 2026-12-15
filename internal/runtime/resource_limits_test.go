@@ -31,7 +31,7 @@ func ownedProfileWithLimits(t *testing.T, limits control.ResourceLimits) (contro
 	t.Cleanup(func() { ownedBinaryDirectory = saved })
 	hardened := newHardenedFixture(t)
 	modelDir := filepath.Dir(hardened.template)
-	p := ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ArtifactSandbox: true, ModelPath: modelDir, Port: 9100, Alias: "selected", Conflicts: "gws-owned-alpha.service", Limits: limits})
+	p := ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ArtifactSandbox: true, ModelPath: modelDir, Port: 9100, Alias: "selected", Conflicts: "lws-owned-alpha.service", Limits: limits})
 	*p.NativeModel = hardened.bind(*p.NativeModel)
 	raw, err := RenderOwnedUnit(p)
 	if err != nil {
@@ -47,7 +47,7 @@ func TestRenderOwnedUnitWithLimitsGolden(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "[Unit]\nDescription=Supervisor-owned vllm launch for vision\nConflicts=gws-owned-alpha.service\nAfter=gws-owned-alpha.service\n" +
+	want := "[Unit]\nDescription=Supervisor-owned vllm launch for vision\nConflicts=lws-owned-alpha.service\nAfter=lws-owned-alpha.service\n" +
 		"\n[Service]\nType=exec\nRestart=no\n" +
 		"OOMPolicy=stop\nOOMScoreAdjust=500\nMemoryHigh=4096M\nMemoryMax=8192M\nMemorySwapMax=0M\nTasksMax=4096\nCPUQuota=400%\n" +
 		"IOReadBandwidthMax=/dev/nvme0n1 1073741824\n" + sandbox +

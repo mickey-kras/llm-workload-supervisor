@@ -11,7 +11,7 @@ function service(unit) {
         binding: {unit, cgroup: `/trusted/${unit}`, healthURL: 'http://127.0.0.1:8000/health', instance: unit, launchFile: '/same/location.conf'}};
 }
 function ownedProfile({draft}) {
-    return {profile: {id: draft.id, label: draft.label, adapter: 'systemd', bootPolicy: 'stop-to-idle', unit: `gws-${draft.app}.service`,
+    return {profile: {id: draft.id, label: draft.label, adapter: 'systemd', bootPolicy: 'stop-to-idle', unit: `lws-${draft.app}.service`,
         cgroup: '/owned', healthURL: 'http://127.0.0.1:9000/health', nativeModel: {runtime: draft.app, instance: draft.binding.instance,
             model: draft.model || draft.binding.owned.modelPath, endpoint: 'http://127.0.0.1:9000', launchFile: '/owned.service',
             launchSHA256: 'fixture', owned: draft.binding.owned}}};

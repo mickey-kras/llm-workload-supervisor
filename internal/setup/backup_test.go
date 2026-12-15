@@ -86,7 +86,7 @@ func TestBinaryTupleCorruptionAndPreservation(t *testing.T) {
 	if err := backend.Apply(ctx, home, r); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	profile, _ := os.ReadFile(filepath.Join(root, "operator.json"))
 	dest := t.TempDir()
 	if err := copyActivation(context.Background(), home, root, dest, profile, unitPlan{}); err != nil {
@@ -101,7 +101,7 @@ func TestBinaryTupleCorruptionAndPreservation(t *testing.T) {
 	if err := copyActivation(context.Background(), home, root, dest, profile, unitPlan{}); err == nil {
 		t.Fatal("overwrote tuple")
 	}
-	if err := os.WriteFile(filepath.Join(root, "activated-binaries/gpu-mode"), []byte("tampered"), 0600); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "activated-binaries/llm-mode"), []byte("tampered"), 0600); err != nil {
 		t.Fatal(err)
 	}
 	if err := copyActivation(context.Background(), home, root, t.TempDir(), profile, unitPlan{}); err == nil {
@@ -113,13 +113,13 @@ func TestBinaryTupleCorruptionAndPreservation(t *testing.T) {
 	if err := copyActivation(context.Background(), home, root, t.TempDir(), profile, unitPlan{}); err == nil {
 		t.Fatal("missing manifest")
 	}
-	if err := os.Chmod(filepath.Join(backend.binaryDirectory, "gpu-mode"), 0777); err != nil {
+	if err := os.Chmod(filepath.Join(backend.binaryDirectory, "llm-mode"), 0777); err != nil {
 		t.Fatal(err)
 	}
 	if err := backend.retainBinaries(root); err == nil {
 		t.Fatal("untrusted package binary")
 	}
-	os.Remove(filepath.Join(backend.binaryDirectory, "gpu-mode"))
+	os.Remove(filepath.Join(backend.binaryDirectory, "llm-mode"))
 	if err := backend.retainBinaries(root); err == nil {
 		t.Fatal("missing package binary")
 	}

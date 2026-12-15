@@ -9,9 +9,9 @@ override:
     threshold: 86
   - path: ^internal/store$
     threshold: 88
-  - path: ^cmd/gpu-mode$
+  - path: ^cmd/llm-mode$
     threshold: 93
-  - path: ^cmd/gpu-workload-proxy$
+  - path: ^cmd/llm-workload-proxy$
     threshold: 90
   - path: ^internal/lock$
     threshold: 94

@@ -264,13 +264,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir release-assets
-          archive="gpu-workload-supervisor-v${VERSION}.tar.gz"
-          git archive --format=tar --prefix="gpu-workload-supervisor-v${VERSION}/" HEAD | gzip -n > "release-assets/$archive"
+          archive="llm-workload-supervisor-v${VERSION}.tar.gz"
+          git archive --format=tar --prefix="llm-workload-supervisor-v${VERSION}/" HEAD | gzip -n > "release-assets/$archive"
           for arch in amd64 arm64; do
-            artifact="gpu-workload-supervisor_${VERSION}_linux_${arch}.tar.gz"
+            artifact="llm-workload-supervisor_${VERSION}_linux_${arch}.tar.gz"
             test -s "dist/$artifact"
-            tar -tzf "dist/$artifact" | grep -E '(^|/)gpu-mode$' > /dev/null
-            tar -tzf "dist/$artifact" | grep -E '(^|/)gpu-workload-proxy$' > /dev/null
+            tar -tzf "dist/$artifact" | grep -E '(^|/)llm-mode$' > /dev/null
+            tar -tzf "dist/$artifact" | grep -E '(^|/)llm-workload-proxy$' > /dev/null
             bash scripts/check-archive-notices.sh "dist/$artifact"
             cp "dist/$artifact" "release-assets/$artifact"
           done
@@ -283,7 +283,7 @@ jobs:
         run: |
           set -euo pipefail
           for arch in amd64 arm64; do
-            artifact="gpu-workload-supervisor_${VERSION}_linux_${arch}.deb"
+            artifact="llm-workload-supervisor_${VERSION}_linux_${arch}.deb"
             test -s "dist/$artifact"
             bash scripts/check-desktop-package.sh "dist/$artifact"
             cp "dist/$artifact" "release-assets/$artifact"
@@ -299,8 +299,8 @@ jobs:
         if: steps.state.outputs.published != 'true'
         run: |
           cd release-assets
-          sha256sum gpu-workload-supervisor*.tar.gz sbom.cdx.json > SHA256SUMS
-          sha256sum gpu-workload-supervisor*.deb >> SHA256SUMS
+          sha256sum llm-workload-supervisor*.tar.gz sbom.cdx.json > SHA256SUMS
+          sha256sum llm-workload-supervisor*.deb >> SHA256SUMS
           sha256sum --check SHA256SUMS
       - name: Attest release assets
         if: steps.state.outputs.published != 'true'

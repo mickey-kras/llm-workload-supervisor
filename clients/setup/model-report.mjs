@@ -1,4 +1,4 @@
-// The model status report of gpu-setup model-status, without widgets.
+// The model status report of llm-setup model-status, without widgets.
 
 // readReport returns the entries of a version 1 model status report.
 export function readReport(output) {

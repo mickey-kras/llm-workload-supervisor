@@ -21,7 +21,7 @@ type remedyState struct {
 }
 
 // limitRemedy adds the next steps to a rejection of a unit with limits, as
-// gpu-mode commands. Most runtime causes name their own fix, often with
+// llm-mode commands. Most runtime causes name their own fix, often with
 // "or remove the limits through setup". So recovery of a latched state
 // comes first. Setup removes limits only from a healthy, stable Idle with
 // closed admission, so the steps then say how to reach Idle. A user-owned
@@ -68,9 +68,9 @@ func (s remedyState) idleStep() string {
 	if kept == control.WorkloadIdle {
 		return ""
 	}
-	step := "run `gpu-mode -target idle switch`"
+	step := "run `llm-mode -target idle switch`"
 	if s.user {
-		step = "run `gpu-mode -target idle user-switch`"
+		step = "run `llm-mode -target idle user-switch`"
 	}
 	if kept == control.WorkloadUnknown || s.latched {
 		step = "if a workload other than Idle runs, " + step
@@ -79,7 +79,7 @@ func (s remedyState) idleStep() string {
 }
 
 // unknownUserWorkload reports a latched user-owned state whose running
-// workload is unknown: its unit must stop outside gpu-mode first.
+// workload is unknown: its unit must stop outside llm-mode first.
 func (s remedyState) unknownUserWorkload() bool {
 	return s.latched && s.user && s.kept == control.WorkloadUnknown
 }
@@ -97,7 +97,7 @@ func (s remedyState) keptAfterRecovery() control.Workload {
 // stopsKeptUnit reports a latched user-owned state that runs a unit with
 // limits. recover-user with that unit as target runs its limit checks, and
 // they can refuse it as they refused the rejected unit. So the steps stop
-// the unit outside gpu-mode and recover to Idle.
+// the unit outside llm-mode and recover to Idle.
 func (s remedyState) stopsKeptUnit() bool {
 	return s.latched && s.user && s.keptUnit != ""
 }
@@ -109,12 +109,12 @@ func (s remedyState) recoverySteps() []string {
 	case !s.latched:
 		return nil
 	case !s.user:
-		return []string{"run `gpu-mode recover`"}
+		return []string{"run `llm-mode recover`"}
 	case s.stopsKeptUnit():
-		return []string{fmt.Sprintf("run `systemctl --user stop %s`", s.keptUnit), "run `gpu-mode -target idle recover-user`"}
+		return []string{fmt.Sprintf("run `systemctl --user stop %s`", s.keptUnit), "run `llm-mode -target idle recover-user`"}
 	case s.unknownUserWorkload():
-		return []string{"stop the running workload unit outside gpu-mode", "run `gpu-mode -target idle recover-user`"}
+		return []string{"stop the running workload unit outside llm-mode", "run `llm-mode -target idle recover-user`"}
 	default:
-		return []string{fmt.Sprintf("run `gpu-mode -target %s recover-user`", s.kept)}
+		return []string{fmt.Sprintf("run `llm-mode -target %s recover-user`", s.kept)}
 	}
 }

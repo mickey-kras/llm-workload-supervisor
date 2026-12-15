@@ -9,7 +9,7 @@ import {editableOwnedLaunch} from './profile-ui.mjs';
 import {addErrorReporter} from './discovery-ui.mjs';
 
 export function createShell(ui) {
-    ui.window = new Adw.ApplicationWindow({application: ui.app, title: 'GPU Workload Setup',
+    ui.window = new Adw.ApplicationWindow({application: ui.app, title: 'LLM Workload Setup',
         default_width: 620, default_height: 740, width_request: 480, height_request: 480});
     const removeStyle = installSetupStyle(ui.window);
     ui.appearance = Adw.StyleManager.get_default();

@@ -26,7 +26,7 @@ const reasonTexts = {
     'chat-template-conflict': 'The model files hold different chat templates.',
 };
 
-// failureCauses map a fixed part of a gpu-setup error to its cause. The
+// failureCauses map a fixed part of a llm-setup error to its cause. The
 // errors hold no path.
 const failureCauses = [
     ['setup was busy with another change', 'Setup was busy with another change. Try again.'],
@@ -37,7 +37,7 @@ const failureCauses = [
     ['stopped at its time limit', 'The action stopped at its time limit.'],
 ];
 
-// failureCause returns the cause of a failed gpu-setup action, or ''.
+// failureCause returns the cause of a failed llm-setup action, or ''.
 export const failureCause = error => failureCauses.find(([part]) => error?.message?.includes(part))?.[1] ?? '';
 
 // reasonText returns the text for a reason code, or a fallback naming the code.

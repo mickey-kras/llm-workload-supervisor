@@ -26,7 +26,7 @@ func TestRenderOwnedUnitServingDefaultsGolden(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := "[Unit]\nDescription=Supervisor-owned vllm launch for vision\n\n[Service]\nType=simple\nRestart=no\n" +
-		"Environment=HF_HUB_OFFLINE=1\nEnvironmentFile=/home/u/.config/gpu-workload-supervisor/vllm/vision.env\n" +
+		"Environment=HF_HUB_OFFLINE=1\nEnvironmentFile=/home/u/.config/llm-workload-supervisor/vllm/vision.env\n" +
 		"ExecStart=/usr/bin/vllm serve /models/v --host 127.0.0.1 --port 9100 --load-format safetensors --chat-template /models/v/chat_template.jinja" +
 		" --gpu-memory-utilization 0.90 --kv-cache-dtype auto --enable-chunked-prefill --enable-prefix-caching --prefix-caching-hash-algo sha256\n"
 	if string(raw) != want {

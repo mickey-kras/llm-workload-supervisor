@@ -140,7 +140,7 @@ func (b Backend) Plan(home string, request Request) (Preview, error) {
 	profile := request.Profile
 	profile.ActivatedRelease = deployment.Release
 	changes := []string{
-		filepath.Join(home, ".config/gpu-workload-supervisor/operator.json"),
+		filepath.Join(home, ".config/llm-workload-supervisor/operator.json"),
 		"Commit validated workload catalog to " + profile.StatePath,
 		"Enable packaged user reconciliation for future logins (no workload is started now)",
 		"Enable the packaged user idle-policy timer (per-minute policy tick; no daemon)",
@@ -210,7 +210,7 @@ func (b Backend) Apply(ctx context.Context, home string, request Request) error 
 	if !request.ConfirmQuiesced {
 		return errors.New("review preview and explicitly confirm quiescent activation")
 	}
-	work := activationWork{backend: b, home: home, root: filepath.Join(home, ".config/gpu-workload-supervisor"), request: request}
+	work := activationWork{backend: b, home: home, root: filepath.Join(home, ".config/llm-workload-supervisor"), request: request}
 	if err := work.prepareDirectories(); err != nil {
 		return err
 	}
@@ -484,7 +484,7 @@ func (b Backend) PolicyTick(ctx context.Context, home string) error {
 // activation, and builds a controller against the profile's state path and
 // runtime configuration. The returned cleanup releases the store and gate.
 func (b Backend) activatedController(ctx context.Context, home string) (*supervisor.Controller, *store.Store, func(), error) {
-	data, err := privateRead(filepath.Join(home, ".config/gpu-workload-supervisor/operator.json"))
+	data, err := privateRead(filepath.Join(home, ".config/llm-workload-supervisor/operator.json"))
 	if err != nil {
 		return nil, nil, nil, err
 	}

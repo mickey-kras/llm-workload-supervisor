@@ -33,7 +33,7 @@ function loadDialog(opens) {
         return { ...properties, clutter_text: {} };
     }
     const source = readFileSync(
-        new URL('../gpu-workload-supervisor@local/dialogs.js', import.meta.url),
+        new URL('../llm-workload-supervisor@local/dialogs.js', import.meta.url),
         'utf8',
     )
         .replaceAll(/^import .*;\n/gm, '')

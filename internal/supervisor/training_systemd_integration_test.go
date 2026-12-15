@@ -25,7 +25,7 @@ func TestSystemdTrainingRetainsInvocationUntilExplicitStop(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	dir, err := os.MkdirTemp(home, "gws-training-contract-")
+	dir, err := os.MkdirTemp(home, "lws-training-contract-")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -41,7 +41,7 @@ func TestSystemdTrainingRetainsInvocationUntilExplicitStop(t *testing.T) {
 		}
 		return values
 	}
-	unit := fmt.Sprintf("gws-training-contract-%d-%d.service", os.Getpid(), time.Now().UnixNano())
+	unit := fmt.Sprintf("lws-training-contract-%d-%d.service", os.Getpid(), time.Now().UnixNano())
 	binding := &control.TrainerBinding{GPUUUID: "GPU-11111111-1111-1111-1111-111111111111", Executable: filepath.Join(dir, "adapter.sh"), JobFile: filepath.Join(dir, "job.json"), TerminalFile: filepath.Join(dir, "terminal.json")}
 	gate := filepath.Join(dir, "continue")
 	// The background child deliberately survives its main process. All work is

@@ -103,7 +103,7 @@ func TestMaximumOwnedBackstopCatalogRoundTrips(t *testing.T) {
 		t.Fatalf("size rejection changed accepted state: %v", err)
 	}
 	// Only a valid catalog-derived graph may use the reserved allowance.
-	for _, peers := range []string{"gws-owned-foreign.service", "not a unit"} {
+	for _, peers := range []string{"lws-owned-foreign.service", "not a unit"} {
 		forged := normalized.Catalog.Clone()
 		forged.Profiles[0].NativeModel.Owned.Conflicts = peers
 		if err := forged.Validate(); err == nil {
@@ -144,7 +144,7 @@ func TestDerivedOwnedSetupRequestSizeFailsBeforeEffects(t *testing.T) {
 	if calls != 0 {
 		t.Fatal("size rejection reached host effects", calls)
 	}
-	if _, err := os.Stat(filepath.Join(home, ".config/gpu-workload-supervisor")); !errors.Is(err, os.ErrNotExist) {
+	if _, err := os.Stat(filepath.Join(home, ".config/llm-workload-supervisor")); !errors.Is(err, os.ErrNotExist) {
 		t.Fatal("size rejection wrote activation files", err)
 	}
 }
@@ -188,7 +188,7 @@ func TestNearLimitLegacyOwnedCatalogUpgradesOnlyOnApply(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(decoded, request) {
 		t.Fatalf("legacy decode changed the original request: %v", err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	for _, dir := range []string{root, ownedUnitDirectory(home)} {
 		if err := os.MkdirAll(dir, 0700); err != nil {
 			t.Fatal(err)
@@ -315,7 +315,7 @@ func TestCatalogInputBudgetAndMalformedConflictsFailBeforeEffects(t *testing.T) 
 			if calls != 0 {
 				t.Fatal("invalid input reached host effects", calls)
 			}
-			if _, err := os.Stat(filepath.Join(home, ".config/gpu-workload-supervisor")); !errors.Is(err, os.ErrNotExist) {
+			if _, err := os.Stat(filepath.Join(home, ".config/llm-workload-supervisor")); !errors.Is(err, os.ErrNotExist) {
 				t.Fatal("invalid input wrote activation files", err)
 			}
 		})
@@ -404,7 +404,7 @@ func TestSetupWholeRequestSizeLimit(t *testing.T) {
 	if calls != 0 {
 		t.Fatal("whole-request size rejection reached host effects", calls)
 	}
-	if _, err := os.Stat(filepath.Join(home, ".config/gpu-workload-supervisor")); !errors.Is(err, os.ErrNotExist) {
+	if _, err := os.Stat(filepath.Join(home, ".config/llm-workload-supervisor")); !errors.Is(err, os.ErrNotExist) {
 		t.Fatal("whole-request size rejection wrote activation files", err)
 	}
 }

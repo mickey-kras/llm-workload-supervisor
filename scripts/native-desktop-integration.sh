@@ -12,9 +12,9 @@ fi
 for executable in gjs python3 timeout; do
     command -v "$executable" >/dev/null
 done
-operator=/usr/bin/gpu-operator
+operator=/usr/bin/llm-operator
 if [[ -e $operator || -L $operator ]]; then
-    echo 'Refusing to replace an existing gpu-operator.' >&2
+    echo 'Refusing to replace an existing llm-operator.' >&2
     exit 1
 fi
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)

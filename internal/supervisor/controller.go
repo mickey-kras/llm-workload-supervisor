@@ -17,7 +17,7 @@ var (
 	ErrSupervisorOwned    = errors.New("GPU is in supervisor control mode")
 	ErrUserOwned          = errors.New("GPU is in user control mode")
 	ErrTransitionRunning  = errors.New("another transition is running")
-	ErrDrainTimeout       = errors.New("timed out waiting for admitted work; run gpu-mode resolve-work after stopping runtimes to resolve orphaned admissions")
+	ErrDrainTimeout       = errors.New("timed out waiting for admitted work; run llm-mode resolve-work after stopping runtimes to resolve orphaned admissions")
 	ErrVerifyTimeout      = errors.New("timed out verifying workload")
 	ErrRecoveryRequired   = errors.New("explicit recovery is required")
 	ErrReconcileRequired  = errors.New("reconciliation required before switching")

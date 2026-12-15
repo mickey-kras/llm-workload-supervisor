@@ -13,7 +13,7 @@ func TestOwnedBackstopOrderingAndRejectsInvalidPeers(t *testing.T) {
 		peers := []string{}
 		for _, other := range []string{"a", "m", "z"} {
 			if other != id {
-				peers = append(peers, "gws-owned-"+other+".service")
+				peers = append(peers, "lws-owned-"+other+".service")
 			}
 		}
 		p.NativeModel.Owned.Conflicts = strings.Join(peers, " ")
@@ -32,7 +32,7 @@ func TestOwnedBackstopOrderingAndRejectsInvalidPeers(t *testing.T) {
 		}
 	}
 	p := ownedRenderProfile("vllm", "m", &control.OwnedLaunch{Port: 9100, ModelPath: "/models/m"})
-	for _, peers := range []string{"foreign.service", p.Unit, "gws-owned-z.service gws-owned-a.service", "gws-owned-a.service gws-owned-a.service", "gws-owned-a.service\nAfter=external.service", "gws-owned-%n.service", "gws-owned-a.service  gws-owned-z.service", strings.Repeat("gws-owned-a.service ", 33)} {
+	for _, peers := range []string{"foreign.service", p.Unit, "lws-owned-z.service lws-owned-a.service", "lws-owned-a.service lws-owned-a.service", "lws-owned-a.service\nAfter=external.service", "lws-owned-%n.service", "lws-owned-a.service  lws-owned-z.service", strings.Repeat("lws-owned-a.service ", 33)} {
 		p.NativeModel.Owned.Conflicts = peers
 		if _, err := RenderOwnedUnit(p); err == nil {
 			t.Fatal("unsafe peers rendered", peers)

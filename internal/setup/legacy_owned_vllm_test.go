@@ -184,7 +184,7 @@ func TestOwnedKeyFileMustLiveUnderTheSetupHome(t *testing.T) {
 func TestCommittedDeleteReplayRemovesTheKeyFile(t *testing.T) {
 	b, home, request := fixture(t)
 	b.runCommand = fakeOwnedCommandFor(home)
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(ownedUnitDirectory(home), 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -473,7 +473,7 @@ func TestRemovedOwnedUnitKeepsAKeyFileStillInUse(t *testing.T) {
 	for _, replay := range []bool{false, true} {
 		b, home, request := fixture(t)
 		b.runCommand = fakeOwnedCommandFor(home)
-		root := filepath.Join(home, ".config/gpu-workload-supervisor")
+		root := filepath.Join(home, ".config/llm-workload-supervisor")
 		if err := os.MkdirAll(ownedUnitDirectory(home), 0o700); err != nil {
 			t.Fatal(err)
 		}
@@ -535,7 +535,7 @@ func TestCommittedDeleteReplayKeepsAKeyTheCommittedCatalogUses(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(ownedUnitDirectory(home), 0o700); err != nil {
 		t.Fatal(err)
 	}

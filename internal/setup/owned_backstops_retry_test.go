@@ -63,7 +63,7 @@ func TestLegacyOwnedPrunedJournalAfterActualAbort(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			if err := os.MkdirAll(root, 0700); err != nil {
 				t.Fatal(err)
 			}
@@ -202,7 +202,7 @@ func TestDerivedOwnedOriginalRequestAfterActualPrecommitFailure(t *testing.T) {
 			if err := backend.Apply(ctx, home, request); !errors.Is(err, injected) {
 				t.Fatalf("precommit interruption: %v", err)
 			}
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			saved, err := privateRead(filepath.Join(root, "activation.json"))
 			if err != nil {
 				t.Fatal(err)
@@ -314,7 +314,7 @@ func TestLegacyOwnedPrunedJournalOmittedPeerProofGuards(t *testing.T) {
 			s.Close()
 			request.ExpectedRevision = accepted.Revision
 			request.Catalog = accepted.Catalog.Clone()
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			for _, dir := range []string{root, ownedUnitDirectory(home)} {
 				if err := os.MkdirAll(dir, 0700); err != nil {
 					t.Fatal(err)

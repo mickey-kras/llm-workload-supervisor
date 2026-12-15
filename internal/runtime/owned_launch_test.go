@@ -31,7 +31,7 @@ func ownedRenderProfile(runtimeName, id string, owned *control.OwnedLaunch) cont
 			// Fixed hardened settings; tests that qualify on disk bind real files.
 			ChatTemplate:       owned.ModelPath + "/chat_template.jinja",
 			ChatTemplateSHA256: strings.Repeat("a", 64),
-			EnvironmentFile:    "/home/u/.config/gpu-workload-supervisor/vllm/" + id + ".env",
+			EnvironmentFile:    "/home/u/.config/llm-workload-supervisor/vllm/" + id + ".env",
 		},
 	}
 }
@@ -45,13 +45,13 @@ func TestRenderOwnedUnitGolden(t *testing.T) {
 		"vllm minimal": {
 			profile: ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ModelPath: "/models/v", Port: 9100}),
 			want: "[Unit]\nDescription=Supervisor-owned vllm launch for vision\n\n[Service]\nType=simple\nRestart=no\n" +
-				"Environment=HF_HUB_OFFLINE=1\nEnvironmentFile=/home/u/.config/gpu-workload-supervisor/vllm/vision.env\n" +
+				"Environment=HF_HUB_OFFLINE=1\nEnvironmentFile=/home/u/.config/llm-workload-supervisor/vllm/vision.env\n" +
 				"ExecStart=/usr/bin/vllm serve /models/v --host 127.0.0.1 --port 9100 --load-format safetensors --chat-template /models/v/chat_template.jinja\n",
 		},
 		"vllm full": {
 			profile: ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ModelPath: "/models/v", Port: 9100, MaxModelLen: 4096, Alias: "selected"}),
 			want: "[Unit]\nDescription=Supervisor-owned vllm launch for vision\n\n[Service]\nType=simple\nRestart=no\n" +
-				"Environment=HF_HUB_OFFLINE=1\nEnvironmentFile=/home/u/.config/gpu-workload-supervisor/vllm/vision.env\n" +
+				"Environment=HF_HUB_OFFLINE=1\nEnvironmentFile=/home/u/.config/llm-workload-supervisor/vllm/vision.env\n" +
 				"ExecStart=/usr/bin/vllm serve /models/v --host 127.0.0.1 --port 9100 --load-format safetensors --chat-template /models/v/chat_template.jinja --max-model-len 4096 --served-model-name selected\n",
 		},
 		"external vllm": {
@@ -180,7 +180,7 @@ func TestVerifyOwnedSpec(t *testing.T) {
 
 func TestOwnedCgroupDerivation(t *testing.T) {
 	p := ownedRenderProfile("vllm", "chat", &control.OwnedLaunch{ModelPath: "/models/v", Port: 9100, Alias: "selected"})
-	if got := OwnedCgroup("/user.slice/user-1000.slice/user@1000.service", p); got != "/user.slice/user-1000.slice/user@1000.service/app.slice/gws-owned-chat.service" {
+	if got := OwnedCgroup("/user.slice/user-1000.slice/user@1000.service", p); got != "/user.slice/user-1000.slice/user@1000.service/app.slice/lws-owned-chat.service" {
 		t.Fatalf("cgroup %q", got)
 	}
 }
@@ -217,13 +217,13 @@ func TestPreflightFlagsOrphanedOwnedUnit(t *testing.T) {
 	writeEvents(t, root, "text.service", "populated 1\n")
 	dir := t.TempDir()
 	m.config.OwnedUnitDir = dir
-	if err := os.WriteFile(filepath.Join(dir, "gws-owned-stale.service"), []byte("x"), 0600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "lws-owned-stale.service"), []byte("x"), 0600); err != nil {
 		t.Fatal(err)
 	}
 	if err := m.Preflight(t.Context()); !errors.Is(err, ErrOrphanedOwnedUnit) {
 		t.Fatalf("orphan passed preflight: %v", err)
 	}
-	if err := os.Remove(filepath.Join(dir, "gws-owned-stale.service")); err != nil {
+	if err := os.Remove(filepath.Join(dir, "lws-owned-stale.service")); err != nil {
 		t.Fatal(err)
 	}
 	if err := m.Preflight(t.Context()); err != nil {
@@ -285,7 +285,7 @@ func TestPreflightOrphanScan(t *testing.T) {
 	if err := m.preflightOwned(t.Context(), dir); err != nil {
 		t.Fatal("foreign-prefix unit flagged")
 	}
-	orphan := filepath.Join(dir, "gws-owned-stale.service")
+	orphan := filepath.Join(dir, "lws-owned-stale.service")
 	if err := os.WriteFile(orphan, []byte("x"), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -344,7 +344,7 @@ func TestQualifyOwnedUnitRejectsUnqualifiedHosts(t *testing.T) {
 // the unit file, while a drifted fingerprint stays fail-closed.
 func TestPreflightAccountsAdoptedOwnedUnitBinding(t *testing.T) {
 	dir := t.TempDir()
-	name := "gws-owned-vision.service"
+	name := "lws-owned-vision.service"
 	raw := []byte("[Unit]\nDescription=converted\n")
 	if err := os.WriteFile(filepath.Join(dir, name), raw, 0600); err != nil {
 		t.Fatal(err)
@@ -383,8 +383,8 @@ func TestPreflightAccountsAdoptedOwnedUnitBinding(t *testing.T) {
 	if err := m.preflightOwned(t.Context(), dir); !errors.Is(err, ErrOrphanedOwnedUnit) {
 		t.Fatalf("drifted fingerprint accounted: %v", err)
 	}
-	// An unreferenced gws-owned file is still an orphan.
-	if err := os.WriteFile(filepath.Join(dir, "gws-owned-stray.service"), raw, 0600); err != nil {
+	// An unreferenced lws-owned file is still an orphan.
+	if err := os.WriteFile(filepath.Join(dir, "lws-owned-stray.service"), raw, 0600); err != nil {
 		t.Fatal(err)
 	}
 	if err := manager().preflightOwned(t.Context(), dir); !errors.Is(err, ErrOrphanedOwnedUnit) {

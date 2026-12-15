@@ -84,7 +84,7 @@ func TestActivationPreflightAllowsOnlyProvenPendingOwnedRemoval(t *testing.T) {
 	fixtureCgroups(t, m)
 	dir := t.TempDir()
 	m.config.OwnedUnitDir = dir
-	name := "gws-owned-old.service"
+	name := "lws-owned-old.service"
 	path := filepath.Join(dir, name)
 	raw := []byte("accepted contents")
 	if err := os.WriteFile(path, raw, 0600); err != nil {

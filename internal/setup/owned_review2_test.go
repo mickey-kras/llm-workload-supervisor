@@ -40,7 +40,7 @@ func TestApplyRollsBackOwnedWritesOnFailedPrecheck(t *testing.T) {
 	if err != nil || string(data) != string(raw) {
 		t.Fatalf("committed unit not restored: %v", err)
 	}
-	if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/gpu-workload-supervisor")); present {
+	if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); present {
 		t.Fatal("pending journal left behind after rollback")
 	}
 	// The committed catalog still applies without a collision.
@@ -179,7 +179,7 @@ func TestResumeReloadsAfterCompletedDelete(t *testing.T) {
 	var verified []string
 	backend.runCommand = recordingOwnedCommand(&verified, home)
 	profile, raw := ownedFixtureProfile(t, home, "vision", 9100)
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -239,7 +239,7 @@ func TestMaintenanceResumeCompletesCrashWindowApply(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, stale.Unit), staleRaw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -385,7 +385,7 @@ func TestRollbackReportsReloadFailure(t *testing.T) {
 
 // TestClearOwnedUnitJournalWithoutJournal is the idempotent no-op path.
 func TestClearOwnedUnitJournalWithoutJournal(t *testing.T) {
-	root := filepath.Join(t.TempDir(), ".config/gpu-workload-supervisor")
+	root := filepath.Join(t.TempDir(), ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -439,7 +439,7 @@ func TestResumeRejectsMismatchedRecoveryRequest(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, stale.Unit), staleRaw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -484,7 +484,7 @@ func TestSuccessfulApplyRetiresActivationRecord(t *testing.T) {
 	if err := backend.Apply(context.Background(), home, r); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := os.Lstat(filepath.Join(home, ".config/gpu-workload-supervisor/activation.json")); !errors.Is(err, os.ErrNotExist) {
+	if _, err := os.Lstat(filepath.Join(home, ".config/llm-workload-supervisor/activation.json")); !errors.Is(err, os.ErrNotExist) {
 		t.Fatal("activation record not retired")
 	}
 }
@@ -506,7 +506,7 @@ func TestJournalRetireSyncsDirectories(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, stale.Unit), staleRaw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -635,7 +635,7 @@ func TestApplyRollsBackWhenReloadFails(t *testing.T) {
 	}
 	// The rollback reload fails too, so the pending journal must survive for
 	// the next apply to finish recovery.
-	if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/gpu-workload-supervisor")); !present {
+	if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); !present {
 		t.Fatal("journal dropped while rollback could not complete")
 	}
 }
@@ -678,7 +678,7 @@ func TestApplyRollsBackPartialWriteOnCollision(t *testing.T) {
 	if string(data) != "foreign" {
 		t.Fatal("foreign content destroyed")
 	}
-	if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/gpu-workload-supervisor")); present {
+	if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); present {
 		t.Fatal("journal left behind after collision rollback")
 	}
 }
@@ -699,7 +699,7 @@ func TestResumeRecoversPendingWritesWithoutFence(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, stale.Unit), staleRaw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -738,7 +738,7 @@ func TestResumeRestoresOverwrittenPendingWrite(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, profile.Unit), updatedRaw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	journal := unitJournal{Version: 1, StatePath: r.Profile.StatePath, Writes: map[string]string{profile.Unit: digest(updatedRaw)}, Deletes: map[string]string{}, Phase: ownedJournalPending}
 	if err := writeOwnedUnitJournal(root, journal); err != nil {
 		t.Fatal(err)
@@ -766,7 +766,7 @@ func TestResumeRefusesTamperedPendingWrite(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, stale.Unit), []byte("foreign"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -811,7 +811,7 @@ func TestPlanPreviewKeepsStateDatabaseReadOnly(t *testing.T) {
 // intact, and the write fails loudly.
 func TestProvenReplaceRejectsConcurrentDisplacement(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "gws-owned-vision.service")
+	path := filepath.Join(dir, "lws-owned-vision.service")
 	if err := os.WriteFile(path, []byte("proven render"), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -848,7 +848,7 @@ func TestProvenReplaceRejectsConcurrentDisplacement(t *testing.T) {
 // not cover.
 func TestProvenReplaceFailsOnProofMismatch(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "gws-owned-vision.service")
+	path := filepath.Join(dir, "lws-owned-vision.service")
 	if err := os.WriteFile(path, []byte("unexpected"), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -861,7 +861,7 @@ func TestProvenReplaceFailsOnProofMismatch(t *testing.T) {
 	}
 }
 
-// TestDiscoveryReportsUntrustedOwnedUnit surfaces a gws-owned file that fails
+// TestDiscoveryReportsUntrustedOwnedUnit surfaces a lws-owned file that fails
 // the private-file check instead of silently omitting it.
 func TestDiscoveryReportsUntrustedOwnedUnit(t *testing.T) {
 	home := t.TempDir()
@@ -869,10 +869,10 @@ func TestDiscoveryReportsUntrustedOwnedUnit(t *testing.T) {
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(dir, "gws-owned-vision.service"), []byte("x"), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "lws-owned-vision.service"), []byte("x"), 0644); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.Mkdir(filepath.Join(dir, "gws-owned-dir.service"), 0700); err != nil {
+	if err := os.Mkdir(filepath.Join(dir, "lws-owned-dir.service"), 0700); err != nil {
 		t.Fatal(err)
 	}
 	owned, err := discoverOwnedUnits(home, control.Catalog{})
@@ -928,7 +928,7 @@ func TestRollbackSyncsUnitDirBeforeJournalClear(t *testing.T) {
 	if err := backend.applyOwnedUnitWrites(context.Background(), home, plan, newOwnedUnitJournal(plan, r.Profile.StatePath)); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -947,7 +947,7 @@ func TestRollbackSyncsUnitDirBeforeJournalClear(t *testing.T) {
 // post-rename content disagreement.
 func TestProvenReplaceErrorPaths(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "gws-owned-vision.service")
+	path := filepath.Join(dir, "lws-owned-vision.service")
 	if err := provenReplace(path, []byte("x"), digest([]byte("x"))); err == nil {
 		t.Fatal("missing file replaced")
 	}
@@ -1003,7 +1003,7 @@ func TestResumeRejectsForeignStatePathJournal(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, stale.Unit), staleRaw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -1070,7 +1070,7 @@ func TestRollbackFailureRetainsPendingJournal(t *testing.T) {
 	}
 	backend.makeRuntime = func(Request) (supervisor.Runtime, error) { return idleRuntime{}, nil }
 	ownedAtomicWrite = restore
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if _, present, _ := readOwnedUnitJournal(root); !present {
 		t.Fatal("journal dropped while rollback failed")
 	}
@@ -1102,7 +1102,7 @@ func TestResumeReloadsWhenPendingRecoveryMatchesDisk(t *testing.T) {
 	}
 	// Crash window: journaled write landed but the file already matches the
 	// accepted render (rollback restored bytes, reload never ran).
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	journal := unitJournal{Version: 1, StatePath: r.Profile.StatePath, Writes: map[string]string{profile.Unit: digest([]byte("uncommitted render"))}, Deletes: map[string]string{}, Phase: ownedJournalPending}
 	if err := writeOwnedUnitJournal(root, journal); err != nil {
 		t.Fatal(err)
@@ -1128,7 +1128,7 @@ func TestResumeReloadsWhenPendingRecoveryMatchesDisk(t *testing.T) {
 // delete proof and the unlink: the foreign inode survives.
 func TestProvenDeleteRejectsConcurrentDisplacement(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "gws-owned-vision.service")
+	path := filepath.Join(dir, "lws-owned-vision.service")
 	if err := os.WriteFile(path, []byte("proven render"), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -1160,7 +1160,7 @@ func TestProvenDeleteRejectsConcurrentDisplacement(t *testing.T) {
 // TestProvenDeleteFailsOnProofMismatch never unlinks unproven content.
 func TestProvenDeleteFailsOnProofMismatch(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "gws-owned-vision.service")
+	path := filepath.Join(dir, "lws-owned-vision.service")
 	if err := os.WriteFile(path, []byte("unexpected"), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -1178,13 +1178,13 @@ func TestDiscoveryAccountsAdoptedOwnedBinding(t *testing.T) {
 		t.Fatal(err)
 	}
 	raw := []byte("[Unit]\nDescription=converted\n")
-	if err := os.WriteFile(filepath.Join(dir, "gws-owned-vision.service"), raw, 0600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "lws-owned-vision.service"), raw, 0600); err != nil {
 		t.Fatal(err)
 	}
 	adopted := control.WorkloadProfile{
-		ID: "vision", Label: "Vision", Adapter: "systemd", Unit: "gws-owned-vision.service",
+		ID: "vision", Label: "Vision", Adapter: "systemd", Unit: "lws-owned-vision.service",
 		Cgroup: "/user.slice/x", HealthURL: "http://127.0.0.1:9100/health",
-		NativeModel: &control.NativeModel{Runtime: "vllm", Instance: "second", Model: "vision", Endpoint: "http://127.0.0.1:9100", LaunchFile: filepath.Join(dir, "gws-owned-vision.service"), LaunchSHA256: digest(raw)},
+		NativeModel: &control.NativeModel{Runtime: "vllm", Instance: "second", Model: "vision", Endpoint: "http://127.0.0.1:9100", LaunchFile: filepath.Join(dir, "lws-owned-vision.service"), LaunchSHA256: digest(raw)},
 	}
 	owned, err := discoverOwnedUnits(home, control.Catalog{Version: 1, Profiles: []control.WorkloadProfile{adopted}})
 	if err != nil {
@@ -1291,7 +1291,7 @@ func TestResumeKeepsAdoptedBindingDuringPendingRecovery(t *testing.T) {
 	if err := backend.Apply(ctx, home, r); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	journal := unitJournal{Version: 1, StatePath: r.Profile.StatePath, Writes: map[string]string{profile.Unit: digest([]byte("uncommitted render"))}, Deletes: map[string]string{}, Phase: ownedJournalPending}
 	if err := writeOwnedUnitJournal(root, journal); err != nil {
 		t.Fatal(err)
@@ -1372,7 +1372,7 @@ func TestResumeIgnoresStaleActivationRecordWithoutFence(t *testing.T) {
 	if err := backend.Apply(ctx, home, r); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	// Stale record from an earlier request (crash before its removal).
 	stale, _ := json.Marshal(activation{Request: ownedFixtureRequest(t, home)})
 	if err := os.WriteFile(filepath.Join(root, "activation.json"), stale, 0600); err != nil {
@@ -1436,7 +1436,7 @@ func TestApplyRejectsShadowedOwnedUnitBinding(t *testing.T) {
 			if _, lerr := os.Lstat(filepath.Join(ownedUnitDirectory(home), profile.Unit)); !errors.Is(lerr, os.ErrNotExist) {
 				t.Fatal("shadowed unit left behind")
 			}
-			if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/gpu-workload-supervisor")); present {
+			if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); present {
 				t.Fatal("journal left behind")
 			}
 		})
@@ -1464,7 +1464,7 @@ func TestResumeRestoresAcceptedRenderingBeforeReplay(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(ownedUnitDirectory(home), profile.Unit), updatedRaw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	record, _ := json.Marshal(activation{Request: r2})
 	if err := os.WriteFile(filepath.Join(root, "activation.json"), record, 0600); err != nil {
 		t.Fatal(err)
@@ -1519,7 +1519,7 @@ func TestResumeFinishesCommittedDeleteBeforeReAdd(t *testing.T) {
 		t.Fatal(err)
 	}
 	s.Close()
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	journal := unitJournal{Version: 1, StatePath: r.Profile.StatePath, Writes: map[string]string{}, Deletes: map[string]string{profile.Unit: digest(raw)}, Phase: ownedJournalCommitted}
 	if err := writeOwnedUnitJournal(root, journal); err != nil {
 		t.Fatal(err)
@@ -1573,7 +1573,7 @@ func TestAtomicWriteLandedErrorIsRolledBack(t *testing.T) {
 		if _, err := os.Lstat(filepath.Join(ownedUnitDirectory(home), profile.Unit)); !errors.Is(err, os.ErrNotExist) {
 			t.Fatal("landed unit left orphaned after rollback")
 		}
-		if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/gpu-workload-supervisor")); present {
+		if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); present {
 			t.Fatal("journal left behind after covered rollback")
 		}
 	})
@@ -1611,7 +1611,7 @@ func TestAtomicWriteLandedErrorIsRolledBack(t *testing.T) {
 		if string(data) != string(raw) {
 			t.Fatal("accepted rendering not restored after landed overwrite fault")
 		}
-		if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/gpu-workload-supervisor")); present {
+		if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); present {
 			t.Fatal("journal left behind after covered rollback")
 		}
 	})
@@ -1637,7 +1637,7 @@ func TestUndetectableWriteRetainsJournal(t *testing.T) {
 		t.Fatal("fault swallowed")
 	}
 	ownedAtomicWrite = restore
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if _, present, _ := readOwnedUnitJournal(root); !present {
 		t.Fatal("journal dropped with write outcome undetectable")
 	}
@@ -1685,7 +1685,7 @@ func TestRollbackSkipsUntouchedUnitsAndPrunesJournal(t *testing.T) {
 	if _, err := os.Lstat(filepath.Join(dir, code.Unit)); !errors.Is(err, os.ErrNotExist) {
 		t.Fatal("written unit not rolled back")
 	}
-	journal, present, err := readOwnedUnitJournal(filepath.Join(home, ".config/gpu-workload-supervisor"))
+	journal, present, err := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor"))
 	if err != nil || !present {
 		t.Fatal("journal not retained after rollback reload failure")
 	}
@@ -1701,7 +1701,7 @@ func TestRollbackSkipsUntouchedUnitsAndPrunesJournal(t *testing.T) {
 	if errors.Is(backend.Apply(ctx, home, r), ErrOwnedUnitModified) {
 		t.Fatal("foreign file misreported as modified owned content")
 	}
-	if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/gpu-workload-supervisor")); present {
+	if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); present {
 		t.Fatal("journal left behind after recovery")
 	}
 }
@@ -1811,7 +1811,7 @@ func TestRollbackRemovalRejectsConcurrentDisplacement(t *testing.T) {
 	if string(data) != "concurrent render" {
 		t.Fatal("foreign content destroyed by rollback")
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if _, present, _ := readOwnedUnitJournal(root); !present {
 		t.Fatal("journal dropped while rollback could not finish")
 	}

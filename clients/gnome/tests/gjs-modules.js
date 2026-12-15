@@ -26,7 +26,7 @@ export async function loadGjsModule(name, native, globals = {}) {
         cache.set(url, loading);
         return loading;
     }
-    const module = await load(new URL(`../gpu-workload-supervisor@local/${name}`, import.meta.url).href);
+    const module = await load(new URL(`../llm-workload-supervisor@local/${name}`, import.meta.url).href);
     await module.link((specifier, parent) => load(
         specifier.startsWith('.') ? new URL(specifier, parent.identifier).href : specifier,
     ));

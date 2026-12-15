@@ -17,11 +17,11 @@ function fixture() {
   const context = { eventName: 'workflow_dispatch', ref: 'refs/heads/main', sha: RELEASE_SHA,
     repo: { owner: 'mickey-kras', repo: 'llm-workload-supervisor' } };
   const release = { tag_name: `v${VERSION}`, immutable: true, draft: false, prerelease: false,
-    assets: [`gpu-workload-supervisor-v${VERSION}.tar.gz`,
-      `gpu-workload-supervisor_${VERSION}_linux_amd64.tar.gz`,
-      `gpu-workload-supervisor_${VERSION}_linux_arm64.tar.gz`,
-      `gpu-workload-supervisor_${VERSION}_linux_amd64.deb`,
-      `gpu-workload-supervisor_${VERSION}_linux_arm64.deb`, 'SHA256SUMS', 'sbom.cdx.json']
+    assets: [`llm-workload-supervisor-v${VERSION}.tar.gz`,
+      `llm-workload-supervisor_${VERSION}_linux_amd64.tar.gz`,
+      `llm-workload-supervisor_${VERSION}_linux_arm64.tar.gz`,
+      `llm-workload-supervisor_${VERSION}_linux_amd64.deb`,
+      `llm-workload-supervisor_${VERSION}_linux_arm64.deb`, 'SHA256SUMS', 'sbom.cdx.json']
       .map(name => ({ name, state: 'uploaded', digest: `sha256:${'e'.repeat(64)}` })) };
   const pull = { number: 8, state: 'open', draft: false, auto_merge: null,
     base: { ref: 'main', repo: { full_name: fullName } },
@@ -208,7 +208,7 @@ test('desktop packages must be uploaded with digests before accepting an immutab
   for (const arch of ['amd64', 'arm64']) {
     for (const mutation of ['missing', 'digest', 'pending', 'duplicate']) {
       const input = fixture();
-      const name = `gpu-workload-supervisor_${VERSION}_linux_${arch}.deb`;
+      const name = `llm-workload-supervisor_${VERSION}_linux_${arch}.deb`;
       const asset = input.state.release.assets.find(item => item.name === name);
       if (mutation === 'missing') input.state.release.assets = input.state.release.assets.filter(item => item !== asset);
       if (mutation === 'digest') asset.digest = null;

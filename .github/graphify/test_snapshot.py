@@ -23,7 +23,7 @@ def stage(root: Path) -> None:
 class SnapshotTests(unittest.TestCase):
     def test_input_scope(self) -> None:
         for path in (
-            "cmd/gpu-mode/main.go",
+            "cmd/llm-mode/main.go",
             "internal/proxy/proxy_test.go",
             "clients/setup/app.mjs",
             "training/axolotl/smoke.py",

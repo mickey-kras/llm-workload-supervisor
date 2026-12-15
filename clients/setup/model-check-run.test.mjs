@@ -12,9 +12,9 @@ const stored = {workload, label: 'Chat', kind: 'llm', status: 'not_scanned', sta
 const findings = {...stored, status: 'findings', staticChecksPassed: false, launchBlocked: true, checkedAt: '2026-11-02T00:00:00Z',
     checks: [{name: 'file-allowlist', outcome: 'failed', reason: 'code-or-pickle-file'}, {name: 'chat-template', outcome: 'not_run'}, checks[2]]};
 const accepted = {id: workload, label: 'Chat', adapter: 'systemd', bootPolicy: 'stop-to-idle',
-    unit: 'gws-owned-vllm-chat.service', cgroup: '/user/app.slice/gws-owned-vllm-chat.service', healthURL: 'http://127.0.0.1:8000/health',
+    unit: 'lws-owned-vllm-chat.service', cgroup: '/user/app.slice/lws-owned-vllm-chat.service', healthURL: 'http://127.0.0.1:8000/health',
     nativeModel: {runtime: 'vllm', instance: 'local', model: 'chat', endpoint: 'http://127.0.0.1:8000',
-        launchFile: '/home/user/.config/systemd/user/gws-owned-vllm-chat.service', launchSHA256: 'digest', owned: {port: 8000, modelPath}}};
+        launchFile: '/home/user/.config/systemd/user/lws-owned-vllm-chat.service', launchSHA256: 'digest', owned: {port: 8000, modelPath}}};
 
 async function openSettings(entry, options = {}) {
     const ui = await launch({deferAction: 'unused', profiles: [accepted], ...options, responses: {'model-status': {version: 1, models: entry ? [{...stored, ...entry}] : []}, ...options.responses}});
@@ -37,7 +37,7 @@ test('run checks stores the result and shows it', async () => {
     const ui = await openSettings({}, {deferAction: 'model-check', responses: {'model-check': findings}});
     const running = ui.click('Run checks');
     const call = ui.calls.at(-1);
-    assert.deepEqual([...call.argv], ['/usr/bin/gpu-setup', 'model-check']);
+    assert.deepEqual([...call.argv], ['/usr/bin/llm-setup', 'model-check']);
     assert.deepEqual(JSON.parse(call.input), {version: 1, workload});
     assert.ok(call.cancellable, 'the run can be canceled');
     assert.ok(shown(ui, 'Running checks… This can take a long time for large models.'));
@@ -58,7 +58,7 @@ test('a canceled run keeps the last result', async () => {
     const ui = await openSettings({}, {deferAction: 'model-check', responses: {'model-check': findings}});
     const running = ui.click('Run checks');
     await ui.click('Cancel check'); await running;
-    assert.equal(ui.calls.findLast(call => call.argv[1] === 'model-check').killed, true, 'the gpu-setup process was stopped');
+    assert.equal(ui.calls.findLast(call => call.argv[1] === 'model-check').killed, true, 'the llm-setup process was stopped');
     assert.equal(ui.calls.at(-1).argv[1], 'model-status', 'the card reads what is stored');
     assert.ok(shown(ui, 'Check canceled. The last result is kept.'));
     assert.ok(shown(ui, 'File checks passed. Behavioral scan not available yet.'));
@@ -73,12 +73,12 @@ test('a failed run writes the error to the log and keeps the last result', async
     const ui = await openSettings({}, {fail: 'model-check'});
     await ui.click('Run checks');
     assert.ok(shown(ui, 'The checks did not store a result. The last result is kept.'));
-    assert.deepEqual(ui.logs, ['gpu-setup model-check failed: Backend unavailable']);
-    assert.match(ui.widgets.find(widget => widget.label?.startsWith('Checker revision')).label, /\nError: the check action of gpu-setup failed\.\n/);
+    assert.deepEqual(ui.logs, ['llm-setup model-check failed: Backend unavailable']);
+    assert.match(ui.widgets.find(widget => widget.label?.startsWith('Checker revision')).label, /\nError: the check action of llm-setup failed\.\n/);
     assert.ok(!ui.widgets.some(widget => widget.label?.includes('Backend unavailable')));
     const other = await openSettings({}, {responses: {'model-check': {...stored, workload: 'other'}}});
     await other.click('Run checks');
-    assert.deepEqual(other.logs, ['gpu-setup model-check failed: The result is not for this workload.']);
+    assert.deepEqual(other.logs, ['llm-setup model-check failed: The result is not for this workload.']);
 });
 
 test('run checks is not offered for a workload that setup cannot check', async () => {

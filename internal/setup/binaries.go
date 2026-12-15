@@ -13,7 +13,7 @@ import (
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
 )
 
-var binaries = []string{"gpu-mode", "gpu-workload-proxy", "gpu-operator", "gpu-setup"}
+var binaries = []string{"llm-mode", "llm-workload-proxy", "llm-operator", "llm-setup"}
 
 type binaryManifest struct {
 	Release string            `json:"release"`

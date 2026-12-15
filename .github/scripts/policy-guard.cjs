@@ -327,7 +327,7 @@ function inspectAdditionalWorkflows(files, workflows, failures, checks, admitted
   try {
     const releaseConfig = YAML.parse(files['.goreleaser.yaml']);
     const targets = releaseConfig.builds || [];
-    if (!['./cmd/gpu-mode', './cmd/gpu-workload-proxy'].every(target => targets.some(build =>
+    if (!['./cmd/llm-mode', './cmd/llm-workload-proxy'].every(target => targets.some(build =>
       build.main === target && build.goos?.includes('linux') &&
       build.goarch?.includes('amd64') && build.goarch?.includes('arm64'))) ||
       releaseConfig.archives?.[0]?.name_template !== '{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}' ||
@@ -428,7 +428,7 @@ function inspectCoverageConfig(files, failures) {
     const config = doc.toJS();
     const floors = new Map([
       ['^internal/control$', 78], ['^internal/store$', 85],
-      ['^cmd/gpu-mode$', 93], ['^cmd/gpu-workload-proxy$', 90],
+      ['^cmd/llm-mode$', 93], ['^cmd/llm-workload-proxy$', 90],
       ['^internal/lock$', 94],
       ['^internal/proxy$', 97], ['^internal/runtime$', 95],
       ['^internal/supervisor$', 93],

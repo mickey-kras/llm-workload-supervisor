@@ -20,14 +20,14 @@ func limitedCatalog() control.Catalog {
 	catalog := testCatalog()
 	catalog.Version = control.CatalogVersionArtifactSandbox
 	catalog.Profiles = append(catalog.Profiles, control.WorkloadProfile{
-		ID: "vision", Label: "Vision", Adapter: "systemd", Unit: "gws-owned-vision.service",
-		Cgroup:    "/user.slice/user-1000.slice/user@1000.service/app.slice/gws-owned-vision.service",
+		ID: "vision", Label: "Vision", Adapter: "systemd", Unit: "lws-owned-vision.service",
+		Cgroup:    "/user.slice/user-1000.slice/user@1000.service/app.slice/lws-owned-vision.service",
 		HealthURL: "http://127.0.0.1:9102/health",
 		NativeModel: &control.NativeModel{
 			Runtime: "vllm", Instance: "local", Model: "vision-q8", Endpoint: "http://127.0.0.1:9102",
-			LaunchFile:   "/home/u/.config/systemd/user/gws-owned-vision.service",
+			LaunchFile:   "/home/u/.config/systemd/user/lws-owned-vision.service",
 			LaunchSHA256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-			ChatTemplate: "/models/vision-q8/chat_template.jinja", ChatTemplateSHA256: strings.Repeat("a", 64), EnvironmentFile: "/home/u/.config/gpu-workload-supervisor/vllm/vision.env",
+			ChatTemplate: "/models/vision-q8/chat_template.jinja", ChatTemplateSHA256: strings.Repeat("a", 64), EnvironmentFile: "/home/u/.config/llm-workload-supervisor/vllm/vision.env",
 			Owned: &control.OwnedLaunch{ArtifactSandbox: true, ModelPath: "/models/vision-q8", Port: 9102, Alias: "vision-q8",
 				Limits: control.ResourceLimits{Version: 1, MemoryMaxMiB: 8192, TasksMax: 4096}},
 		},
@@ -244,13 +244,13 @@ func TestSwitchRefusesLimitedTargetBeforeAnyEffect(t *testing.T) {
 	// Text keeps running, so the steps switch to Idle before setup removes
 	// the limits.
 	if _, err := c.Switch(ctx, "vision", "test"); !errors.Is(err, ErrLimitedTarget) || !errors.Is(err, gpuruntime.ErrHostCap) ||
-		!strings.HasSuffix(err.Error(), "; next steps: "+toIdle+"run `gpu-mode -target idle switch`") {
+		!strings.HasSuffix(err.Error(), "; next steps: "+toIdle+"run `llm-mode -target idle switch`") {
 		t.Fatalf("switch without host cap = %v", err)
 	}
 	// A cause that names its fix keeps it. The healthy state needs no
 	// recovery.
 	r.launchErr = errLimitCause
-	if _, err := c.Switch(ctx, "vision", "test"); !errors.Is(err, ErrLimitedTarget) || !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: "+toIdle+"run `gpu-mode -target idle switch`") ||
+	if _, err := c.Switch(ctx, "vision", "test"); !errors.Is(err, ErrLimitedTarget) || !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: "+toIdle+"run `llm-mode -target idle switch`") ||
 		strings.Contains(err.Error(), "recover") {
 		t.Fatalf("switch with a limit cause = %v", err)
 	}
@@ -269,7 +269,7 @@ func TestSwitchRefusesLimitedTargetBeforeAnyEffect(t *testing.T) {
 	// A runtime that cannot run the checks refuses the unit.
 	c.runtime = &fakeRuntime{}
 	if _, err := c.Switch(ctx, "vision", "test"); !errors.Is(err, ErrLimitedTarget) || !errors.Is(err, gpuruntime.ErrLimitUnchecked) ||
-		!strings.Contains(err.Error(), "vision (gws-owned-vision.service)") {
+		!strings.Contains(err.Error(), "vision (lws-owned-vision.service)") {
 		t.Fatalf("switch with a runtime without limit checks = %v", err)
 	}
 }
@@ -380,7 +380,7 @@ func TestRecoverStopsRejectedLimitedUnitWithoutLatch(t *testing.T) {
 	rejected := fmt.Errorf("%w: %w", gpuruntime.ErrLimitCheckFailed, errLimitCause)
 	r.protectionErr = rejected
 	// Reconcile latches the error state, so recover comes before setup.
-	if _, err := c.Reconcile(ctx); !errors.Is(err, ErrLimitedUnitRejected) || !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: first, run `gpu-mode recover`") {
+	if _, err := c.Reconcile(ctx); !errors.Is(err, ErrLimitedUnitRejected) || !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: first, run `llm-mode recover`") {
 		t.Fatalf("reconcile = %v", err)
 	}
 	// The unit runs again, for example after a manual start, while the
@@ -389,7 +389,7 @@ func TestRecoverStopsRejectedLimitedUnitWithoutLatch(t *testing.T) {
 	r.calls = nil
 	state, err := c.Recover(ctx)
 	if !errors.Is(err, ErrLimitedUnitRejected) || !errors.Is(err, gpuruntime.ErrLimitReserve) || r.visionActive ||
-		!slices.Contains(r.calls, "stop vision") || !strings.HasSuffix(err.Error(), causeRemedy) || strings.Contains(err.Error(), "gpu-mode recover") {
+		!slices.Contains(r.calls, "stop vision") || !strings.HasSuffix(err.Error(), causeRemedy) || strings.Contains(err.Error(), "llm-mode recover") {
 		t.Fatalf("recover with a rejected unit = %+v, %v; calls %v", state, err, r.calls)
 	}
 	// This is the state that setup accepts for the removal of the limits.
@@ -413,8 +413,8 @@ func TestTransientRetainedFailureKeepsEarlierRejection(t *testing.T) {
 	for cause, steps := range map[error]string{
 		// The workload that stays is unknown, so the steps also switch to
 		// Idle.
-		gpuruntime.ErrLimitDrift: "; next steps: first, run `gpu-mode recover`; " + afterRecovery + "\n",
-		reserve:                  causeRemedy + "; next steps: first, run `gpu-mode recover`; " + afterRecovery + "\n",
+		gpuruntime.ErrLimitDrift: "; next steps: first, run `llm-mode recover`; " + afterRecovery + "\n",
+		reserve:                  causeRemedy + "; next steps: first, run `llm-mode recover`; " + afterRecovery + "\n",
 	} {
 		transientAfterRejection(t, cause, steps)
 	}
@@ -429,14 +429,14 @@ func transientAfterRejection(t *testing.T, cause error, steps string) {
 	model := *second.NativeModel
 	second.NativeModel = &model
 	second.NativeModel.ChatTemplate = "/models/vision-q4/chat_template.jinja"
-	second.NativeModel.EnvironmentFile = "/home/u/.config/gpu-workload-supervisor/vllm/vision2.env"
+	second.NativeModel.EnvironmentFile = "/home/u/.config/llm-workload-supervisor/vllm/vision2.env"
 	second.NativeModel.Owned = &control.OwnedLaunch{ArtifactSandbox: true, ModelPath: "/models/vision-q4", Port: 9103, Alias: "vision-q4",
 		Limits: control.ResourceLimits{Version: 1, MemoryMaxMiB: 4096, TasksMax: 2048}}
-	second.ID, second.Label, second.Unit = "vision2", "Vision 2", "gws-owned-vision2.service"
-	second.Cgroup = "/user.slice/user-1000.slice/user@1000.service/app.slice/gws-owned-vision2.service"
+	second.ID, second.Label, second.Unit = "vision2", "Vision 2", "lws-owned-vision2.service"
+	second.Cgroup = "/user.slice/user-1000.slice/user@1000.service/app.slice/lws-owned-vision2.service"
 	second.HealthURL, second.NativeModel.Endpoint = "http://127.0.0.1:9103/health", "http://127.0.0.1:9103"
 	second.NativeModel.Model, second.NativeModel.Instance = "vision-q4", "local2"
-	second.NativeModel.LaunchFile = "/home/u/.config/systemd/user/gws-owned-vision2.service"
+	second.NativeModel.LaunchFile = "/home/u/.config/systemd/user/lws-owned-vision2.service"
 	catalog.Profiles = append(catalog.Profiles, second)
 	c, r, s := limitedController(t, catalog)
 	r.active = control.WorkloadIdle
@@ -450,7 +450,7 @@ func transientAfterRejection(t *testing.T, cause error, steps string) {
 	}
 	// The transient failure names its unit, and the rejected unit keeps its
 	// next step.
-	if !strings.Contains(err.Error(), "vision2 (gws-owned-vision2.service): bus timeout") || !strings.Contains(err.Error(), steps) {
+	if !strings.Contains(err.Error(), "vision2 (lws-owned-vision2.service): bus timeout") || !strings.Contains(err.Error(), steps) {
 		t.Fatalf("reconcile error does not name the unit or the next step: %v", err)
 	}
 	if state, err := s.State(ctx); err != nil || state.Health != control.HealthError || !r.visionActive || slices.Contains(r.calls, "stop vision") {
@@ -471,7 +471,7 @@ func TestTransientLaunchCheckFailureIsNotARefusal(t *testing.T) {
 	for _, cause := range []error{context.DeadlineExceeded, gpuruntime.ErrLimitReadback, errors.New("bus")} {
 		r.launchErr = cause
 		_, err := c.Switch(ctx, "vision", "test")
-		if !errors.Is(err, cause) || errors.Is(err, ErrLimitedTarget) || !strings.HasPrefix(err.Error(), "vision (gws-owned-vision.service): ") {
+		if !errors.Is(err, cause) || errors.Is(err, ErrLimitedTarget) || !strings.HasPrefix(err.Error(), "vision (lws-owned-vision.service): ") {
 			t.Fatalf("switch with %v = %v", cause, err)
 		}
 	}
@@ -607,7 +607,7 @@ func TestReconcileKeepsRetainedUnitAndStopsRejectedOne(t *testing.T) {
 	state, err = c.Recover(ctx)
 	if !errors.Is(err, ErrLimitedUnitRejected) || r.visionActive || state.ActiveWorkload != control.WorkloadText ||
 		state.Phase != control.PhaseStable || state.Health != control.HealthHealthy || state.Admission != control.AdmissionOpen ||
-		!strings.HasSuffix(err.Error(), causeRemedy+"; next steps: "+toIdle+"run `gpu-mode -target idle switch`") {
+		!strings.HasSuffix(err.Error(), causeRemedy+"; next steps: "+toIdle+"run `llm-mode -target idle switch`") {
 		t.Fatalf("recover that keeps text = %+v, %v", state, err)
 	}
 }
@@ -635,7 +635,7 @@ func TestInvariantFailureKeepsRejectedUnits(t *testing.T) {
 	r.alsoActive = []control.Workload{control.WorkloadMedia}
 	r.protectionErr = gpuruntime.ErrLimitDrift
 	_, err := c.Reconcile(ctx)
-	if !errors.Is(err, ErrInvariant) || !errors.Is(err, ErrLimitedUnitRejected) || !strings.Contains(err.Error(), "vision (gws-owned-vision.service)") {
+	if !errors.Is(err, ErrInvariant) || !errors.Is(err, ErrLimitedUnitRejected) || !strings.Contains(err.Error(), "vision (lws-owned-vision.service)") {
 		t.Fatalf("reconcile with two kept units and a rejected one = %v", err)
 	}
 }
@@ -658,7 +658,7 @@ func TestLimitCauseRefusalOfLatchedStateNamesRecover(t *testing.T) {
 	}
 	r.launchErr = errLimitCause
 	_, err := c.Switch(ctx, "vision", "test")
-	if !errors.Is(err, ErrLimitedTarget) || !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: first, run `gpu-mode recover`") {
+	if !errors.Is(err, ErrLimitedTarget) || !strings.HasSuffix(err.Error(), causeRemedy+"; next steps: first, run `llm-mode recover`") {
 		t.Fatalf("switch with a limit cause from a latched state = %v", err)
 	}
 }

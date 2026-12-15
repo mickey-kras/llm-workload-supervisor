@@ -92,7 +92,7 @@ const (
 	ownedJournalPending   = "writes-pending"
 	ownedJournalCommitted = "committed"
 	ownedUnitFileMode     = 0o644
-	ownedUnitNamePrefix   = "gws-owned-"
+	ownedUnitNamePrefix   = "lws-owned-"
 	ownedUnitNameSuffix   = ".service"
 )
 

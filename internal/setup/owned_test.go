@@ -64,10 +64,10 @@ func TestOwnedProfileSynthesis(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if profile.Unit != "gws-owned-vision.service" {
+	if profile.Unit != "lws-owned-vision.service" {
 		t.Fatalf("unit %q", profile.Unit)
 	}
-	if profile.Cgroup != "/user.slice/user-1000.slice/user@1000.service/app.slice/gws-owned-vision.service" {
+	if profile.Cgroup != "/user.slice/user-1000.slice/user@1000.service/app.slice/lws-owned-vision.service" {
 		t.Fatalf("cgroup %q", profile.Cgroup)
 	}
 	if profile.NativeModel.LaunchFile != filepath.Join(home, ".config/systemd/user", profile.Unit) {
@@ -76,7 +76,7 @@ func TestOwnedProfileSynthesis(t *testing.T) {
 	if profile.NativeModel.LaunchSHA256 != digest(raw) || profile.NativeModel.Endpoint != "http://127.0.0.1:9100" {
 		t.Fatal("fingerprint or endpoint wrong")
 	}
-	if profile.NativeModel.Model != testModelPath("vision") || profile.NativeModel.ChatTemplate != filepath.Join(testModelPath("vision"), ownedChatTemplateName) || len(profile.NativeModel.ChatTemplateSHA256) != 64 || profile.NativeModel.EnvironmentFile != filepath.Join(home, ".config/gpu-workload-supervisor/vllm/vision.env") {
+	if profile.NativeModel.Model != testModelPath("vision") || profile.NativeModel.ChatTemplate != filepath.Join(testModelPath("vision"), ownedChatTemplateName) || len(profile.NativeModel.ChatTemplateSHA256) != 64 || profile.NativeModel.EnvironmentFile != filepath.Join(home, ".config/llm-workload-supervisor/vllm/vision.env") {
 		t.Fatalf("model identity or hardened settings %+v", profile.NativeModel)
 	}
 	ollama := ownedDraft("chat", 11434)
@@ -299,7 +299,7 @@ func TestApplyOwnedLifecycle(t *testing.T) {
 	if err != nil || string(data) != string(raw) {
 		t.Fatalf("owned unit not applied: %v", err)
 	}
-	if _, present, err := readOwnedUnitJournal(filepath.Join(home, ".config/gpu-workload-supervisor")); err != nil || present {
+	if _, present, err := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); err != nil || present {
 		t.Fatalf("journal not cleared: %v %v", present, err)
 	}
 	// Re-apply unchanged: idempotent.
@@ -351,7 +351,7 @@ func TestResumeOwnedUnitJournalAtApplyEntry(t *testing.T) {
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 
 	t.Run("committed journal deletes replayed", func(t *testing.T) {
 		if err := os.WriteFile(filepath.Join(dir, stale.Unit), staleRaw, 0600); err != nil {
@@ -559,7 +559,7 @@ func TestDiscoverOwnedUnitsStates(t *testing.T) {
 	}
 	write(profile.Unit, raw)
 	write("gwsowned-not-mine.service", []byte("x"))
-	write("gws-owned-stale.service", []byte("y"))
+	write("lws-owned-stale.service", []byte("y"))
 	write("other.service", []byte("z"))
 	got, err = discoverOwnedUnits(home, catalog)
 	if err != nil {
@@ -569,7 +569,7 @@ func TestDiscoverOwnedUnitsStates(t *testing.T) {
 	for _, u := range got {
 		states[u.Name] = u.State
 	}
-	if len(got) != 2 || states[profile.Unit] != "managed" || states["gws-owned-stale.service"] != "orphaned" {
+	if len(got) != 2 || states[profile.Unit] != "managed" || states["lws-owned-stale.service"] != "orphaned" {
 		t.Fatalf("scan %+v", got)
 	}
 	write(profile.Unit, []byte("edited"))

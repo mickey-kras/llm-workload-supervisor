@@ -232,7 +232,7 @@ func TestComfyUIUserExecutionRewritesIdentityUnderGateWithoutRegistration(t *tes
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, body := range []string{`{"prompt":{"1":{}},"prompt_id":"foreign-identity","extra_data":{"gpu_workload_supervisor":{"attemptId":"foreign-identity"}}}`, `null`} {
+	for _, body := range []string{`{"prompt":{"1":{}},"prompt_id":"foreign-identity","extra_data":{"llm_workload_supervisor":{"attemptId":"foreign-identity"}}}`, `null`} {
 		r := httptest.NewRequest("POST", "/prompt", strings.NewReader(body))
 		r.Header.Set(ExecutionCredentialHeader, executionCredential)
 		w := httptest.NewRecorder()

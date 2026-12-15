@@ -87,7 +87,7 @@ func TestDiscoveryAndOldRuntimeUseCommittedDatabaseCatalog(t *testing.T) {
 func TestFreshActivationResumesAfterDatabaseCreation(t *testing.T) {
 	backend, home, r := fixture(t)
 	ctx := context.Background()
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := mkdirTrusted(root); err != nil {
 		t.Fatal(err)
 	}
@@ -125,7 +125,7 @@ func TestSameCatalogProfileChangeResumesBeforeOwnedFiles(t *testing.T) {
 	if err := backend.Apply(ctx, home, r); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	snapshot, _ := ReadCatalog(ctx, r.Profile.StatePath)
 	r.ExpectedRevision = snapshot.Revision
 	r.Profile.GPUIndex = 1
@@ -158,7 +158,7 @@ func TestSameCatalogProfileChangeResumesBeforeOwnedFiles(t *testing.T) {
 func TestPendingDiscoveryPrecedesIncompleteProfileAndCatalog(t *testing.T) {
 	backend, home, r := fixture(t)
 	ctx := context.Background()
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	mkdirTrusted(root)
 	s, err := store.Open(ctx, r.Profile.StatePath)
 	if err != nil {
@@ -187,7 +187,7 @@ func TestEachActivationRetainsItsOwnSnapshot(t *testing.T) {
 	if err := backend.Apply(ctx, home, r); err != nil {
 		t.Fatal(err)
 	}
-	backups, err := os.ReadDir(filepath.Join(home, ".config/gpu-workload-supervisor/backups"))
+	backups, err := os.ReadDir(filepath.Join(home, ".config/llm-workload-supervisor/backups"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -195,7 +195,7 @@ func TestEachActivationRetainsItsOwnSnapshot(t *testing.T) {
 		t.Fatalf("activation snapshots reused: %d", len(backups))
 	}
 	for _, backup := range backups {
-		if _, err := os.Stat(filepath.Join(home, ".config/gpu-workload-supervisor/backups", backup.Name(), "state.db"+deployment.Suffix)); err != nil {
+		if _, err := os.Stat(filepath.Join(home, ".config/llm-workload-supervisor/backups", backup.Name(), "state.db"+deployment.Suffix)); err != nil {
 			t.Fatal("activation marker not backed up", err)
 		}
 	}
@@ -244,7 +244,7 @@ func TestCompatibleTupleRestoreAllowsSubsequentSetup(t *testing.T) {
 	if err := backend.Apply(ctx, home, r); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	entries, err := os.ReadDir(filepath.Join(root, "backups"))
 	if err != nil || len(entries) != 1 {
 		t.Fatalf("%v %v", entries, err)

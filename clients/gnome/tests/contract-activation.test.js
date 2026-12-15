@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseResponse } from '../gpu-workload-supervisor@local/contract.js';
+import { parseResponse } from '../llm-workload-supervisor@local/contract.js';
 
 const statusBody = () => ({
     owner: 'supervisor',

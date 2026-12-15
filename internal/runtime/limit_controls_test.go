@@ -46,7 +46,7 @@ func TestPidsAndCPUControllersAreRequired(t *testing.T) {
 		f.cgroup(t, f.p.Cgroup, "cpu.weight", "100\n")
 		f.cgroup(t, limitManagerRoot, "cgroup.controllers", c.controllers)
 		err := f.start(t)
-		if !errors.Is(err, ErrLimitController) || !strings.Contains(err.Error(), c.want) || !strings.Contains(err.Error(), "to Delegate= in /etc/systemd/system/user@1000.service.d/50-gws-delegate-io.conf") || f.started() {
+		if !errors.Is(err, ErrLimitController) || !strings.Contains(err.Error(), c.want) || !strings.Contains(err.Error(), "to Delegate= in /etc/systemd/system/user@1000.service.d/50-lws-delegate-io.conf") || f.started() {
 			t.Errorf("%s: start = %v", name, err)
 		}
 	}
@@ -181,7 +181,7 @@ func TestMissingNeedDaemonReloadIsNamed(t *testing.T) {
 
 // Host cap refusals name the setting to fix and where.
 func TestHostCapRefusalsNameTheSetting(t *testing.T) {
-	capDropIn := "/etc/systemd/system/user-1000.slice.d/50-gws-host-cap.conf"
+	capDropIn := "/etc/systemd/system/user-1000.slice.d/50-lws-host-cap.conf"
 	for name, c := range map[string]struct {
 		edit func(*limitFixture)
 		want string

@@ -46,12 +46,12 @@ func TestOwnedSandboxReadback(t *testing.T) {
 	good := string(r.outputs[command])
 	// systemctl show keeps PrivateUsers boolean even on releases that also
 	// expose PrivateUsersEx, prints mode in octal and expands %t at load.
-	const writable = "/run/user/1000/gws-d253cbad16732b9d520413ee"
+	const writable = "/run/user/1000/lws-576016595dd483fa4698a052"
 	for _, line := range []string{
 		"Type=exec", "PrivateUsers=yes", "ProtectSystem=strict", "MountFlags=private", "RuntimeDirectoryMode=0700",
 		"ReadOnlyPaths=" + p.NativeModel.Owned.ModelPath, "ReadWritePaths=" + writable,
 		"BindReadOnlyPaths=" + p.NativeModel.Owned.ModelPath + ":" + writable + "/model:rbind",
-		"RuntimeDirectory=gws-d253cbad16732b9d520413ee",
+		"RuntimeDirectory=lws-576016595dd483fa4698a052",
 	} {
 		if !slices.Contains(strings.Split(good, "\n"), line) {
 			t.Fatalf("readback expectation differs from systemctl show for %s", line)
@@ -169,8 +169,8 @@ func newOwnedFixture(t *testing.T, endpoint string, sandbox bool) (*SystemdManag
 	if err != nil {
 		t.Fatal(err)
 	}
-	p := control.WorkloadProfile{ID: "text", Label: "Text", Adapter: "systemd", Unit: "gws-owned-text.service", Cgroup: "/user.test/app.slice/gws-owned-text.service", HealthURL: endpoint + "/health",
-		NativeModel: &control.NativeModel{Runtime: "vllm", Instance: "local", Endpoint: endpoint, Model: dir, GPUUUID: ownedGPU, LaunchFile: filepath.Join(dir, "gws-owned-text.service"), ChatTemplate: tpl, ChatTemplateSHA256: fmt.Sprintf("%x", sha256.Sum256([]byte("{{ messages }}"))), EnvironmentFile: key,
+	p := control.WorkloadProfile{ID: "text", Label: "Text", Adapter: "systemd", Unit: "lws-owned-text.service", Cgroup: "/user.test/app.slice/lws-owned-text.service", HealthURL: endpoint + "/health",
+		NativeModel: &control.NativeModel{Runtime: "vllm", Instance: "local", Endpoint: endpoint, Model: dir, GPUUUID: ownedGPU, LaunchFile: filepath.Join(dir, "lws-owned-text.service"), ChatTemplate: tpl, ChatTemplateSHA256: fmt.Sprintf("%x", sha256.Sum256([]byte("{{ messages }}"))), EnvironmentFile: key,
 			Owned: &control.OwnedLaunch{ArtifactSandbox: sandbox, Executable: executable, ModelPath: dir, Port: uint16(port), Serving: control.ServingOptions{Version: 1}}}}
 	raw, err := RenderOwnedUnit(p)
 	if err != nil {

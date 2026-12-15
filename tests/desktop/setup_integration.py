@@ -12,9 +12,9 @@ import pwd
 import subprocess
 
 HOME = pathlib.Path(pwd.getpwuid(os.geteuid()).pw_dir)
-ROOT = HOME / ".config/gpu-workload-supervisor"
-UNIT = "gpu-workload-supervisor-reconcile.service"
-TIMER = "gpu-workload-supervisor-idle.timer"
+ROOT = HOME / ".config/llm-workload-supervisor"
+UNIT = "llm-workload-supervisor-reconcile.service"
+TIMER = "llm-workload-supervisor-idle.timer"
 
 
 def run(*args, request=None, error=None):
@@ -29,7 +29,7 @@ def run(*args, request=None, error=None):
 
 
 def setup(action, request=None, error=None):
-    return run("/usr/bin/gpu-setup", action, request=request, error=error)
+    return run("/usr/bin/llm-setup", action, request=request, error=error)
 
 
 def write(path, data, mode=0o600):
@@ -90,7 +90,7 @@ def discovered_application(discovery, unit):
 
 def stopped_application():
     # The service name carries no application keyword; ExecStart proves identity.
-    unit = HOME / ".config/systemd/user/gws-ci-image-worker.service"
+    unit = HOME / ".config/systemd/user/lws-ci-image-worker.service"
     drop_in = unit.parent / (unit.name + ".d") / "10-startup.conf"
     drop_in_original = "[Service]\nExecStartPre=/usr/bin/true --\n"
     application = HOME / "ComfyUI/main.py"
@@ -195,11 +195,11 @@ def stopped_application():
 
 def main():
     assert os.geteuid() != 0
-    assert HOME.name == "home" and HOME.parent.name.startswith("gws-setup-integration.")
+    assert HOME.name == "home" and HOME.parent.name.startswith("lws-setup-integration.")
     assert not ROOT.exists(), "requires a fresh disposable account"
     prepare_session()
     user_units = HOME / ".config/systemd/user"
-    workload = user_units / "gws-ci-workload.service"
+    workload = user_units / "lws-ci-workload.service"
     write(workload, "[Service]\nType=exec\nExecStart=/usr/bin/sleep infinity\n")
     for directory in (HOME / ".config", user_units.parent, user_units):
         assert directory.stat().st_mode & 0o022 == 0, f"untrusted fixture directory: {directory}"
@@ -208,7 +208,7 @@ def main():
     group = run("systemctl", "--user", "show", "--property=ControlGroup", "--value", workload.name).strip()
     assert group.startswith("/user.slice/")
     run("systemctl", "--user", "stop", workload.name)
-    probe = pathlib.Path("/usr/bin/gws-ci-nvidia-fixture")
+    probe = pathlib.Path("/usr/bin/lws-ci-nvidia-fixture")
     discovered = json.loads(setup("discover"))
     # Only supported application units are discovery candidates. Generic units
     # remain valid when explicitly configured below.
@@ -248,7 +248,7 @@ def main():
     assert run("systemctl", "--user", "show", "--property=Result", "--value", UNIT).strip() == "success"
     assert run("systemctl", "--user", "show", "--property=ActiveState", "--value", workload.name).strip() == "inactive"
     # Another catalog commit invalidates a previously reviewed request.
-    before = json.loads(run("/usr/bin/gpu-operator", request={
+    before = json.loads(run("/usr/bin/llm-operator", request={
         "protocolVersion": 1, "requestId": "before-update", "action": "status"}))
     assert before["code"] == "ok" and before["requestId"] == "before-update", before
     assert before["status"]["activeWorkload"] == "idle"
@@ -266,11 +266,11 @@ def main():
     updated = copy.deepcopy(current)
     updated["catalog"]["profiles"][0]["label"] = "Updated workload"
     setup("apply", updated)
-    rejected = json.loads(run("/usr/bin/gpu-operator", request={
+    rejected = json.loads(run("/usr/bin/llm-operator", request={
         "protocolVersion": 1, "requestId": "old-preview", "action": "take-control",
         "expected": before["status"]["expected"]}))
     assert rejected["code"] == "stale_state" and rejected["requestId"] == "old-preview", rejected
-    after = json.loads(run("/usr/bin/gpu-operator", request={
+    after = json.loads(run("/usr/bin/llm-operator", request={
         "protocolVersion": 1, "requestId": "after-update", "action": "status"}))
     assert after["code"] == "ok", after
     assert after["status"]["owner"] == before["status"]["owner"]
@@ -286,7 +286,7 @@ def main():
     assert complete, "missing previous activated binary tuple"
     for backup in complete:
         manifest = json.loads((backup / "manifest.json").read_text())
-        assert set(manifest["hashes"]) == {"gpu-mode", "gpu-workload-proxy", "gpu-operator", "gpu-setup"}
+        assert set(manifest["hashes"]) == {"llm-mode", "llm-workload-proxy", "llm-operator", "llm-setup"}
         profile = json.loads((backup / "operator.json").read_text())
         assert manifest["release"] == profile["activatedRelease"]
         for name, expected in manifest["hashes"].items():

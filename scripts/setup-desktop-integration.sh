@@ -12,9 +12,9 @@ if [[ ${GITHUB_ACTIONS:-} != true || ${RUNNER_ENVIRONMENT:-} != github-hosted ]]
 fi
 package=$(realpath "$2")
 repo=$(cd "$(dirname "$0")/.." && pwd)
-unit=gpu-workload-supervisor-reconcile.service
-units=(gpu-workload-supervisor-reconcile.service gpu-workload-supervisor-idle.service gpu-workload-supervisor-idle.timer)
-binaries=(gpu-mode gpu-workload-proxy gpu-operator gpu-setup gpu-training-runner)
+unit=llm-workload-supervisor-reconcile.service
+units=(llm-workload-supervisor-reconcile.service llm-workload-supervisor-idle.service llm-workload-supervisor-idle.timer)
+binaries=(llm-mode llm-workload-proxy llm-operator llm-setup llm-training-runner)
 for name in "${binaries[@]}"; do
   test ! -e "/usr/bin/$name" && test ! -L "/usr/bin/$name"
 done
@@ -22,15 +22,15 @@ for name in "${units[@]}"; do
   test ! -e "/usr/lib/systemd/user/$name"
   test ! -L "/usr/lib/systemd/user/$name"
 done
-probe=/usr/bin/gws-ci-nvidia-fixture
+probe=/usr/bin/lws-ci-nvidia-fixture
 test ! -e "$probe" && test ! -L "$probe"
 test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
 systemctl is-system-running --wait || test "$(systemctl is-system-running)" = degraded
-account="gws-ci-$$"
+account="lws-ci-$$"
 ! getent passwd "$account" >/dev/null
 # Operator profile loading intentionally rejects writable ancestors, including
 # /tmp. Use a normal trusted home ancestry for the genuine desktop account.
-work=$(mktemp -d /home/gws-setup-integration.XXXXXX)
+work=$(mktemp -d /home/lws-setup-integration.XXXXXX)
 created=false
 installed=()
 cleanup() {

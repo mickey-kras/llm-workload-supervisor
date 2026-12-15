@@ -24,7 +24,7 @@ func loadProfileHome(t *testing.T, home string, uid int) (Profile, error) {
 
 func TestPrivateProfileTrust(t *testing.T) {
 	root := t.TempDir()
-	dir := filepath.Join(root, ".config", "gpu-workload-supervisor")
+	dir := filepath.Join(root, ".config", "llm-workload-supervisor")
 	if e := os.MkdirAll(dir, 0700); e != nil {
 		t.Fatal(e)
 	}
@@ -60,8 +60,8 @@ func TestProfileRejectsUnsafeAncestorsAndJSON(t *testing.T) {
 	if _, e := loadProfileHome(t, root, os.Geteuid()); e == nil {
 		t.Fatal("missing directory")
 	}
-	os.MkdirAll(filepath.Join(root, ".config", "gpu-workload-supervisor"), 0700)
-	p := filepath.Join(root, ".config", "gpu-workload-supervisor", "operator.json")
+	os.MkdirAll(filepath.Join(root, ".config", "llm-workload-supervisor"), 0700)
+	p := filepath.Join(root, ".config", "llm-workload-supervisor", "operator.json")
 	for _, b := range []string{`{}`, `{"version":1,"unknown":1}`, `{"version":1,"version":1}`, `[]`, string(make([]byte, MaxRequestBytes+1))} {
 		os.WriteFile(p, []byte(b), 0600)
 		if _, e := loadProfileHome(t, root, os.Geteuid()); e == nil {
@@ -98,7 +98,7 @@ func TestProfileRejectsUnsafeAncestorsAndJSON(t *testing.T) {
 }
 func TestProfileRejectsCaseAliases(t *testing.T) {
 	root := t.TempDir()
-	dir := filepath.Join(root, ".config", "gpu-workload-supervisor")
+	dir := filepath.Join(root, ".config", "llm-workload-supervisor")
 	os.MkdirAll(dir, 0700)
 	for _, b := range []string{`{"Version":1,"statePath":"/a/db","activatedRelease":"dev","systemctlPath":"/usr/bin/true","nvidiaSMIPath":"/usr/bin/true","gpuIndex":0}`, `{"version":2,"Version":1,"statePath":"/a/db","activatedRelease":"dev","systemctlPath":"/usr/bin/true","nvidiaSMIPath":"/usr/bin/true","gpuIndex":0}`} {
 		os.WriteFile(filepath.Join(dir, "operator.json"), []byte(b), 0600)
@@ -113,7 +113,7 @@ func TestProfileRejectsCaseAliases(t *testing.T) {
 // refused.
 func TestProfileWithLimitReserve(t *testing.T) {
 	root := t.TempDir()
-	dir := filepath.Join(root, ".config", "gpu-workload-supervisor")
+	dir := filepath.Join(root, ".config", "llm-workload-supervisor")
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -143,13 +143,13 @@ func TestProfileWithLimitReserve(t *testing.T) {
 }
 
 // A missing profile, or a missing directory above it, gives an error that
-// is os.ErrNotExist. gpu-mode then uses the default limit reserve.
+// is os.ErrNotExist. llm-mode then uses the default limit reserve.
 func TestMissingProfileIsNotExist(t *testing.T) {
 	root := t.TempDir()
 	if _, err := loadProfileHome(t, root, os.Geteuid()); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("home without .config = %v", err)
 	}
-	if err := os.MkdirAll(filepath.Join(root, ".config", "gpu-workload-supervisor"), 0700); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, ".config", "llm-workload-supervisor"), 0700); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := loadProfileHome(t, root, os.Geteuid()); !errors.Is(err, os.ErrNotExist) {
@@ -159,7 +159,7 @@ func TestMissingProfileIsNotExist(t *testing.T) {
 
 func TestProfileWithGPUUUID(t *testing.T) {
 	root := t.TempDir()
-	dir := filepath.Join(root, ".config", "gpu-workload-supervisor")
+	dir := filepath.Join(root, ".config", "llm-workload-supervisor")
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		t.Fatal(err)
 	}

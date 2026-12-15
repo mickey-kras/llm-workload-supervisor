@@ -40,7 +40,7 @@ func TestDerivedOwnedBackstopsResumeOriginalRequest(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			root := filepath.Join(home, ".config/gpu-workload-supervisor")
+			root := filepath.Join(home, ".config/llm-workload-supervisor")
 			for _, dir := range []string{root, filepath.Dir(request.Profile.StatePath), ownedUnitDirectory(home)} {
 				if err := os.MkdirAll(dir, 0700); err != nil {
 					t.Fatal(err)

@@ -73,7 +73,7 @@ func TestStrictClientAcceptsDeliveredErrors(t *testing.T) {
 		}
 		cmd := exec.Command("node", "--input-type=module", "-e", `
 import {readFileSync} from 'node:fs';
-import {parseResponse} from '../../clients/gnome/gpu-workload-supervisor@local/contract.js';
+import {parseResponse} from '../../clients/gnome/llm-workload-supervisor@local/contract.js';
 process.stdout.write(parseResponse(readFileSync(0, 'utf8'), 'r-1', process.argv[1]).code);
 `, x.action)
 		cmd.Stdin = &out

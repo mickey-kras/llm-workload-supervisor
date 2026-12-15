@@ -222,7 +222,7 @@ func TestComfyUIDiagnosticsRecoveryMayRemainPending(t *testing.T) {
 		if strings.HasPrefix(r.URL.Path, "/history/") {
 			return comfyUIDiagnosticResponse(`{}`), nil
 		}
-		queue := fmt.Sprintf(`{"queue_running":[[1,%q,{}, {"gpu_workload_supervisor":{"attemptId":%q}},[]]],"queue_pending":[]}`, attempt.PromptID, attempt.AttemptID)
+		queue := fmt.Sprintf(`{"queue_running":[[1,%q,{}, {"llm_workload_supervisor":{"attemptId":%q}},[]]],"queue_pending":[]}`, attempt.PromptID, attempt.AttemptID)
 		return comfyUIDiagnosticResponse(queue), nil
 	})}
 	diagnostics := comfyUIDiagnostics{}

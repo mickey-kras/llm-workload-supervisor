@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ERROR_CODES } from '../gpu-workload-supervisor@local/contract.js';
+import { ERROR_CODES } from '../llm-workload-supervisor@local/contract.js';
 
 const root = join(fileURLToPath(import.meta.url), '..', '..', '..', '..');
 const go = readFileSync(join(root, 'internal/operator/protocol.go'), 'utf8');
 const client = readFileSync(
-    join(root, 'clients/gnome/gpu-workload-supervisor@local/contract.js'),
+    join(root, 'clients/gnome/llm-workload-supervisor@local/contract.js'),
     'utf8'
 );
 

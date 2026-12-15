@@ -48,7 +48,7 @@ func TestDraftsVersionFollowsLimits(t *testing.T) {
 	if err != nil || first.Version != 1 {
 		t.Fatalf("save without limits = %+v, %v", first, err)
 	}
-	path := filepath.Join(home, ".config/gpu-workload-supervisor/drafts.json")
+	path := filepath.Join(home, ".config/llm-workload-supervisor/drafts.json")
 	plainBytes, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
@@ -114,7 +114,7 @@ func TestReadDraftsChecksTheLimitsVersion(t *testing.T) {
 		"unknown limits control": {`{"version":2,"drafts":[` + strings.Replace(limited, `"version":1,`, `"version":1,"memoryLowMiB":1,`, 1) + `]}`, false},
 	} {
 		home := t.TempDir()
-		root := filepath.Join(home, ".config/gpu-workload-supervisor")
+		root := filepath.Join(home, ".config/llm-workload-supervisor")
 		if err := mkdirTrusted(root); err != nil {
 			t.Fatal(err)
 		}
@@ -132,7 +132,7 @@ func TestReadDraftsChecksTheLimitsVersion(t *testing.T) {
 		`{"version":1,"drafts":[` + strings.Replace(plain, `"app":"vllm","binding":{"instance":"owned","owned":{"modelPath":"/m","port":9100}}`, `"app":"ollama"`, 1) + `]}`: "remove the draft in setup and save",
 	} {
 		home := t.TempDir()
-		root := filepath.Join(home, ".config/gpu-workload-supervisor")
+		root := filepath.Join(home, ".config/llm-workload-supervisor")
 		if err := mkdirTrusted(root); err != nil {
 			t.Fatal(err)
 		}

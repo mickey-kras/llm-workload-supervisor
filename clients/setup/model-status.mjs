@@ -11,7 +11,7 @@ import {CheckRunner, blockedNote} from './model-check-run.mjs';
 import {blockingReason, failureCause, reasonText} from './model-reasons.mjs';
 import {mergeReport, readReport} from './model-report.mjs';
 
-// The status is read-only: it shows the stored check results of gpu-setup
+// The status is read-only: it shows the stored check results of llm-setup
 // model-status and never shows a model as safe. Each state has an icon and
 // a text, so the state does not depend on color.
 const states = {
@@ -81,7 +81,7 @@ export function modelStatusDetails(entry, failedAction = '') {
         const line = `${checkNames[check.name] ?? check.name}: ${outcomes[check.outcome] ?? check.outcome}`;
         lines.push(check.reason ? `${line}. ${reasonText(check.reason)}` : line);
     }
-    if (failedAction) lines.push(`Error: the ${actionNames[failedAction] ?? 'status'} action of gpu-setup failed.`);
+    if (failedAction) lines.push(`Error: the ${actionNames[failedAction] ?? 'status'} action of llm-setup failed.`);
     return [...lines, defensiveNote].join('\n');
 }
 
@@ -89,22 +89,22 @@ function checkDate(at) {
     return at ? at.slice(0, 16).replace('T', ' ') + ' UTC' : 'never';
 }
 
-// modelIdentity returns the SHA-256 that gpu-setup uses as the identity of a
+// modelIdentity returns the SHA-256 that llm-setup uses as the identity of a
 // launch's model files: of the model directory for a managed launch,
 // otherwise of the model ID. Setup compares it and never shows it.
 function modelIdentity(model, path) {
     return GLib.compute_checksum_for_string(GLib.ChecksumType.SHA256, path ? `path:${path}` : `model:${model ?? ''}`, -1);
 }
-// A launch without a pin has the empty pin, as in gpu-setup.
+// A launch without a pin has the empty pin, as in llm-setup.
 const profileLaunch = profile => ({identity: modelIdentity(profile?.nativeModel?.model, profile?.nativeModel?.owned?.modelPath), path: profile?.nativeModel?.owned?.modelPath, pin: profile?.nativeModel?.chatTemplateSHA256 ?? ''});
 // As in StoredStatus, the template rule needs the complete list of checks.
 // ReadRecord accepts only complete lists, so this guard only mirrors it.
 const templatePassed = entry => entry.checks?.length === 3 && entry.checks.find(check => check.name === 'chat-template')?.outcome === 'passed';
 
-// logFailure writes the error of gpu-setup to the application log. The
+// logFailure writes the error of llm-setup to the application log. The
 // card shows fixed text only.
 function logFailure(error, action = 'model-status') {
-    console.warn(`gpu-setup ${action} failed: ${error.message}`);
+    console.warn(`llm-setup ${action} failed: ${error.message}`);
 }
 
 
@@ -114,7 +114,7 @@ export async function loadModelStatus(ui) {
     ui.modelStatus = {state: 'loading', entries: new Map()};
     ui.modelStatusLoad = new Gio.Cancellable();
     try {
-        const models = readReport(await ui.command(['/usr/bin/gpu-setup', 'model-status'], JSON.stringify({version: 1}), ui.modelStatusLoad));
+        const models = readReport(await ui.command(['/usr/bin/llm-setup', 'model-status'], JSON.stringify({version: 1}), ui.modelStatusLoad));
         ui.modelStatus = {state: 'loaded', entries: new Map(models.map(entry => [entry.workload, entry]))};
     } catch (error) {
         if (!ui.modelStatusLoad?.is_cancelled()) logFailure(error);
@@ -125,7 +125,7 @@ export async function loadModelStatus(ui) {
 }
 
 // cancelModelChecks stops the status load and each running check, for
-// example when setup closes, so no gpu-setup process stays.
+// example when setup closes, so no llm-setup process stays.
 export function cancelModelChecks(ui) {
     ui.modelStatusLoad?.cancel();
     for (const view of ui.modelStatusViews?.values() ?? []) view.stop();
@@ -209,12 +209,12 @@ class StatusView {
         this.root.append(actions);
     }
 
-    // stop ends each gpu-setup process of this view.
+    // stop ends each llm-setup process of this view.
     stop() { this.cancellable?.cancel(); this.reading?.cancel(); }
 
     // entry returns this workload's entry, following the rules of
     // StoredStatus. An LLM workload whose model path or model ID differs
-    // from the launch that gpu-setup read is not scanned. This also covers an
+    // from the launch that llm-setup read is not scanned. This also covers an
     // interrupted setup, whose pending launch is not the accepted launch. A
     // result whose template check passed applies only to a launch with the
     // same pin; other results, for example findings, keep their status.
@@ -253,7 +253,7 @@ class StatusView {
     // failed check keeps the last result.
     check() {
         return this.operate({start: 'Checking model files…', failed: 'The files could not be checked again. The last result is kept.', focus: () => (this.recheck.visible ? this.recheck : null)}, async cancellable => {
-            const models = readReport(await this.ui.command(['/usr/bin/gpu-setup', 'model-status'], JSON.stringify({version: 1, recheck: [this.workload]}), cancellable));
+            const models = readReport(await this.ui.command(['/usr/bin/llm-setup', 'model-status'], JSON.stringify({version: 1, recheck: [this.workload]}), cancellable));
             const entry = models.find(item => item.workload === this.workload);
             if (!entry) throw new Error('The report has no status for this workload.');
             this.ui.modelStatus.entries.set(this.workload, entry);
@@ -261,7 +261,7 @@ class StatusView {
         });
     }
 
-    // operate runs one gpu-setup action of this card that the operator can
+    // operate runs one llm-setup action of this card that the operator can
     // cancel, and shows its note. Focus moves from the Cancel button to
     // focus(), when it is visible. It gives 'done', 'failed' or 'canceled'.
     // A failed or canceled check of files keeps the last result. A failed
@@ -309,7 +309,7 @@ class StatusView {
         const failedAction = this.failedAction;
         const reading = new Gio.Cancellable(); this.reading = reading; this.update();
         try {
-            const models = readReport(await this.ui.command(['/usr/bin/gpu-setup', 'model-status'], JSON.stringify({version: 1}), reading));
+            const models = readReport(await this.ui.command(['/usr/bin/llm-setup', 'model-status'], JSON.stringify({version: 1}), reading));
             this.ui.modelStatus = mergeReport(this.ui.modelStatus, models, this.workload);
             if (changed(before, this.entry(this.ui.modelStatus))) note = 'The action stopped after setup stored a new result. The card shows the stored result.';
         } catch (error_) {

@@ -60,11 +60,11 @@ Qualify each backend and environment separately. This contract promises no arbit
 Put the usual state and runtime flags before each command:
 
 ```sh
-gpu-mode -target trainer -training-job unique-job-id training-start
-gpu-mode -training-job unique-job-id training-status
-gpu-mode -training-job unique-job-id training-reconcile
-gpu-mode -training-job unique-job-id training-recover
-gpu-mode -training-job unique-job-id -stop-grace 2m training-stop
+llm-mode -target trainer -training-job unique-job-id training-start
+llm-mode -training-job unique-job-id training-status
+llm-mode -training-job unique-job-id training-reconcile
+llm-mode -training-job unique-job-id training-recover
+llm-mode -training-job unique-job-id -stop-grace 2m training-stop
 ```
 
 | Operation | Admission and recovery rules |
@@ -97,16 +97,16 @@ Test an unqueried unit after exit: `systemctl --user show -p MemoryPeak -- <trai
 
 ## LLM training candidate preparation
 
-The release archives and Debian packages include `gpu-training-candidate`. Preparation reads local inputs without network, runtime imports (including version and plugin discovery), subprocesses or dataset logging. Errors omit values and contents. It launches, enables and approves nothing and supplies no measured GPU or storage capacity or serving qualification.
+The release archives and Debian packages include `llm-training-candidate`. Preparation reads local inputs without network, runtime imports (including version and plugin discovery), subprocesses or dataset logging. Errors omit values and contents. It launches, enables and approves nothing and supplies no measured GPU or storage capacity or serving qualification.
 
 ```sh
-gpu-training-candidate -recipe /private/candidate.json -output /private/new-plan.json
+llm-training-candidate -recipe /private/candidate.json -output /private/new-plan.json
 ```
 
 Alternatively, use the finite-job envelope and current `INVOCATION_ID`:
 
 ```sh
-gpu-training-candidate -job-file /private/training/job.json -output /private/new-plan.json
+llm-training-candidate -job-file /private/training/job.json -output /private/new-plan.json
 ```
 
 Job mode verifies launch identity and raw recipe SHA256, then repeats input and resource checks. Plans include identity and invocation, never tokens. Local checks do not prove that the invocation is live or the fence is current. Plans cannot acknowledge completion or authorize GPU work.
@@ -328,10 +328,10 @@ Use a private input object with exactly these fields:
 Use absolute paths and private parents. Recipe and plan destinations must be new. Each run needs distinct output directory, recipe and job ID.
 
 ```sh
-gpu-training-candidate -version
-gpu-training-runner -version
-gpu-training-candidate -materialize "${INPUTS:?}" -output "${RECIPE:?}"
-gpu-training-candidate -recipe "$RECIPE" -output "${PLAN:?}"
+llm-training-candidate -version
+llm-training-runner -version
+llm-training-candidate -materialize "${INPUTS:?}" -output "${RECIPE:?}"
+llm-training-candidate -recipe "$RECIPE" -output "${PLAN:?}"
 sha256sum "$RECIPE" "$PLAN"
 ```
 
@@ -371,13 +371,13 @@ Exclude raw environment dumps and completion tokens.
 After qualification and measured binding, use the supervisor, never worker or unit directly. Add usual state and runtime flags. Keep outputs private:
 
 ```sh
-gpu-mode -target "${TRAINER_PROFILE:?}" -training-job "${JOB_ID:?}" training-start
-gpu-mode -training-job "$JOB_ID" training-status
-gpu-mode -training-job "$JOB_ID" training-reconcile
-gpu-mode -training-job "$JOB_ID" training-status
+llm-mode -target "${TRAINER_PROFILE:?}" -training-job "${JOB_ID:?}" training-start
+llm-mode -training-job "$JOB_ID" training-status
+llm-mode -training-job "$JOB_ID" training-reconcile
+llm-mode -training-job "$JOB_ID" training-status
 ```
 
-Reconcile after trainer exit. Invalid or missing evidence leaves admission pending. For interruption or uncertain launch, use `gpu-mode -training-job "$JOB_ID" training-recover`. It stops and verifies release, never retries or resumes.
+Reconcile after trainer exit. Invalid or missing evidence leaves admission pending. For interruption or uncertain launch, use `llm-mode -training-job "$JOB_ID" training-recover`. It stops and verifies release, never retries or resumes.
 
 For each backend and model size, keep:
 
@@ -398,7 +398,7 @@ Measure the disk during saves, not just after pruning. Add capacity headroom. Cl
 
 ## Experimental LLM training runner
 
-Invoke `gpu-training-runner --job-file /private/training/job.json` only through the exact bound supervisor unit, physical GPU UUID and systemd invocation. It implements the finite-job adapter and strict candidate recipe, without enabled presets, serving compatibility or checkpoint and resume support.
+Invoke `llm-training-runner --job-file /private/training/job.json` only through the exact bound supervisor unit, physical GPU UUID and systemd invocation. It implements the finite-job adapter and strict candidate recipe, without enabled presets, serving compatibility or checkpoint and resume support.
 
 Use the strict recipe and [runtime layout](#environment-and-backend-decision), Python >=3.12, complete input inventories and digests, resource preflight and empty private output. Runtime ownership: root or execution user, no group or other write. `-I -S -B` excludes ambient paths, user site, startup `.pth` and bytecode. The worker adds inventoried site-packages. `direct_url.json` must identify pinned noneditable Axolotl.
 
@@ -453,10 +453,10 @@ Blocked filesystem calls can hold a walk. Wait at most 1 second at phase end. Fo
 
 ## LLM artifact import preparation
 
-`gpu-training-import` validates local PEFT identity against the original recipe and publishes a private plan. It does not copy or convert weights, register or replace serving models or activate workloads:
+`llm-training-import` validates local PEFT identity against the original recipe and publishes a private plan. It does not copy or convert weights, register or replace serving models or activate workloads:
 
 ```sh
-gpu-training-import -format peft -recipe /private/recipe.json -output /private/new-import-plan.json
+llm-training-import -format peft -recipe /private/recipe.json -output /private/new-import-plan.json
 ```
 
 Use a private parent and new output file. Plan: `status: "unqualified"`, `servingQualified: false`. `peft` denotes format, not runtime. Reject vLLM, llama.cpp, GGUF and other targets. Qualify serving version, base and adapter and supervised handoff separately. Reload alone proves no serving compatibility.
@@ -475,7 +475,7 @@ Only named files enter plans. Revalidate before copying or loading: snapshots ar
 
 ## Trainer binding inspection
 
-`gpu-setup discover` adds separate `trainers` results for explicit catalog or pending-activation profiles without changing application discovery. Empty means no explicit bindings, not no training software.
+`llm-setup discover` adds separate `trainers` results for explicit catalog or pending-activation profiles without changing application discovery. Empty means no explicit bindings, not no training software.
 
 Each result identifies workload and unit, `bindingStatus` and `qualificationStatus: "unqualified"`. `verified` means executable, recipe, unit source digest, loaded command and environment and physical GPU checks passed. It approves neither Python environment, measured capacity, kernels nor launch. Failures remain visible with generic guidance, without subprocess output or credentials.
 

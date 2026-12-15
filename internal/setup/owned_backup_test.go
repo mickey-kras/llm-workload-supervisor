@@ -35,7 +35,7 @@ func TestActivationBackupRestoresRemovedOwnedUnit(t *testing.T) {
 	if err := backend.Apply(ctx, home, request); err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if _, present, err := readOwnedUnitJournal(root); err != nil || present {
 		t.Fatalf("successful removal retained journal: %v %v", present, err)
 	}

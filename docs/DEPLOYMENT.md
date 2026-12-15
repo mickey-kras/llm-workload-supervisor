@@ -17,7 +17,7 @@ The version 1 [catalog](INTEGRATION.md#configured-workloads) defines identities,
 `configure` accepts it durably under the controller gate:
 
 ```sh
-/PINNED/RELEASE/gpu-mode \
+/PINNED/RELEASE/llm-mode \
   -state /PRIVATE/DURABLE/STATE/state.db \
   -catalog /PRIVATE/catalog.json \
   configure
@@ -26,7 +26,7 @@ The version 1 [catalog](INTEGRATION.md#configured-workloads) defines identities,
 Other runtime commands pin accepted state. Without an accepted catalog, they fail before effects:
 
 ```sh
-/PINNED/RELEASE/gpu-mode \
+/PINNED/RELEASE/llm-mode \
   -state /PRIVATE/DURABLE/STATE/state.db \
   -systemctl /ABSOLUTE/PATH/systemctl \
   status
@@ -39,10 +39,10 @@ Keep one explicit `-state` path in a durable service-owned directory with mode `
 Manual commands and automation must share state, trusted executables, capacity settings and timeouts.
 
 After setup activates a release, the operator profile keeps `-state`, `-systemctl`, `-nvidia-smi`, `-gpu-index` and `-capacity-headroom-mib`.
-`gpu-mode` uses these values for each flag that you do not give.
+`llm-mode` uses these values for each flag that you do not give.
 A flag that you give must be equal to the profile value, else the command fails before it opens state.
 Only `verify-host` uses a different flag value, because it checks candidate values and opens no state.
-With `-state` set to a different database, `gpu-mode` does not use the profile.
+With `-state` set to a different database, `llm-mode` does not use the profile.
 The runtime checks the paths and executables of the profile as it checks flags.
 
 Put flags before the single command.
@@ -58,7 +58,7 @@ Put flags before the single command.
 | `-verify-timeout` | Entire readiness phase, including polling. Earliest deadline wins |
 | `-finalize-timeout` | Independent bounded finalization after verified readiness. Caller cancellation cannot strand the transition |
 
-Before opening state or enabling automation, run `gpu-mode -catalog /PRIVATE/catalog.json [probe flags] verify-host`.
+Before opening state or enabling automation, run `llm-mode -catalog /PRIVATE/catalog.json [probe flags] verify-host`.
 It checks hierarchy, manager anchor and unit mappings without state creation, locks, migration or unit changes.
 
 Exit zero means capability success, not health or GPU-release proof. Errors return nonzero.

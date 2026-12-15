@@ -14,7 +14,7 @@ import (
 func TestTypedErrors(t *testing.T) {
 	// Only the supervisor refusal before any effect is definite. A failed
 	// limit check after an effect keeps the code of the failure it joins.
-	limits := fmt.Errorf("vision (gws-owned-vision.service): %w", gpuruntime.ErrLimitDrift)
+	limits := fmt.Errorf("vision (lws-owned-vision.service): %w", gpuruntime.ErrLimitDrift)
 	refused := fmt.Errorf("%w: %w", supervisor.ErrLimitedTarget, gpuruntime.ErrHostCap)
 	for _, x := range []struct {
 		e error

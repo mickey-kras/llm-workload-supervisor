@@ -47,7 +47,7 @@ class DraftEditor {
         this.draft = new ApplicationDraft(this.initial.app);
         this.draft.edit(this.initial);
         this.settings = new InstallationSettings({Adw: this.Adw, Gtk: this.Gtk, app: this.initial.app, window: this.window, gpuUUIDs, gpuInventoryStatus, navigate: this.navigateSettings, correctGPU: async (candidate, plan) => {
-            const result = JSON.parse(await this.command(['/usr/bin/gpu-setup', 'correct-gpu'], JSON.stringify({app: this.initial.app, unit: candidate.unit, fingerprint: plan?.fingerprint, confirm: Boolean(plan)})));
+            const result = JSON.parse(await this.command(['/usr/bin/llm-setup', 'correct-gpu'], JSON.stringify({app: this.initial.app, unit: candidate.unit, fingerprint: plan?.fingerprint, confirm: Boolean(plan)})));
             if (result.applied) await this.refresh.check();
             return result;
         }});
@@ -285,7 +285,7 @@ class DraftEditor {
             },
             setProbeGuidance: guidance => this.probeGuidance = guidance, clearOwnedReference: () => this.clearOwnedReference(), selectOwnedReference: (path, kind) => this.selectOwnedReference(path, kind)});
         this.refresh = addRefreshButton({Gtk: this.Gtk, group: {add: child => this.settings.pages.get('configuration').append(child)}, draft: this.draft, status: this.status, command: this.command, show: (candidate) => this.show(candidate), reportError: this.reportError, guidance: () => this.probeGuidance, checking: busy => this.settings.checking(busy), inspectService: async input => {
-            const discovery = JSON.parse(await this.command(['/usr/bin/gpu-setup', 'discover']));
+            const discovery = JSON.parse(await this.command(['/usr/bin/llm-setup', 'discover']));
             if (this.discovered) this.discovered(discovery);
             else this.updateDiscovery(discovery);
             return discovery.applications?.find(candidate => candidate.app === input.app && candidate.unit === input.binding.unit) ?? null;
@@ -331,7 +331,7 @@ class DraftEditor {
                 checkFormLimits(this.limits, input);
                 checkFormServing(this.serving, input);
                 const action = input.binding?.owned ? 'render-owned' : 'prepare';
-                const result = JSON.parse(await this.command(['/usr/bin/gpu-setup', action], JSON.stringify({draft: input})));
+                const result = JSON.parse(await this.command(['/usr/bin/llm-setup', action], JSON.stringify({draft: input})));
                 if (generation !== this.draft.generation) return;
                 await this.bind(result.profile, () => generation === this.draft.generation, true);
                 if (generation !== this.draft.generation) return;
@@ -441,7 +441,7 @@ class DraftEditor {
         checkFormLimits(this.limits, input);
         checkFormServing(this.serving, input);
         const value = this.modelInput(input, selectedModel);
-        const result = JSON.parse(await this.command(['/usr/bin/gpu-setup', input.binding?.owned ? 'render-owned' : 'prepare'], JSON.stringify({draft: value})));
+        const result = JSON.parse(await this.command(['/usr/bin/llm-setup', input.binding?.owned ? 'render-owned' : 'prepare'], JSON.stringify({draft: value})));
         if (generation !== this.draft.generation) throw new Error('Application changed while checking it. Continue again.');
         return {profile: result.profile, current: () => generation === this.draft.generation};
     }

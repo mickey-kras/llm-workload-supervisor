@@ -70,7 +70,7 @@ type ModelStatusEntry struct {
 	Identity           string              `json:"identity,omitempty"`
 	TemplateSHA256     string              `json:"templateSHA256,omitempty"`
 	// CheckAvailable marks an LLM workload with a model directory, which
-	// gpu-setup model-check can check.
+	// llm-setup model-check can check.
 	CheckAvailable bool `json:"checkAvailable"`
 	// LaunchBlocked marks an LLM workload that the launch gate refuses: no
 	// stored result, a result that cannot be read, or a result that the gate
@@ -259,7 +259,7 @@ func storedModelCheck(ctx context.Context, db *sql.DB, model string) (record *mo
 // readOperatorProfile reads the operator profile of setup. found is false
 // when setup has no profile yet.
 func readOperatorProfile(home string) (profile Profile, found bool, err error) {
-	data, err := privateRead(filepath.Join(home, ".config/gpu-workload-supervisor/operator.json"))
+	data, err := privateRead(filepath.Join(home, ".config/llm-workload-supervisor/operator.json"))
 	if errors.Is(err, os.ErrNotExist) {
 		return profile, false, nil
 	}

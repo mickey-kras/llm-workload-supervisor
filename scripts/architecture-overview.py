@@ -15,11 +15,11 @@ def render(theme: str) -> str:
 <text x="32" y="65" fill="#475569" font-size="14">Requests pass through the proxy. The controller switches workloads separately.</text>''']
     nodes = [
         (32, 111, "Clients", ["Apps and tools"], False, False),
-        (310, 111, "Execution proxy", ["gpu-workload-proxy", "Admit and forward"], True, True),
+        (310, 111, "Execution proxy", ["llm-workload-proxy", "Admit and forward"], True, True),
         (588, 111, "Text / media services", ["One active at a time", "Runtimes you configure"], False, False),
         (866, 111, "Shared GPU", ["One device", "Selected workload"], False, False),
         (310, 332, "Durable state", ["SQLite", "Leases and journal"], True, False),
-        (588, 332, "Controller", ["gpu-mode", "Stop · verify · start"], True, True),
+        (588, 332, "Controller", ["llm-mode", "Stop · verify · start"], True, True),
     ]
     for x, y, label, lines, owned, badge in nodes:
         fill, stroke, ink = ("#dbeafe", "#1d4ed8", "#1e3a8a") if owned else ("#eef2f6", "#94a3b8", "#334155")

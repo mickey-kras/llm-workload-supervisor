@@ -123,7 +123,7 @@ func (m *SystemdManager) preflightOwnedWithRemovals(_ context.Context, unitDir s
 	managed, adopted := m.ownedBindings()
 	for _, entry := range entries {
 		name := entry.Name()
-		if !strings.HasPrefix(name, "gws-owned-") || !strings.HasSuffix(name, ".service") || managed[name] {
+		if !strings.HasPrefix(name, "lws-owned-") || !strings.HasSuffix(name, ".service") || managed[name] {
 			continue
 		}
 		path := filepath.Join(unitDir, name)

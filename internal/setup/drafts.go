@@ -72,7 +72,7 @@ type DraftRequest struct {
 }
 
 // draftsDisplayPath names the drafts file without the account home.
-const draftsDisplayPath = "~/.config/gpu-workload-supervisor/drafts.json"
+const draftsDisplayPath = "~/.config/llm-workload-supervisor/drafts.json"
 
 // errUnusableDrafts marks a drafts file that was read but does not decode or
 // validate. SaveDrafts may replace such a file.
@@ -84,7 +84,7 @@ var ErrUnsupportedDraftApplication = errors.New("saved draft application is not 
 // unusable, so a save can replace it.
 func ReadDrafts(home string) (DraftSnapshot, error) {
 	result := DraftSnapshot{Version: 1, Drafts: []Draft{}}
-	data, err := privateRead(filepath.Join(home, ".config/gpu-workload-supervisor/drafts.json"))
+	data, err := privateRead(filepath.Join(home, ".config/llm-workload-supervisor/drafts.json"))
 	if errors.Is(err, os.ErrNotExist) {
 		return result, nil
 	}
@@ -111,7 +111,7 @@ func SaveDrafts(home string, request DraftRequest) (DraftSnapshot, error) {
 	if err := validateDrafts(request.Version, request.Drafts); err != nil {
 		return DraftSnapshot{}, err
 	}
-	root := filepath.Join(home, ".config/gpu-workload-supervisor")
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	if err := mkdirTrusted(root); err != nil {
 		return DraftSnapshot{}, err
 	}
