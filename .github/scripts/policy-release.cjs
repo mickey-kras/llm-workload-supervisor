@@ -4,7 +4,7 @@ const { sameActionSteps } = require('./policy-action-pins.cjs');
 
 const RELEASE_HASHES = {
   ".github/scripts/release-validation.cjs": "a0b980507a2b5e4b0a7d27a11b36afd27db5f39dd2d74bca72ab82eecf9ec337",
-  ".github/scripts/release-publication.cjs": "124d6832b052c0f3309755c1874acf303bbef264cf24077e1831dacc51838462"
+  ".github/scripts/release-publication.cjs": "5f18f9ea5418bc20a56be06e99b1c33062d6c98a124e89dd0ddc9f75ebf3937b"
 };
 
 // Both release jobs verify the helpers against this one checked-in manifest. The
