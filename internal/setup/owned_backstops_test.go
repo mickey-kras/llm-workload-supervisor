@@ -31,7 +31,8 @@ func TestSetupOwnedBackstopsUpgradeRollbackAndPeerRemoval(t *testing.T) {
 	checkBackstopsUpgradePreview(t, preview, a, oldA, z)
 	candidate := request
 	candidate.Catalog = preview.Catalog
-	backstopsWriteThenRollBack(t, backend, home, request, candidate, accepted, dir, map[string][]byte{a.Unit: oldA, z.Unit: oldZ})
+	backstopsWriteThenRollBack(t, backend, home, request, candidate, accepted)
+	checkBackstopsLegacyUnitsRestored(t, dir, map[string][]byte{a.Unit: oldA, z.Unit: oldZ})
 	// A carried profile can remove or adopt its peer: dependencies are recomputed.
 	candidate.Catalog.Profiles = candidate.Catalog.Profiles[:1]
 	normalized, err := prepareOwnedBackstops(candidate)
@@ -90,7 +91,7 @@ func checkBackstopsUpgradePreview(t *testing.T, preview Preview, a control.Workl
 	}
 }
 
-func backstopsWriteThenRollBack(t *testing.T, backend Backend, home string, request, candidate Request, accepted control.CatalogSnapshot, dir string, units map[string][]byte) {
+func backstopsWriteThenRollBack(t *testing.T, backend Backend, home string, request, candidate Request, accepted control.CatalogSnapshot) {
 	t.Helper()
 	plan, err := backend.planOwnedUnits(candidate, accepted, home)
 	if err != nil {
@@ -103,6 +104,10 @@ func backstopsWriteThenRollBack(t *testing.T, backend Backend, home string, requ
 	if err := backend.rollbackOwnedUnitWrites(context.Background(), home, request.Profile.SystemctlPath, plan); err != nil {
 		t.Fatal(err)
 	}
+}
+
+func checkBackstopsLegacyUnitsRestored(t *testing.T, dir string, units map[string][]byte) {
+	t.Helper()
 	for unit, want := range units {
 		raw, err := os.ReadFile(filepath.Join(dir, unit))
 		if err != nil || string(raw) != string(want) {
