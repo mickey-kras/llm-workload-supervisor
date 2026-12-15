@@ -127,6 +127,17 @@ func TestServiceBoundsGPUProcessList(t *testing.T) {
 	}
 }
 
+func assertCloseGPUProcessCode(t *testing.T, s Service, name string, code Code) {
+	t.Helper()
+	r := s.Handle(closeRequest(4242))
+	if r.Code != code || r.Status != nil {
+		t.Errorf("%s: %+v", name, r)
+	}
+	if (code == GPUInUse || code == GPUCheckFailed) != (r.GPUCheck != nil) {
+		t.Errorf("%s: gpuCheck = %+v", name, r.GPUCheck)
+	}
+}
+
 func TestServiceCloseGPUProcess(t *testing.T) {
 	s, b := gpuService(t)
 	r := s.Handle(closeRequest(4242))
@@ -144,13 +155,7 @@ func TestServiceCloseGPUProcess(t *testing.T) {
 		"timeout":        {context.DeadlineExceeded, Timeout},
 	} {
 		b.closeErr = tc.err
-		r := s.Handle(closeRequest(4242))
-		if r.Code != tc.code || r.Status != nil {
-			t.Errorf("%s: %+v", name, r)
-		}
-		if (tc.code == GPUInUse || tc.code == GPUCheckFailed) != (r.GPUCheck != nil) {
-			t.Errorf("%s: gpuCheck = %+v", name, r.GPUCheck)
-		}
+		assertCloseGPUProcessCode(t, s, name, tc.code)
 	}
 	b.closeErr = nil
 	b.err = context.DeadlineExceeded

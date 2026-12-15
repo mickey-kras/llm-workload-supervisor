@@ -143,157 +143,192 @@ func tickController(t *testing.T, s *store.Store, r Runtime, now func() time.Tim
 	return controller
 }
 
+func runIdleTick(f *idleFixture, tick string) error {
+	if tick == "idle tick" {
+		return f.c.IdleTick(context.Background())
+	}
+	return f.c.TickWithLimits(context.Background(), io.Discard)
+}
+
+func checkIdleTickStops(t *testing.T, tick string) {
+	f := newIdleFixture(t, testCatalog(), control.WorkloadText, 5)
+	f.pastDeadline(t, 5)
+	err := runIdleTick(f, tick)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state, err := f.s.State(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if state.ActiveWorkload != control.WorkloadIdle || state.Owner != control.OwnerSupervisor ||
+		state.Phase != control.PhaseStable || state.Admission != control.AdmissionClosed {
+		t.Fatalf("tick did not stop to idle: %+v", state)
+	}
+	if !strings.Contains(strings.Join(f.r.calls, ","), "stop "+string(control.WorkloadText)) {
+		t.Fatalf("workload never stopped: %v", f.r.calls)
+	}
+	if f.r.coldChecks != 0 {
+		t.Fatal("idle stop used the cold release check, which a media-unload workload cannot pass")
+	}
+	if stops := f.idleStops(t); len(stops) != 1 || stops[0] != "committed" {
+		t.Fatalf("journaled idle stops = %v", stops)
+	}
+	// Idle is not activity, so the next tick has nothing to do.
+	if err := f.c.IdleTick(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if stops := f.idleStops(t); len(stops) != 1 {
+		t.Fatalf("second tick stopped again: %v", stops)
+	}
+}
+
 func TestIdleTickStopsAfterTimeout(t *testing.T) {
 	for _, tick := range []string{"idle tick", "policy tick"} {
 		t.Run(tick, func(t *testing.T) {
-			f := newIdleFixture(t, testCatalog(), control.WorkloadText, 5)
-			f.pastDeadline(t, 5)
-			var err error
-			if tick == "idle tick" {
-				err = f.c.IdleTick(context.Background())
-			} else {
-				err = f.c.TickWithLimits(context.Background(), io.Discard)
-			}
-			if err != nil {
-				t.Fatal(err)
-			}
-			state, err := f.s.State(context.Background())
-			if err != nil {
-				t.Fatal(err)
-			}
-			if state.ActiveWorkload != control.WorkloadIdle || state.Owner != control.OwnerSupervisor ||
-				state.Phase != control.PhaseStable || state.Admission != control.AdmissionClosed {
-				t.Fatalf("tick did not stop to idle: %+v", state)
-			}
-			if !strings.Contains(strings.Join(f.r.calls, ","), "stop "+string(control.WorkloadText)) {
-				t.Fatalf("workload never stopped: %v", f.r.calls)
-			}
-			if f.r.coldChecks != 0 {
-				t.Fatal("idle stop used the cold release check, which a media-unload workload cannot pass")
-			}
-			if stops := f.idleStops(t); len(stops) != 1 || stops[0] != "committed" {
-				t.Fatalf("journaled idle stops = %v", stops)
-			}
-			// Idle is not activity, so the next tick has nothing to do.
-			if err := f.c.IdleTick(context.Background()); err != nil {
-				t.Fatal(err)
-			}
-			if stops := f.idleStops(t); len(stops) != 1 {
-				t.Fatalf("second tick stopped again: %v", stops)
-			}
+			checkIdleTickStops(t, tick)
 		})
 	}
 }
 
-func TestIdleTickDoesNothingWhenIdleDoesNotApply(t *testing.T) {
+func idleSetupBeforeDeadline(t *testing.T, f *idleFixture) {
+	f.pastDeadline(t, 5)
+	f.now = f.now.Add(-2 * time.Minute)
+}
+
+func idleSetupActivityBeforeDeadline(t *testing.T, f *idleFixture) {
 	ctx := context.Background()
+	f.pastDeadline(t, 5)
+	f.now = f.now.Add(-2 * time.Minute)
+	state, _ := f.s.State(ctx)
+	token, err := f.s.AdmitWorkToken(ctx, "req", "job", control.WorkloadText, state.LeaseFence)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := f.s.FinishWorkToken(ctx, "req", control.WorkloadText, state.LeaseFence, token, store.WorkCompleted); err != nil {
+		t.Fatal(err)
+	}
+	f.now = f.now.Add(2 * time.Minute)
+}
+
+func idleSetupInFlightWork(t *testing.T, f *idleFixture) {
+	ctx := context.Background()
+	state, _ := f.s.State(ctx)
+	if _, err := f.s.AdmitWorkToken(ctx, "req", "job", control.WorkloadText, state.LeaseFence); err != nil {
+		t.Fatal(err)
+	}
+	f.pastDeadline(t, 5)
+}
+
+func idleSetupQueuedDemand(t *testing.T, f *idleFixture) {
+	if err := f.s.QueueDemand(context.Background(), idleDemand()); err != nil {
+		t.Fatal(err)
+	}
+	f.pastDeadline(t, 5)
+}
+
+func idleSetupReservedDemand(t *testing.T, f *idleFixture) {
+	ctx := context.Background()
+	if err := f.s.QueueDemand(ctx, idleDemand()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.s.ReserveDemand(ctx, idleDemand()); err != nil {
+		t.Fatal(err)
+	}
+	f.pastDeadline(t, 5)
+}
+
+func idleSetupRunningTransition(t *testing.T, f *idleFixture) {
+	ctx := context.Background()
+	current, _ := f.s.State(ctx)
+	snap, _ := f.s.Catalog(ctx)
+	target := current
+	target.DesiredWorkload = control.WorkloadMedia
+	if _, err := f.s.StartTransition(ctx, current.Version, store.Transition{ID: "other", Source: current, Target: target,
+		Previous: current, ConfigurationRevision: snap.Revision, Deadline: time.Now().Add(time.Minute)}); err != nil {
+		t.Fatal(err)
+	}
+	f.pastDeadline(t, 5)
+}
+
+func idleSetupLatchedError(t *testing.T, f *idleFixture) {
+	ctx := context.Background()
+	state, _ := f.s.State(ctx)
+	state.Health = control.HealthError
+	state.Admission = control.AdmissionClosed
+	if _, err := f.s.UpdateState(ctx, state.Version, state); err != nil {
+		t.Fatal(err)
+	}
+	f.pastDeadline(t, 5)
+}
+
+func idleSetupDegradedHealth(t *testing.T, f *idleFixture) {
+	ctx := context.Background()
+	state, _ := f.s.State(ctx)
+	state.Health = control.HealthDegraded
+	if _, err := f.s.UpdateState(ctx, state.Version, state); err != nil {
+		t.Fatal(err)
+	}
+	f.pastDeadline(t, 5)
+}
+
+func idleSetupUserOwner(t *testing.T, f *idleFixture) {
+	ctx := context.Background()
+	state, _ := f.s.State(ctx)
+	state.Owner = control.OwnerUser
+	state.Admission = control.AdmissionClosed
+	if _, err := f.s.UpdateState(ctx, state.Version, state); err != nil {
+		t.Fatal(err)
+	}
+	f.pastDeadline(t, 5)
+}
+
+func checkIdleTickDoesNothing(t *testing.T, timeout int, setup func(t *testing.T, f *idleFixture)) {
+	ctx := context.Background()
+	f := newIdleFixture(t, testCatalog(), control.WorkloadText, timeout)
+	if setup != nil {
+		setup(t, f)
+	} else {
+		f.now = f.now.Add(48 * time.Hour)
+	}
+	before, err := f.s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := f.c.IdleTick(ctx); err != nil {
+		t.Fatalf("tick: %v", err)
+	}
+	after, err := f.s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if after.Version != before.Version || after.ActiveWorkload != before.ActiveWorkload {
+		t.Fatalf("tick moved the workload: %+v", after)
+	}
+	if len(f.r.calls) != 0 || len(f.idleStops(t)) != 0 {
+		t.Fatalf("tick drove effects: calls=%v stops=%v", f.r.calls, f.idleStops(t))
+	}
+}
+
+func TestIdleTickDoesNothingWhenIdleDoesNotApply(t *testing.T) {
 	for _, tc := range []struct {
 		name    string
 		timeout int
 		setup   func(t *testing.T, f *idleFixture)
 	}{
 		{name: "policy off", timeout: control.IdlePolicyOff},
-		{name: "before the deadline", timeout: 5, setup: func(t *testing.T, f *idleFixture) {
-			f.pastDeadline(t, 5)
-			f.now = f.now.Add(-2 * time.Minute)
-		}},
-		{name: "activity before the deadline", timeout: 5, setup: func(t *testing.T, f *idleFixture) {
-			f.pastDeadline(t, 5)
-			f.now = f.now.Add(-2 * time.Minute)
-			state, _ := f.s.State(ctx)
-			token, err := f.s.AdmitWorkToken(ctx, "req", "job", control.WorkloadText, state.LeaseFence)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if err := f.s.FinishWorkToken(ctx, "req", control.WorkloadText, state.LeaseFence, token, store.WorkCompleted); err != nil {
-				t.Fatal(err)
-			}
-			f.now = f.now.Add(2 * time.Minute)
-		}},
-		{name: "in-flight work", timeout: 5, setup: func(t *testing.T, f *idleFixture) {
-			state, _ := f.s.State(ctx)
-			if _, err := f.s.AdmitWorkToken(ctx, "req", "job", control.WorkloadText, state.LeaseFence); err != nil {
-				t.Fatal(err)
-			}
-			f.pastDeadline(t, 5)
-		}},
-		{name: "queued demand", timeout: 5, setup: func(t *testing.T, f *idleFixture) {
-			if err := f.s.QueueDemand(ctx, idleDemand()); err != nil {
-				t.Fatal(err)
-			}
-			f.pastDeadline(t, 5)
-		}},
-		{name: "reserved demand", timeout: 5, setup: func(t *testing.T, f *idleFixture) {
-			if err := f.s.QueueDemand(ctx, idleDemand()); err != nil {
-				t.Fatal(err)
-			}
-			if _, err := f.s.ReserveDemand(ctx, idleDemand()); err != nil {
-				t.Fatal(err)
-			}
-			f.pastDeadline(t, 5)
-		}},
-		{name: "running transition", timeout: 5, setup: func(t *testing.T, f *idleFixture) {
-			current, _ := f.s.State(ctx)
-			snap, _ := f.s.Catalog(ctx)
-			target := current
-			target.DesiredWorkload = control.WorkloadMedia
-			if _, err := f.s.StartTransition(ctx, current.Version, store.Transition{ID: "other", Source: current, Target: target,
-				Previous: current, ConfigurationRevision: snap.Revision, Deadline: time.Now().Add(time.Minute)}); err != nil {
-				t.Fatal(err)
-			}
-			f.pastDeadline(t, 5)
-		}},
-		{name: "latched error", timeout: 5, setup: func(t *testing.T, f *idleFixture) {
-			state, _ := f.s.State(ctx)
-			state.Health = control.HealthError
-			state.Admission = control.AdmissionClosed
-			if _, err := f.s.UpdateState(ctx, state.Version, state); err != nil {
-				t.Fatal(err)
-			}
-			f.pastDeadline(t, 5)
-		}},
-		{name: "degraded health", timeout: 5, setup: func(t *testing.T, f *idleFixture) {
-			state, _ := f.s.State(ctx)
-			state.Health = control.HealthDegraded
-			if _, err := f.s.UpdateState(ctx, state.Version, state); err != nil {
-				t.Fatal(err)
-			}
-			f.pastDeadline(t, 5)
-		}},
-		{name: "user owner", timeout: 5, setup: func(t *testing.T, f *idleFixture) {
-			state, _ := f.s.State(ctx)
-			state.Owner = control.OwnerUser
-			state.Admission = control.AdmissionClosed
-			if _, err := f.s.UpdateState(ctx, state.Version, state); err != nil {
-				t.Fatal(err)
-			}
-			f.pastDeadline(t, 5)
-		}},
+		{name: "before the deadline", timeout: 5, setup: idleSetupBeforeDeadline},
+		{name: "activity before the deadline", timeout: 5, setup: idleSetupActivityBeforeDeadline},
+		{name: "in-flight work", timeout: 5, setup: idleSetupInFlightWork},
+		{name: "queued demand", timeout: 5, setup: idleSetupQueuedDemand},
+		{name: "reserved demand", timeout: 5, setup: idleSetupReservedDemand},
+		{name: "running transition", timeout: 5, setup: idleSetupRunningTransition},
+		{name: "latched error", timeout: 5, setup: idleSetupLatchedError},
+		{name: "degraded health", timeout: 5, setup: idleSetupDegradedHealth},
+		{name: "user owner", timeout: 5, setup: idleSetupUserOwner},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			f := newIdleFixture(t, testCatalog(), control.WorkloadText, tc.timeout)
-			if tc.setup != nil {
-				tc.setup(t, f)
-			} else {
-				f.now = f.now.Add(48 * time.Hour)
-			}
-			before, err := f.s.State(ctx)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if err := f.c.IdleTick(ctx); err != nil {
-				t.Fatalf("tick: %v", err)
-			}
-			after, err := f.s.State(ctx)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if after.Version != before.Version || after.ActiveWorkload != before.ActiveWorkload {
-				t.Fatalf("tick moved the workload: %+v", after)
-			}
-			if len(f.r.calls) != 0 || len(f.idleStops(t)) != 0 {
-				t.Fatalf("tick drove effects: calls=%v stops=%v", f.r.calls, f.idleStops(t))
-			}
+			checkIdleTickDoesNothing(t, tc.timeout, tc.setup)
 		})
 	}
 }

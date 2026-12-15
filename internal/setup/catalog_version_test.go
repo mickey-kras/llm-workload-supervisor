@@ -166,47 +166,54 @@ func acceptedRevision(t *testing.T, r Request) control.CatalogSnapshot {
 
 func TestSetupRemovesLimitsFromAnEarlierCatalog(t *testing.T) {
 	for name, keep := range map[string]bool{"remove the workload": false, "keep it without limits": true} {
-		t.Run(name, func(t *testing.T) {
-			backend, home, r := fixture(t)
-			backend.runCommand = fakeOwnedCommandFor(home)
-			profile, plainUnit := ownedFixtureProfile(t, home, "vision", 9100)
-			r.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{profile}}
-			ctx := context.Background()
-			if err := backend.Apply(ctx, home, r); err != nil {
-				t.Fatal(err)
-			}
-			limited := acceptLimitedCatalog(t, home, r)
-			r.ExpectedRevision = acceptedRevision(t, r).Revision
-			// Keeping the limits needs the host checks, which the fixture
-			// runtime cannot run, so the apply is refused before writes.
-			r.Catalog = control.Catalog{Version: control.CatalogVersionLimits, Profiles: []control.WorkloadProfile{limited}}
-			if err := backend.Apply(ctx, home, r); !errors.Is(err, gpuruntime.ErrLimitUnchecked) {
-				t.Fatalf("apply that keeps limits = %v", err)
-			}
-			want := 1
-			r.Catalog = control.Catalog{Version: 1, Profiles: []control.WorkloadProfile{{ID: "text", Label: "Text", Adapter: "systemd", Unit: "text.service", Cgroup: "/user.slice/text", HealthURL: "http://127.0.0.1:8000/health"}}}
-			if keep {
-				want = control.CatalogVersionArtifactSandbox
-				r.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{profile}}
-			}
-			if _, err := backend.Plan(home, r); err != nil {
-				t.Fatalf("preview that removes limits: %v", err)
-			}
-			if err := backend.Apply(ctx, home, r); err != nil {
-				t.Fatalf("apply that removes limits: %v", err)
-			}
-			accepted := acceptedRevision(t, r).Catalog
-			if accepted.Version != want || accepted.HasLimits() {
-				t.Fatalf("catalog after removal: version %d, limits %v", accepted.Version, accepted.HasLimits())
-			}
-			unit, err := os.ReadFile(filepath.Join(ownedUnitDirectory(home), profile.Unit))
-			if keep && (err != nil || !bytes.Equal(unit, plainUnit)) {
-				t.Fatalf("unit without limits not restored: %v", err)
-			}
-			if !keep && !errors.Is(err, os.ErrNotExist) {
-				t.Fatalf("removed workload unit remains: %v", err)
-			}
-		})
+		t.Run(name, func(t *testing.T) { testRemovesLimitsFromEarlierCatalog(t, keep) })
+	}
+}
+
+func testRemovesLimitsFromEarlierCatalog(t *testing.T, keep bool) {
+	backend, home, r := fixture(t)
+	backend.runCommand = fakeOwnedCommandFor(home)
+	profile, plainUnit := ownedFixtureProfile(t, home, "vision", 9100)
+	r.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{profile}}
+	ctx := context.Background()
+	if err := backend.Apply(ctx, home, r); err != nil {
+		t.Fatal(err)
+	}
+	limited := acceptLimitedCatalog(t, home, r)
+	r.ExpectedRevision = acceptedRevision(t, r).Revision
+	// Keeping the limits needs the host checks, which the fixture
+	// runtime cannot run, so the apply is refused before writes.
+	r.Catalog = control.Catalog{Version: control.CatalogVersionLimits, Profiles: []control.WorkloadProfile{limited}}
+	if err := backend.Apply(ctx, home, r); !errors.Is(err, gpuruntime.ErrLimitUnchecked) {
+		t.Fatalf("apply that keeps limits = %v", err)
+	}
+	want := 1
+	r.Catalog = control.Catalog{Version: 1, Profiles: []control.WorkloadProfile{{ID: "text", Label: "Text", Adapter: "systemd", Unit: "text.service", Cgroup: "/user.slice/text", HealthURL: "http://127.0.0.1:8000/health"}}}
+	if keep {
+		want = control.CatalogVersionArtifactSandbox
+		r.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{profile}}
+	}
+	if _, err := backend.Plan(home, r); err != nil {
+		t.Fatalf("preview that removes limits: %v", err)
+	}
+	if err := backend.Apply(ctx, home, r); err != nil {
+		t.Fatalf("apply that removes limits: %v", err)
+	}
+	accepted := acceptedRevision(t, r).Catalog
+	if accepted.Version != want || accepted.HasLimits() {
+		t.Fatalf("catalog after removal: version %d, limits %v", accepted.Version, accepted.HasLimits())
+	}
+	checkEarlierCatalogUnitAfterLimitRemoval(t, filepath.Join(ownedUnitDirectory(home), profile.Unit), plainUnit, keep)
+}
+
+func checkEarlierCatalogUnitAfterLimitRemoval(t *testing.T, path string, plainUnit []byte, keep bool) {
+	t.Helper()
+	unit, err := os.ReadFile(path)
+	if keep && (err != nil || !bytes.Equal(unit, plainUnit)) {
+		t.Fatalf("unit without limits not restored: %v", err)
+	}
+	if !keep && !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("removed workload unit remains: %v", err)
 	}
 }
 

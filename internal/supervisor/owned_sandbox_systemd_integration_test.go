@@ -79,15 +79,7 @@ exec /usr/bin/sleep infinity
 		key:                                 "VLLM_API_KEY=fixture-only-key\n",
 		executable:                          probe,
 	}
-	for path, contents := range artifacts {
-		mode := os.FileMode(0o600)
-		if path == executable {
-			mode = 0o700
-		}
-		if err := os.WriteFile(path, []byte(contents), mode); err != nil {
-			t.Fatal(err)
-		}
-	}
+	writeSandboxArtifacts(t, artifacts, executable)
 	profile := control.WorkloadProfile{ID: workload, Unit: unit, NativeModel: &control.NativeModel{
 		Runtime: "vllm", Instance: "fixture", LaunchFile: launch, ChatTemplate: template,
 		ChatTemplateSHA256: fmt.Sprintf("%x", sha256.Sum256([]byte(templateContents))),
@@ -120,22 +112,7 @@ exec /usr/bin/sleep infinity
 	}
 	writable := filepath.Join(runtimeRoot, runtimeDirectory)
 	ready := filepath.Join(writable, "qualification-ready")
-	deadline := time.Now().Add(5 * time.Second)
-	for {
-		state := systemdCommand(t, "show", "--property=ActiveState", "--value", unit)
-		if state != "active" {
-			result := systemdCommand(t, "show", "--property=Result", "--property=ExecMainStatus", unit)
-			t.Fatalf("vLLM sandbox probe entered state %s (see fixture exit statuses):\n%s", state, result)
-		}
-		_, err := os.Stat(ready)
-		if err == nil {
-			break
-		}
-		if !errors.Is(err, os.ErrNotExist) || time.Now().After(deadline) {
-			t.Fatalf("vLLM sandbox probe did not report readiness: %v", err)
-		}
-		time.Sleep(25 * time.Millisecond)
-	}
+	waitSandboxReady(t, unit, ready)
 	properties := systemdCommand(t, "show", "--property=PrivateUsers", "--property=ProtectSystem",
 		"--property=ReadOnlyPaths", "--property=ReadWritePaths", "--property=Type", "--property=BindReadOnlyPaths",
 		"--property=RuntimeDirectoryMode", "--property=MountFlags", unit)
@@ -149,14 +126,52 @@ exec /usr/bin/sleep infinity
 		}
 	}
 	artifacts[launch] = string(rendered)
+	checkSandboxArtifactsUnchanged(t, artifacts)
+	if _, err := os.Stat(filepath.Join(model, "new.safetensors")); !os.IsNotExist(err) {
+		t.Fatalf("unexpected artifact creation: %v", err)
+	}
+}
+
+func writeSandboxArtifacts(t *testing.T, artifacts map[string]string, executable string) {
+	t.Helper()
+	for path, contents := range artifacts {
+		mode := os.FileMode(0o600)
+		if path == executable {
+			mode = 0o700
+		}
+		if err := os.WriteFile(path, []byte(contents), mode); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func waitSandboxReady(t *testing.T, unit, ready string) {
+	t.Helper()
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		state := systemdCommand(t, "show", "--property=ActiveState", "--value", unit)
+		if state != "active" {
+			result := systemdCommand(t, "show", "--property=Result", "--property=ExecMainStatus", unit)
+			t.Fatalf("vLLM sandbox probe entered state %s (see fixture exit statuses):\n%s", state, result)
+		}
+		_, err := os.Stat(ready)
+		if err == nil {
+			return
+		}
+		if !errors.Is(err, os.ErrNotExist) || time.Now().After(deadline) {
+			t.Fatalf("vLLM sandbox probe did not report readiness: %v", err)
+		}
+		time.Sleep(25 * time.Millisecond)
+	}
+}
+
+func checkSandboxArtifactsUnchanged(t *testing.T, artifacts map[string]string) {
+	t.Helper()
 	for path, want := range artifacts {
 		got, err := os.ReadFile(path)
 		if err != nil || string(got) != want {
 			t.Errorf("artifact changed: %s (%v)", path, err)
 		}
-	}
-	if _, err := os.Stat(filepath.Join(model, "new.safetensors")); !os.IsNotExist(err) {
-		t.Fatalf("unexpected artifact creation: %v", err)
 	}
 }
 

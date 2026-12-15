@@ -22,10 +22,40 @@ func TestSetupOwnedBackstopsUpgradeRollbackAndPeerRemoval(t *testing.T) {
 	request.Catalog = control.Catalog{Version: 2, Profiles: []control.WorkloadProfile{a, z}}
 	// Install an already accepted pre-backstop catalog without rewriting its proof.
 	dir := ownedUnitDirectory(home)
+	accepted := backstopsInstallAcceptedLegacyCatalog(t, request, dir, map[string][]byte{a.Unit: oldA, z.Unit: oldZ})
+	request.ExpectedRevision = accepted.Revision
+	preview, err := backend.Plan(home, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkBackstopsUpgradePreview(t, preview, a, oldA, z)
+	candidate := request
+	candidate.Catalog = preview.Catalog
+	backstopsWriteThenRollBack(t, backend, home, request, candidate, accepted, dir, map[string][]byte{a.Unit: oldA, z.Unit: oldZ})
+	// A carried profile can remove or adopt its peer: dependencies are recomputed.
+	candidate.Catalog.Profiles = candidate.Catalog.Profiles[:1]
+	normalized, err := prepareOwnedBackstops(candidate)
+	_, sandboxedA := ownedFixtureProfile(t, home, "a", 9100)
+	if err != nil || normalized.Catalog.Validate() != nil || normalized.Catalog.Profiles[0].NativeModel.Owned.Conflicts != "" || normalized.Catalog.Profiles[0].NativeModel.LaunchSHA256 != digest(sandboxedA) {
+		t.Fatal("removed peer retained", err)
+	}
+	candidate.Catalog = control.Catalog{Version: 2, Disabled: true}
+	normalized, err = prepareOwnedBackstops(candidate)
+	if err != nil || normalized.Catalog.Validate() != nil {
+		t.Fatal("disabled catalog", err)
+	}
+	request.Catalog.Profiles[0].NativeModel.LaunchSHA256 = strings.Repeat("a", 64)
+	if _, err := backend.Plan(home, request); err == nil {
+		t.Fatal("normalization laundered invalid incoming proof")
+	}
+}
+
+func backstopsInstallAcceptedLegacyCatalog(t *testing.T, request Request, dir string, units map[string][]byte) control.CatalogSnapshot {
+	t.Helper()
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		t.Fatal(err)
 	}
-	for unit, raw := range map[string][]byte{a.Unit: oldA, z.Unit: oldZ} {
+	for unit, raw := range units {
 		if err := os.WriteFile(filepath.Join(dir, unit), raw, 0600); err != nil {
 			t.Fatal(err)
 		}
@@ -42,11 +72,11 @@ func TestSetupOwnedBackstopsUpgradeRollbackAndPeerRemoval(t *testing.T) {
 		t.Fatal(err)
 	}
 	s.Close()
-	request.ExpectedRevision = accepted.Revision
-	preview, err := backend.Plan(home, request)
-	if err != nil {
-		t.Fatal(err)
-	}
+	return accepted
+}
+
+func checkBackstopsUpgradePreview(t *testing.T, preview Preview, a control.WorkloadProfile, oldA []byte, z control.WorkloadProfile) {
+	t.Helper()
 	if a.NativeModel.Owned.Conflicts != "" || a.NativeModel.LaunchSHA256 != digest(oldA) {
 		t.Fatal("preview mutated accepted profile")
 	}
@@ -58,8 +88,10 @@ func TestSetupOwnedBackstopsUpgradeRollbackAndPeerRemoval(t *testing.T) {
 			t.Fatal("upgrade reported removal", change)
 		}
 	}
-	candidate := request
-	candidate.Catalog = preview.Catalog
+}
+
+func backstopsWriteThenRollBack(t *testing.T, backend Backend, home string, request, candidate Request, accepted control.CatalogSnapshot, dir string, units map[string][]byte) {
+	t.Helper()
 	plan, err := backend.planOwnedUnits(candidate, accepted, home)
 	if err != nil {
 		t.Fatal(err)
@@ -71,27 +103,11 @@ func TestSetupOwnedBackstopsUpgradeRollbackAndPeerRemoval(t *testing.T) {
 	if err := backend.rollbackOwnedUnitWrites(context.Background(), home, request.Profile.SystemctlPath, plan); err != nil {
 		t.Fatal(err)
 	}
-	for unit, want := range map[string][]byte{a.Unit: oldA, z.Unit: oldZ} {
+	for unit, want := range units {
 		raw, err := os.ReadFile(filepath.Join(dir, unit))
 		if err != nil || string(raw) != string(want) {
 			t.Fatal("legacy rollback failed", unit, err)
 		}
-	}
-	// A carried profile can remove or adopt its peer: dependencies are recomputed.
-	candidate.Catalog.Profiles = candidate.Catalog.Profiles[:1]
-	normalized, err := prepareOwnedBackstops(candidate)
-	_, sandboxedA := ownedFixtureProfile(t, home, "a", 9100)
-	if err != nil || normalized.Catalog.Validate() != nil || normalized.Catalog.Profiles[0].NativeModel.Owned.Conflicts != "" || normalized.Catalog.Profiles[0].NativeModel.LaunchSHA256 != digest(sandboxedA) {
-		t.Fatal("removed peer retained", err)
-	}
-	candidate.Catalog = control.Catalog{Version: 2, Disabled: true}
-	normalized, err = prepareOwnedBackstops(candidate)
-	if err != nil || normalized.Catalog.Validate() != nil {
-		t.Fatal("disabled catalog", err)
-	}
-	request.Catalog.Profiles[0].NativeModel.LaunchSHA256 = strings.Repeat("a", 64)
-	if _, err := backend.Plan(home, request); err == nil {
-		t.Fatal("normalization laundered invalid incoming proof")
 	}
 }
 

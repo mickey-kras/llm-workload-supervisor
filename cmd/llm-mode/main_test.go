@@ -393,59 +393,67 @@ func TestCLIIdlePolicyTick(t *testing.T) {
 			t.Fatal(err)
 		}
 	})
-	t.Run("enabled policy before the deadline keeps the workload", func(t *testing.T) {
-		path := filepath.Join(t.TempDir(), "state.db")
-		seedCatalog(t, path)
-		ctx := context.Background()
-		s, err := store.Open(ctx, path)
-		if err != nil {
-			t.Fatal(err)
-		}
-		state, err := s.State(ctx)
-		if err != nil {
-			t.Fatal(err)
-		}
-		state.Phase = control.PhaseStable
-		state.DesiredWorkload = control.WorkloadText
-		state.ActiveWorkload = control.WorkloadText
-		state.Admission = control.AdmissionOpen
-		state, err = s.UpdateState(ctx, state.Version, state)
-		if err != nil {
-			t.Fatal(err)
-		}
-		snap, err := s.Catalog(ctx)
-		if err != nil {
-			t.Fatal(err)
-		}
-		settings, err := s.Settings(ctx)
-		if err != nil {
-			t.Fatal(err)
-		}
-		e := control.SettingsPrecondition{
-			Incarnation: state.LeaseFence.Incarnation, Version: state.Version, Owner: state.Owner,
-			ConfigurationRevision: snap.Revision, SettingsRevision: settings.SettingsRevision,
-		}
-		if _, err := s.SetIdlePolicy(ctx, e, control.IdlePolicy{TimeoutMinutes: 5}); err != nil {
-			t.Fatal(err)
-		}
-		if err := s.Close(); err != nil {
-			t.Fatal(err)
-		}
-		os.Args = []string{"llm-mode", "-state", path, "-systemctl", "/usr/bin/true", "idle-policy-tick"}
-		if err := run(); err != nil {
-			t.Fatal(err)
-		}
-		s, err = store.Open(ctx, path)
-		if err != nil {
-			t.Fatal(err)
-		}
-		defer s.Close()
-		after, err := s.State(ctx)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if after.ActiveWorkload != control.WorkloadText || after.Version != state.Version {
-			t.Fatalf("tick before the deadline moved the workload: %+v", after)
-		}
-	})
+	t.Run("enabled policy before the deadline keeps the workload", testCLIIdlePolicyTickBeforeDeadline)
+}
+
+func enableTextIdlePolicy(ctx context.Context, t *testing.T, path string) control.State {
+	t.Helper()
+	s, err := store.Open(ctx, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state, err := s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state.Phase = control.PhaseStable
+	state.DesiredWorkload = control.WorkloadText
+	state.ActiveWorkload = control.WorkloadText
+	state.Admission = control.AdmissionOpen
+	state, err = s.UpdateState(ctx, state.Version, state)
+	if err != nil {
+		t.Fatal(err)
+	}
+	snap, err := s.Catalog(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	settings, err := s.Settings(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e := control.SettingsPrecondition{
+		Incarnation: state.LeaseFence.Incarnation, Version: state.Version, Owner: state.Owner,
+		ConfigurationRevision: snap.Revision, SettingsRevision: settings.SettingsRevision,
+	}
+	if _, err := s.SetIdlePolicy(ctx, e, control.IdlePolicy{TimeoutMinutes: 5}); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Close(); err != nil {
+		t.Fatal(err)
+	}
+	return state
+}
+
+func testCLIIdlePolicyTickBeforeDeadline(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "state.db")
+	seedCatalog(t, path)
+	ctx := context.Background()
+	state := enableTextIdlePolicy(ctx, t, path)
+	os.Args = []string{"llm-mode", "-state", path, "-systemctl", "/usr/bin/true", "idle-policy-tick"}
+	if err := run(); err != nil {
+		t.Fatal(err)
+	}
+	s, err := store.Open(ctx, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	after, err := s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if after.ActiveWorkload != control.WorkloadText || after.Version != state.Version {
+		t.Fatalf("tick before the deadline moved the workload: %+v", after)
+	}
 }

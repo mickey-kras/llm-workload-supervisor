@@ -186,13 +186,8 @@ func TestAdapterSuppressesUpstreamAndClientMetadata(t *testing.T) {
 	}
 }
 
-func TestAdapterCompletionSeparatesAuthorityAndPreservesRaces(t *testing.T) {
-	ctx := context.Background()
-	stateStore, err := store.Open(ctx, filepath.Join(t.TempDir(), "state.db"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer stateStore.Close()
+func adapterCompletionMediaState(ctx context.Context, t *testing.T, stateStore *store.Store) control.State {
+	t.Helper()
 	state, err := stateStore.State(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -203,46 +198,40 @@ func TestAdapterCompletionSeparatesAuthorityAndPreservesRaces(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var token string
-	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		token = r.Header.Get(DefaultRegistrationTokenHeader)
-		w.WriteHeader(http.StatusAccepted)
-	}))
-	defer upstream.Close()
-	handler := adapterHandler(t, stateStore, upstream.URL)
-	admit := func() {
-		request := httptest.NewRequest("POST", "/execute", nil)
-		request.Header.Set(ExecutionCredentialHeader, executionCredential)
-		request.Header.Set(DefaultRequestIDHeader, "reused")
-		request.Header.Set(DefaultFenceIDHeader, state.LeaseFence.Incarnation)
-		request.Header.Set(DefaultFenceEpochHeader, strconv.FormatUint(state.LeaseFence.Epoch, 10))
-		response := httptest.NewRecorder()
-		handler.ServeHTTP(response, request)
-		if response.Code != http.StatusAccepted || response.Header().Get(DefaultRegistrationTokenHeader) != "" {
-			t.Fatalf("admit: %d", response.Code)
-		}
+	return state
+}
+
+func adapterCompletionAdmit(t *testing.T, handler http.Handler, state control.State) {
+	t.Helper()
+	request := httptest.NewRequest("POST", "/execute", nil)
+	request.Header.Set(ExecutionCredentialHeader, executionCredential)
+	request.Header.Set(DefaultRequestIDHeader, "reused")
+	request.Header.Set(DefaultFenceIDHeader, state.LeaseFence.Incarnation)
+	request.Header.Set(DefaultFenceEpochHeader, strconv.FormatUint(state.LeaseFence.Epoch, 10))
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	if response.Code != http.StatusAccepted || response.Header().Get(DefaultRegistrationTokenHeader) != "" {
+		t.Fatalf("admit: %d", response.Code)
 	}
-	finish := func(credential, registration string, outcome store.WorkOutcome) int {
-		body, err := json.Marshal(finishRequest{"reused", registration, state.LeaseFence, outcome})
-		if err != nil {
-			t.Fatal(err)
-		}
-		request := httptest.NewRequest("POST", DefaultCompletionPath, strings.NewReader(string(body)))
-		if credential != "" {
-			request.Header.Set(CompletionCredentialHeader, credential)
-		}
-		response := httptest.NewRecorder()
-		handler.ServeHTTP(response, request)
-		return response.Code
+}
+
+func adapterCompletionFinish(t *testing.T, handler http.Handler, state control.State, credential, registration string, outcome store.WorkOutcome) int {
+	t.Helper()
+	body, err := json.Marshal(finishRequest{"reused", registration, state.LeaseFence, outcome})
+	if err != nil {
+		t.Fatal(err)
 	}
-	admit()
-	oldToken := token
-	if finish("", token, store.WorkCompleted) != http.StatusUnauthorized || finish(executionCredential, token, store.WorkAbandoned) != http.StatusUnauthorized {
-		t.Fatal("execution client self-asserted completion")
+	request := httptest.NewRequest("POST", DefaultCompletionPath, strings.NewReader(string(body)))
+	if credential != "" {
+		request.Header.Set(CompletionCredentialHeader, credential)
 	}
-	if finish(completionCredential, "forged", store.WorkCompleted) != http.StatusConflict {
-		t.Fatal("completion credential bypassed correlation")
-	}
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	return response.Code
+}
+
+func adapterCompletionRace(t *testing.T, finish func(string, string, store.WorkOutcome) int, oldToken string) {
+	t.Helper()
 	var wg sync.WaitGroup
 	statuses := make(chan int, 2)
 	for _, outcome := range []store.WorkOutcome{store.WorkCompleted, store.WorkAbandoned} {
@@ -259,6 +248,36 @@ func TestAdapterCompletionSeparatesAuthorityAndPreservesRaces(t *testing.T) {
 			t.Fatalf("race status %d", status)
 		}
 	}
+}
+
+func TestAdapterCompletionSeparatesAuthorityAndPreservesRaces(t *testing.T) {
+	ctx := context.Background()
+	stateStore, err := store.Open(ctx, filepath.Join(t.TempDir(), "state.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer stateStore.Close()
+	state := adapterCompletionMediaState(ctx, t, stateStore)
+	var token string
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		token = r.Header.Get(DefaultRegistrationTokenHeader)
+		w.WriteHeader(http.StatusAccepted)
+	}))
+	defer upstream.Close()
+	handler := adapterHandler(t, stateStore, upstream.URL)
+	admit := func() { adapterCompletionAdmit(t, handler, state) }
+	finish := func(credential, registration string, outcome store.WorkOutcome) int {
+		return adapterCompletionFinish(t, handler, state, credential, registration, outcome)
+	}
+	admit()
+	oldToken := token
+	if finish("", token, store.WorkCompleted) != http.StatusUnauthorized || finish(executionCredential, token, store.WorkAbandoned) != http.StatusUnauthorized {
+		t.Fatal("execution client self-asserted completion")
+	}
+	if finish(completionCredential, "forged", store.WorkCompleted) != http.StatusConflict {
+		t.Fatal("completion credential bypassed correlation")
+	}
+	adapterCompletionRace(t, finish, oldToken)
 	if n, err := stateStore.PruneCompletedWork(ctx, time.Now().Add(time.Hour), 256); err != nil || n != 1 {
 		t.Fatalf("prune: %d %v", n, err)
 	}
