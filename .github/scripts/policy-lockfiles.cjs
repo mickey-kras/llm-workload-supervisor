@@ -34,6 +34,38 @@ function integrity(value) {
   return decoded.length === 64 && decoded.toString('base64') === encoded;
 }
 
+const EXACT_VERSION = /^(\d+)\.(\d+)\.(\d+)$/;
+
+function newerExactVersion(next, previous) {
+  const a = typeof next === 'string' && EXACT_VERSION.exec(next);
+  const b = typeof previous === 'string' && EXACT_VERSION.exec(previous);
+  if (!a || !b) return false;
+  for (let index = 1; index <= 3; index += 1) {
+    const difference = BigInt(a[index]) - BigInt(b[index]);
+    if (difference !== 0n) return difference > 0n;
+  }
+  return false;
+}
+
+// A manifest that only moves existing exact pins to a newer exact version is a
+// dependency update, not a change of what CI installs from where.
+function onlyExactVersionBumps(manifest, previousManifest) {
+  if (!object(manifest) || !object(previousManifest)) return false;
+  const reverted = { ...manifest };
+  for (const section of ['dependencies', 'devDependencies']) {
+    const next = manifest[section];
+    const previous = previousManifest[section];
+    if (!object(next) || !object(previous)) continue;
+    reverted[section] = { ...next };
+    for (const [name, version] of Object.entries(next)) {
+      if (Object.hasOwn(previous, name) && newerExactVersion(version, previous[name])) {
+        reverted[section][name] = previous[name];
+      }
+    }
+  }
+  return equal(reverted, previousManifest);
+}
+
 function inspectLock(path, source, previousSource, manifestSource, previousManifestSource, admitted) {
   const lock = parse(source);
   const previous = parse(previousSource);
@@ -42,8 +74,8 @@ function inspectLock(path, source, previousSource, manifestSource, previousManif
   if (!object(lock) || lock.lockfileVersion !== 3 || !object(lock.packages) ||
       !object(lock.packages['']) || Object.keys(lock.packages).length > 50000 ||
       !object(previous?.packages) || !object(manifest) ||
-      (!admitted && !equal(manifest, previousManifest))) {
-    throw new Error('requires lockfile v3, a base lockfile, and an unchanged CI manifest');
+      (!admitted && !equal(manifest, previousManifest) && !onlyExactVersionBumps(manifest, previousManifest))) {
+    throw new Error('requires lockfile v3, a base lockfile, and a CI manifest with no change other than newer exact versions');
   }
   const root = lock.packages[''];
   for (const key of ['name', 'version', 'dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies', 'engines']) {

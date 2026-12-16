@@ -1071,6 +1071,70 @@ test('review admission does not exempt semantic policy controls or unsafe lockfi
   assert.ok(inspectActivated(candidate, baseline, new Set(Object.keys(candidate))).some(message => message.includes('new install script')));
 });
 
+test('a CI manifest passes without admission only for newer exact versions of existing dependencies', () => {
+  const baseline = files({ serial: false });
+  const manifestPath = '.github/scripts/package.json';
+  const lockPath = '.github/scripts/package-lock.json';
+  const bump = version => {
+    const [major, minor, patch] = version.split('.').map(Number);
+    return `${major}.${minor}.${patch + 1}`;
+  };
+  const candidateWith = (edit, { syncLock = true } = {}) => {
+    const manifest = JSON.parse(baseline[manifestPath]);
+    const lock = JSON.parse(baseline[lockPath]);
+    edit(manifest, lock);
+    if (syncLock) {
+      for (const key of ['dependencies', 'devDependencies']) lock.packages[''][key] = manifest[key];
+    }
+    return { ...baseline, [manifestPath]: JSON.stringify(manifest), [lockPath]: JSON.stringify(lock) };
+  };
+  const lockEntry = (lock, name, version) => {
+    const entry = lock.packages[`node_modules/${name}`];
+    entry.version = version;
+    entry.resolved = `https://registry.npmjs.org/${name}/-/${name}-${version}.tgz`;
+  };
+  const current = JSON.parse(baseline[manifestPath]).dependencies.semver;
+  const next = bump(current);
+  const rejected = /a CI manifest with no change other than newer exact versions/;
+
+  assert.deepEqual(inspectActivated(candidateWith((manifest, lock) => {
+    manifest.dependencies.semver = next;
+    lockEntry(lock, 'semver', next);
+  }), baseline), []);
+  const development = JSON.parse(baseline[manifestPath]).devDependencies.eslint;
+  assert.deepEqual(inspectActivated(candidateWith((manifest, lock) => {
+    manifest.devDependencies.eslint = bump(development);
+    lockEntry(lock, 'eslint', bump(development));
+  }), baseline), []);
+
+  const unsafe = {
+    'a range': manifest => { manifest.dependencies.semver = `^${next}`; },
+    'the same pin as a range': manifest => { manifest.dependencies.semver = `^${current}`; },
+    'a downgrade': manifest => { manifest.dependencies.semver = '0.0.1'; },
+    'a prerelease': manifest => { manifest.dependencies.semver = `${next}-rc.1`; },
+    'a URL': manifest => { manifest.dependencies.semver = 'https://evil.test/semver.tgz'; },
+    'an alias': manifest => { manifest.dependencies.semver = `npm:other@${next}`; },
+    'a new dependency': manifest => { manifest.dependencies.added = '1.0.0'; },
+    'a removed dependency': manifest => { delete manifest.dependencies.yaml; },
+    'a moved dependency': manifest => {
+      manifest.devDependencies.semver = next;
+      delete manifest.dependencies.semver;
+    },
+    'an override': manifest => { manifest.overrides = { ...manifest.overrides, semver: next }; },
+    'a script': manifest => { manifest.scripts = { preinstall: 'true' }; },
+    'a bump with another field': manifest => {
+      manifest.dependencies.semver = next;
+      manifest.name = 'other';
+    },
+  };
+  for (const [name, edit] of Object.entries(unsafe)) {
+    const messages = inspectActivated(candidateWith(edit), baseline);
+    assert.ok(messages.some(message => rejected.test(message)), name);
+  }
+  const stale = candidateWith(manifest => { manifest.dependencies.semver = next; }, { syncLock: false });
+  assert.ok(inspectActivated(stale, baseline).some(message => message.includes('root dependencies differs from package.json')));
+});
+
 test('owner-authored policy execution changes need independent exact-head admission', async () => {
   const { run } = require('./policy-guard.cjs');
   for (const path of require('./policy-admission.cjs').POLICY_SOURCES) {
