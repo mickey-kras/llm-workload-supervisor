@@ -208821,6 +208821,50 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "contains",
+      "source": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts",
+      "source_file": "tests/test_sonar_privacy.py",
+      "source_location": "L351",
+      "target": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts_init",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts",
+      "source_file": "tests/test_sonar_privacy.py",
+      "source_location": "L354",
+      "target": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts_get",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts",
+      "source_file": "tests/test_sonar_privacy.py",
+      "source_location": "L359",
+      "target": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts_paged",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts",
+      "source_file": "tests/test_sonar_privacy.py",
+      "source_location": "L371",
+      "target": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts_upsert",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
       "source": "tests_test_trivy_convert",
       "source_file": "tests/test_trivy_convert.py",
       "source_location": "L10",
@@ -226424,7 +226468,7 @@
       "source": "tests_test_sonar_privacy_sonarprivacytests",
       "source_file": "tests/test_sonar_privacy.py",
       "source_location": "L347",
-      "target": "tests_test_sonar_privacy_sonarprivacytests_test_all_public_finding_kinds_keep_diagnostics_without_server_links",
+      "target": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts",
       "weight": 1.0
     },
     {
@@ -226436,6 +226480,17 @@
       "source_file": "tests/test_sonar_privacy.py",
       "source_location": "L36",
       "target": "tests_test_sonar_privacy_sonarprivacytests_setup",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "tests_test_sonar_privacy_sonarprivacytests",
+      "source_file": "tests/test_sonar_privacy.py",
+      "source_location": "L403",
+      "target": "tests_test_sonar_privacy_sonarprivacytests_test_all_public_finding_kinds_keep_diagnostics_without_server_links",
       "weight": 1.0
     },
     {
@@ -284991,10 +285046,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "e59850b0046cd7865fa745ffe3eca411347a96e95b33484dab05e58c5c6d41cc",
+    "content_sha256": "45010b9df5101a903fb9612c1d32e808202d4a7681e5bcb1afb81b1f80c39b82",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "ac325ab926dc56698ba89f9429d7f985078282a327f72976807b4e8b5955e5ec",
+    "source_sha256": "610d12747ec548b4b49a124a740115550f2fde94f89059715ae4194fbbbb8430",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -344143,7 +344198,7 @@
       "label": ".test_all_public_finding_kinds_keep_diagnostics_without_server_links()",
       "norm_label": ".test_all_public_finding_kinds_keep_diagnostics_without_server_links()",
       "source_file": "tests/test_sonar_privacy.py",
-      "source_location": "L347"
+      "source_location": "L403"
     },
     {
       "_callable": true,
@@ -344199,6 +344254,61 @@
       "norm_label": "run()",
       "source_file": "tests/test_sonar_privacy.py",
       "source_location": "L147"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts",
+      "label": ".test_finding_searches_use_parameters_the_server_accepts()",
+      "norm_label": ".test_finding_searches_use_parameters_the_server_accepts()",
+      "source_file": "tests/test_sonar_privacy.py",
+      "source_location": "L347"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts_get",
+      "label": "get()",
+      "norm_label": "get()",
+      "source_file": "tests/test_sonar_privacy.py",
+      "source_location": "L354"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts_init",
+      "label": "__init__()",
+      "norm_label": "__init__()",
+      "source_file": "tests/test_sonar_privacy.py",
+      "source_location": "L351"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts_paged",
+      "label": "paged()",
+      "norm_label": "paged()",
+      "source_file": "tests/test_sonar_privacy.py",
+      "source_location": "L359"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "tests_test_sonar_privacy_sonarprivacytests_test_finding_searches_use_parameters_the_server_accepts_upsert",
+      "label": "upsert()",
+      "norm_label": "upsert()",
+      "source_file": "tests/test_sonar_privacy.py",
+      "source_location": "L371"
     },
     {
       "_callable": true,
