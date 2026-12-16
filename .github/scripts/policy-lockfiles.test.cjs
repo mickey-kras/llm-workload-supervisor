@@ -68,14 +68,17 @@ test('existing install-script flags are compared to the immutable base', () => {
 
 test('manifest and lock roots remain bound, even for approved changes', () => {
   const path = LOCKFILES[0].replace('package-lock.json', 'package.json');
-  const mutate = (lock, files) => {
+  const pin = version => (lock, files) => {
     const manifest = JSON.parse(files[path]);
-    manifest.dependencies.example = '2.0.0';
-    lock.packages[''].dependencies.example = '2.0.0';
+    manifest.dependencies.example = version;
+    lock.packages[''].dependencies.example = version;
     files[path] = JSON.stringify(manifest);
   };
-  assert.ok(check(mutate).length);
-  assert.deepEqual(check(mutate, new Set([path])), []);
+  assert.deepEqual(check(pin('2.0.0')), []);
+  for (const version of ['^2.0.0', '0.9.0', '2.0.0-rc.1']) {
+    assert.ok(check(pin(version)).length, version);
+    assert.deepEqual(check(pin(version), new Set([path])), [], version);
+  }
   assert.ok(check(lock => { lock.packages[''].dependencies.example = 'evil'; }, new Set([path])).length);
 });
 
