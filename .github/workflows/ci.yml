@@ -42,6 +42,9 @@ jobs:
           persist-credentials: false
       - name: Install native setup fixture dependencies
         run: |
+          # The runner image adds a Microsoft package source that this job does not use.
+          # That source fails at times, and then the update stops.
+          sudo find /etc/apt/sources.list.d -type f -exec grep -l --null packages.microsoft.com {} + | xargs -0 -r sudo rm -f
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y gjs gir1.2-gtk-4.0 gir1.2-adw-1 xvfb xauth dbus-x11 xdotool imagemagick python3-pyatspi at-spi2-core gsettings-desktop-schemas librsvg2-common
       - name: Native GTK setup, accessibility and screenshot matrix
@@ -293,6 +296,9 @@ jobs:
           cache-dependency-path: clients/gnome/package-lock.json
       - name: Install native setup fixture dependencies
         run: |
+          # The runner image adds a Microsoft package source that this job does not use.
+          # That source fails at times, and then the update stops.
+          sudo find /etc/apt/sources.list.d -type f -exec grep -l --null packages.microsoft.com {} + | xargs -0 -r sudo rm -f
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y gjs gir1.2-gtk-4.0 gir1.2-adw-1 xvfb xauth dbus-x11 xdotool imagemagick python3-pyatspi at-spi2-core gsettings-desktop-schemas librsvg2-common
       - name: Install verified GoReleaser
