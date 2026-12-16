@@ -47,20 +47,17 @@ function newerExactVersion(next, previous) {
   return false;
 }
 
-// A manifest that only moves existing exact pins to a newer exact version is a
-// dependency update, not a change of what CI installs from where.
-function onlyExactVersionBumps(manifest, previousManifest) {
+// Development dependencies run only in read-only CI jobs. Runtime dependencies
+// load in the guard and release jobs, which hold write tokens: they keep admission.
+function onlyExactDevelopmentBumps(manifest, previousManifest) {
   if (!object(manifest) || !object(previousManifest)) return false;
-  const reverted = { ...manifest };
-  for (const section of ['dependencies', 'devDependencies']) {
-    const next = manifest[section];
-    const previous = previousManifest[section];
-    if (!object(next) || !object(previous)) continue;
-    reverted[section] = { ...next };
-    for (const [name, version] of Object.entries(next)) {
-      if (Object.hasOwn(previous, name) && newerExactVersion(version, previous[name])) {
-        reverted[section][name] = previous[name];
-      }
+  const next = manifest.devDependencies;
+  const previous = previousManifest.devDependencies;
+  if (!object(next) || !object(previous)) return false;
+  const reverted = { ...manifest, devDependencies: { ...next } };
+  for (const [name, version] of Object.entries(next)) {
+    if (Object.hasOwn(previous, name) && newerExactVersion(version, previous[name])) {
+      reverted.devDependencies[name] = previous[name];
     }
   }
   return equal(reverted, previousManifest);
@@ -74,8 +71,8 @@ function inspectLock(path, source, previousSource, manifestSource, previousManif
   if (!object(lock) || lock.lockfileVersion !== 3 || !object(lock.packages) ||
       !object(lock.packages['']) || Object.keys(lock.packages).length > 50000 ||
       !object(previous?.packages) || !object(manifest) ||
-      (!admitted && !equal(manifest, previousManifest) && !onlyExactVersionBumps(manifest, previousManifest))) {
-    throw new Error('requires lockfile v3, a base lockfile, and a CI manifest with no change other than newer exact versions');
+      (!admitted && !equal(manifest, previousManifest) && !onlyExactDevelopmentBumps(manifest, previousManifest))) {
+    throw new Error('requires lockfile v3, a base lockfile, and a CI manifest with no change other than newer exact development versions');
   }
   const root = lock.packages[''];
   for (const key of ['name', 'version', 'dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies', 'engines']) {

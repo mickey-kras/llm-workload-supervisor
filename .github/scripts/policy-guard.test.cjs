@@ -1071,7 +1071,7 @@ test('review admission does not exempt semantic policy controls or unsafe lockfi
   assert.ok(inspectActivated(candidate, baseline, new Set(Object.keys(candidate))).some(message => message.includes('new install script')));
 });
 
-test('a CI manifest passes without admission only for newer exact versions of existing dependencies', () => {
+test('a CI manifest passes without admission only for newer exact versions of development dependencies', () => {
   const baseline = files({ serial: false });
   const manifestPath = '.github/scripts/package.json';
   const lockPath = '.github/scripts/package-lock.json';
@@ -1093,37 +1093,39 @@ test('a CI manifest passes without admission only for newer exact versions of ex
     entry.version = version;
     entry.resolved = `https://registry.npmjs.org/${name}/-/${name}-${version}.tgz`;
   };
-  const current = JSON.parse(baseline[manifestPath]).dependencies.semver;
+  const runtime = bump(JSON.parse(baseline[manifestPath]).dependencies.semver);
+  const current = JSON.parse(baseline[manifestPath]).devDependencies.eslint;
   const next = bump(current);
-  const rejected = /a CI manifest with no change other than newer exact versions/;
+  const rejected = /a CI manifest with no change other than newer exact development versions/;
 
   assert.deepEqual(inspectActivated(candidateWith((manifest, lock) => {
-    manifest.dependencies.semver = next;
-    lockEntry(lock, 'semver', next);
+    manifest.devDependencies.eslint = next;
+    lockEntry(lock, 'eslint', next);
   }), baseline), []);
-  const development = JSON.parse(baseline[manifestPath]).devDependencies.eslint;
-  assert.deepEqual(inspectActivated(candidateWith((manifest, lock) => {
-    manifest.devDependencies.eslint = bump(development);
-    lockEntry(lock, 'eslint', bump(development));
-  }), baseline), []);
+  const runtimeBump = candidateWith((manifest, lock) => {
+    manifest.dependencies.semver = runtime;
+    lockEntry(lock, 'semver', runtime);
+  });
+  assert.ok(inspectActivated(runtimeBump, baseline).some(message => rejected.test(message)));
+  assert.deepEqual(inspectActivated(runtimeBump, baseline, new Set([manifestPath])), []);
 
   const unsafe = {
-    'a range': manifest => { manifest.dependencies.semver = `^${next}`; },
-    'the same pin as a range': manifest => { manifest.dependencies.semver = `^${current}`; },
-    'a downgrade': manifest => { manifest.dependencies.semver = '0.0.1'; },
-    'a prerelease': manifest => { manifest.dependencies.semver = `${next}-rc.1`; },
-    'a URL': manifest => { manifest.dependencies.semver = 'https://evil.test/semver.tgz'; },
-    'an alias': manifest => { manifest.dependencies.semver = `npm:other@${next}`; },
-    'a new dependency': manifest => { manifest.dependencies.added = '1.0.0'; },
-    'a removed dependency': manifest => { delete manifest.dependencies.yaml; },
+    'a range': manifest => { manifest.devDependencies.eslint = `^${next}`; },
+    'the same pin as a range': manifest => { manifest.devDependencies.eslint = `^${current}`; },
+    'a downgrade': manifest => { manifest.devDependencies.eslint = '0.0.1'; },
+    'a prerelease': manifest => { manifest.devDependencies.eslint = `${next}-rc.1`; },
+    'a URL': manifest => { manifest.devDependencies.eslint = 'https://evil.test/eslint.tgz'; },
+    'an alias': manifest => { manifest.devDependencies.eslint = `npm:other@${next}`; },
+    'a new dependency': manifest => { manifest.devDependencies.added = '1.0.0'; },
+    'a removed dependency': manifest => { delete manifest.devDependencies['eslint-plugin-sonarjs']; },
     'a moved dependency': manifest => {
-      manifest.devDependencies.semver = next;
-      delete manifest.dependencies.semver;
+      manifest.dependencies.eslint = next;
+      delete manifest.devDependencies.eslint;
     },
-    'an override': manifest => { manifest.overrides = { ...manifest.overrides, semver: next }; },
+    'an override': manifest => { manifest.overrides = { ...manifest.overrides, eslint: next }; },
     'a script': manifest => { manifest.scripts = { preinstall: 'true' }; },
     'a bump with another field': manifest => {
-      manifest.dependencies.semver = next;
+      manifest.devDependencies.eslint = next;
       manifest.name = 'other';
     },
   };
@@ -1131,8 +1133,8 @@ test('a CI manifest passes without admission only for newer exact versions of ex
     const messages = inspectActivated(candidateWith(edit), baseline);
     assert.ok(messages.some(message => rejected.test(message)), name);
   }
-  const stale = candidateWith(manifest => { manifest.dependencies.semver = next; }, { syncLock: false });
-  assert.ok(inspectActivated(stale, baseline).some(message => message.includes('root dependencies differs from package.json')));
+  const stale = candidateWith(manifest => { manifest.devDependencies.eslint = next; }, { syncLock: false });
+  assert.ok(inspectActivated(stale, baseline).some(message => message.includes('root devDependencies differs from package.json')));
 });
 
 test('owner-authored policy execution changes need independent exact-head admission', async () => {

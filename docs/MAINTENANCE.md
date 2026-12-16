@@ -174,7 +174,8 @@ Both CI npm locks need v3, registry.npmjs.org HTTPS tarballs, canonical SHA-512,
 
 Reject links, bundled packages and new install-script flags relative to immutable base.
 CI manifests need independent owner admission.
-One exception: an existing dependency moves from one exact version to a newer exact version.
+One exception: an existing development dependency moves from one exact version to a newer exact version.
+Runtime dependencies load in jobs with write tokens: they keep the admission rule.
 Ranges, new or removed dependencies, overrides and all other fields keep the admission rule.
 
 Root, `.github` and CI-prefix `.npmrc` and CI-prefix shrinkwrap files are forbidden even with unchanged locks: no registry redirects or lock shadowing.

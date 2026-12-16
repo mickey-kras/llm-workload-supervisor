@@ -74,8 +74,7 @@ test('manifest and lock roots remain bound, even for approved changes', () => {
     lock.packages[''].dependencies.example = version;
     files[path] = JSON.stringify(manifest);
   };
-  assert.deepEqual(check(pin('2.0.0')), []);
-  for (const version of ['^2.0.0', '0.9.0', '2.0.0-rc.1']) {
+  for (const version of ['2.0.0', '^2.0.0', '0.9.0', '2.0.0-rc.1']) {
     assert.ok(check(pin(version)).length, version);
     assert.deepEqual(check(pin(version), new Set([path])), [], version);
   }
