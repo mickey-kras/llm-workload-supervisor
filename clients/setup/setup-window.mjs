@@ -28,6 +28,15 @@ async function prepareEditor(editor) {
     }
 }
 
+// prepareEditors checks the editors at the same time: each check runs its own
+// llm-setup process. The first refusal in editor order is reported, as before.
+async function prepareEditors(editors) {
+    const settled = await Promise.allSettled(editors.map(prepareEditor));
+    const refused = settled.find(outcome => outcome.status === 'rejected');
+    if (refused) throw refused.reason;
+    return settled.map((outcome, index) => ({editor: editors[index], result: outcome.value}));
+}
+
 export function createSetupWindow(options) { const ui = new SetupWindow(options); ui.start(); return ui; }
 
 class SetupWindow {
@@ -320,8 +329,8 @@ class SetupWindow {
         this.review.sensitive = false;
         const generation = this.draftGeneration;
         try {
-            const prepared = [];
-            for (const editor of editors) prepared.push({editor, result: await prepareEditor(editor)});
+            // With nothing to check, review starts in this turn, as it did before.
+            const prepared = editors.length ? await prepareEditors(editors) : [];
             const current = () => !this.closed && generation === this.draftGeneration && prepared.every(this.preparedStillCurrent);
             if (!current()) { this.status.label = 'The selected application changed while checking it. Reopen setup to refresh.'; this.status.visible = true; return; }
             const replaced = new Set(prepared.flatMap(({editor}) => editor.replacing ? [editor.replacing] : []));
