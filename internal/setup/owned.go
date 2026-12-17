@@ -74,6 +74,17 @@ func ownedTemplateError(template string, err error) error {
 	return fmt.Errorf("the managed launch cannot use %s in the model folder: %w", ownedChatTemplateName, err)
 }
 
+// proposeStateModelServing limits the concurrent sequences of a hybrid
+// model that has no limit, so vLLM starts with its state blocks. The limit
+// shows in the review, and a limit that the operator set stays. A launch
+// without serving options keeps its earlier bytes.
+func proposeStateModelServing(owned *control.OwnedLaunch) {
+	if owned.Serving.IsZero() || owned.Serving.MaxNumSeqs != 0 || !gpuruntime.ModelHasStateLayers(owned.ModelPath) {
+		return
+	}
+	owned.Serving.MaxNumSeqs = control.StateModelMaxNumSeqs
+}
+
 // OwnedProfile synthesizes a catalog profile and its deterministic unit
 // rendering from an owned launch draft. The manager cgroup and home directory
 // are host facts only setup knows; control validation enforces the derived
@@ -102,6 +113,7 @@ func OwnedProfile(d Draft, managerCgroup, home string) (control.WorkloadProfile,
 		ArtifactSandbox: true,
 		KeepCache:       d.Binding.Owned.KeepCache,
 	}
+	proposeStateModelServing(&owned)
 	model := ownedProfileModel(owned)
 	id := control.Workload(d.ID)
 	template := filepath.Join(owned.ModelPath, ownedChatTemplateName)

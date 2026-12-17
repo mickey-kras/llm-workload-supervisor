@@ -3825,7 +3825,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_changed",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L341",
+      "source_location": "L349",
       "target": "clients_setup_model_status_resultkey",
       "weight": 1.0
     },
@@ -3909,7 +3909,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_modelstatusline",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L190",
+      "source_location": "L191",
       "target": "clients_setup_model_status_profilelaunch",
       "weight": 1.0
     },
@@ -3921,7 +3921,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_modelstatusline",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L190",
+      "source_location": "L191",
       "target": "clients_setup_model_status_statusview",
       "weight": 1.0
     },
@@ -3969,7 +3969,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_showmodelstatus",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L178",
+      "source_location": "L179",
       "target": "clients_setup_model_status_modelidentity",
       "weight": 1.0
     },
@@ -3981,7 +3981,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_showmodelstatus",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L180",
+      "source_location": "L181",
       "target": "clients_setup_model_status_statusview",
       "weight": 1.0
     },
@@ -3993,7 +3993,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_check",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L269",
+      "source_location": "L277",
       "target": "clients_setup_model_status_statusview_operate",
       "weight": 1.0
     },
@@ -4005,7 +4005,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_check",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L270",
+      "source_location": "L278",
       "target": "clients_setup_model_report_readreport",
       "weight": 1.0
     },
@@ -4017,7 +4017,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_constructor",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L198",
+      "source_location": "L199",
       "target": "clients_setup_presentation_roundedcard",
       "weight": 1.0
     },
@@ -4029,7 +4029,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_constructor",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L208",
+      "source_location": "L209",
       "target": "clients_setup_model_check_run_blockednote",
       "weight": 1.0
     },
@@ -4041,7 +4041,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_constructor",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L218",
+      "source_location": "L219",
       "target": "clients_setup_model_check_run_checkrunner",
       "weight": 1.0
     },
@@ -4053,7 +4053,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_constructor",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L221",
+      "source_location": "L222",
       "target": "clients_setup_model_status_statusview_check",
       "weight": 1.0
     },
@@ -4065,7 +4065,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_entry",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L246",
+      "source_location": "L247",
       "target": "clients_setup_model_status_templatepassed",
       "weight": 1.0
     },
@@ -4077,32 +4077,8 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_operate",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L285",
+      "source_location": "L293",
       "target": "clients_setup_model_status_statusview_entry",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_model_status_statusview_operate",
-      "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L286",
-      "target": "clients_setup_model_status_statusview_setnote",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_model_status_statusview_operate",
-      "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L286",
-      "target": "clients_setup_model_status_statusview_update",
       "weight": 1.0
     },
     {
@@ -4114,6 +4090,30 @@
       "source": "clients_setup_model_status_statusview_operate",
       "source_file": "clients/setup/model-status.mjs",
       "source_location": "L294",
+      "target": "clients_setup_model_status_statusview_setnote",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_model_status_statusview_operate",
+      "source_file": "clients/setup/model-status.mjs",
+      "source_location": "L294",
+      "target": "clients_setup_model_status_statusview_update",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_model_status_statusview_operate",
+      "source_file": "clients/setup/model-status.mjs",
+      "source_location": "L302",
       "target": "clients_setup_model_status_logfailure",
       "weight": 1.0
     },
@@ -4125,7 +4125,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_operate",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L295",
+      "source_location": "L303",
       "target": "clients_setup_model_reasons_failurecause",
       "weight": 1.0
     },
@@ -4137,7 +4137,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_operate",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L301",
+      "source_location": "L309",
       "target": "clients_setup_model_status_statusview_reload",
       "weight": 1.0
     },
@@ -4149,7 +4149,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_operate",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L309",
+      "source_location": "L317",
       "target": "clients_setup_model_status_refreshmodelstatus",
       "weight": 1.0
     },
@@ -4161,7 +4161,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_reload",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L324",
+      "source_location": "L332",
       "target": "clients_setup_model_status_statusview_update",
       "weight": 1.0
     },
@@ -4173,7 +4173,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_reload",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L326",
+      "source_location": "L334",
       "target": "clients_setup_model_report_readreport",
       "weight": 1.0
     },
@@ -4185,7 +4185,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_reload",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L327",
+      "source_location": "L335",
       "target": "clients_setup_model_report_mergereport",
       "weight": 1.0
     },
@@ -4197,7 +4197,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_reload",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L328",
+      "source_location": "L336",
       "target": "clients_setup_model_status_changed",
       "weight": 1.0
     },
@@ -4209,7 +4209,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_reload",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L328",
+      "source_location": "L336",
       "target": "clients_setup_model_status_statusview_entry",
       "weight": 1.0
     },
@@ -4221,7 +4221,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_reload",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L330",
+      "source_location": "L338",
       "target": "clients_setup_model_status_logfailure",
       "weight": 1.0
     },
@@ -4233,7 +4233,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_reload",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L334",
+      "source_location": "L342",
       "target": "clients_setup_model_status_statusview_setnote",
       "weight": 1.0
     },
@@ -4245,7 +4245,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_reload",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L335",
+      "source_location": "L343",
       "target": "clients_setup_model_status_refreshmodelstatus",
       "weight": 1.0
     },
@@ -4257,7 +4257,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_update",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L252",
+      "source_location": "L253",
       "target": "clients_setup_model_status_statusview_entry",
       "weight": 1.0
     },
@@ -4269,7 +4269,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_update",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L253",
+      "source_location": "L254",
       "target": "clients_setup_model_status_modelstatustext",
       "weight": 1.0
     },
@@ -4281,7 +4281,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_update",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L258",
+      "source_location": "L266",
       "target": "clients_setup_model_status_statusview_setnote",
       "weight": 1.0
     },
@@ -4293,7 +4293,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_update",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L259",
+      "source_location": "L267",
       "target": "clients_setup_model_status_modelstatusdetails",
       "weight": 1.0
     },
@@ -8433,7 +8433,7 @@
       "relation": "calls",
       "source": "control_servingoptions_args",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L160",
+      "source_location": "L164",
       "target": "internal_control_serving_options_formatgpumemoryutilization",
       "weight": 1.0
     },
@@ -8445,7 +8445,7 @@
       "relation": "calls",
       "source": "control_servingoptions_unmarshaljson",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L88",
+      "source_location": "L92",
       "target": "internal_control_serving_options_go_control_servingoptions",
       "weight": 1.0
     },
@@ -8457,7 +8457,7 @@
       "relation": "calls",
       "source": "control_servingoptions_validate",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L105",
+      "source_location": "L109",
       "target": "internal_control_serving_options_validgpumemorypercent",
       "weight": 1.0
     },
@@ -8469,7 +8469,7 @@
       "relation": "calls",
       "source": "control_servingoptions_validate",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L108",
+      "source_location": "L112",
       "target": "internal_control_serving_options_validkvcachedtype",
       "weight": 1.0
     },
@@ -18441,7 +18441,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L296",
+      "source_location": "L344",
       "target": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "weight": 1.0
     },
@@ -18453,7 +18453,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L303",
+      "source_location": "L351",
       "target": "internal_runtime_hardened_serving_readhardenedsettings",
       "weight": 1.0
     },
@@ -18465,7 +18465,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_checkchattemplate",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L108",
+      "source_location": "L109",
       "target": "internal_runtime_hardened_serving_chattemplatesha256",
       "weight": 1.0
     },
@@ -18477,7 +18477,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_compareservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L163",
+      "source_location": "L164",
       "target": "internal_runtime_hardened_serving_parseservingversion",
       "weight": 1.0
     },
@@ -18489,8 +18489,56 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_hardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L334",
+      "source_location": "L382",
       "target": "internal_runtime_hardened_serving_chattemplatesha256",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_hardened_serving_modelhasstatelayers",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L213",
+      "target": "internal_runtime_hardened_serving_readmodelmetadata",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_hardened_serving_modelhasstatelayers",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L217",
+      "target": "internal_runtime_hardened_serving_textconfig",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_hardened_serving_modelhasstatelayers",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L218",
+      "target": "internal_runtime_hardened_serving_hasstatekeys",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_hardened_serving_modelhasstatelayers",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L218",
+      "target": "internal_runtime_hardened_serving_hasstatelayertypes",
       "weight": 1.0
     },
     {
@@ -18501,7 +18549,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_modelusesnvfp4",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L180",
+      "source_location": "L181",
       "target": "internal_runtime_hardened_serving_readmodelmetadata",
       "weight": 1.0
     },
@@ -18513,7 +18561,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L60",
+      "source_location": "L61",
       "target": "internal_runtime_hardened_serving_checkchattemplate",
       "weight": 1.0
     },
@@ -18525,7 +18573,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L73",
+      "source_location": "L74",
       "target": "internal_runtime_hardened_serving_checkkeyfile",
       "weight": 1.0
     },
@@ -18537,7 +18585,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_readhardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L325",
+      "source_location": "L373",
       "target": "internal_runtime_hardened_serving_hardenedsettings",
       "weight": 1.0
     },
@@ -25185,7 +25233,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_deriveownedbackstops",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L227",
+      "source_location": "L239",
       "target": "internal_setup_owned_derivemodelview",
       "weight": 1.0
     },
@@ -25197,7 +25245,19 @@
       "relation": "calls",
       "source": "internal_setup_owned_ownedprofile",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L105",
+      "source_location": "L116",
+      "target": "internal_setup_owned_proposestatemodelserving",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_owned_ownedprofile",
+      "source_file": "internal/setup/owned.go",
+      "source_location": "L117",
       "target": "internal_setup_owned_ownedprofilemodel",
       "weight": 1.0
     },
@@ -25209,7 +25269,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_ownedprofile",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L110",
+      "source_location": "L122",
       "target": "internal_setup_owned_ownedtemplateerror",
       "weight": 1.0
     },
@@ -25221,7 +25281,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_ownedprofile",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L131",
+      "source_location": "L143",
       "target": "internal_setup_owned_ownedenvironmentfile",
       "weight": 1.0
     },
@@ -25233,7 +25293,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_ownedprofile",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L135",
+      "source_location": "L147",
       "target": "internal_setup_owned_derivemodelview",
       "weight": 1.0
     },
@@ -25245,7 +25305,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_pendingownedretryprunedunits",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L359",
+      "source_location": "L371",
       "target": "internal_setup_owned_pendingownedretryprunedunit",
       "weight": 1.0
     },
@@ -25257,7 +25317,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_pendingownedretryunits",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L351",
+      "source_location": "L363",
       "target": "internal_setup_owned_pendingownedretryprunedunits",
       "weight": 1.0
     },
@@ -25269,7 +25329,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_prepareownedbackstops",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L196",
+      "source_location": "L208",
       "target": "internal_setup_owned_verifyownedbackstoprequest",
       "weight": 1.0
     },
@@ -25281,7 +25341,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_prepareownedbackstops",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L199",
+      "source_location": "L211",
       "target": "internal_setup_owned_deriveownedbackstops",
       "weight": 1.0
     },
@@ -25293,7 +25353,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_prepareownedbackstopsforactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L242",
+      "source_location": "L254",
       "target": "internal_setup_owned_verifyownedbackstoprequest",
       "weight": 1.0
     },
@@ -25305,7 +25365,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_prepareownedbackstopsforactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L247",
+      "source_location": "L259",
       "target": "internal_setup_owned_deriveownedbackstops",
       "weight": 1.0
     },
@@ -25317,7 +25377,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_prepareownedbackstopsforactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L262",
+      "source_location": "L274",
       "target": "internal_setup_owned_selectrecordedactivation",
       "weight": 1.0
     },
@@ -25329,7 +25389,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_prepareownedbackstopsforactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L269",
+      "source_location": "L281",
       "target": "internal_setup_owned_prepareownedbackstopsforjournal",
       "weight": 1.0
     },
@@ -25341,7 +25401,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_prepareownedbackstopsforjournal",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L288",
+      "source_location": "L300",
       "target": "internal_setup_owned_pendingownedretryunits",
       "weight": 1.0
     },
@@ -25353,7 +25413,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_prepareownedbackstopsforjournal",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L300",
+      "source_location": "L312",
       "target": "internal_setup_owned_matchingrecordedactivation",
       "weight": 1.0
     },
@@ -25365,7 +25425,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_preparevalidatedownedbackstopsforactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L278",
+      "source_location": "L290",
       "target": "internal_setup_owned_prepareownedbackstopsforactivation",
       "weight": 1.0
     },
@@ -25605,7 +25665,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_selectrecordedactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L304",
+      "source_location": "L316",
       "target": "internal_setup_owned_matchingrecordedactivation",
       "weight": 1.0
     },
@@ -34257,7 +34317,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_fetchservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L230",
+      "source_location": "L278",
       "target": "internal_runtime_hardened_serving_servingmodeldirectory",
       "weight": 1.0
     },
@@ -34269,7 +34329,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_fetchservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L234",
+      "source_location": "L282",
       "target": "internal_runtime_hardened_serving_modelusesnvfp4",
       "weight": 1.0
     },
@@ -34281,7 +34341,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_fetchservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L263",
+      "source_location": "L311",
       "target": "internal_runtime_hardened_serving_compareservingversion",
       "weight": 1.0
     },
@@ -74089,7 +74149,7 @@
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
       "source_location": "L16",
-      "target": "go_pkg_strconv",
+      "target": "go_pkg_slices",
       "weight": 1.0
     },
     {
@@ -74101,7 +74161,7 @@
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
       "source_location": "L17",
-      "target": "go_pkg_strings",
+      "target": "go_pkg_strconv",
       "weight": 1.0
     },
     {
@@ -74113,6 +74173,18 @@
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
       "source_location": "L18",
+      "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_hardened_serving",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L19",
       "target": "go_pkg_syscall",
       "weight": 1.0
     },
@@ -74124,7 +74196,7 @@
       "relation": "imports_from",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L20",
+      "source_location": "L21",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
       "weight": 1.0
     },
@@ -74136,7 +74208,7 @@
       "relation": "imports_from",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L21",
+      "source_location": "L22",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_vllmkey",
       "weight": 1.0
     },
@@ -78902,6 +78974,42 @@
       "source_file": "internal/runtime/setup_preflight_test.go",
       "source_location": "L9",
       "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_state_layers_test",
+      "source_file": "internal/runtime/state_layers_test.go",
+      "source_location": "L4",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_state_layers_test",
+      "source_file": "internal/runtime/state_layers_test.go",
+      "source_location": "L5",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_state_layers_test",
+      "source_file": "internal/runtime/state_layers_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_testing",
       "weight": 1.0
     },
     {
@@ -88334,6 +88442,78 @@
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L9",
       "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_state_model_serving_test",
+      "source_file": "internal/setup/state_model_serving_test.go",
+      "source_location": "L10",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_state_model_serving_test",
+      "source_file": "internal/setup/state_model_serving_test.go",
+      "source_location": "L4",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_state_model_serving_test",
+      "source_file": "internal/setup/state_model_serving_test.go",
+      "source_location": "L5",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_state_model_serving_test",
+      "source_file": "internal/setup/state_model_serving_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_slices",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_state_model_serving_test",
+      "source_file": "internal/setup/state_model_serving_test.go",
+      "source_location": "L7",
+      "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_state_model_serving_test",
+      "source_file": "internal/setup/state_model_serving_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_testing",
       "weight": 1.0
     },
     {
@@ -113604,7 +113784,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L295",
+      "source_location": "L343",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -113616,7 +113796,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L299",
+      "source_location": "L347",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -113628,7 +113808,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_errearlierownedbinding",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L343",
+      "source_location": "L391",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -113640,7 +113820,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_hardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L331",
+      "source_location": "L379",
       "target": "runtime_parsedlaunchunit",
       "weight": 1.0
     },
@@ -113652,7 +113832,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_hardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L331",
+      "source_location": "L379",
       "target": "runtime_serverflags",
       "weight": 1.0
     },
@@ -113662,9 +113842,33 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_runtime_hardened_serving_hasstatekeys",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L235",
+      "target": "go_type_encoding_json_rawmessage",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_hardened_serving_hasstatelayertypes",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L244",
+      "target": "go_type_encoding_json_rawmessage",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L46",
+      "source_location": "L47",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -113676,7 +113880,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L46",
+      "source_location": "L47",
       "target": "runtime_parsedlaunchunit",
       "weight": 1.0
     },
@@ -113688,7 +113892,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L46",
+      "source_location": "L47",
       "target": "runtime_serverflags",
       "weight": 1.0
     },
@@ -113700,7 +113904,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_readhardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L312",
+      "source_location": "L360",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -113712,7 +113916,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_servingmodeldirectory",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L268",
+      "source_location": "L316",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -118381,6 +118585,18 @@
       "source": "internal_runtime_setup_preflight_test_testpreviewpreflightchecksadoptedbindingswithpendingownedlaunch",
       "source_file": "internal/runtime/setup_preflight_test.go",
       "source_location": "L15",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_state_layers_test_testmodelhasstatelayers",
+      "source_file": "internal/runtime/state_layers_test.go",
+      "source_location": "L9",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -124692,7 +124908,7 @@
       "relation": "references",
       "source": "internal_setup_owned_derivemodelview",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L165",
+      "source_location": "L177",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -124704,7 +124920,7 @@
       "relation": "references",
       "source": "internal_setup_owned_deriveownedbackstops",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L218",
+      "source_location": "L230",
       "target": "internal_setup_owned_go_request",
       "weight": 1.0
     },
@@ -124788,7 +125004,7 @@
       "relation": "references",
       "source": "internal_setup_owned_matchingrecordedactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L312",
+      "source_location": "L324",
       "target": "internal_setup_owned_go_request",
       "weight": 1.0
     },
@@ -124800,7 +125016,7 @@
       "relation": "references",
       "source": "internal_setup_owned_ownedenvironmentfile",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L155",
+      "source_location": "L167",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -124812,7 +125028,7 @@
       "relation": "references",
       "source": "internal_setup_owned_ownedprofile",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L81",
+      "source_location": "L92",
       "target": "setup_draft",
       "weight": 1.0
     },
@@ -124824,7 +125040,7 @@
       "relation": "references",
       "source": "internal_setup_owned_ownedprofilemodel",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L185",
+      "source_location": "L197",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_ownedlaunch",
       "weight": 1.0
     },
@@ -124836,7 +125052,7 @@
       "relation": "references",
       "source": "internal_setup_owned_pendingownedretryprunedunit",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L368",
+      "source_location": "L380",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_catalog",
       "weight": 1.0
     },
@@ -124848,7 +125064,7 @@
       "relation": "references",
       "source": "internal_setup_owned_pendingownedretryprunedunits",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L354",
+      "source_location": "L366",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_catalog",
       "weight": 1.0
     },
@@ -124860,7 +125076,7 @@
       "relation": "references",
       "source": "internal_setup_owned_pendingownedretryprunedunits",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L354",
+      "source_location": "L366",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -124872,7 +125088,7 @@
       "relation": "references",
       "source": "internal_setup_owned_pendingownedretryprunedunits",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L354",
+      "source_location": "L366",
       "target": "setup_unitjournal",
       "weight": 1.0
     },
@@ -124884,7 +125100,7 @@
       "relation": "references",
       "source": "internal_setup_owned_pendingownedretryunits",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L328",
+      "source_location": "L340",
       "target": "internal_setup_owned_go_request",
       "weight": 1.0
     },
@@ -124896,7 +125112,7 @@
       "relation": "references",
       "source": "internal_setup_owned_pendingownedretryunits",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L328",
+      "source_location": "L340",
       "target": "setup_unitjournal",
       "weight": 1.0
     },
@@ -124908,7 +125124,7 @@
       "relation": "references",
       "source": "internal_setup_owned_prepareownedbackstops",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L195",
+      "source_location": "L207",
       "target": "internal_setup_owned_go_request",
       "weight": 1.0
     },
@@ -124920,7 +125136,7 @@
       "relation": "references",
       "source": "internal_setup_owned_prepareownedbackstopsforactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L241",
+      "source_location": "L253",
       "target": "internal_setup_owned_go_request",
       "weight": 1.0
     },
@@ -124932,7 +125148,7 @@
       "relation": "references",
       "source": "internal_setup_owned_prepareownedbackstopsforjournal",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L286",
+      "source_location": "L298",
       "target": "internal_setup_owned_go_request",
       "weight": 1.0
     },
@@ -124944,7 +125160,7 @@
       "relation": "references",
       "source": "internal_setup_owned_prepareownedbackstopsforjournal",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L286",
+      "source_location": "L298",
       "target": "setup_unitjournal",
       "weight": 1.0
     },
@@ -124956,8 +125172,20 @@
       "relation": "references",
       "source": "internal_setup_owned_preparevalidatedownedbackstopsforactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L277",
+      "source_location": "L289",
       "target": "internal_setup_owned_go_request",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_owned_proposestatemodelserving",
+      "source_file": "internal/setup/owned.go",
+      "source_location": "L81",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_ownedlaunch",
       "weight": 1.0
     },
     {
@@ -125688,7 +125916,7 @@
       "relation": "references",
       "source": "internal_setup_owned_selectrecordedactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L303",
+      "source_location": "L315",
       "target": "internal_setup_owned_go_request",
       "weight": 1.0
     },
@@ -126072,7 +126300,7 @@
       "relation": "references",
       "source": "internal_setup_owned_verifyownedbackstoprequest",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L202",
+      "source_location": "L214",
       "target": "internal_setup_owned_go_request",
       "weight": 1.0
     },
@@ -126313,6 +126541,18 @@
       "source": "internal_setup_serving_options_test_testservinghelprefusesmissingoptionsandvalues",
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L91",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_state_model_serving_test_testownedprofilelimitssequencesofastatemodel",
+      "source_file": "internal/setup/state_model_serving_test.go",
+      "source_location": "L16",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -141552,7 +141792,7 @@
       "relation": "references",
       "source": "runtime_servingversion_less",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L147",
+      "source_location": "L148",
       "target": "runtime_servingversion",
       "weight": 1.0
     },
@@ -142068,7 +142308,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_fetchservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L229",
+      "source_location": "L277",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -142080,7 +142320,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_fetchservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L229",
+      "source_location": "L277",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -158448,8 +158688,20 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_parseservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L128",
+      "source_location": "L129",
       "target": "runtime_servingversion",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_runtime_hardened_serving_textconfig",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L223",
+      "target": "go_type_encoding_json_rawmessage",
       "weight": 1.0
     },
     {
@@ -160020,7 +160272,7 @@
       "relation": "references",
       "source": "internal_setup_owned_ownedprofile",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L81",
+      "source_location": "L92",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -165228,7 +165480,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L38",
+      "source_location": "L39",
       "target": "runtime_servingversion",
       "weight": 1.0
     },
@@ -167822,7 +168074,7 @@
       "relation": "contains",
       "source": "clients_setup_model_status",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L188",
+      "source_location": "L189",
       "target": "clients_setup_model_status_modelstatusline",
       "weight": 1.0
     },
@@ -167833,7 +168085,7 @@
       "relation": "contains",
       "source": "clients_setup_model_status",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L195",
+      "source_location": "L196",
       "target": "clients_setup_model_status_statusview",
       "weight": 1.0
     },
@@ -167855,7 +168107,7 @@
       "relation": "contains",
       "source": "clients_setup_model_status",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L340",
+      "source_location": "L348",
       "target": "clients_setup_model_status_resultkey",
       "weight": 1.0
     },
@@ -167866,7 +168118,7 @@
       "relation": "contains",
       "source": "clients_setup_model_status",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L341",
+      "source_location": "L349",
       "target": "clients_setup_model_status_changed",
       "weight": 1.0
     },
@@ -172618,7 +172870,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L356",
+      "source_location": "L358",
       "target": "docs_model_checks_running_checks",
       "weight": 1.0
     },
@@ -172629,7 +172881,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L415",
+      "source_location": "L417",
       "target": "docs_model_checks_model_view",
       "weight": 1.0
     },
@@ -172640,7 +172892,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L445",
+      "source_location": "L447",
       "target": "docs_model_checks_launch_gate",
       "weight": 1.0
     },
@@ -172662,7 +172914,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_view",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L434",
+      "source_location": "L436",
       "target": "docs_model_checks_keep_caches_between_runs",
       "weight": 1.0
     },
@@ -172684,7 +172936,7 @@
       "relation": "contains",
       "source": "docs_operations_continuous_integration_coverage",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L218",
+      "source_location": "L220",
       "target": "docs_operations_installed_applications_that_need_correction",
       "weight": 1.0
     },
@@ -172695,7 +172947,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L794",
+      "source_location": "L796",
       "target": "docs_operations_placement",
       "weight": 1.0
     },
@@ -172706,7 +172958,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L798",
+      "source_location": "L800",
       "target": "docs_operations_before_enablement",
       "weight": 1.0
     },
@@ -172717,7 +172969,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L804",
+      "source_location": "L806",
       "target": "docs_operations_activation",
       "weight": 1.0
     },
@@ -172728,7 +172980,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L808",
+      "source_location": "L810",
       "target": "docs_operations_idle_transition",
       "weight": 1.0
     },
@@ -172739,7 +172991,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L821",
+      "source_location": "L823",
       "target": "docs_operations_idle_inputs",
       "weight": 1.0
     },
@@ -172750,7 +173002,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L827",
+      "source_location": "L829",
       "target": "docs_operations_ownership_transfer_with_an_armed_idle_deadline",
       "weight": 1.0
     },
@@ -172761,7 +173013,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L831",
+      "source_location": "L833",
       "target": "docs_operations_activity_definition",
       "weight": 1.0
     },
@@ -172772,7 +173024,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L835",
+      "source_location": "L837",
       "target": "docs_operations_settings",
       "weight": 1.0
     },
@@ -172783,7 +173035,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L841",
+      "source_location": "L843",
       "target": "docs_operations_status_interface",
       "weight": 1.0
     },
@@ -172794,7 +173046,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L845",
+      "source_location": "L847",
       "target": "docs_operations_boundaries",
       "weight": 1.0
     },
@@ -172805,7 +173057,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L849",
+      "source_location": "L851",
       "target": "docs_operations_acceptance",
       "weight": 1.0
     },
@@ -172816,7 +173068,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L236",
+      "source_location": "L238",
       "target": "docs_operations_use_and_recover_workloads",
       "weight": 1.0
     },
@@ -172827,7 +173079,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L382",
+      "source_location": "L384",
       "target": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "weight": 1.0
     },
@@ -172838,7 +173090,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L486",
+      "source_location": "L488",
       "target": "docs_operations_local_operator_protocol",
       "weight": 1.0
     },
@@ -172849,7 +173101,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L725",
+      "source_location": "L727",
       "target": "docs_operations_optional_requester_ingress",
       "weight": 1.0
     },
@@ -172860,7 +173112,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L790",
+      "source_location": "L792",
       "target": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "weight": 1.0
     },
@@ -172904,7 +173156,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L161",
+      "source_location": "L163",
       "target": "docs_operations_upgrade_and_interrupted_activation",
       "weight": 1.0
     },
@@ -172915,7 +173167,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L189",
+      "source_location": "L191",
       "target": "docs_operations_restore_and_rollback",
       "weight": 1.0
     },
@@ -172926,7 +173178,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L208",
+      "source_location": "L210",
       "target": "docs_operations_remove_and_reinstall",
       "weight": 1.0
     },
@@ -172937,7 +173189,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L214",
+      "source_location": "L216",
       "target": "docs_operations_continuous_integration_coverage",
       "weight": 1.0
     },
@@ -172981,7 +173233,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L494",
+      "source_location": "L496",
       "target": "docs_operations_request_and_response",
       "weight": 1.0
     },
@@ -172992,7 +173244,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L526",
+      "source_location": "L528",
       "target": "docs_operations_other_programs_on_the_gpu",
       "weight": 1.0
     },
@@ -173003,7 +173255,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L555",
+      "source_location": "L557",
       "target": "docs_operations_limit_checks",
       "weight": 1.0
     },
@@ -173014,7 +173266,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L601",
+      "source_location": "L603",
       "target": "docs_operations_operator_settings",
       "weight": 1.0
     },
@@ -173025,7 +173277,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L623",
+      "source_location": "L625",
       "target": "docs_operations_demand_activation",
       "weight": 1.0
     },
@@ -173036,7 +173288,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L655",
+      "source_location": "L657",
       "target": "docs_operations_inactivity_policy_tick",
       "weight": 1.0
     },
@@ -173047,7 +173299,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L667",
+      "source_location": "L669",
       "target": "docs_operations_lifetimes_and_limits",
       "weight": 1.0
     },
@@ -173058,7 +173310,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L685",
+      "source_location": "L687",
       "target": "docs_operations_client_for_the_gnome_shell_extension",
       "weight": 1.0
     },
@@ -173069,7 +173321,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L388",
+      "source_location": "L390",
       "target": "docs_operations_make_a_backup_before_an_upgrade",
       "weight": 1.0
     },
@@ -173080,7 +173332,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L402",
+      "source_location": "L404",
       "target": "docs_operations_pre_migration_snapshots",
       "weight": 1.0
     },
@@ -173091,7 +173343,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L420",
+      "source_location": "L422",
       "target": "docs_operations_restore_a_backup",
       "weight": 1.0
     },
@@ -173102,7 +173354,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L462",
+      "source_location": "L464",
       "target": "docs_operations_roll_back_a_release",
       "weight": 1.0
     },
@@ -173113,7 +173365,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L729",
+      "source_location": "L731",
       "target": "docs_operations_configuration",
       "weight": 1.0
     },
@@ -173124,7 +173376,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L756",
+      "source_location": "L758",
       "target": "docs_operations_requests_and_cancellation",
       "weight": 1.0
     },
@@ -173135,7 +173387,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L784",
+      "source_location": "L786",
       "target": "docs_operations_durable_evidence",
       "weight": 1.0
     },
@@ -173146,7 +173398,7 @@
       "relation": "contains",
       "source": "docs_operations_ownership_and_unfinished_work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L333",
+      "source_location": "L335",
       "target": "docs_operations_recover_after_a_failed_transfer_or_switch",
       "weight": 1.0
     },
@@ -173157,7 +173409,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L242",
+      "source_location": "L244",
       "target": "docs_operations_check_the_deployment",
       "weight": 1.0
     },
@@ -173168,7 +173420,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L254",
+      "source_location": "L256",
       "target": "docs_operations_switch_workloads",
       "weight": 1.0
     },
@@ -173179,7 +173431,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L264",
+      "source_location": "L266",
       "target": "docs_operations_boot_and_explicit_recovery",
       "weight": 1.0
     },
@@ -173190,7 +173442,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L289",
+      "source_location": "L291",
       "target": "docs_operations_interrupted_legacy_discovery",
       "weight": 1.0
     },
@@ -173201,7 +173453,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L307",
+      "source_location": "L309",
       "target": "docs_operations_ownership_and_unfinished_work",
       "weight": 1.0
     },
@@ -173212,7 +173464,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L343",
+      "source_location": "L345",
       "target": "docs_operations_resolve_orphaned_work",
       "weight": 1.0
     },
@@ -173223,7 +173475,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L357",
+      "source_location": "L359",
       "target": "docs_operations_restore_state",
       "weight": 1.0
     },
@@ -173234,7 +173486,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L363",
+      "source_location": "L365",
       "target": "docs_operations_keep_or_archive_audit_history",
       "weight": 1.0
     },
@@ -173256,7 +173508,7 @@
       "relation": "contains",
       "source": "docs_operations_vllm_kv_cache_and_batching_options",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L155",
+      "source_location": "L157",
       "target": "docs_operations_capacity_admission",
       "weight": 1.0
     },
@@ -175104,7 +175356,7 @@
       "relation": "contains",
       "source": "internal_control_serving_options",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L123",
+      "source_location": "L127",
       "target": "internal_control_serving_options_validkvcachedtype",
       "weight": 1.0
     },
@@ -175115,7 +175367,7 @@
       "relation": "contains",
       "source": "internal_control_serving_options",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L135",
+      "source_location": "L139",
       "target": "internal_control_serving_options_validgpumemorypercent",
       "weight": 1.0
     },
@@ -175126,7 +175378,7 @@
       "relation": "contains",
       "source": "internal_control_serving_options",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L149",
+      "source_location": "L153",
       "target": "internal_control_serving_options_formatgpumemoryutilization",
       "weight": 1.0
     },
@@ -175137,7 +175389,7 @@
       "relation": "contains",
       "source": "internal_control_serving_options",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L180",
+      "source_location": "L184",
       "target": "internal_control_serving_options_gpureservationmib",
       "weight": 1.0
     },
@@ -175148,7 +175400,7 @@
       "relation": "contains",
       "source": "internal_control_serving_options",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L63",
+      "source_location": "L67",
       "target": "internal_control_serving_options_go_control_servingoptions",
       "weight": 1.0
     },
@@ -187875,7 +188127,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L107",
+      "source_location": "L108",
       "target": "internal_runtime_hardened_serving_checkchattemplate",
       "weight": 1.0
     },
@@ -187886,7 +188138,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L118",
+      "source_location": "L119",
       "target": "runtime_servingversion",
       "weight": 1.0
     },
@@ -187897,7 +188149,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L128",
+      "source_location": "L129",
       "target": "internal_runtime_hardened_serving_parseservingversion",
       "weight": 1.0
     },
@@ -187908,7 +188160,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L162",
+      "source_location": "L163",
       "target": "internal_runtime_hardened_serving_compareservingversion",
       "weight": 1.0
     },
@@ -187919,7 +188171,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L179",
+      "source_location": "L180",
       "target": "internal_runtime_hardened_serving_modelusesnvfp4",
       "weight": 1.0
     },
@@ -187930,7 +188182,51 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L208",
+      "source_location": "L212",
+      "target": "internal_runtime_hardened_serving_modelhasstatelayers",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_hardened_serving",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L223",
+      "target": "internal_runtime_hardened_serving_textconfig",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_hardened_serving",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L235",
+      "target": "internal_runtime_hardened_serving_hasstatekeys",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_hardened_serving",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L244",
+      "target": "internal_runtime_hardened_serving_hasstatelayertypes",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_hardened_serving",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L256",
       "target": "internal_runtime_hardened_serving_readmodelmetadata",
       "weight": 1.0
     },
@@ -187941,7 +188237,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L268",
+      "source_location": "L316",
       "target": "internal_runtime_hardened_serving_servingmodeldirectory",
       "weight": 1.0
     },
@@ -187952,7 +188248,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L295",
+      "source_location": "L343",
       "target": "internal_runtime_hardened_serving_bindhardenednativelaunch",
       "weight": 1.0
     },
@@ -187963,7 +188259,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L299",
+      "source_location": "L347",
       "target": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "weight": 1.0
     },
@@ -187974,7 +188270,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L312",
+      "source_location": "L360",
       "target": "internal_runtime_hardened_serving_readhardenedsettings",
       "weight": 1.0
     },
@@ -187985,7 +188281,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L331",
+      "source_location": "L379",
       "target": "internal_runtime_hardened_serving_hardenedsettings",
       "weight": 1.0
     },
@@ -187996,7 +188292,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L343",
+      "source_location": "L391",
       "target": "internal_runtime_hardened_serving_errearlierownedbinding",
       "weight": 1.0
     },
@@ -188007,7 +188303,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L46",
+      "source_location": "L47",
       "target": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "weight": 1.0
     },
@@ -188018,7 +188314,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L78",
+      "source_location": "L79",
       "target": "internal_runtime_hardened_serving_checkkeyfile",
       "weight": 1.0
     },
@@ -188029,7 +188325,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L89",
+      "source_location": "L90",
       "target": "internal_runtime_hardened_serving_chattemplatesha256",
       "weight": 1.0
     },
@@ -193399,6 +193695,17 @@
       "source_file": "internal/runtime/setup_preflight_test.go",
       "source_location": "L81",
       "target": "internal_runtime_setup_preflight_test_testactivationpreflightallowsonlyprovenpendingownedremoval",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_state_layers_test",
+      "source_file": "internal/runtime/state_layers_test.go",
+      "source_location": "L9",
+      "target": "internal_runtime_state_layers_test_testmodelhasstatelayers",
       "weight": 1.0
     },
     {
@@ -199018,7 +199325,7 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L155",
+      "source_location": "L167",
       "target": "internal_setup_owned_ownedenvironmentfile",
       "weight": 1.0
     },
@@ -199029,7 +199336,7 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L165",
+      "source_location": "L177",
       "target": "internal_setup_owned_derivemodelview",
       "weight": 1.0
     },
@@ -199040,7 +199347,7 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L185",
+      "source_location": "L197",
       "target": "internal_setup_owned_ownedprofilemodel",
       "weight": 1.0
     },
@@ -199051,7 +199358,7 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L195",
+      "source_location": "L207",
       "target": "internal_setup_owned_prepareownedbackstops",
       "weight": 1.0
     },
@@ -199062,7 +199369,7 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L202",
+      "source_location": "L214",
       "target": "internal_setup_owned_verifyownedbackstoprequest",
       "weight": 1.0
     },
@@ -199073,7 +199380,7 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L218",
+      "source_location": "L230",
       "target": "internal_setup_owned_deriveownedbackstops",
       "weight": 1.0
     },
@@ -199084,7 +199391,7 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L241",
+      "source_location": "L253",
       "target": "internal_setup_owned_prepareownedbackstopsforactivation",
       "weight": 1.0
     },
@@ -199095,7 +199402,7 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L277",
+      "source_location": "L289",
       "target": "internal_setup_owned_preparevalidatedownedbackstopsforactivation",
       "weight": 1.0
     },
@@ -199106,19 +199413,8 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L286",
+      "source_location": "L298",
       "target": "internal_setup_owned_prepareownedbackstopsforjournal",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_setup_owned",
-      "source_file": "internal/setup/owned.go",
-      "source_location": "L303",
-      "target": "internal_setup_owned_selectrecordedactivation",
       "weight": 1.0
     },
     {
@@ -199139,7 +199435,18 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L312",
+      "source_location": "L315",
+      "target": "internal_setup_owned_selectrecordedactivation",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_owned",
+      "source_file": "internal/setup/owned.go",
+      "source_location": "L324",
       "target": "internal_setup_owned_matchingrecordedactivation",
       "weight": 1.0
     },
@@ -199150,7 +199457,7 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L328",
+      "source_location": "L340",
       "target": "internal_setup_owned_pendingownedretryunits",
       "weight": 1.0
     },
@@ -199161,7 +199468,7 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L354",
+      "source_location": "L366",
       "target": "internal_setup_owned_pendingownedretryprunedunits",
       "weight": 1.0
     },
@@ -199172,7 +199479,7 @@
       "relation": "contains",
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L368",
+      "source_location": "L380",
       "target": "internal_setup_owned_pendingownedretryprunedunit",
       "weight": 1.0
     },
@@ -199195,6 +199502,17 @@
       "source": "internal_setup_owned",
       "source_file": "internal/setup/owned.go",
       "source_location": "L81",
+      "target": "internal_setup_owned_proposestatemodelserving",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_owned",
+      "source_file": "internal/setup/owned.go",
+      "source_location": "L92",
       "target": "internal_setup_owned_ownedprofile",
       "weight": 1.0
     },
@@ -201451,6 +201769,17 @@
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L91",
       "target": "internal_setup_serving_options_test_testservinghelprefusesmissingoptionsandvalues",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_state_model_serving_test",
+      "source_file": "internal/setup/state_model_serving_test.go",
+      "source_location": "L16",
+      "target": "internal_setup_state_model_serving_test_testownedprofilelimitssequencesofastatemodel",
       "weight": 1.0
     },
     {
@@ -215826,7 +216155,7 @@
       "relation": "method",
       "source": "clients_setup_model_status_statusview",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L196",
+      "source_location": "L197",
       "target": "clients_setup_model_status_statusview_constructor",
       "weight": 1.0
     },
@@ -215837,7 +216166,7 @@
       "relation": "method",
       "source": "clients_setup_model_status_statusview",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L227",
+      "source_location": "L228",
       "target": "clients_setup_model_status_statusview_stop",
       "weight": 1.0
     },
@@ -215848,7 +216177,7 @@
       "relation": "method",
       "source": "clients_setup_model_status_statusview",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L235",
+      "source_location": "L236",
       "target": "clients_setup_model_status_statusview_entry",
       "weight": 1.0
     },
@@ -215859,7 +216188,7 @@
       "relation": "method",
       "source": "clients_setup_model_status_statusview",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L250",
+      "source_location": "L251",
       "target": "clients_setup_model_status_statusview_update",
       "weight": 1.0
     },
@@ -215870,7 +216199,7 @@
       "relation": "method",
       "source": "clients_setup_model_status_statusview",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L264",
+      "source_location": "L272",
       "target": "clients_setup_model_status_statusview_setnote",
       "weight": 1.0
     },
@@ -215881,7 +216210,7 @@
       "relation": "method",
       "source": "clients_setup_model_status_statusview",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L268",
+      "source_location": "L276",
       "target": "clients_setup_model_status_statusview_check",
       "weight": 1.0
     },
@@ -215892,7 +216221,7 @@
       "relation": "method",
       "source": "clients_setup_model_status_statusview",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L284",
+      "source_location": "L292",
       "target": "clients_setup_model_status_statusview_operate",
       "weight": 1.0
     },
@@ -215903,7 +216232,7 @@
       "relation": "method",
       "source": "clients_setup_model_status_statusview",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L321",
+      "source_location": "L329",
       "target": "clients_setup_model_status_statusview_reload",
       "weight": 1.0
     },
@@ -217190,7 +217519,18 @@
       "relation": "method",
       "source": "internal_control_serving_options_go_control_servingoptions",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L101",
+      "source_location": "L100",
+      "target": "control_servingoptions_iszero",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_control_serving_options_go_control_servingoptions",
+      "source_file": "internal/control/serving_options.go",
+      "source_location": "L105",
       "target": "control_servingoptions_validate",
       "weight": 1.0
     },
@@ -217201,7 +217541,7 @@
       "relation": "method",
       "source": "internal_control_serving_options_go_control_servingoptions",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L140",
+      "source_location": "L144",
       "target": "control_servingoptions_effectivegpumemorypercent",
       "weight": 1.0
     },
@@ -217212,7 +217552,7 @@
       "relation": "method",
       "source": "internal_control_serving_options_go_control_servingoptions",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L155",
+      "source_location": "L159",
       "target": "control_servingoptions_args",
       "weight": 1.0
     },
@@ -217223,19 +217563,8 @@
       "relation": "method",
       "source": "internal_control_serving_options_go_control_servingoptions",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L80",
+      "source_location": "L84",
       "target": "control_servingoptions_unmarshaljson",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "internal_control_serving_options_go_control_servingoptions",
-      "source_file": "internal/control/serving_options.go",
-      "source_location": "L96",
-      "target": "control_servingoptions_iszero",
       "weight": 1.0
     },
     {
@@ -217663,7 +217992,7 @@
       "relation": "method",
       "source": "internal_runtime_hardened_serving_go_runtime_systemdmanager",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L229",
+      "source_location": "L277",
       "target": "runtime_systemdmanager_fetchservingversion",
       "weight": 1.0
     },
@@ -225605,7 +225934,7 @@
       "relation": "method",
       "source": "runtime_servingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L147",
+      "source_location": "L148",
       "target": "runtime_servingversion_less",
       "weight": 1.0
     },
@@ -225616,7 +225945,7 @@
       "relation": "method",
       "source": "runtime_servingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L156",
+      "source_location": "L157",
       "target": "runtime_servingversion_string",
       "weight": 1.0
     },
@@ -231281,7 +231610,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L216",
+      "source_location": "L218",
       "target": "docs_maintenance",
       "weight": 1.0
     },
@@ -231292,7 +231621,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L238",
+      "source_location": "L240",
       "target": "docs_deployment",
       "weight": 1.0
     },
@@ -234227,7 +234556,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_modelstatusline",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L191",
+      "source_location": "L192",
       "target": "clients_setup_model_status_statusview_update",
       "weight": 1.0
     },
@@ -234251,7 +234580,7 @@
       "relation": "calls",
       "source": "clients_setup_model_status_statusview_update",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L261",
+      "source_location": "L269",
       "target": "clients_setup_model_check_run_checkrunner_update",
       "weight": 1.0
     },
@@ -236651,7 +236980,7 @@
       "relation": "calls",
       "source": "control_servingoptions_args",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L156",
+      "source_location": "L160",
       "target": "control_servingoptions_iszero",
       "weight": 1.0
     },
@@ -236663,7 +236992,7 @@
       "relation": "calls",
       "source": "control_servingoptions_args",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L160",
+      "source_location": "L164",
       "target": "control_servingoptions_effectivegpumemorypercent",
       "weight": 1.0
     },
@@ -250067,7 +250396,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L302",
+      "source_location": "L350",
       "target": "internal_runtime_external_launch_readlaunchsources",
       "weight": 1.0
     },
@@ -250079,7 +250408,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L306",
+      "source_location": "L354",
       "target": "internal_runtime_native_model_inspectqualifiednativelaunch_f9edb4",
       "weight": 1.0
     },
@@ -250091,7 +250420,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_chattemplatesha256",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L90",
+      "source_location": "L91",
       "target": "internal_runtime_paths_trustpath",
       "weight": 1.0
     },
@@ -250103,7 +250432,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_chattemplatesha256",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L92",
+      "source_location": "L93",
       "target": "internal_runtime_environment_reasontext",
       "weight": 1.0
     },
@@ -250115,7 +250444,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_chattemplatesha256",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L92",
+      "source_location": "L93",
       "target": "internal_runtime_resource_limits_markbindingread",
       "weight": 1.0
     },
@@ -250127,7 +250456,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_checkkeyfile",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L79",
+      "source_location": "L80",
       "target": "internal_runtime_paths_trustpath",
       "weight": 1.0
     },
@@ -250139,7 +250468,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_checkkeyfile",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L80",
+      "source_location": "L81",
       "target": "internal_runtime_environment_reasontext",
       "weight": 1.0
     },
@@ -250151,7 +250480,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_checkkeyfile",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L80",
+      "source_location": "L81",
       "target": "internal_runtime_resource_limits_markbindingread",
       "weight": 1.0
     },
@@ -250163,7 +250492,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L49",
+      "source_location": "L50",
       "target": "runtime_launchproblems_add",
       "weight": 1.0
     },
@@ -250175,7 +250504,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L75",
+      "source_location": "L76",
       "target": "runtime_launchproblems_err",
       "weight": 1.0
     },
@@ -250187,7 +250516,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_readhardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L313",
+      "source_location": "L361",
       "target": "internal_runtime_external_launch_parseexternallaunchsources",
       "weight": 1.0
     },
@@ -250199,7 +250528,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_readhardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L318",
+      "source_location": "L366",
       "target": "internal_runtime_native_launch_splitexecwords",
       "weight": 1.0
     },
@@ -250211,7 +250540,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_readhardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L321",
+      "source_location": "L369",
       "target": "internal_runtime_native_launch_parseservercommand",
       "weight": 1.0
     },
@@ -250223,7 +250552,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_servingmodeldirectory",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L272",
+      "source_location": "L320",
       "target": "internal_runtime_external_launch_readlaunchsources",
       "weight": 1.0
     },
@@ -250235,7 +250564,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_servingmodeldirectory",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L276",
+      "source_location": "L324",
       "target": "internal_runtime_external_launch_parseexternallaunchsources",
       "weight": 1.0
     },
@@ -250247,7 +250576,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_servingmodeldirectory",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L280",
+      "source_location": "L328",
       "target": "internal_runtime_native_launch_splitexecwords",
       "weight": 1.0
     },
@@ -250259,7 +250588,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_servingmodeldirectory",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L284",
+      "source_location": "L332",
       "target": "internal_runtime_native_launch_parseservercommand",
       "weight": 1.0
     },
@@ -257941,6 +258270,18 @@
       "source_file": "internal/runtime/setup_preflight_test.go",
       "source_location": "L63",
       "target": "internal_runtime_catalog_acceptance_test_catalogshow",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_state_layers_test_testmodelhasstatelayers",
+      "source_file": "internal/runtime/state_layers_test.go",
+      "source_location": "L32",
+      "target": "internal_runtime_hardened_serving_modelhasstatelayers",
       "weight": 1.0
     },
     {
@@ -267239,7 +267580,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_deriveownedbackstops",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L232",
+      "source_location": "L244",
       "target": "internal_setup_transaction_digest",
       "weight": 1.0
     },
@@ -267311,7 +267652,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_matchingrecordedactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L320",
+      "source_location": "L332",
       "target": "internal_setup_transaction_digest",
       "weight": 1.0
     },
@@ -267323,7 +267664,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_ownedprofile",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L140",
+      "source_location": "L152",
       "target": "internal_setup_transaction_digest",
       "weight": 1.0
     },
@@ -267335,7 +267676,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_ownedprofile",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L88",
+      "source_location": "L99",
       "target": "internal_setup_drafts_validatedraftowned",
       "weight": 1.0
     },
@@ -267347,7 +267688,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_pendingownedretryprunedunit",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L369",
+      "source_location": "L381",
       "target": "internal_setup_owned_units_ownedunitdirectory",
       "weight": 1.0
     },
@@ -267359,7 +267700,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_pendingownedretryprunedunit",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L369",
+      "source_location": "L381",
       "target": "internal_setup_transaction_privateread",
       "weight": 1.0
     },
@@ -267371,7 +267712,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_pendingownedretryprunedunit",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L376",
+      "source_location": "L388",
       "target": "internal_setup_owned_apply_ownedprofileforunit",
       "weight": 1.0
     },
@@ -267383,7 +267724,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_pendingownedretryprunedunit",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L380",
+      "source_location": "L392",
       "target": "internal_setup_owned_units_ownedrenderchecked",
       "weight": 1.0
     },
@@ -267395,7 +267736,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_pendingownedretryprunedunit",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L384",
+      "source_location": "L396",
       "target": "internal_setup_transaction_digest",
       "weight": 1.0
     },
@@ -267407,7 +267748,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_pendingownedretryunits",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L347",
+      "source_location": "L359",
       "target": "internal_setup_backup_readcatalog",
       "weight": 1.0
     },
@@ -267419,7 +267760,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_prepareownedbackstopsforactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L258",
+      "source_location": "L270",
       "target": "internal_setup_transaction_privateread",
       "weight": 1.0
     },
@@ -267431,7 +267772,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_prepareownedbackstopsforactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L264",
+      "source_location": "L276",
       "target": "internal_setup_owned_units_readownedunitjournal",
       "weight": 1.0
     },
@@ -267443,7 +267784,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_prepareownedbackstopsforjournal",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L293",
+      "source_location": "L305",
       "target": "internal_setup_transaction_privateread",
       "weight": 1.0
     },
@@ -267455,7 +267796,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_preparevalidatedownedbackstopsforactivation",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L282",
+      "source_location": "L294",
       "target": "internal_setup_backend_validate",
       "weight": 1.0
     },
@@ -271139,7 +271480,7 @@
       "relation": "calls",
       "source": "internal_setup_owned_verifyownedbackstoprequest",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L211",
+      "source_location": "L223",
       "target": "internal_setup_owned_units_ownedrenderchecked",
       "weight": 1.0
     },
@@ -271501,6 +271842,30 @@
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L93",
       "target": "internal_setup_serving_options_parseservinghelp",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_state_model_serving_test_testownedprofilelimitssequencesofastatemodel",
+      "source_file": "internal/setup/state_model_serving_test.go",
+      "source_location": "L19",
+      "target": "internal_setup_owned_test_owneddraft",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_state_model_serving_test_testownedprofilelimitssequencesofastatemodel",
+      "source_file": "internal/setup/state_model_serving_test.go",
+      "source_location": "L24",
+      "target": "internal_setup_owned_ownedprofile",
       "weight": 1.0
     },
     {
@@ -288851,7 +289216,7 @@
       "relation": "references",
       "source": "docs_operations_status_interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L843",
+      "source_location": "L845",
       "target": "internal_control_state_go_control_state",
       "weight": 1.0
     },
@@ -288863,7 +289228,7 @@
       "relation": "references",
       "source": "docs_operations_other_programs_on_the_gpu",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L540",
+      "source_location": "L542",
       "target": "internal_operator_gpu_gpucheck",
       "weight": 1.0
     },
@@ -288875,7 +289240,7 @@
       "relation": "references",
       "source": "docs_operations_request_and_response",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L524",
+      "source_location": "L526",
       "target": "internal_operator_gpu_gpucheck",
       "weight": 1.0
     },
@@ -288887,7 +289252,7 @@
       "relation": "references",
       "source": "docs_operations_limit_checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L563",
+      "source_location": "L565",
       "target": "runtime_hostcap",
       "weight": 1.0
     },
@@ -289013,10 +289378,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "8cca57b7aba2a5b3eb25c036a47706218400de605f413eaa5203096f8dfa7301",
+    "content_sha256": "09e1e862a45eaab0712c4ea12dfe0a072286685db99945ba6745d91e35527c02",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "0e9028fbd252b9398dc3ff8ca74f57ac99294c444fa8e2af0246ccc225ade1b6",
+    "source_sha256": "1f15f964b7d7f8ba888be4ec36fd0fe18e5c9333543b2b62899238e3217962ee",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -289166,7 +289531,7 @@
       "label": "StatusView",
       "norm_label": "statusview",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L195"
+      "source_location": "L196"
     },
     {
       "_callable": true,
@@ -289550,7 +289915,7 @@
       "label": "ServingOptions",
       "norm_label": "servingoptions",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L63"
+      "source_location": "L67"
     },
     {
       "_callable": true,
@@ -289898,7 +290263,7 @@
       "label": "SystemdManager",
       "norm_label": "systemdmanager",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L229"
+      "source_location": "L277"
     },
     {
       "_callable": true,
@@ -293570,7 +293935,7 @@
       "label": "servingVersion",
       "norm_label": "servingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L118"
+      "source_location": "L119"
     },
     {
       "_callable": true,
@@ -298567,7 +298932,7 @@
       "label": "changed()",
       "norm_label": "changed()",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L341"
+      "source_location": "L349"
     },
     {
       "_callable": true,
@@ -298666,7 +299031,7 @@
       "label": "modelStatusLine()",
       "norm_label": "modelstatusline()",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L188"
+      "source_location": "L189"
     },
     {
       "_callable": true,
@@ -298710,7 +299075,7 @@
       "label": "resultKey()",
       "norm_label": "resultkey()",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L340"
+      "source_location": "L348"
     },
     {
       "_callable": true,
@@ -298743,7 +299108,7 @@
       "label": ".check()",
       "norm_label": ".check()",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L268"
+      "source_location": "L276"
     },
     {
       "_callable": true,
@@ -298754,7 +299119,7 @@
       "label": ".constructor()",
       "norm_label": ".constructor()",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L196"
+      "source_location": "L197"
     },
     {
       "_callable": true,
@@ -298765,7 +299130,7 @@
       "label": ".entry()",
       "norm_label": ".entry()",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L235"
+      "source_location": "L236"
     },
     {
       "_callable": true,
@@ -298776,7 +299141,7 @@
       "label": ".operate()",
       "norm_label": ".operate()",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L284"
+      "source_location": "L292"
     },
     {
       "_callable": true,
@@ -298787,7 +299152,7 @@
       "label": ".reload()",
       "norm_label": ".reload()",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L321"
+      "source_location": "L329"
     },
     {
       "_callable": true,
@@ -298798,7 +299163,7 @@
       "label": ".setNote()",
       "norm_label": ".setnote()",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L264"
+      "source_location": "L272"
     },
     {
       "_callable": true,
@@ -298809,7 +299174,7 @@
       "label": ".stop()",
       "norm_label": ".stop()",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L227"
+      "source_location": "L228"
     },
     {
       "_callable": true,
@@ -298820,7 +299185,7 @@
       "label": ".update()",
       "norm_label": ".update()",
       "source_file": "clients/setup/model-status.mjs",
-      "source_location": "L250"
+      "source_location": "L251"
     },
     {
       "_callable": true,
@@ -302978,7 +303343,7 @@
       "label": ".HasServingOptions()",
       "norm_label": ".hasservingoptions()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L195"
+      "source_location": "L199"
     },
     {
       "_callable": true,
@@ -303330,7 +303695,7 @@
       "label": ".Args()",
       "norm_label": ".args()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L155"
+      "source_location": "L159"
     },
     {
       "_callable": true,
@@ -303341,7 +303706,7 @@
       "label": ".EffectiveGPUMemoryPercent()",
       "norm_label": ".effectivegpumemorypercent()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L140"
+      "source_location": "L144"
     },
     {
       "_callable": true,
@@ -303352,7 +303717,7 @@
       "label": ".IsZero()",
       "norm_label": ".iszero()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L96"
+      "source_location": "L100"
     },
     {
       "_callable": true,
@@ -303363,7 +303728,7 @@
       "label": ".UnmarshalJSON()",
       "norm_label": ".unmarshaljson()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L80"
+      "source_location": "L84"
     },
     {
       "_callable": true,
@@ -303374,7 +303739,7 @@
       "label": ".Validate()",
       "norm_label": ".validate()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L101"
+      "source_location": "L105"
     },
     {
       "_callable": true,
@@ -303495,7 +303860,7 @@
       "label": ".HasServingOptions()",
       "norm_label": ".hasservingoptions()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L190"
+      "source_location": "L194"
     },
     {
       "_callable": true,
@@ -304716,7 +305081,7 @@
       "label": "FormatGPUMemoryUtilization()",
       "norm_label": "formatgpumemoryutilization()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L149"
+      "source_location": "L153"
     },
     {
       "_callable": true,
@@ -304727,7 +305092,7 @@
       "label": "GPUReservationMiB()",
       "norm_label": "gpureservationmib()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L180"
+      "source_location": "L184"
     },
     {
       "_callable": true,
@@ -304815,7 +305180,7 @@
       "label": "ValidGPUMemoryPercent()",
       "norm_label": "validgpumemorypercent()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L135"
+      "source_location": "L139"
     },
     {
       "_callable": true,
@@ -304826,7 +305191,7 @@
       "label": "ValidKVCacheDType()",
       "norm_label": "validkvcachedtype()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L123"
+      "source_location": "L127"
     },
     {
       "_callable": true,
@@ -315474,7 +315839,7 @@
       "label": "BindHardenedNativeLaunch()",
       "norm_label": "bindhardenednativelaunch()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L295"
+      "source_location": "L343"
     },
     {
       "_callable": true,
@@ -315485,7 +315850,7 @@
       "label": "bindHardenedNativeLaunch()",
       "norm_label": "bindhardenednativelaunch()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L299"
+      "source_location": "L347"
     },
     {
       "_callable": true,
@@ -315496,7 +315861,7 @@
       "label": "ChatTemplateSHA256()",
       "norm_label": "chattemplatesha256()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L89"
+      "source_location": "L90"
     },
     {
       "_callable": true,
@@ -315507,7 +315872,7 @@
       "label": "checkChatTemplate()",
       "norm_label": "checkchattemplate()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L107"
+      "source_location": "L108"
     },
     {
       "_callable": true,
@@ -315518,7 +315883,7 @@
       "label": "checkKeyFile()",
       "norm_label": "checkkeyfile()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L78"
+      "source_location": "L79"
     },
     {
       "_callable": true,
@@ -315529,7 +315894,7 @@
       "label": "compareServingVersion()",
       "norm_label": "compareservingversion()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L162"
+      "source_location": "L163"
     },
     {
       "_callable": true,
@@ -315540,7 +315905,7 @@
       "label": "errEarlierOwnedBinding()",
       "norm_label": "errearlierownedbinding()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L343"
+      "source_location": "L391"
     },
     {
       "_callable": true,
@@ -315551,7 +315916,40 @@
       "label": "hardenedSettings()",
       "norm_label": "hardenedsettings()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L331"
+      "source_location": "L379"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_hardened_serving_hasstatekeys",
+      "label": "hasStateKeys()",
+      "norm_label": "hasstatekeys()",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L235"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_hardened_serving_hasstatelayertypes",
+      "label": "hasStateLayerTypes()",
+      "norm_label": "hasstatelayertypes()",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L244"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_hardened_serving_modelhasstatelayers",
+      "label": "ModelHasStateLayers()",
+      "norm_label": "modelhasstatelayers()",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L212"
     },
     {
       "_callable": true,
@@ -315562,7 +315960,7 @@
       "label": "modelUsesNVFP4()",
       "norm_label": "modelusesnvfp4()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L179"
+      "source_location": "L180"
     },
     {
       "_callable": true,
@@ -315573,7 +315971,7 @@
       "label": "parseServingVersion()",
       "norm_label": "parseservingversion()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L128"
+      "source_location": "L129"
     },
     {
       "_callable": true,
@@ -315584,7 +315982,7 @@
       "label": "qualifyHardenedServing()",
       "norm_label": "qualifyhardenedserving()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L46"
+      "source_location": "L47"
     },
     {
       "_callable": true,
@@ -315595,7 +315993,7 @@
       "label": "readHardenedSettings()",
       "norm_label": "readhardenedsettings()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L312"
+      "source_location": "L360"
     },
     {
       "_callable": true,
@@ -315606,7 +316004,7 @@
       "label": "readModelMetadata()",
       "norm_label": "readmodelmetadata()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L208"
+      "source_location": "L256"
     },
     {
       "_callable": true,
@@ -315617,7 +316015,7 @@
       "label": "servingModelDirectory()",
       "norm_label": "servingmodeldirectory()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L268"
+      "source_location": "L316"
     },
     {
       "_callable": true,
@@ -315871,6 +316269,17 @@
       "norm_label": "testservingversionreadiness()",
       "source_file": "internal/runtime/hardened_serving_test.go",
       "source_location": "L270"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_hardened_serving_textconfig",
+      "label": "textConfig()",
+      "norm_label": "textconfig()",
+      "source_file": "internal/runtime/hardened_serving.go",
+      "source_location": "L223"
     },
     {
       "_callable": true,
@@ -320645,6 +321054,17 @@
       "norm_label": "testpreviewpreflightchecksadoptedbindingswithpendingownedlaunch()",
       "source_file": "internal/runtime/setup_preflight_test.go",
       "source_location": "L15"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_state_layers_test_testmodelhasstatelayers",
+      "label": "TestModelHasStateLayers()",
+      "norm_label": "testmodelhasstatelayers()",
+      "source_file": "internal/runtime/state_layers_test.go",
+      "source_location": "L9"
     },
     {
       "_callable": true,
@@ -326309,7 +326729,7 @@
       "label": "deriveModelView()",
       "norm_label": "derivemodelview()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L165"
+      "source_location": "L177"
     },
     {
       "_callable": true,
@@ -326320,7 +326740,7 @@
       "label": "deriveOwnedBackstops()",
       "norm_label": "deriveownedbackstops()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L218"
+      "source_location": "L230"
     },
     {
       "_callable": true,
@@ -326397,7 +326817,7 @@
       "label": "matchingRecordedActivation()",
       "norm_label": "matchingrecordedactivation()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L312"
+      "source_location": "L324"
     },
     {
       "_callable": true,
@@ -326408,7 +326828,7 @@
       "label": "OwnedEnvironmentFile()",
       "norm_label": "ownedenvironmentfile()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L155"
+      "source_location": "L167"
     },
     {
       "_callable": true,
@@ -326419,7 +326839,7 @@
       "label": "OwnedProfile()",
       "norm_label": "ownedprofile()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L81"
+      "source_location": "L92"
     },
     {
       "_callable": true,
@@ -326430,7 +326850,7 @@
       "label": "ownedProfileModel()",
       "norm_label": "ownedprofilemodel()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L185"
+      "source_location": "L197"
     },
     {
       "_callable": true,
@@ -326452,7 +326872,7 @@
       "label": "pendingOwnedRetryPrunedUnit()",
       "norm_label": "pendingownedretryprunedunit()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L368"
+      "source_location": "L380"
     },
     {
       "_callable": true,
@@ -326463,7 +326883,7 @@
       "label": "pendingOwnedRetryPrunedUnits()",
       "norm_label": "pendingownedretryprunedunits()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L354"
+      "source_location": "L366"
     },
     {
       "_callable": true,
@@ -326474,7 +326894,7 @@
       "label": "pendingOwnedRetryUnits()",
       "norm_label": "pendingownedretryunits()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L328"
+      "source_location": "L340"
     },
     {
       "_callable": true,
@@ -326485,7 +326905,7 @@
       "label": "prepareOwnedBackstops()",
       "norm_label": "prepareownedbackstops()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L195"
+      "source_location": "L207"
     },
     {
       "_callable": true,
@@ -326496,7 +326916,7 @@
       "label": "prepareOwnedBackstopsForActivation()",
       "norm_label": "prepareownedbackstopsforactivation()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L241"
+      "source_location": "L253"
     },
     {
       "_callable": true,
@@ -326507,7 +326927,7 @@
       "label": "prepareOwnedBackstopsForJournal()",
       "norm_label": "prepareownedbackstopsforjournal()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L286"
+      "source_location": "L298"
     },
     {
       "_callable": true,
@@ -326518,7 +326938,18 @@
       "label": "prepareValidatedOwnedBackstopsForActivation()",
       "norm_label": "preparevalidatedownedbackstopsforactivation()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L277"
+      "source_location": "L289"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_owned_proposestatemodelserving",
+      "label": "proposeStateModelServing()",
+      "norm_label": "proposestatemodelserving()",
+      "source_file": "internal/setup/owned.go",
+      "source_location": "L81"
     },
     {
       "_callable": true,
@@ -327211,7 +327642,7 @@
       "label": "selectRecordedActivation()",
       "norm_label": "selectrecordedactivation()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L303"
+      "source_location": "L315"
     },
     {
       "_callable": true,
@@ -327629,7 +328060,7 @@
       "label": "verifyOwnedBackstopRequest()",
       "norm_label": "verifyownedbackstoprequest()",
       "source_file": "internal/setup/owned.go",
-      "source_location": "L202"
+      "source_location": "L214"
     },
     {
       "_callable": true,
@@ -327905,6 +328336,17 @@
       "norm_label": "testservinghelprefusesmissingoptionsandvalues()",
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L91"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_state_model_serving_test_testownedprofilelimitssequencesofastatemodel",
+      "label": "TestOwnedProfileLimitsSequencesOfAStateModel()",
+      "norm_label": "testownedprofilelimitssequencesofastatemodel()",
+      "source_file": "internal/setup/state_model_serving_test.go",
+      "source_location": "L16"
     },
     {
       "_callable": true,
@@ -340510,7 +340952,7 @@
       "label": ".less()",
       "norm_label": ".less()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L147"
+      "source_location": "L148"
     },
     {
       "_callable": true,
@@ -340521,7 +340963,7 @@
       "label": ".String()",
       "norm_label": ".string()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L156"
+      "source_location": "L157"
     },
     {
       "_callable": true,
@@ -340840,7 +341282,7 @@
       "label": ".fetchServingVersion()",
       "norm_label": ".fetchservingversion()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L229"
+      "source_location": "L277"
     },
     {
       "_callable": true,
@@ -358836,6 +359278,16 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_runtime_state_layers_test",
+      "label": "state_layers_test.go",
+      "norm_label": "state_layers_test.go",
+      "source_file": "internal/runtime/state_layers_test.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_runtime_systemd_redaction_test",
       "label": "systemd_redaction_test.go",
       "norm_label": "systemd_redaction_test.go",
@@ -359900,6 +360352,16 @@
       "label": "setup/serving_options_test.go",
       "norm_label": "setup/serving_options_test.go",
       "source_file": "internal/setup/serving_options_test.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_state_model_serving_test",
+      "label": "state_model_serving_test.go",
+      "norm_label": "state_model_serving_test.go",
+      "source_file": "internal/setup/state_model_serving_test.go",
       "source_location": "L1"
     },
     {
@@ -363315,7 +363777,7 @@
       "node_kind": "heading",
       "norm_label": "keep caches between runs",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L434"
+      "source_location": "L436"
     },
     {
       "_origin": "ast",
@@ -363326,7 +363788,7 @@
       "node_kind": "heading",
       "norm_label": "launch gate",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L445"
+      "source_location": "L447"
     },
     {
       "_origin": "ast",
@@ -363359,7 +363821,7 @@
       "node_kind": "heading",
       "norm_label": "model view",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L415"
+      "source_location": "L417"
     },
     {
       "_origin": "ast",
@@ -363403,7 +363865,7 @@
       "node_kind": "heading",
       "norm_label": "running checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L356"
+      "source_location": "L358"
     },
     {
       "_origin": "ast",
@@ -363436,7 +363898,7 @@
       "node_kind": "heading",
       "norm_label": "acceptance",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L849"
+      "source_location": "L851"
     },
     {
       "_origin": "ast",
@@ -363447,7 +363909,7 @@
       "node_kind": "heading",
       "norm_label": "activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L804"
+      "source_location": "L806"
     },
     {
       "_origin": "ast",
@@ -363458,7 +363920,7 @@
       "node_kind": "heading",
       "norm_label": "activity definition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L831"
+      "source_location": "L833"
     },
     {
       "_origin": "ast",
@@ -363480,7 +363942,7 @@
       "node_kind": "heading",
       "norm_label": "before enablement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L798"
+      "source_location": "L800"
     },
     {
       "_origin": "ast",
@@ -363491,7 +363953,7 @@
       "node_kind": "heading",
       "norm_label": "boot and explicit recovery",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L264"
+      "source_location": "L266"
     },
     {
       "_origin": "ast",
@@ -363502,7 +363964,7 @@
       "node_kind": "heading",
       "norm_label": "boundaries",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L845"
+      "source_location": "L847"
     },
     {
       "_origin": "ast",
@@ -363513,7 +363975,7 @@
       "node_kind": "heading",
       "norm_label": "capacity admission",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L155"
+      "source_location": "L157"
     },
     {
       "_origin": "ast",
@@ -363524,7 +363986,7 @@
       "node_kind": "heading",
       "norm_label": "check the deployment",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L242"
+      "source_location": "L244"
     },
     {
       "_origin": "ast",
@@ -363535,7 +363997,7 @@
       "node_kind": "heading",
       "norm_label": "client for the gnome shell extension",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L685"
+      "source_location": "L687"
     },
     {
       "_origin": "ast",
@@ -363546,7 +364008,7 @@
       "node_kind": "heading",
       "norm_label": "configuration",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L729"
+      "source_location": "L731"
     },
     {
       "_origin": "ast",
@@ -363557,7 +364019,7 @@
       "node_kind": "heading",
       "norm_label": "continuous integration coverage",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L214"
+      "source_location": "L216"
     },
     {
       "_origin": "ast",
@@ -363568,7 +364030,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L623"
+      "source_location": "L625"
     },
     {
       "_origin": "ast",
@@ -363579,7 +364041,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation and inactivity idle plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L790"
+      "source_location": "L792"
     },
     {
       "_origin": "ast",
@@ -363601,7 +364063,7 @@
       "node_kind": "heading",
       "norm_label": "durable evidence",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L784"
+      "source_location": "L786"
     },
     {
       "_origin": "ast",
@@ -363612,7 +364074,7 @@
       "node_kind": "heading",
       "norm_label": "idle inputs",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L821"
+      "source_location": "L823"
     },
     {
       "_origin": "ast",
@@ -363623,7 +364085,7 @@
       "node_kind": "heading",
       "norm_label": "idle transition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L808"
+      "source_location": "L810"
     },
     {
       "_origin": "ast",
@@ -363634,7 +364096,7 @@
       "node_kind": "heading",
       "norm_label": "inactivity policy tick",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L655"
+      "source_location": "L657"
     },
     {
       "_origin": "ast",
@@ -363656,7 +364118,7 @@
       "node_kind": "heading",
       "norm_label": "installed applications that need correction",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L218"
+      "source_location": "L220"
     },
     {
       "_origin": "ast",
@@ -363667,7 +364129,7 @@
       "node_kind": "heading",
       "norm_label": "interrupted legacy discovery",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L289"
+      "source_location": "L291"
     },
     {
       "_origin": "ast",
@@ -363678,7 +364140,7 @@
       "node_kind": "heading",
       "norm_label": "keep or archive audit history",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L363"
+      "source_location": "L365"
     },
     {
       "_origin": "ast",
@@ -363689,7 +364151,7 @@
       "node_kind": "heading",
       "norm_label": "lifetimes and limits",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L667"
+      "source_location": "L669"
     },
     {
       "_origin": "ast",
@@ -363700,7 +364162,7 @@
       "node_kind": "heading",
       "norm_label": "limit checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L555"
+      "source_location": "L557"
     },
     {
       "_origin": "ast",
@@ -363722,7 +364184,7 @@
       "node_kind": "heading",
       "norm_label": "local operator protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L486"
+      "source_location": "L488"
     },
     {
       "_origin": "ast",
@@ -363733,7 +364195,7 @@
       "node_kind": "heading",
       "norm_label": "make a backup before an upgrade",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L388"
+      "source_location": "L390"
     },
     {
       "_origin": "ast",
@@ -363744,7 +364206,7 @@
       "node_kind": "heading",
       "norm_label": "make a backup, restore, and roll back state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L382"
+      "source_location": "L384"
     },
     {
       "_origin": "ast",
@@ -363777,7 +364239,7 @@
       "node_kind": "heading",
       "norm_label": "operator settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L601"
+      "source_location": "L603"
     },
     {
       "_origin": "ast",
@@ -363788,7 +364250,7 @@
       "node_kind": "heading",
       "norm_label": "optional requester ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L725"
+      "source_location": "L727"
     },
     {
       "_origin": "ast",
@@ -363799,7 +364261,7 @@
       "node_kind": "heading",
       "norm_label": "other programs on the gpu",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L526"
+      "source_location": "L528"
     },
     {
       "_origin": "ast",
@@ -363810,7 +364272,7 @@
       "node_kind": "heading",
       "norm_label": "ownership and unfinished work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L307"
+      "source_location": "L309"
     },
     {
       "_origin": "ast",
@@ -363821,7 +364283,7 @@
       "node_kind": "heading",
       "norm_label": "ownership transfer with an armed idle deadline",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L827"
+      "source_location": "L829"
     },
     {
       "_origin": "ast",
@@ -363832,7 +364294,7 @@
       "node_kind": "heading",
       "norm_label": "placement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L794"
+      "source_location": "L796"
     },
     {
       "_origin": "ast",
@@ -363843,7 +364305,7 @@
       "node_kind": "heading",
       "norm_label": "pre-migration snapshots",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L402"
+      "source_location": "L404"
     },
     {
       "_origin": "ast",
@@ -363854,7 +364316,7 @@
       "node_kind": "heading",
       "norm_label": "recover after a failed transfer or switch",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L333"
+      "source_location": "L335"
     },
     {
       "_origin": "ast",
@@ -363865,7 +364327,7 @@
       "node_kind": "heading",
       "norm_label": "remove and reinstall",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L208"
+      "source_location": "L210"
     },
     {
       "_origin": "ast",
@@ -363876,7 +364338,7 @@
       "node_kind": "heading",
       "norm_label": "request and response",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L494"
+      "source_location": "L496"
     },
     {
       "_origin": "ast",
@@ -363887,7 +364349,7 @@
       "node_kind": "heading",
       "norm_label": "requests and cancellation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L756"
+      "source_location": "L758"
     },
     {
       "_origin": "ast",
@@ -363898,7 +364360,7 @@
       "node_kind": "heading",
       "norm_label": "resolve orphaned work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L343"
+      "source_location": "L345"
     },
     {
       "_origin": "ast",
@@ -363909,7 +364371,7 @@
       "node_kind": "heading",
       "norm_label": "restore a backup",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L420"
+      "source_location": "L422"
     },
     {
       "_origin": "ast",
@@ -363920,7 +364382,7 @@
       "node_kind": "heading",
       "norm_label": "restore and rollback",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L189"
+      "source_location": "L191"
     },
     {
       "_origin": "ast",
@@ -363931,7 +364393,7 @@
       "node_kind": "heading",
       "norm_label": "restore state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L357"
+      "source_location": "L359"
     },
     {
       "_origin": "ast",
@@ -363942,7 +364404,7 @@
       "node_kind": "heading",
       "norm_label": "roll back a release",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L462"
+      "source_location": "L464"
     },
     {
       "_origin": "ast",
@@ -363953,7 +364415,7 @@
       "node_kind": "heading",
       "norm_label": "settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L835"
+      "source_location": "L837"
     },
     {
       "_origin": "ast",
@@ -363975,7 +364437,7 @@
       "node_kind": "heading",
       "norm_label": "status interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L841"
+      "source_location": "L843"
     },
     {
       "_origin": "ast",
@@ -363986,7 +364448,7 @@
       "node_kind": "heading",
       "norm_label": "switch workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L254"
+      "source_location": "L256"
     },
     {
       "_origin": "ast",
@@ -363997,7 +364459,7 @@
       "node_kind": "heading",
       "norm_label": "upgrade and interrupted activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L161"
+      "source_location": "L163"
     },
     {
       "_origin": "ast",
@@ -364008,7 +364470,7 @@
       "node_kind": "heading",
       "norm_label": "use and recover workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L236"
+      "source_location": "L238"
     },
     {
       "_origin": "ast",

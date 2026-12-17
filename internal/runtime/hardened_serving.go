@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"syscall"
@@ -201,6 +202,53 @@ func modelUsesNVFP4(dir string) (bool, error) {
 		}
 	}
 	return false, nil
+}
+
+// ModelHasStateLayers reports whether the model in dir is a hybrid model
+// with state (Mamba or linear attention) layers, read from its config.json.
+// vLLM keeps one state block for each running sequence, so its default of
+// 256 concurrent sequences can exceed the blocks that fit on the GPU. A
+// missing or unreadable config.json reports false: other checks name it.
+func ModelHasStateLayers(dir string) bool {
+	raw, err := readModelMetadata(filepath.Join(dir, "config.json"))
+	if err != nil || raw == nil {
+		return false
+	}
+	config := textConfig(raw)
+	return hasStateKeys(config) || hasStateLayerTypes(config["layer_types"])
+}
+
+// textConfig returns the fields of the language model: text_config of a
+// multimodal config, otherwise the config itself.
+func textConfig(raw []byte) map[string]json.RawMessage {
+	var config map[string]json.RawMessage
+	if json.Unmarshal(raw, &config) != nil {
+		return nil
+	}
+	var nested map[string]json.RawMessage
+	if text, ok := config["text_config"]; ok && json.Unmarshal(text, &nested) == nil && nested != nil {
+		return nested
+	}
+	return config
+}
+
+func hasStateKeys(config map[string]json.RawMessage) bool {
+	for key := range config {
+		if strings.HasPrefix(key, "mamba_") || strings.HasPrefix(key, "ssm_") {
+			return true
+		}
+	}
+	return false
+}
+
+func hasStateLayerTypes(raw json.RawMessage) bool {
+	var layers []string
+	if json.Unmarshal(raw, &layers) != nil {
+		return false
+	}
+	return slices.ContainsFunc(layers, func(layer string) bool {
+		return layer != "full_attention" && layer != "sliding_attention"
+	})
 }
 
 // readModelMetadata opens without blocking and reads only a regular file, so
