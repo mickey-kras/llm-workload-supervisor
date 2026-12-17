@@ -155,25 +155,11 @@ func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) err
 	if u.loadedProperties == nil {
 		u.loadedProperties = map[string]string{}
 	}
-	properties := map[string]string{
-		"Type": "exec", "PrivateUsers": "yes", "ProtectSystem": "strict", "ReadOnlyPaths": model,
-		"ReadWritePaths": writable, "RuntimeDirectory": dir, "RuntimeDirectoryMode": sandboxDirectoryMode,
-		"BindReadOnlyPaths": sandboxModelBind(model, writable),
-		"MountFlags":        "private",
-	}
-	if view := n.Owned.ViewFiles(); view != nil {
-		viewDir := filepath.Join(writable, modelViewName)
-		binds := make([]string, len(view))
-		for i, name := range view {
-			binds[i] = model + "/" + name + ":" + viewDir + "/" + name + ":rbind"
-		}
-		properties["ReadOnlyPaths"], properties["InaccessiblePaths"] = "", model
-		properties["TemporaryFileSystem"], properties["BindReadOnlyPaths"] = viewDir+":ro", strings.Join(binds, " ")
-		u.modelView = viewDir
-	}
+	properties, view := loadedSandboxProperties(model, dir, writable, n.Owned.ViewFiles())
 	for key, value := range properties {
 		u.loadedProperties[key] = value
 	}
+	u.modelView = view
 	if u.environmentValues == nil {
 		u.environmentValues = map[string]string{}
 	}
@@ -184,6 +170,28 @@ func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) err
 		u.environmentValues[name] = writable
 	}
 	return nil
+}
+
+// loadedSandboxProperties returns the systemctl show values of the sandbox
+// and, for a launch with a model view, the directory that vLLM serves.
+func loadedSandboxProperties(model, dir, writable string, view []string) (map[string]string, string) {
+	properties := map[string]string{
+		"Type": "exec", "PrivateUsers": "yes", "ProtectSystem": "strict", "ReadOnlyPaths": model,
+		"ReadWritePaths": writable, "RuntimeDirectory": dir, "RuntimeDirectoryMode": sandboxDirectoryMode,
+		"BindReadOnlyPaths": sandboxModelBind(model, writable),
+		"MountFlags":        "private",
+	}
+	if view == nil {
+		return properties, ""
+	}
+	viewDir := filepath.Join(writable, modelViewName)
+	binds := make([]string, len(view))
+	for i, name := range view {
+		binds[i] = model + "/" + name + ":" + viewDir + "/" + name + ":rbind"
+	}
+	properties["ReadOnlyPaths"], properties["InaccessiblePaths"] = "", model
+	properties["TemporaryFileSystem"], properties["BindReadOnlyPaths"] = viewDir+":ro", strings.Join(binds, " ")
+	return properties, viewDir
 }
 
 func sandboxContains(parent, path string) bool {

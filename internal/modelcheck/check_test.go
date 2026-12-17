@@ -597,3 +597,33 @@ func TestChecksStopWhenCanceled(t *testing.T) {
 		t.Fatal("the template check must stop when canceled", err)
 	}
 }
+
+// TestViewNamesListsTheCheckedFiles lists the files of a model view by
+// name: the files the check hashes, without the left-out files, folders,
+// code and names that a view cannot bind.
+func TestViewNamesListsTheCheckedFiles(t *testing.T) {
+	files := modelFiles()
+	for name, content := range map[string]string{".quant_summary.txt": "table", "README.md": "text", "model.py": "code", "model 3.safetensors": "x", "original/config.json": "{}"} {
+		files[name] = content
+	}
+	root := writeModel(t, files)
+	names, err := ViewNames(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "chat_template.jinja config.json generation_config.json model-00001-of-00002.safetensors model-00002-of-00002.safetensors model.safetensors.index.json tokenizer.json tokenizer_config.json"
+	if names != want {
+		t.Fatalf("view names = %q\nwant %q", names, want)
+	}
+	clean := writeModel(t, map[string]string{".quant_summary.txt": "table", "README.md": "text"})
+	for name, content := range modelFiles() {
+		write(t, filepath.Join(clean, name), content)
+	}
+	record := run(t, testChecker(), clean)
+	if got, _ := ViewNames(clean); got != strings.Join(sortedNames(record.Files), " ") {
+		t.Fatalf("view names %q differ from the checked files %q", got, sortedNames(record.Files))
+	}
+	if _, err := ViewNames("relative/model"); err == nil {
+		t.Fatal("a relative root must fail")
+	}
+}

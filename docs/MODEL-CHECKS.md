@@ -75,13 +75,22 @@ these files:
   `special_tokens_map.json`, `added_tokens.json`, `vocab.json`, `vocab.txt`
   and `merges.txt`.
 - Chat template: `chat_template.jinja` and `chat_template.json`.
-- Files that no loader reads: `README`, `README.md`, `LICENSE`, `LICENSE.md`
-  and `.gitattributes`.
 
 The check rejects code files (`*.py`) and pickle formats (`.bin`, `.pt`,
 `.pth`, `.pkl` and `.ckpt`). It rejects `adapter_config.json`, because a
-loader then loads a base model that the checks did not see. It rejects all
-other files.
+loader then loads a base model that the checks did not see.
+
+The check leaves out every other top-level file, such as `README.md`,
+`LICENSE` or a quantizer report like `.quant_summary.txt`. It does not hash
+a left-out file, and the result lists its name (`leftOut`). A left-out file
+never fails the check. The [model view](#model-view) of a managed launch does
+not show it, so vLLM cannot read it. The check rejects a file whose name it
+cannot show, such as a name with a control character (`unlisted-file`). It
+also rejects an accepted file whose name the model view cannot bind, such as
+a name with a space or a colon (`unbindable-file-name`).
+
+Checker revision 2 leaves out these files. Revision 1 rejected them, apart
+from `README`, `README.md`, `LICENSE`, `LICENSE.md` and `.gitattributes`.
 
 The check reads each JSON file in one pass, as a stream. A JSON file above
 128 MiB makes the model `unsupported`. The check rejects a file that is not
@@ -127,8 +136,8 @@ when it has one of these forms:
 - It contains `..`, or it starts with `/`, `~`, `./` or a backslash
   (`file-path-redirect`).
 - It is `README`, `README.md`, `LICENSE`, `LICENSE.md` or `.gitattributes`
-  (`file-path-redirect`). The supervisor binds these files but never parses or
-  shows them.
+  (`file-path-redirect`). The check leaves out these files, so the model view
+  does not show them.
 - It is the name of a model, tokenizer or code file, such as `x.model`, that is
   not in the model directory (`file-path-redirect`).
 - It is a file name in a subdirectory, such as `sub/x.json`
@@ -403,6 +412,20 @@ object, in the form of an entry of the `llm-setup model-status` report.
 
 The request is strict JSON of at most 4 KiB.
 
+## Model view
+
+Setup gives a managed vLLM launch a model view. The service cannot reach the
+model directory. It sees a read-only directory in its runtime directory that
+holds one read-only bind for each checked file, and vLLM serves that
+directory. The served model name stays the model directory. Left-out files
+are not in the view.
+
+Setup lists the view files when it writes the unit: the top-level files that
+the allowlist accepts, by name. The checks then decide whether they can
+launch. The checked files can later differ from the view, for example after
+a new download adds a tokenizer file. The gate then refuses the launch until
+you run the setup again.
+
 ## Launch gate
 
 The supervisor checks the stored result before it starts a vLLM workload.
@@ -421,9 +444,13 @@ A stored result allows the launch only when all of these are true:
 - The binding pins a chat template, and its SHA-256 is the
   [template SHA-256](#result) of the result. A template that changed after
   the check refuses the launch.
-- The model directory holds exactly the checked files. Each file has the
-  file identity of the check: size, device, inode, modification time and
-  change time.
+- Each checked file has the file identity of the check: size, device,
+  inode, modification time and change time.
+- For a launch with a [model view](#model-view), the view holds exactly the
+  checked files. Other files in the model directory can come and go, because
+  the service cannot see them. A launch without a model view needs a
+  model directory that holds exactly the checked files, and a result without
+  left-out files.
 
 A result that the supervisor cannot read refuses the launch, and so does a
 vLLM workload without a stored result. Run the checks in setup before the
