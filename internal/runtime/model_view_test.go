@@ -62,21 +62,36 @@ func TestOwnedModelViewRenderAndParse(t *testing.T) {
 		"BindReadOnlyPaths": model + "/chat_template.jinja:" + view + "/chat_template.jinja:rbind " + model + "/config.json:" + view + "/config.json:rbind " + model + "/model.safetensors:" + view + "/model.safetensors:rbind",
 		"ReadWritePaths":    writable,
 	}
-	for key, value := range want {
-		if got, ok := parsed.loadedProperties[key]; !ok || got != value {
-			t.Errorf("loaded %s = %q; want %q", key, got, value)
-		}
-	}
+	checkLoadedProperties(t, parsed.loadedProperties, want)
 	if parsed.modelView != view {
 		t.Fatalf("model view = %q", parsed.modelView)
 	}
+	checkTamperedModelViewsRejected(t, string(raw), model, dir, *n)
+}
+
+// checkLoadedProperties checks that every wanted loaded property is present
+// with its value.
+func checkLoadedProperties(t *testing.T, loaded, want map[string]string) {
+	t.Helper()
+	for key, value := range want {
+		if got, ok := loaded[key]; !ok || got != value {
+			t.Errorf("loaded %s = %q; want %q", key, got, value)
+		}
+	}
+}
+
+// checkTamperedModelViewsRejected checks that the parser rejects a model view
+// unit with a missing bind, a readable model folder, a writable view or a
+// file that is not on the approved list.
+func checkTamperedModelViewsRejected(t *testing.T, unit, model, dir string, n control.NativeModel) {
+	t.Helper()
 	for _, modified := range []string{
-		strings.Replace(string(raw), "BindReadOnlyPaths="+model+"/config.json:%t/"+dir+"/model/config.json\n", "", 1),
-		strings.Replace(string(raw), "InaccessiblePaths="+model, "ReadOnlyPaths="+model, 1),
-		strings.Replace(string(raw), "/model:ro", "/model", 1),
-		strings.Replace(string(raw), "/config.json:%t/", "/.quant_summary.txt:%t/", 1),
+		strings.Replace(unit, "BindReadOnlyPaths="+model+"/config.json:%t/"+dir+"/model/config.json\n", "", 1),
+		strings.Replace(unit, "InaccessiblePaths="+model, "ReadOnlyPaths="+model, 1),
+		strings.Replace(unit, "/model:ro", "/model", 1),
+		strings.Replace(unit, "/config.json:%t/", "/.quant_summary.txt:%t/", 1),
 	} {
-		if _, err := parseOwnedLaunchUnit([]byte(modified), *n); !errors.Is(err, ErrLaunchUnsupported) {
+		if _, err := parseOwnedLaunchUnit([]byte(modified), n); !errors.Is(err, ErrLaunchUnsupported) {
 			t.Fatalf("modified model view unit accepted: %v", err)
 		}
 	}
@@ -141,45 +156,7 @@ func TestOwnedModelViewProtectsHomeAndKeepsCacheOnRequest(t *testing.T) {
 	t.Setenv("XDG_CACHE_HOME", cacheRoot)
 	const dir = "lws-a5300679297dd25314e5f11f"
 	for _, keep := range []bool{false, true} {
-		p := ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ModelPath: model, Port: 9100, ArtifactSandbox: true, ModelFiles: viewFiles, KeepCache: keep})
-		n := p.NativeModel
-		if err := os.WriteFile(n.ChatTemplate, []byte("template"), 0o600); err != nil {
-			t.Fatal(err)
-		}
-		raw, err := RenderOwnedUnit(p)
-		if err != nil {
-			t.Fatal(err)
-		}
-		unit := string(raw)
-		if !strings.Contains(unit, "\nProtectSystem=strict\nProtectHome=read-only\n") {
-			t.Fatalf("model view unit leaves the home directory writable:\n%s", unit)
-		}
-		if got := strings.Contains(unit, "\nCacheDirectory="+dir+"\nCacheDirectoryMode=0700\n"); got != keep {
-			t.Fatalf("keepCache %v: cache directory in unit = %v", keep, got)
-		}
-		parsed, err := parseOwnedLaunchUnit(raw, *n)
-		if err != nil {
-			t.Fatal(err)
-		}
-		wantCache := ""
-		if keep {
-			wantCache = dir
-		}
-		if parsed.loadedProperties["ProtectHome"] != "read-only" || parsed.loadedProperties["CacheDirectory"] != wantCache {
-			t.Fatalf("keepCache %v: loaded properties = %v", keep, parsed.loadedProperties)
-		}
-		for _, name := range sandboxEnvironment {
-			want, line := filepath.Join(runtimeRoot, dir), "Environment="+name+"=%t/"+dir+"\n"
-			if keep && cacheEnvironment(name) {
-				want, line = filepath.Join(cacheRoot, dir), "Environment="+name+"=%C/"+dir+"\n"
-			}
-			if parsed.environmentValues[name] != want || !strings.Contains(unit, "\n"+line) {
-				t.Errorf("keepCache %v: %s = %q", keep, name, parsed.environmentValues[name])
-			}
-		}
-		if _, err := parseOwnedLaunchUnit([]byte(strings.Replace(unit, "ProtectHome=read-only\n", "", 1)), *n); !errors.Is(err, ErrLaunchUnsupported) {
-			t.Fatalf("keepCache %v: unit without ProtectHome accepted: %v", keep, err)
-		}
+		checkModelViewUnit(t, model, runtimeRoot, cacheRoot, dir, keep)
 	}
 	// The whole-directory sandbox keeps its earlier bytes.
 	p := ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ModelPath: model, Port: 9100, ArtifactSandbox: true})
@@ -190,6 +167,57 @@ func TestOwnedModelViewProtectsHomeAndKeepsCacheOnRequest(t *testing.T) {
 	if strings.Contains(string(raw), "ProtectHome") || strings.Contains(string(raw), "CacheDirectory") {
 		t.Fatalf("whole-directory sandbox changed:\n%s", raw)
 	}
+}
+
+// checkModelViewUnit renders one model view unit and checks the read-only home,
+// the cache directory and the sandbox environment for one keepCache choice.
+func checkModelViewUnit(t *testing.T, model, runtimeRoot, cacheRoot, dir string, keep bool) {
+	t.Helper()
+	p := ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ModelPath: model, Port: 9100, ArtifactSandbox: true, ModelFiles: viewFiles, KeepCache: keep})
+	n := p.NativeModel
+	if err := os.WriteFile(n.ChatTemplate, []byte("template"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := RenderOwnedUnit(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	unit := string(raw)
+	if !strings.Contains(unit, "\nProtectSystem=strict\nProtectHome=read-only\n") {
+		t.Fatalf("model view unit leaves the home directory writable:\n%s", unit)
+	}
+	if got := strings.Contains(unit, "\nCacheDirectory="+dir+"\nCacheDirectoryMode=0700\n"); got != keep {
+		t.Fatalf("keepCache %v: cache directory in unit = %v", keep, got)
+	}
+	parsed, err := parseOwnedLaunchUnit(raw, *n)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantCache := ""
+	if keep {
+		wantCache = dir
+	}
+	if parsed.loadedProperties["ProtectHome"] != "read-only" || parsed.loadedProperties["CacheDirectory"] != wantCache {
+		t.Fatalf("keepCache %v: loaded properties = %v", keep, parsed.loadedProperties)
+	}
+	for _, name := range sandboxEnvironment {
+		want, line := expectedSandboxValue(name, runtimeRoot, cacheRoot, dir, keep)
+		if parsed.environmentValues[name] != want || !strings.Contains(unit, "\n"+line) {
+			t.Errorf("keepCache %v: %s = %q", keep, name, parsed.environmentValues[name])
+		}
+	}
+	if _, err := parseOwnedLaunchUnit([]byte(strings.Replace(unit, "ProtectHome=read-only\n", "", 1)), *n); !errors.Is(err, ErrLaunchUnsupported) {
+		t.Fatalf("keepCache %v: unit without ProtectHome accepted: %v", keep, err)
+	}
+}
+
+// expectedSandboxValue gives the resolved value and the unit line of one
+// sandbox environment variable.
+func expectedSandboxValue(name, runtimeRoot, cacheRoot, dir string, keep bool) (string, string) {
+	if keep && cacheEnvironment(name) {
+		return filepath.Join(cacheRoot, dir), "Environment=" + name + "=%C/" + dir + "\n"
+	}
+	return filepath.Join(runtimeRoot, dir), "Environment=" + name + "=%t/" + dir + "\n"
 }
 
 func TestOwnedKeepCacheNeedsAModelView(t *testing.T) {
