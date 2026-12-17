@@ -1545,7 +1545,7 @@
       "relation": "calls",
       "source": "clients_gnome_tests_extension_behavior_test",
       "source_file": "clients/gnome/tests/extension-behavior.test.js",
-      "source_location": "L126",
+      "source_location": "L129",
       "target": "clients_gnome_tests_extension_behavior_test_shell",
       "weight": 1.0
     },
@@ -1557,7 +1557,7 @@
       "relation": "calls",
       "source": "clients_gnome_tests_extension_behavior_test",
       "source_file": "clients/gnome/tests/extension-behavior.test.js",
-      "source_location": "L139",
+      "source_location": "L142",
       "target": "clients_gnome_tests_extension_behavior_test_settings",
       "weight": 1.0
     },
@@ -1569,7 +1569,7 @@
       "relation": "calls",
       "source": "clients_gnome_tests_extension_behavior_test",
       "source_file": "clients/gnome/tests/extension-behavior.test.js",
-      "source_location": "L141",
+      "source_location": "L144",
       "target": "clients_gnome_tests_extension_behavior_test_status",
       "weight": 1.0
     },
@@ -1581,7 +1581,7 @@
       "relation": "calls",
       "source": "clients_gnome_tests_extension_behavior_test",
       "source_file": "clients/gnome/tests/extension-behavior.test.js",
-      "source_location": "L152",
+      "source_location": "L155",
       "target": "clients_gnome_tests_extension_behavior_test_settle",
       "weight": 1.0
     },
@@ -1605,7 +1605,7 @@
       "relation": "calls",
       "source": "clients_gnome_tests_extension_behavior_test_shell",
       "source_file": "clients/gnome/tests/extension-behavior.test.js",
-      "source_location": "L116",
+      "source_location": "L119",
       "target": "clients_gnome_tests_gjs_modules_loadgjsmodule",
       "weight": 1.0
     },
@@ -1617,7 +1617,7 @@
       "relation": "calls",
       "source": "clients_gnome_tests_extension_behavior_test_shell",
       "source_file": "clients/gnome/tests/extension-behavior.test.js",
-      "source_location": "L121",
+      "source_location": "L124",
       "target": "clients_gnome_tests_extension_behavior_test_settle",
       "weight": 1.0
     },
@@ -19571,6 +19571,54 @@
       "source_file": "internal/runtime/media_stop_test.go",
       "source_location": "L32",
       "target": "internal_runtime_media_stop_test_strictmanager",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_model_view_test_checkmodelviewunit",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L204",
+      "target": "internal_runtime_model_view_test_expectedsandboxvalue",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_model_view_test_testownedmodelviewprotectshomeandkeepscacheonrequest",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L159",
+      "target": "internal_runtime_model_view_test_checkmodelviewunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_model_view_test_testownedmodelviewrenderandparse",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L65",
+      "target": "internal_runtime_model_view_test_checkloadedproperties",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_model_view_test_testownedmodelviewrenderandparse",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L69",
+      "target": "internal_runtime_model_view_test_checktamperedmodelviewsrejected",
       "weight": 1.0
     },
     {
@@ -115318,9 +115366,57 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_runtime_model_view_test_checkloadedproperties",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L74",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_model_view_test_checkmodelviewunit",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L174",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_model_view_test_checktamperedmodelviewsrejected",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L86",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_model_view_test_checktamperedmodelviewsrejected",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L86",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_runtime_model_view_test_testownedkeepcacheneedsamodelview",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L195",
+      "source_location": "L223",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -115332,7 +115428,7 @@
       "relation": "references",
       "source": "internal_runtime_model_view_test_testownedmodelviewneedsthetemplateandweights",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L111",
+      "source_location": "L126",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -115344,7 +115440,7 @@
       "relation": "references",
       "source": "internal_runtime_model_view_test_testownedmodelviewprotectshomeandkeepscacheonrequest",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L133",
+      "source_location": "L148",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -115356,7 +115452,7 @@
       "relation": "references",
       "source": "internal_runtime_model_view_test_testownedmodelviewqualifiesthecachedirectory",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L203",
+      "source_location": "L231",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -115368,7 +115464,7 @@
       "relation": "references",
       "source": "internal_runtime_model_view_test_testownedmodelviewqualifiestheviewfiles",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L85",
+      "source_location": "L100",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -189427,7 +189523,18 @@
       "relation": "contains",
       "source": "internal_runtime_model_view_test",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L111",
+      "source_location": "L100",
+      "target": "internal_runtime_model_view_test_testownedmodelviewqualifiestheviewfiles",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_model_view_test",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L126",
       "target": "internal_runtime_model_view_test_testownedmodelviewneedsthetemplateandweights",
       "weight": 1.0
     },
@@ -189438,7 +189545,7 @@
       "relation": "contains",
       "source": "internal_runtime_model_view_test",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L133",
+      "source_location": "L148",
       "target": "internal_runtime_model_view_test_testownedmodelviewprotectshomeandkeepscacheonrequest",
       "weight": 1.0
     },
@@ -189460,7 +189567,29 @@
       "relation": "contains",
       "source": "internal_runtime_model_view_test",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L195",
+      "source_location": "L174",
+      "target": "internal_runtime_model_view_test_checkmodelviewunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_model_view_test",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L216",
+      "target": "internal_runtime_model_view_test_expectedsandboxvalue",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_model_view_test",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L223",
       "target": "internal_runtime_model_view_test_testownedkeepcacheneedsamodelview",
       "weight": 1.0
     },
@@ -189471,7 +189600,7 @@
       "relation": "contains",
       "source": "internal_runtime_model_view_test",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L203",
+      "source_location": "L231",
       "target": "internal_runtime_model_view_test_testownedmodelviewqualifiesthecachedirectory",
       "weight": 1.0
     },
@@ -189482,8 +189611,19 @@
       "relation": "contains",
       "source": "internal_runtime_model_view_test",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L85",
-      "target": "internal_runtime_model_view_test_testownedmodelviewqualifiestheviewfiles",
+      "source_location": "L74",
+      "target": "internal_runtime_model_view_test_checkloadedproperties",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_model_view_test",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L86",
+      "target": "internal_runtime_model_view_test_checktamperedmodelviewsrejected",
       "weight": 1.0
     },
     {
@@ -252921,9 +253061,69 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_runtime_model_view_test_checkmodelviewunit",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L176",
+      "target": "internal_runtime_owned_launch_test_ownedrenderprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_model_view_test_checkmodelviewunit",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L181",
+      "target": "internal_runtime_owned_launch_renderownedunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_model_view_test_checkmodelviewunit",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L192",
+      "target": "internal_runtime_owned_launch_parseownedlaunchunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_model_view_test_checktamperedmodelviewsrejected",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L94",
+      "target": "internal_runtime_owned_launch_parseownedlaunchunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_model_view_test_expectedsandboxvalue",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L217",
+      "target": "internal_runtime_owned_artifact_sandbox_cacheenvironment",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_runtime_model_view_test_testownedkeepcacheneedsamodelview",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L196",
+      "source_location": "L224",
       "target": "internal_runtime_owned_launch_test_ownedrenderprofile",
       "weight": 1.0
     },
@@ -252935,7 +253135,7 @@
       "relation": "calls",
       "source": "internal_runtime_model_view_test_testownedmodelviewneedsthetemplateandweights",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L120",
+      "source_location": "L135",
       "target": "internal_runtime_owned_launch_test_ownedrenderprofile",
       "weight": 1.0
     },
@@ -252947,7 +253147,7 @@
       "relation": "calls",
       "source": "internal_runtime_model_view_test_testownedmodelviewprotectshomeandkeepscacheonrequest",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L144",
+      "source_location": "L162",
       "target": "internal_runtime_owned_launch_test_ownedrenderprofile",
       "weight": 1.0
     },
@@ -252959,7 +253159,7 @@
       "relation": "calls",
       "source": "internal_runtime_model_view_test_testownedmodelviewprotectshomeandkeepscacheonrequest",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L149",
+      "source_location": "L163",
       "target": "internal_runtime_owned_launch_renderownedunit",
       "weight": 1.0
     },
@@ -252969,33 +253169,9 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_runtime_model_view_test_testownedmodelviewprotectshomeandkeepscacheonrequest",
-      "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L160",
-      "target": "internal_runtime_owned_launch_parseownedlaunchunit",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_runtime_model_view_test_testownedmodelviewprotectshomeandkeepscacheonrequest",
-      "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L173",
-      "target": "internal_runtime_owned_artifact_sandbox_cacheenvironment",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
       "source": "internal_runtime_model_view_test_testownedmodelviewqualifiesthecachedirectory",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L206",
+      "source_location": "L234",
       "target": "internal_runtime_loaded_sandbox_test_newownedfixturewith",
       "weight": 1.0
     },
@@ -253007,7 +253183,7 @@
       "relation": "calls",
       "source": "internal_runtime_model_view_test_testownedmodelviewqualifiesthecachedirectory",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L217",
+      "source_location": "L245",
       "target": "internal_runtime_loaded_sandbox_test_checksandboxreadbackkey",
       "weight": 1.0
     },
@@ -253019,32 +253195,32 @@
       "relation": "calls",
       "source": "internal_runtime_model_view_test_testownedmodelviewqualifiestheviewfiles",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L106",
+      "source_location": "L102",
+      "target": "internal_runtime_loaded_sandbox_test_newownedfixturewith",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_model_view_test_testownedmodelviewqualifiestheviewfiles",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L114",
+      "target": "internal_runtime_loaded_sandbox_test_checksandboxreadbackkey",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_model_view_test_testownedmodelviewqualifiestheviewfiles",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L121",
       "target": "internal_runtime_native_model_readverifiednativelaunch",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_runtime_model_view_test_testownedmodelviewqualifiestheviewfiles",
-      "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L87",
-      "target": "internal_runtime_loaded_sandbox_test_newownedfixturewith",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_runtime_model_view_test_testownedmodelviewqualifiestheviewfiles",
-      "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L99",
-      "target": "internal_runtime_loaded_sandbox_test_checksandboxreadbackkey",
       "weight": 1.0
     },
     {
@@ -286643,7 +286819,7 @@
       "relation": "indirect_call",
       "source": "clients_gnome_tests_extension_behavior_test_shell",
       "source_file": "clients/gnome/tests/extension-behavior.test.js",
-      "source_location": "L102",
+      "source_location": "L105",
       "target": "clients_gnome_tests_extension_behavior_test_label",
       "weight": 1.0
     },
@@ -287273,10 +287449,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "bdf8c07fbba9bd2786edf392f43594dcbc70bb23ab19b6d1d95d9a0920915df5",
+    "content_sha256": "de5c9bdd7d0771bfccecdd394dcb3b78c084d5d5b659d87a3baad01e7d4df65e",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "497bf5ee13d16bedb06adc5ea55bd701e11dac83846f0fd4cf29829185f34ec7",
+    "source_sha256": "2c1a813803b0b7697c22635acef37af13cc087012d716cba1efb14248b5a660c",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -295004,7 +295180,7 @@
             "callee": "enable",
             "file": "clients/gnome/tests/extension-behavior.test.js",
             "lang": "typescript",
-            "line": "L120",
+            "line": "L123",
             "receiver_type": "Extension"
           }
         ]
@@ -316105,11 +316281,55 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_runtime_model_view_test_checkloadedproperties",
+      "label": "checkLoadedProperties()",
+      "norm_label": "checkloadedproperties()",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L74"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_model_view_test_checkmodelviewunit",
+      "label": "checkModelViewUnit()",
+      "norm_label": "checkmodelviewunit()",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L174"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_model_view_test_checktamperedmodelviewsrejected",
+      "label": "checkTamperedModelViewsRejected()",
+      "norm_label": "checktamperedmodelviewsrejected()",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L86"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_model_view_test_expectedsandboxvalue",
+      "label": "expectedSandboxValue()",
+      "norm_label": "expectedsandboxvalue()",
+      "source_file": "internal/runtime/model_view_test.go",
+      "source_location": "L216"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_runtime_model_view_test_testownedkeepcacheneedsamodelview",
       "label": "TestOwnedKeepCacheNeedsAModelView()",
       "norm_label": "testownedkeepcacheneedsamodelview()",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L195"
+      "source_location": "L223"
     },
     {
       "_callable": true,
@@ -316120,7 +316340,7 @@
       "label": "TestOwnedModelViewNeedsTheTemplateAndWeights()",
       "norm_label": "testownedmodelviewneedsthetemplateandweights()",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L111"
+      "source_location": "L126"
     },
     {
       "_callable": true,
@@ -316131,7 +316351,7 @@
       "label": "TestOwnedModelViewProtectsHomeAndKeepsCacheOnRequest()",
       "norm_label": "testownedmodelviewprotectshomeandkeepscacheonrequest()",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L133"
+      "source_location": "L148"
     },
     {
       "_callable": true,
@@ -316142,7 +316362,7 @@
       "label": "TestOwnedModelViewQualifiesTheCacheDirectory()",
       "norm_label": "testownedmodelviewqualifiesthecachedirectory()",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L203"
+      "source_location": "L231"
     },
     {
       "_callable": true,
@@ -316153,7 +316373,7 @@
       "label": "TestOwnedModelViewQualifiesTheViewFiles()",
       "norm_label": "testownedmodelviewqualifiestheviewfiles()",
       "source_file": "internal/runtime/model_view_test.go",
-      "source_location": "L85"
+      "source_location": "L100"
     },
     {
       "_callable": true,
