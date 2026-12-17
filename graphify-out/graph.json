@@ -4567,6 +4567,66 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L29",
+      "target": "clients_setup_sandbox_check_test_launchwith",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L30",
+      "target": "clients_setup_sandbox_check_test_reachfinish",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L34",
+      "target": "clients_setup_sandbox_check_test_argvs",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_sandbox_check_test_launchwith",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L17",
+      "target": "clients_setup_harness_launch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_sandbox_check_test_launchwith",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L18",
+      "target": "clients_setup_sandbox_check_test_prepared",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "clients_setup_serving_ui_checkformserving",
       "source_file": "clients/setup/serving-ui.mjs",
       "source_location": "L226",
@@ -5349,7 +5409,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_layout_createapplicationcards",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L123",
+      "source_location": "L125",
       "target": "clients_setup_profile_ui_editableownedlaunch",
       "weight": 1.0
     },
@@ -5361,7 +5421,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_layout_createapplicationcards",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L131",
+      "source_location": "L133",
       "target": "clients_setup_presentation_roundedcard",
       "weight": 1.0
     },
@@ -5373,7 +5433,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_layout_createapplicationcards",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L136",
+      "source_location": "L138",
       "target": "clients_setup_presentation_applicationheader",
       "weight": 1.0
     },
@@ -5385,7 +5445,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_layout_createapplicationcards",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L159",
+      "source_location": "L161",
       "target": "clients_setup_presentation_linkbutton",
       "weight": 1.0
     },
@@ -5397,7 +5457,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_layout_createapplicationcards",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L168",
+      "source_location": "L170",
       "target": "clients_setup_onboarding_diagnosticreport",
       "weight": 1.0
     },
@@ -5409,8 +5469,20 @@
       "relation": "calls",
       "source": "clients_setup_setup_layout_createapplicationcards",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L168",
+      "source_location": "L170",
       "target": "clients_setup_settings_pages_copysetuptext",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_layout_createsandboxcard",
+      "source_file": "clients/setup/setup-layout.mjs",
+      "source_location": "L185",
+      "target": "clients_setup_presentation_roundedcard",
       "weight": 1.0
     },
     {
@@ -5455,9 +5527,21 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "clients_setup_setup_layout_createshell",
+      "source_file": "clients/setup/setup-layout.mjs",
+      "source_location": "L66",
+      "target": "clients_setup_setup_layout_createsandboxcard",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "clients_setup_setup_window_createsetupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L31",
+      "source_location": "L55",
       "target": "clients_setup_setup_window_setupwindow",
       "weight": 1.0
     },
@@ -5469,7 +5553,31 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L481",
+      "source_location": "L535",
+      "target": "clients_setup_setup_window_sandboxblocks",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L535",
+      "target": "clients_setup_setup_window_usessandbox",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L545",
       "target": "clients_setup_setup_window_setupwindow_showdone",
       "weight": 1.0
     },
@@ -5481,7 +5589,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L483",
+      "source_location": "L547",
       "target": "clients_setup_limits_ui_limitsummary",
       "weight": 1.0
     },
@@ -5493,7 +5601,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L486",
+      "source_location": "L550",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -5505,31 +5613,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_addprofile",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L107",
-      "target": "clients_setup_setup_window_setupwindow_appenddraft",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_setup_window_setupwindow_addprofile",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L107",
-      "target": "clients_setup_setup_window_setupwindow_openapplicationsettings",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_setup_window_setupwindow_addprofile",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L92",
+      "source_location": "L117",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -5541,7 +5625,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_addprofile",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L97",
+      "source_location": "L122",
       "target": "clients_setup_setup_window_setupwindow_profilecontainer",
       "weight": 1.0
     },
@@ -5553,8 +5637,56 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_addprofile",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L98",
+      "source_location": "L123",
       "target": "clients_setup_profile_ui_createprofileeditor",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_addprofile",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L132",
+      "target": "clients_setup_setup_window_setupwindow_appenddraft",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_addprofile",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L132",
+      "target": "clients_setup_setup_window_setupwindow_openapplicationsettings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_allowsandbox",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L530",
+      "target": "clients_setup_setup_window_setupwindow_checksandbox",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_allowsandbox",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L531",
+      "target": "clients_setup_setup_window_sandboxblocks",
       "weight": 1.0
     },
     {
@@ -5565,7 +5697,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L198",
+      "source_location": "L223",
       "target": "clients_setup_discovery_ui_adddrafteditor",
       "weight": 1.0
     },
@@ -5577,7 +5709,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L198",
+      "source_location": "L223",
       "target": "clients_setup_setup_window_setupwindow_navigateapplicationsettings",
       "weight": 1.0
     },
@@ -5589,7 +5721,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L198",
+      "source_location": "L223",
       "target": "clients_setup_setup_window_setupwindow_openapplicationsettings",
       "weight": 1.0
     },
@@ -5601,7 +5733,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L198",
+      "source_location": "L223",
       "target": "clients_setup_setup_window_setupwindow_savedraftselections",
       "weight": 1.0
     },
@@ -5613,7 +5745,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L198",
+      "source_location": "L223",
       "target": "clients_setup_setup_window_setupwindow_updatediscovery",
       "weight": 1.0
     },
@@ -5625,7 +5757,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L202",
+      "source_location": "L227",
       "target": "clients_setup_setup_window_setupwindow_refuseadoptedsourcelimits",
       "weight": 1.0
     },
@@ -5637,7 +5769,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L204",
+      "source_location": "L229",
       "target": "clients_setup_setup_window_setupwindow_requestfor",
       "weight": 1.0
     },
@@ -5649,7 +5781,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L212",
+      "source_location": "L237",
       "target": "clients_setup_setup_window_setupwindow_profilecontainer",
       "weight": 1.0
     },
@@ -5661,7 +5793,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L215",
+      "source_location": "L240",
       "target": "clients_setup_setup_window_setupwindow_addprofile",
       "weight": 1.0
     },
@@ -5673,7 +5805,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L220",
+      "source_location": "L245",
       "target": "clients_setup_setup_window_setupwindow_reviewconfiguration",
       "weight": 1.0
     },
@@ -5685,8 +5817,8 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L222",
-      "target": "clients_setup_setup_window_setupwindow_rendersummary",
+      "source_location": "L247",
+      "target": "clients_setup_setup_window_setupwindow_showfinish",
       "weight": 1.0
     },
     {
@@ -5697,19 +5829,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L222",
-      "target": "clients_setup_setup_window_setupwindow_setstep",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_setup_window_setupwindow_appenddraft",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L230",
+      "source_location": "L255",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -5721,7 +5841,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appenddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L232",
+      "source_location": "L257",
       "target": "clients_setup_model_status_dropmodelstatus",
       "weight": 1.0
     },
@@ -5733,7 +5853,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appendunsupporteddraft",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L245",
+      "source_location": "L270",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -5745,8 +5865,32 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_catalogfor",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L420",
+      "source_location": "L442",
       "target": "clients_setup_review_lowestcatalogversion",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_checksandbox",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L503",
+      "target": "clients_setup_setup_window_usessandbox",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_checksandbox",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L512",
+      "target": "clients_setup_setup_window_sandboxblocks",
       "weight": 1.0
     },
     {
@@ -5757,7 +5901,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_closeapplicationsettings",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L153",
+      "source_location": "L178",
       "target": "clients_setup_setup_window_setupwindow_setstep",
       "weight": 1.0
     },
@@ -5769,7 +5913,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_closerequested",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L504",
+      "source_location": "L568",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -5781,7 +5925,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_closerequested",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L505",
+      "source_location": "L569",
       "target": "clients_setup_model_status_cancelmodelchecks",
       "weight": 1.0
     },
@@ -5793,7 +5937,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_closerequested",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L505",
+      "source_location": "L569",
       "target": "clients_setup_setup_window_setupwindow_canceleditors",
       "weight": 1.0
     },
@@ -5805,7 +5949,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_constructor",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L52",
+      "source_location": "L76",
       "target": "clients_setup_review_reviewedconfiguration",
       "weight": 1.0
     },
@@ -5817,7 +5961,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_constructor",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L59",
+      "source_location": "L83",
       "target": "clients_setup_host_page_createhostprotection",
       "weight": 1.0
     },
@@ -5829,7 +5973,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_constructor",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L59",
+      "source_location": "L83",
       "target": "clients_setup_setup_layout_createapplicationcards",
       "weight": 1.0
     },
@@ -5841,7 +5985,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_constructor",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L59",
+      "source_location": "L83",
       "target": "clients_setup_setup_layout_createfooter",
       "weight": 1.0
     },
@@ -5853,7 +5997,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_constructor",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L59",
+      "source_location": "L83",
       "target": "clients_setup_setup_layout_createsettings",
       "weight": 1.0
     },
@@ -5865,7 +6009,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_constructor",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L59",
+      "source_location": "L83",
       "target": "clients_setup_setup_layout_createshell",
       "weight": 1.0
     },
@@ -5877,8 +6021,32 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_constructor",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L63",
+      "source_location": "L87",
       "target": "clients_setup_setup_window_setupwindow_continuesetup",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_constructor",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L91",
+      "target": "clients_setup_setup_window_setupwindow_allowsandbox",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_constructor",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L91",
+      "target": "clients_setup_setup_window_setupwindow_checksandbox",
       "weight": 1.0
     },
     {
@@ -5889,7 +6057,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_continuesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L315",
+      "source_location": "L340",
       "target": "clients_setup_setup_window_setupwindow_closeapplicationsettings",
       "weight": 1.0
     },
@@ -5901,7 +6069,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_continuesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L318",
+      "source_location": "L343",
       "target": "clients_setup_setup_window_setupwindow_setstep",
       "weight": 1.0
     },
@@ -5913,8 +6081,8 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_continuesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L324",
-      "target": "clients_setup_setup_window_prepareeditor",
+      "source_location": "L349",
+      "target": "clients_setup_setup_window_prepareeditors",
       "weight": 1.0
     },
     {
@@ -5925,7 +6093,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_continuesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L337",
+      "source_location": "L362",
       "target": "clients_setup_setup_window_setupwindow_profilecontainer",
       "weight": 1.0
     },
@@ -5937,7 +6105,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_continuesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L341",
+      "source_location": "L366",
       "target": "clients_setup_setup_window_setupwindow_addprofile",
       "weight": 1.0
     },
@@ -5949,7 +6117,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_continuesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L344",
+      "source_location": "L369",
       "target": "clients_setup_setup_window_setupwindow_reviewconfiguration",
       "weight": 1.0
     },
@@ -5961,8 +6129,8 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_continuesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L345",
-      "target": "clients_setup_setup_window_setupwindow_rendersummary",
+      "source_location": "L369",
+      "target": "clients_setup_setup_window_setupwindow_showfinish",
       "weight": 1.0
     },
     {
@@ -5973,7 +6141,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_continuesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L348",
+      "source_location": "L370",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -5985,7 +6153,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_continuesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L348",
+      "source_location": "L370",
       "target": "clients_setup_setup_window_setupwindow_reportcontinueerror",
       "weight": 1.0
     },
@@ -5997,7 +6165,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_detectionmessage",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L391",
+      "source_location": "L413",
       "target": "clients_setup_onboarding_candidatediagnostics",
       "weight": 1.0
     },
@@ -6009,7 +6177,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_field",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L412",
+      "source_location": "L434",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -6021,7 +6189,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_goback",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L463",
+      "source_location": "L485",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -6033,7 +6201,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_goback",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L466",
+      "source_location": "L488",
       "target": "clients_setup_setup_window_setupwindow_canceleditors",
       "weight": 1.0
     },
@@ -6045,7 +6213,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_goback",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L467",
+      "source_location": "L489",
       "target": "clients_setup_setup_window_setupwindow_closeapplicationsettings",
       "weight": 1.0
     },
@@ -6057,7 +6225,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_goback",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L467",
+      "source_location": "L489",
       "target": "clients_setup_setup_window_setupwindow_setstep",
       "weight": 1.0
     },
@@ -6069,7 +6237,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L522",
+      "source_location": "L586",
       "target": "clients_setup_setup_window_setupwindow_appenddraft",
       "weight": 1.0
     },
@@ -6081,7 +6249,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L523",
+      "source_location": "L587",
       "target": "clients_setup_setup_window_setupwindow_appendunsupporteddraft",
       "weight": 1.0
     },
@@ -6093,7 +6261,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L530",
+      "source_location": "L594",
       "target": "clients_setup_setup_window_setupwindow_field",
       "weight": 1.0
     },
@@ -6105,7 +6273,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L532",
+      "source_location": "L596",
       "target": "clients_setup_setup_window_setupwindow_addprofile",
       "weight": 1.0
     },
@@ -6117,7 +6285,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L535",
+      "source_location": "L599",
       "target": "clients_setup_model_status_loadmodelstatus",
       "weight": 1.0
     },
@@ -6129,7 +6297,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L535",
+      "source_location": "L599",
       "target": "clients_setup_setup_window_setupwindow_updateapplicationcards",
       "weight": 1.0
     },
@@ -6141,7 +6309,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_navigateapplicationsettings",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L168",
+      "source_location": "L193",
       "target": "clients_setup_model_status_refreshmodelstatus",
       "weight": 1.0
     },
@@ -6153,7 +6321,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_openapplicationsettings",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L131",
+      "source_location": "L156",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -6165,7 +6333,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_openapplicationsettings",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L133",
+      "source_location": "L158",
       "target": "clients_setup_setup_window_setupwindow_setstep",
       "weight": 1.0
     },
@@ -6177,7 +6345,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_openapplicationsettings",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L143",
+      "source_location": "L168",
       "target": "clients_setup_model_status_showmodelstatus",
       "weight": 1.0
     },
@@ -6189,7 +6357,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_postponesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L456",
+      "source_location": "L478",
       "target": "clients_setup_setup_window_setupwindow_closeapplicationsettings",
       "weight": 1.0
     },
@@ -6201,7 +6369,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_postponesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L459",
+      "source_location": "L481",
       "target": "clients_setup_model_status_cancelmodelchecks",
       "weight": 1.0
     },
@@ -6213,7 +6381,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_postponesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L459",
+      "source_location": "L481",
       "target": "clients_setup_setup_window_setupwindow_canceleditors",
       "weight": 1.0
     },
@@ -6225,7 +6393,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_preparedprofile",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L299",
+      "source_location": "L324",
       "target": "clients_setup_setup_window_setupwindow_refuseadoptedsourcelimits",
       "weight": 1.0
     },
@@ -6237,7 +6405,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_refuseadoptedsourcelimits",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L307",
+      "source_location": "L332",
       "target": "clients_setup_limits_ui_refuseadoptedlimits",
       "weight": 1.0
     },
@@ -6249,7 +6417,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_rendersummary",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L77",
+      "source_location": "L102",
       "target": "clients_setup_model_status_clearsummarystatus",
       "weight": 1.0
     },
@@ -6261,7 +6429,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_rendersummary",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L79",
+      "source_location": "L104",
       "target": "clients_setup_setup_window_setupwindow_runtimeof",
       "weight": 1.0
     },
@@ -6273,7 +6441,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_rendersummary",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L80",
+      "source_location": "L105",
       "target": "clients_setup_presentation_roundedcard",
       "weight": 1.0
     },
@@ -6285,7 +6453,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_rendersummary",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L81",
+      "source_location": "L106",
       "target": "clients_setup_presentation_applicationheader",
       "weight": 1.0
     },
@@ -6297,7 +6465,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_rendersummary",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L83",
+      "source_location": "L108",
       "target": "clients_setup_model_status_modelstatusline",
       "weight": 1.0
     },
@@ -6309,7 +6477,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_rendersummary",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L84",
+      "source_location": "L109",
       "target": "clients_setup_serving_ui_servingsummary",
       "weight": 1.0
     },
@@ -6321,7 +6489,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_reportcontinueerror",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L357",
+      "source_location": "L379",
       "target": "clients_setup_setup_window_setupwindow_setstep",
       "weight": 1.0
     },
@@ -6333,7 +6501,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_reportcontinueerror",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L360",
+      "source_location": "L382",
       "target": "clients_setup_limits_ui_limitsummary",
       "weight": 1.0
     },
@@ -6345,7 +6513,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_requestfor",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L435",
+      "source_location": "L457",
       "target": "clients_setup_host_protection_hostrequest",
       "weight": 1.0
     },
@@ -6357,7 +6525,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_requestfor",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L436",
+      "source_location": "L458",
       "target": "clients_setup_setup_window_setupwindow_catalogfor",
       "weight": 1.0
     },
@@ -6369,7 +6537,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_reviewconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L257",
+      "source_location": "L282",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -6381,7 +6549,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_reviewconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L259",
+      "source_location": "L284",
       "target": "clients_setup_setup_window_setupwindow_serialize",
       "weight": 1.0
     },
@@ -6393,7 +6561,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_reviewconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L265",
+      "source_location": "L290",
       "target": "clients_setup_onboarding_recordfingerprint",
       "weight": 1.0
     },
@@ -6405,7 +6573,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_reviewconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L277",
+      "source_location": "L302",
       "target": "clients_setup_serving_ui_servingsummaries",
       "weight": 1.0
     },
@@ -6417,7 +6585,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_reviewconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L283",
+      "source_location": "L308",
       "target": "clients_setup_limits_ui_limitsummary",
       "weight": 1.0
     },
@@ -6429,7 +6597,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_savedraftselections",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L446",
+      "source_location": "L468",
       "target": "clients_setup_limits_ui_labelledlimitcheck",
       "weight": 1.0
     },
@@ -6441,7 +6609,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_savedraftselections",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L447",
+      "source_location": "L469",
       "target": "clients_setup_review_draftsversion",
       "weight": 1.0
     },
@@ -6453,7 +6621,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_savedraftselections",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L450",
+      "source_location": "L472",
       "target": "clients_setup_limits_ui_limitsummary",
       "weight": 1.0
     },
@@ -6465,7 +6633,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_selectapplication",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L189",
+      "source_location": "L214",
       "target": "clients_setup_setup_window_setupwindow_runtimeof",
       "weight": 1.0
     },
@@ -6477,7 +6645,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_selectapplication",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L190",
+      "source_location": "L215",
       "target": "clients_setup_setup_window_setupwindow_appenddraft",
       "weight": 1.0
     },
@@ -6489,7 +6657,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_serialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L428",
+      "source_location": "L450",
       "target": "clients_setup_setup_window_setupwindow_requestfor",
       "weight": 1.0
     },
@@ -6501,8 +6669,44 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_setstep",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L116",
+      "source_location": "L141",
       "target": "clients_setup_setup_window_setupwindow_closeapplicationsettings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_showfinish",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L495",
+      "target": "clients_setup_setup_window_setupwindow_rendersummary",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_showfinish",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L495",
+      "target": "clients_setup_setup_window_setupwindow_setstep",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_showfinish",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L498",
+      "target": "clients_setup_setup_window_setupwindow_checksandbox",
       "weight": 1.0
     },
     {
@@ -6513,7 +6717,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_start",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L71",
+      "source_location": "L96",
       "target": "clients_setup_setup_window_setupwindow_initialize",
       "weight": 1.0
     },
@@ -6525,7 +6729,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_updateapplicationcards",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L381",
+      "source_location": "L403",
       "target": "clients_setup_setup_window_setupwindow_detectionmessage",
       "weight": 1.0
     },
@@ -6537,7 +6741,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_updateapplicationcards",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L383",
+      "source_location": "L405",
       "target": "clients_setup_setup_window_setupwindow_runtimeof",
       "weight": 1.0
     },
@@ -6549,7 +6753,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_updatediscovery",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L373",
+      "source_location": "L395",
       "target": "clients_setup_setup_window_setupwindow_detectionmessage",
       "weight": 1.0
     },
@@ -7533,7 +7737,7 @@
       "relation": "calls",
       "source": "cmd_llm_setup_main_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L59",
+      "source_location": "L62",
       "target": "cmd_llm_setup_main_systemactions",
       "weight": 1.0
     },
@@ -25759,6 +25963,90 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "internal_setup_sandbox_check_checksandbox",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L68",
+      "target": "internal_setup_sandbox_check_namespacerefused",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_sandbox_check_checksandbox",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L75",
+      "target": "internal_setup_sandbox_check_sandboxdetail",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_sandbox_check_sandboxchecknow",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L123",
+      "target": "internal_setup_sandbox_check_checksandbox",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_sandbox_check_sandboxchecknow",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L123",
+      "target": "internal_setup_sandbox_check_profileloadedin",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_sandbox_check_test_testchecksandboxboundsthedetail",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L68",
+      "target": "internal_setup_sandbox_check_test_profileloaded",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_sandbox_check_test_testchecksandboxreportseachstate",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L27",
+      "target": "internal_setup_sandbox_check_test_exitwith",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_sandbox_check_test_testchecksandboxreportseachstate",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L54",
+      "target": "internal_setup_sandbox_check_test_profileloaded",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_setup_serving_options_parseservinghelp",
       "source_file": "internal/setup/serving_options.go",
       "source_location": "L117",
@@ -32133,7 +32421,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_run",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L72",
+      "source_location": "L75",
       "target": "cmd_llm_setup_main_actioncontext",
       "weight": 1.0
     },
@@ -32145,7 +32433,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L102",
+      "source_location": "L105",
       "target": "cmd_llm_setup_main_rungpucorrection",
       "weight": 1.0
     },
@@ -32157,7 +32445,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L112",
+      "source_location": "L115",
       "target": "cmd_llm_setup_main_modelstatuscontext",
       "weight": 1.0
     },
@@ -32169,7 +32457,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L120",
+      "source_location": "L123",
       "target": "cmd_llm_setup_main_runmodelcheck",
       "weight": 1.0
     },
@@ -32181,7 +32469,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L122",
+      "source_location": "L127",
       "target": "cmd_llm_setup_main_rundrafts",
       "weight": 1.0
     },
@@ -32193,7 +32481,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L124",
+      "source_location": "L129",
       "target": "cmd_llm_setup_main_runsavedrafts",
       "weight": 1.0
     },
@@ -42933,7 +43221,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L29",
+      "source_location": "L30",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -42945,7 +43233,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L29",
+      "source_location": "L30",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_setup_request",
       "weight": 1.0
     },
@@ -42957,7 +43245,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L32",
+      "source_location": "L33",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_setup_discovery",
       "weight": 1.0
     },
@@ -42969,7 +43257,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L33",
+      "source_location": "L34",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_setup_preparedapplication",
       "weight": 1.0
     },
@@ -42981,7 +43269,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L33",
+      "source_location": "L34",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_setup_preparerequest",
       "weight": 1.0
     },
@@ -42993,7 +43281,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L34",
+      "source_location": "L35",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_setup_applicationcandidate",
       "weight": 1.0
     },
@@ -43005,7 +43293,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L34",
+      "source_location": "L35",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_setup_proberequest",
       "weight": 1.0
     },
@@ -43017,8 +43305,20 @@
       "relation": "references",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L37",
+      "source_location": "L38",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "relation": "references",
+      "source": "llm_setup_setupactions",
+      "source_file": "cmd/llm-setup/main.go",
+      "source_location": "L40",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_setup_sandboxcheck",
       "weight": 1.0
     },
     {
@@ -47518,6 +47818,18 @@
       "confidence_score": 1.0,
       "context": "import",
       "relation": "imports",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L3",
+      "target": "clients_setup_harness_launch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
       "source_location": "L1",
@@ -51026,6 +51338,42 @@
       "source_file": "clients/setup/review.test.mjs",
       "source_location": "L3",
       "target": "clients_setup_review",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L1",
+      "target": "ref_node_test",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L2",
+      "target": "ref_node_assert",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L3",
+      "target": "clients_setup_harness",
       "weight": 1.0
     },
     {
@@ -87538,6 +87886,198 @@
       "confidence_score": 1.0,
       "context": "import",
       "relation": "imports_from",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L10",
+      "target": "go_pkg_time",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L12",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_runtime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L4",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L5",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L6",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L7",
+      "target": "go_pkg_os_exec",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L8",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L9",
+      "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L10",
+      "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L11",
+      "target": "go_pkg_testing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L4",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L5",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L7",
+      "target": "go_pkg_os_exec",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L9",
+      "target": "go_pkg_slices",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
       "source": "internal_setup_serving_options",
       "source_file": "internal/setup/serving_options.go",
       "source_location": "L10",
@@ -100668,7 +101208,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_modelstatuscontext",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L271",
+      "source_location": "L276",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -100680,7 +101220,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_modelstatuscontext",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L271",
+      "source_location": "L276",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_setup_modelstatusrequest",
       "weight": 1.0
     },
@@ -100692,7 +101232,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_rundrafts",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L170",
+      "source_location": "L175",
       "target": "go_type_io_writer",
       "weight": 1.0
     },
@@ -100704,7 +101244,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_rungpucorrection",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L151",
+      "source_location": "L156",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -100716,7 +101256,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_rungpucorrection",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L151",
+      "source_location": "L156",
       "target": "go_type_io_reader",
       "weight": 1.0
     },
@@ -100728,7 +101268,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_rungpucorrection",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L151",
+      "source_location": "L156",
       "target": "go_type_io_writer",
       "weight": 1.0
     },
@@ -100740,7 +101280,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_runmodelcheck",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L257",
+      "source_location": "L262",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -100752,7 +101292,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_runmodelcheck",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L257",
+      "source_location": "L262",
       "target": "go_type_io_reader",
       "weight": 1.0
     },
@@ -100764,7 +101304,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_runmodelcheck",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L257",
+      "source_location": "L262",
       "target": "go_type_io_writer",
       "weight": 1.0
     },
@@ -100776,7 +101316,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_runsavedrafts",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L184",
+      "source_location": "L189",
       "target": "go_type_io_reader",
       "weight": 1.0
     },
@@ -100788,7 +101328,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_runsavedrafts",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L184",
+      "source_location": "L189",
       "target": "go_type_io_writer",
       "weight": 1.0
     },
@@ -100945,6 +101485,18 @@
       "source": "cmd_llm_setup_main_test_testrun",
       "source_file": "cmd/llm-setup/main_test.go",
       "source_location": "L34",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "cmd_llm_setup_main_test_testsandboxcheckwritestheresultandrefusesroot",
+      "source_file": "cmd/llm-setup/main_test.go",
+      "source_location": "L372",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -125542,6 +126094,90 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_setup_sandbox_check_checksandbox",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L60",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_sandbox_check_checksandbox",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L60",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_runtime_commandfunc",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_sandbox_check_sandboxchecknow",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L122",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_sandbox_check_test_exitwith",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L15",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_sandbox_check_test_testchecksandboxboundsthedetail",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L65",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_sandbox_check_test_testchecksandboxreportseachstate",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L26",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_sandbox_check_test_testprofileloadedinreadsthekernellist",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L75",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_setup_serving_options_test_servingdraft",
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L42",
@@ -136980,7 +137616,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_run",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L64",
+      "source_location": "L67",
       "target": "go_type_io_reader",
       "weight": 1.0
     },
@@ -136992,7 +137628,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_run",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L64",
+      "source_location": "L67",
       "target": "go_type_io_writer",
       "weight": 1.0
     },
@@ -137004,7 +137640,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L87",
+      "source_location": "L90",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -137016,7 +137652,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L87",
+      "source_location": "L90",
       "target": "go_type_io_reader",
       "weight": 1.0
     },
@@ -137028,7 +137664,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L87",
+      "source_location": "L90",
       "target": "go_type_io_writer",
       "weight": 1.0
     },
@@ -137040,7 +137676,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_rundiscover",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L163",
+      "source_location": "L168",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -137052,7 +137688,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_rundiscover",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L163",
+      "source_location": "L168",
       "target": "go_type_io_writer",
       "weight": 1.0
     },
@@ -137064,7 +137700,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_runplanned",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L206",
+      "source_location": "L211",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -137076,7 +137712,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_runplanned",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L206",
+      "source_location": "L211",
       "target": "go_type_io_reader",
       "weight": 1.0
     },
@@ -137088,7 +137724,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_runplanned",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L206",
+      "source_location": "L211",
       "target": "go_type_io_writer",
       "weight": 1.0
     },
@@ -137100,7 +137736,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_runprobe",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L195",
+      "source_location": "L200",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -137112,7 +137748,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_runprobe",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L195",
+      "source_location": "L200",
       "target": "go_type_io_reader",
       "weight": 1.0
     },
@@ -137124,7 +137760,7 @@
       "relation": "references",
       "source": "llm_setup_setupactions_runprobe",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L195",
+      "source_location": "L200",
       "target": "go_type_io_writer",
       "weight": 1.0
     },
@@ -155676,7 +156312,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_actioncontext",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L243",
+      "source_location": "L248",
       "target": "go_type_context_cancelfunc",
       "weight": 1.0
     },
@@ -155688,7 +156324,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_actioncontext",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L243",
+      "source_location": "L248",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -155700,7 +156336,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_modelstatuscontext",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L271",
+      "source_location": "L276",
       "target": "go_type_context_cancelfunc",
       "weight": 1.0
     },
@@ -155712,7 +156348,7 @@
       "relation": "references",
       "source": "cmd_llm_setup_main_systemactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L41",
+      "source_location": "L43",
       "target": "llm_setup_setupactions",
       "weight": 1.0
     },
@@ -159470,6 +160106,30 @@
       "source_file": "internal/setup/owned_units.go",
       "source_location": "L231",
       "target": "setup_unitjournal",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_setup_sandbox_check_checksandbox",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L60",
+      "target": "internal_setup_sandbox_check_go_setup_sandboxcheck",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_setup_sandbox_check_sandboxchecknow",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L122",
+      "target": "internal_setup_sandbox_check_go_setup_sandboxcheck",
       "weight": 1.0
     },
     {
@@ -167773,6 +168433,72 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "contains",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L11",
+      "target": "clients_setup_sandbox_check_test_prepared",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L15",
+      "target": "clients_setup_sandbox_check_test_launchwith",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L20",
+      "target": "clients_setup_sandbox_check_test_reachfinish",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L26",
+      "target": "clients_setup_sandbox_check_test_argvs",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L6",
+      "target": "clients_setup_sandbox_check_test_request",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_sandbox_check_test",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L8",
+      "target": "clients_setup_sandbox_check_test_installation",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
       "source_location": "L13",
@@ -168270,7 +168996,7 @@
       "relation": "contains",
       "source": "clients_setup_setup_layout",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L111",
+      "source_location": "L113",
       "target": "clients_setup_setup_layout_createapplicationcards",
       "weight": 1.0
     },
@@ -168281,7 +169007,18 @@
       "relation": "contains",
       "source": "clients_setup_setup_layout",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L180",
+      "source_location": "L184",
+      "target": "clients_setup_setup_layout_createsandboxcard",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_setup_layout",
+      "source_file": "clients/setup/setup-layout.mjs",
+      "source_location": "L193",
       "target": "clients_setup_setup_layout_createdonepage",
       "weight": 1.0
     },
@@ -168292,7 +169029,7 @@
       "relation": "contains",
       "source": "clients_setup_setup_layout",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L190",
+      "source_location": "L203",
       "target": "clients_setup_setup_layout_createfooter",
       "weight": 1.0
     },
@@ -168303,7 +169040,7 @@
       "relation": "contains",
       "source": "clients_setup_setup_layout",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L80",
+      "source_location": "L82",
       "target": "clients_setup_setup_layout_createsettings",
       "weight": 1.0
     },
@@ -168314,7 +169051,51 @@
       "relation": "contains",
       "source": "clients_setup_setup_window",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L24",
+      "source_location": "L23",
+      "target": "clients_setup_setup_window_sandboxhelper",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_setup_window",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L25",
+      "target": "clients_setup_setup_window_sandboxmessages",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_setup_window",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L34",
+      "target": "clients_setup_setup_window_usessandbox",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_setup_window",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L35",
+      "target": "clients_setup_setup_window_sandboxblocks",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_setup_window",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L39",
       "target": "clients_setup_setup_window_prepareeditor",
       "weight": 1.0
     },
@@ -168325,7 +169106,18 @@
       "relation": "contains",
       "source": "clients_setup_setup_window",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L31",
+      "source_location": "L48",
+      "target": "clients_setup_setup_window_prepareeditors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_setup_window",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L55",
       "target": "clients_setup_setup_window_createsetupwindow",
       "weight": 1.0
     },
@@ -168336,7 +169128,7 @@
       "relation": "contains",
       "source": "clients_setup_setup_window",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L33",
+      "source_location": "L57",
       "target": "clients_setup_setup_window_setupwindow",
       "weight": 1.0
     },
@@ -169887,7 +170679,7 @@
       "relation": "contains",
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L151",
+      "source_location": "L156",
       "target": "cmd_llm_setup_main_rungpucorrection",
       "weight": 1.0
     },
@@ -169898,7 +170690,7 @@
       "relation": "contains",
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L170",
+      "source_location": "L175",
       "target": "cmd_llm_setup_main_rundrafts",
       "weight": 1.0
     },
@@ -169909,7 +170701,7 @@
       "relation": "contains",
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L184",
+      "source_location": "L189",
       "target": "cmd_llm_setup_main_runsavedrafts",
       "weight": 1.0
     },
@@ -169920,7 +170712,7 @@
       "relation": "contains",
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L243",
+      "source_location": "L248",
       "target": "cmd_llm_setup_main_actioncontext",
       "weight": 1.0
     },
@@ -169931,7 +170723,7 @@
       "relation": "contains",
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L257",
+      "source_location": "L262",
       "target": "cmd_llm_setup_main_runmodelcheck",
       "weight": 1.0
     },
@@ -169942,18 +170734,7 @@
       "relation": "contains",
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L27",
-      "target": "llm_setup_setupactions",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "cmd_llm_setup_main",
-      "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L271",
+      "source_location": "L276",
       "target": "cmd_llm_setup_main_modelstatuscontext",
       "weight": 1.0
     },
@@ -169964,7 +170745,18 @@
       "relation": "contains",
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L41",
+      "source_location": "L28",
+      "target": "llm_setup_setupactions",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "cmd_llm_setup_main",
+      "source_file": "cmd/llm-setup/main.go",
+      "source_location": "L43",
       "target": "cmd_llm_setup_main_systemactions",
       "weight": 1.0
     },
@@ -169975,7 +170767,7 @@
       "relation": "contains",
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L58",
+      "source_location": "L61",
       "target": "cmd_llm_setup_main_main",
       "weight": 1.0
     },
@@ -170109,6 +170901,17 @@
       "source_file": "cmd/llm-setup/main_test.go",
       "source_location": "L348",
       "target": "cmd_llm_setup_main_test_testmodelcheckcontext",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "cmd_llm_setup_main_test",
+      "source_file": "cmd/llm-setup/main_test.go",
+      "source_location": "L372",
+      "target": "cmd_llm_setup_main_test_testsandboxcheckwritestheresultandrefusesroot",
       "weight": 1.0
     },
     {
@@ -171812,7 +172615,7 @@
       "relation": "contains",
       "source": "docs_operations_continuous_integration_coverage",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L212",
+      "source_location": "L218",
       "target": "docs_operations_installed_applications_that_need_correction",
       "weight": 1.0
     },
@@ -171823,7 +172626,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L788",
+      "source_location": "L794",
       "target": "docs_operations_placement",
       "weight": 1.0
     },
@@ -171834,7 +172637,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L792",
+      "source_location": "L798",
       "target": "docs_operations_before_enablement",
       "weight": 1.0
     },
@@ -171845,7 +172648,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L798",
+      "source_location": "L804",
       "target": "docs_operations_activation",
       "weight": 1.0
     },
@@ -171856,7 +172659,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L802",
+      "source_location": "L808",
       "target": "docs_operations_idle_transition",
       "weight": 1.0
     },
@@ -171867,7 +172670,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L815",
+      "source_location": "L821",
       "target": "docs_operations_idle_inputs",
       "weight": 1.0
     },
@@ -171878,7 +172681,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L821",
+      "source_location": "L827",
       "target": "docs_operations_ownership_transfer_with_an_armed_idle_deadline",
       "weight": 1.0
     },
@@ -171889,7 +172692,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L825",
+      "source_location": "L831",
       "target": "docs_operations_activity_definition",
       "weight": 1.0
     },
@@ -171900,7 +172703,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L829",
+      "source_location": "L835",
       "target": "docs_operations_settings",
       "weight": 1.0
     },
@@ -171911,7 +172714,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L835",
+      "source_location": "L841",
       "target": "docs_operations_status_interface",
       "weight": 1.0
     },
@@ -171922,7 +172725,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L839",
+      "source_location": "L845",
       "target": "docs_operations_boundaries",
       "weight": 1.0
     },
@@ -171933,7 +172736,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L843",
+      "source_location": "L849",
       "target": "docs_operations_acceptance",
       "weight": 1.0
     },
@@ -171944,7 +172747,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L230",
+      "source_location": "L236",
       "target": "docs_operations_use_and_recover_workloads",
       "weight": 1.0
     },
@@ -171955,7 +172758,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L376",
+      "source_location": "L382",
       "target": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "weight": 1.0
     },
@@ -171966,7 +172769,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L480",
+      "source_location": "L486",
       "target": "docs_operations_local_operator_protocol",
       "weight": 1.0
     },
@@ -171977,7 +172780,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L719",
+      "source_location": "L725",
       "target": "docs_operations_optional_requester_ingress",
       "weight": 1.0
     },
@@ -171988,7 +172791,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L784",
+      "source_location": "L790",
       "target": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "weight": 1.0
     },
@@ -172010,7 +172813,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L120",
+      "source_location": "L126",
       "target": "docs_operations_vllm_kv_cache_and_batching_options",
       "weight": 1.0
     },
@@ -172032,7 +172835,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L155",
+      "source_location": "L161",
       "target": "docs_operations_upgrade_and_interrupted_activation",
       "weight": 1.0
     },
@@ -172043,7 +172846,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L183",
+      "source_location": "L189",
       "target": "docs_operations_restore_and_rollback",
       "weight": 1.0
     },
@@ -172054,7 +172857,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L202",
+      "source_location": "L208",
       "target": "docs_operations_remove_and_reinstall",
       "weight": 1.0
     },
@@ -172065,7 +172868,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L208",
+      "source_location": "L214",
       "target": "docs_operations_continuous_integration_coverage",
       "weight": 1.0
     },
@@ -172109,7 +172912,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L488",
+      "source_location": "L494",
       "target": "docs_operations_request_and_response",
       "weight": 1.0
     },
@@ -172120,7 +172923,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L520",
+      "source_location": "L526",
       "target": "docs_operations_other_programs_on_the_gpu",
       "weight": 1.0
     },
@@ -172131,7 +172934,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L549",
+      "source_location": "L555",
       "target": "docs_operations_limit_checks",
       "weight": 1.0
     },
@@ -172142,7 +172945,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L595",
+      "source_location": "L601",
       "target": "docs_operations_operator_settings",
       "weight": 1.0
     },
@@ -172153,7 +172956,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L617",
+      "source_location": "L623",
       "target": "docs_operations_demand_activation",
       "weight": 1.0
     },
@@ -172164,7 +172967,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L649",
+      "source_location": "L655",
       "target": "docs_operations_inactivity_policy_tick",
       "weight": 1.0
     },
@@ -172175,7 +172978,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L661",
+      "source_location": "L667",
       "target": "docs_operations_lifetimes_and_limits",
       "weight": 1.0
     },
@@ -172186,7 +172989,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L679",
+      "source_location": "L685",
       "target": "docs_operations_client_for_the_gnome_shell_extension",
       "weight": 1.0
     },
@@ -172197,7 +173000,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L382",
+      "source_location": "L388",
       "target": "docs_operations_make_a_backup_before_an_upgrade",
       "weight": 1.0
     },
@@ -172208,7 +173011,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L396",
+      "source_location": "L402",
       "target": "docs_operations_pre_migration_snapshots",
       "weight": 1.0
     },
@@ -172219,7 +173022,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L414",
+      "source_location": "L420",
       "target": "docs_operations_restore_a_backup",
       "weight": 1.0
     },
@@ -172230,7 +173033,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L456",
+      "source_location": "L462",
       "target": "docs_operations_roll_back_a_release",
       "weight": 1.0
     },
@@ -172241,7 +173044,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L723",
+      "source_location": "L729",
       "target": "docs_operations_configuration",
       "weight": 1.0
     },
@@ -172252,7 +173055,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L750",
+      "source_location": "L756",
       "target": "docs_operations_requests_and_cancellation",
       "weight": 1.0
     },
@@ -172263,7 +173066,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L778",
+      "source_location": "L784",
       "target": "docs_operations_durable_evidence",
       "weight": 1.0
     },
@@ -172274,7 +173077,7 @@
       "relation": "contains",
       "source": "docs_operations_ownership_and_unfinished_work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L327",
+      "source_location": "L333",
       "target": "docs_operations_recover_after_a_failed_transfer_or_switch",
       "weight": 1.0
     },
@@ -172285,7 +173088,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L236",
+      "source_location": "L242",
       "target": "docs_operations_check_the_deployment",
       "weight": 1.0
     },
@@ -172296,7 +173099,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L248",
+      "source_location": "L254",
       "target": "docs_operations_switch_workloads",
       "weight": 1.0
     },
@@ -172307,7 +173110,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L258",
+      "source_location": "L264",
       "target": "docs_operations_boot_and_explicit_recovery",
       "weight": 1.0
     },
@@ -172318,7 +173121,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L283",
+      "source_location": "L289",
       "target": "docs_operations_interrupted_legacy_discovery",
       "weight": 1.0
     },
@@ -172329,7 +173132,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L301",
+      "source_location": "L307",
       "target": "docs_operations_ownership_and_unfinished_work",
       "weight": 1.0
     },
@@ -172340,7 +173143,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L337",
+      "source_location": "L343",
       "target": "docs_operations_resolve_orphaned_work",
       "weight": 1.0
     },
@@ -172351,7 +173154,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L351",
+      "source_location": "L357",
       "target": "docs_operations_restore_state",
       "weight": 1.0
     },
@@ -172362,7 +173165,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L357",
+      "source_location": "L363",
       "target": "docs_operations_keep_or_archive_audit_history",
       "weight": 1.0
     },
@@ -172373,7 +173176,7 @@
       "relation": "contains",
       "source": "docs_operations_vllm_kv_cache_and_batching_options",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L143",
+      "source_location": "L149",
       "target": "docs_operations_setup_controls",
       "weight": 1.0
     },
@@ -172384,7 +173187,7 @@
       "relation": "contains",
       "source": "docs_operations_vllm_kv_cache_and_batching_options",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L149",
+      "source_location": "L155",
       "target": "docs_operations_capacity_admission",
       "weight": 1.0
     },
@@ -200333,6 +201136,127 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "contains",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L104",
+      "target": "internal_setup_sandbox_check_profileloadedin",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L122",
+      "target": "internal_setup_sandbox_check_sandboxchecknow",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L52",
+      "target": "internal_setup_sandbox_check_go_setup_sandboxcheck",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L60",
+      "target": "internal_setup_sandbox_check_checksandbox",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L82",
+      "target": "internal_setup_sandbox_check_namespacerefused",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_sandbox_check",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L90",
+      "target": "internal_setup_sandbox_check_sandboxdetail",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L15",
+      "target": "internal_setup_sandbox_check_test_exitwith",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L24",
+      "target": "internal_setup_sandbox_check_test_profileloaded",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L26",
+      "target": "internal_setup_sandbox_check_test_testchecksandboxreportseachstate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L65",
+      "target": "internal_setup_sandbox_check_test_testchecksandboxboundsthedetail",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_sandbox_check_test",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L75",
+      "target": "internal_setup_sandbox_check_test_testprofileloadedinreadsthekernellist",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
       "source": "internal_setup_serving_options",
       "source_file": "internal/setup/serving_options.go",
       "source_location": "L124",
@@ -215295,370 +216219,7 @@
       "relation": "method",
       "source": "clients_setup_setup_window_setupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L111",
-      "target": "clients_setup_setup_window_setupwindow_profilecontainer",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L115",
-      "target": "clients_setup_setup_window_setupwindow_setstep",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L130",
-      "target": "clients_setup_setup_window_setupwindow_openapplicationsettings",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L146",
-      "target": "clients_setup_setup_window_setupwindow_closeapplicationsettings",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L162",
-      "target": "clients_setup_setup_window_setupwindow_navigateapplicationsettings",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L178",
-      "target": "clients_setup_setup_window_setupwindow_selectapplication",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L194",
-      "target": "clients_setup_setup_window_setupwindow_appenddraft",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L239",
-      "target": "clients_setup_setup_window_setupwindow_appendunsupporteddraft",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L251",
-      "target": "clients_setup_setup_window_setupwindow_canceleditors",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L255",
-      "target": "clients_setup_setup_window_setupwindow_reviewconfiguration",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L289",
-      "target": "clients_setup_setup_window_setupwindow_preparedstillcurrent",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L293",
-      "target": "clients_setup_setup_window_setupwindow_preparedprofile",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L306",
-      "target": "clients_setup_setup_window_setupwindow_refuseadoptedsourcelimits",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L310",
-      "target": "clients_setup_setup_window_setupwindow_continuesetup",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L34",
-      "target": "clients_setup_setup_window_setupwindow_constructor",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L354",
-      "target": "clients_setup_setup_window_setupwindow_reportcontinueerror",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L364",
-      "target": "clients_setup_setup_window_setupwindow_updatediscovery",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L377",
-      "target": "clients_setup_setup_window_setupwindow_updateapplicationcards",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L387",
-      "target": "clients_setup_setup_window_setupwindow_detectionmessage",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L405",
-      "target": "clients_setup_setup_window_setupwindow_invalidate",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L410",
-      "target": "clients_setup_setup_window_setupwindow_field",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L418",
-      "target": "clients_setup_setup_window_setupwindow_runtimeof",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L420",
-      "target": "clients_setup_setup_window_setupwindow_catalogfor",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L422",
-      "target": "clients_setup_setup_window_setupwindow_serialize",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L434",
-      "target": "clients_setup_setup_window_setupwindow_requestfor",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L439",
-      "target": "clients_setup_setup_window_setupwindow_savedraftselections",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L454",
-      "target": "clients_setup_setup_window_setupwindow_postponesetup",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L462",
-      "target": "clients_setup_setup_window_setupwindow_goback",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L470",
-      "target": "clients_setup_setup_window_setupwindow_activateconfiguration",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L491",
-      "target": "clients_setup_setup_window_setupwindow_showdone",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L503",
-      "target": "clients_setup_setup_window_setupwindow_closerequested",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L508",
-      "target": "clients_setup_setup_window_setupwindow_initialize",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L70",
-      "target": "clients_setup_setup_window_setupwindow_start",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L75",
+      "source_location": "L100",
       "target": "clients_setup_setup_window_setupwindow_rendersummary",
       "weight": 1.0
     },
@@ -215669,8 +216230,404 @@
       "relation": "method",
       "source": "clients_setup_setup_window_setupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L91",
+      "source_location": "L116",
       "target": "clients_setup_setup_window_setupwindow_addprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L136",
+      "target": "clients_setup_setup_window_setupwindow_profilecontainer",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L140",
+      "target": "clients_setup_setup_window_setupwindow_setstep",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L155",
+      "target": "clients_setup_setup_window_setupwindow_openapplicationsettings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L171",
+      "target": "clients_setup_setup_window_setupwindow_closeapplicationsettings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L187",
+      "target": "clients_setup_setup_window_setupwindow_navigateapplicationsettings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L203",
+      "target": "clients_setup_setup_window_setupwindow_selectapplication",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L219",
+      "target": "clients_setup_setup_window_setupwindow_appenddraft",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L264",
+      "target": "clients_setup_setup_window_setupwindow_appendunsupporteddraft",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L276",
+      "target": "clients_setup_setup_window_setupwindow_canceleditors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L280",
+      "target": "clients_setup_setup_window_setupwindow_reviewconfiguration",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L314",
+      "target": "clients_setup_setup_window_setupwindow_preparedstillcurrent",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L318",
+      "target": "clients_setup_setup_window_setupwindow_preparedprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L331",
+      "target": "clients_setup_setup_window_setupwindow_refuseadoptedsourcelimits",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L335",
+      "target": "clients_setup_setup_window_setupwindow_continuesetup",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L376",
+      "target": "clients_setup_setup_window_setupwindow_reportcontinueerror",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L386",
+      "target": "clients_setup_setup_window_setupwindow_updatediscovery",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L399",
+      "target": "clients_setup_setup_window_setupwindow_updateapplicationcards",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L409",
+      "target": "clients_setup_setup_window_setupwindow_detectionmessage",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L427",
+      "target": "clients_setup_setup_window_setupwindow_invalidate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L432",
+      "target": "clients_setup_setup_window_setupwindow_field",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L440",
+      "target": "clients_setup_setup_window_setupwindow_runtimeof",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L442",
+      "target": "clients_setup_setup_window_setupwindow_catalogfor",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L444",
+      "target": "clients_setup_setup_window_setupwindow_serialize",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L456",
+      "target": "clients_setup_setup_window_setupwindow_requestfor",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L461",
+      "target": "clients_setup_setup_window_setupwindow_savedraftselections",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L476",
+      "target": "clients_setup_setup_window_setupwindow_postponesetup",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L484",
+      "target": "clients_setup_setup_window_setupwindow_goback",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L494",
+      "target": "clients_setup_setup_window_setupwindow_showfinish",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L501",
+      "target": "clients_setup_setup_window_setupwindow_checksandbox",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L518",
+      "target": "clients_setup_setup_window_setupwindow_allowsandbox",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L534",
+      "target": "clients_setup_setup_window_setupwindow_activateconfiguration",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L555",
+      "target": "clients_setup_setup_window_setupwindow_showdone",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L567",
+      "target": "clients_setup_setup_window_setupwindow_closerequested",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L572",
+      "target": "clients_setup_setup_window_setupwindow_initialize",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L58",
+      "target": "clients_setup_setup_window_setupwindow_constructor",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L95",
+      "target": "clients_setup_setup_window_setupwindow_start",
       "weight": 1.0
     },
     {
@@ -220685,7 +221642,7 @@
       "relation": "method",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L163",
+      "source_location": "L168",
       "target": "llm_setup_setupactions_rundiscover",
       "weight": 1.0
     },
@@ -220696,7 +221653,7 @@
       "relation": "method",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L195",
+      "source_location": "L200",
       "target": "llm_setup_setupactions_runprobe",
       "weight": 1.0
     },
@@ -220707,7 +221664,7 @@
       "relation": "method",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L206",
+      "source_location": "L211",
       "target": "llm_setup_setupactions_runplanned",
       "weight": 1.0
     },
@@ -220718,7 +221675,7 @@
       "relation": "method",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L64",
+      "source_location": "L67",
       "target": "llm_setup_setupactions_run",
       "weight": 1.0
     },
@@ -220729,7 +221686,7 @@
       "relation": "method",
       "source": "llm_setup_setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L87",
+      "source_location": "L90",
       "target": "llm_setup_setupactions_runaction",
       "weight": 1.0
     },
@@ -230255,7 +231212,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L210",
+      "source_location": "L216",
       "target": "docs_maintenance",
       "weight": 1.0
     },
@@ -230266,7 +231223,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L232",
+      "source_location": "L238",
       "target": "docs_deployment",
       "weight": 1.0
     },
@@ -231831,9 +232788,21 @@
       "confidence_score": 0.85,
       "context": "argument",
       "relation": "indirect_call",
+      "source": "clients_setup_setup_window_prepareeditors",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L49",
+      "target": "clients_setup_setup_window_prepareeditor",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "argument",
+      "relation": "indirect_call",
       "source": "clients_setup_setup_window_setupwindow_requestfor",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L435",
+      "source_location": "L457",
       "target": "clients_setup_review_haslimits",
       "weight": 1.0
     },
@@ -233225,7 +234194,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_createsetupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L31",
+      "source_location": "L55",
       "target": "clients_setup_setup_window_setupwindow_start",
       "weight": 1.0
     },
@@ -233237,7 +234206,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L472",
+      "source_location": "L536",
       "target": "clients_setup_review_reviewedconfiguration_confirmed",
       "weight": 1.0
     },
@@ -233249,7 +234218,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_invalidate",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L407",
+      "source_location": "L429",
       "target": "clients_setup_review_reviewedconfiguration_invalidate",
       "weight": 1.0
     },
@@ -233261,7 +234230,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_reviewconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L259",
+      "source_location": "L284",
       "target": "clients_setup_review_reviewedconfiguration_begin",
       "weight": 1.0
     },
@@ -233273,7 +234242,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_reviewconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L272",
+      "source_location": "L297",
       "target": "clients_setup_review_reviewedconfiguration_accept",
       "weight": 1.0
     },
@@ -234738,6 +235707,18 @@
       "source": "cmd_llm_setup_main_test_testrun",
       "source_file": "cmd/llm-setup/main_test.go",
       "source_location": "L35",
+      "target": "cmd_llm_setup_main_systemactions",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "cmd_llm_setup_main_test_testsandboxcheckwritestheresultandrefusesroot",
+      "source_file": "cmd/llm-setup/main_test.go",
+      "source_location": "L373",
       "target": "cmd_llm_setup_main_systemactions",
       "weight": 1.0
     },
@@ -270195,6 +271176,66 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_setup_sandbox_check_checksandbox",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L61",
+      "target": "internal_setup_sandbox_check_test_profileloaded",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_sandbox_check_test_testchecksandboxboundsthedetail",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L68",
+      "target": "internal_setup_sandbox_check_checksandbox",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_sandbox_check_test_testchecksandboxreportseachstate",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L54",
+      "target": "internal_setup_sandbox_check_checksandbox",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_sandbox_check_test_testprofileloadedinreadsthekernellist",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L77",
+      "target": "internal_setup_sandbox_check_profileloadedin",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_sandbox_check_test_testprofileloadedinreadsthekernellist",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L89",
+      "target": "internal_modelcheck_check_test_write",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_setup_serving_options_test_servingcommand",
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L60",
@@ -279365,7 +280406,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_run",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L84",
+      "source_location": "L87",
       "target": "llm_setup_setupactions_runaction",
       "weight": 1.0
     },
@@ -279377,7 +280418,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L106",
+      "source_location": "L109",
       "target": "llm_setup_setupactions_rundiscover",
       "weight": 1.0
     },
@@ -279389,7 +280430,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L126",
+      "source_location": "L131",
       "target": "llm_setup_setupactions_fingerprint",
       "weight": 1.0
     },
@@ -279401,7 +280442,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L128",
+      "source_location": "L133",
       "target": "llm_setup_setupactions_renderowned",
       "weight": 1.0
     },
@@ -279413,7 +280454,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L130",
+      "source_location": "L135",
       "target": "llm_setup_setupactions_runprobe",
       "weight": 1.0
     },
@@ -279425,7 +280466,7 @@
       "relation": "calls",
       "source": "llm_setup_setupactions_runaction",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L146",
+      "source_location": "L151",
       "target": "llm_setup_setupactions_runplanned",
       "weight": 1.0
     },
@@ -287463,6 +288504,18 @@
       "confidence_score": 0.85,
       "context": "collection",
       "relation": "indirect_call",
+      "source": "clients_setup_sandbox_check_test_prepared",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L13",
+      "target": "clients_setup_onboarding_applicationdraft_endpoint",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "collection",
+      "relation": "indirect_call",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
       "source_location": "L25",
@@ -287729,7 +288782,7 @@
       "relation": "references",
       "source": "docs_operations_status_interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L837",
+      "source_location": "L843",
       "target": "internal_control_state_go_control_state",
       "weight": 1.0
     },
@@ -287741,7 +288794,7 @@
       "relation": "references",
       "source": "docs_operations_other_programs_on_the_gpu",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L534",
+      "source_location": "L540",
       "target": "internal_operator_gpu_gpucheck",
       "weight": 1.0
     },
@@ -287753,7 +288806,7 @@
       "relation": "references",
       "source": "docs_operations_request_and_response",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L518",
+      "source_location": "L524",
       "target": "internal_operator_gpu_gpucheck",
       "weight": 1.0
     },
@@ -287765,7 +288818,7 @@
       "relation": "references",
       "source": "docs_operations_limit_checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L557",
+      "source_location": "L563",
       "target": "runtime_hostcap",
       "weight": 1.0
     },
@@ -287891,10 +288944,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "823625438b89c9b530e76cac2ba918e48998c1dec5701d9fd6a54f1af36bc8d9",
+    "content_sha256": "ce79492a0fec10499de6fd1f2cde1edbed8c6639a73b230d3a3925053ead00a6",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "1de788fda0ef717b300248b28e659504806b7d12d910d570e0c669baa5539990",
+    "source_sha256": "7570cc92c8fa876fbef1f0a3bec9bb73fe38f4924dc9a57f1f79126683481688",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -287935,7 +288988,7 @@
       "label": "SetupWindow",
       "norm_label": "setupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L33"
+      "source_location": "L57"
     },
     {
       "_callable": true,
@@ -289120,6 +290173,18 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_setup_sandbox_check_go_setup_sandboxcheck",
+      "label": "SandboxCheck",
+      "norm_label": "sandboxcheck",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L52"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_store_activation_go_store_store",
       "label": "Store",
       "norm_label": "store",
@@ -289956,7 +291021,7 @@
       "label": "setupActions",
       "norm_label": "setupactions",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L27"
+      "source_location": "L28"
     },
     {
       "_callable": true,
@@ -298188,6 +299253,50 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "clients_setup_sandbox_check_test_argvs",
+      "label": "argvs()",
+      "norm_label": "argvs()",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L26"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_sandbox_check_test_launchwith",
+      "label": "launchWith()",
+      "norm_label": "launchwith()",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L15"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_sandbox_check_test_prepared",
+      "label": "prepared()",
+      "norm_label": "prepared()",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L11"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_sandbox_check_test_reachfinish",
+      "label": "reachFinish()",
+      "norm_label": "reachfinish()",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L20"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "clients_setup_serving_ui_checkformserving",
       "label": "checkFormServing()",
       "norm_label": "checkformserving()",
@@ -298753,7 +299862,7 @@
       "label": "createApplicationCards()",
       "norm_label": "createapplicationcards()",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L111"
+      "source_location": "L113"
     },
     {
       "_callable": true,
@@ -298764,7 +299873,7 @@
       "label": "createDonePage()",
       "norm_label": "createdonepage()",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L180"
+      "source_location": "L193"
     },
     {
       "_callable": true,
@@ -298775,7 +299884,18 @@
       "label": "createFooter()",
       "norm_label": "createfooter()",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L190"
+      "source_location": "L203"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_setup_layout_createsandboxcard",
+      "label": "createSandboxCard()",
+      "norm_label": "createsandboxcard()",
+      "source_file": "clients/setup/setup-layout.mjs",
+      "source_location": "L184"
     },
     {
       "_callable": true,
@@ -298786,7 +299906,7 @@
       "label": "createSettings()",
       "norm_label": "createsettings()",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L80"
+      "source_location": "L82"
     },
     {
       "_callable": true,
@@ -298808,7 +299928,7 @@
       "label": "createSetupWindow()",
       "norm_label": "createsetupwindow()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L31"
+      "source_location": "L55"
     },
     {
       "_callable": true,
@@ -298819,7 +299939,29 @@
       "label": "prepareEditor()",
       "norm_label": "prepareeditor()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L24"
+      "source_location": "L39"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_setup_window_prepareeditors",
+      "label": "prepareEditors()",
+      "norm_label": "prepareeditors()",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L48"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_setup_window_sandboxblocks",
+      "label": "sandboxBlocks()",
+      "norm_label": "sandboxblocks()",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L35"
     },
     {
       "_callable": true,
@@ -298830,7 +299972,7 @@
       "label": ".activateConfiguration()",
       "norm_label": ".activateconfiguration()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L470"
+      "source_location": "L534"
     },
     {
       "_callable": true,
@@ -298841,7 +299983,18 @@
       "label": ".addProfile()",
       "norm_label": ".addprofile()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L91"
+      "source_location": "L116"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_setup_window_setupwindow_allowsandbox",
+      "label": ".allowSandbox()",
+      "norm_label": ".allowsandbox()",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L518"
     },
     {
       "_callable": true,
@@ -298852,7 +300005,7 @@
       "label": ".appendDraft()",
       "norm_label": ".appenddraft()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L194"
+      "source_location": "L219"
     },
     {
       "_callable": true,
@@ -298863,7 +300016,7 @@
       "label": ".appendUnsupportedDraft()",
       "norm_label": ".appendunsupporteddraft()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L239"
+      "source_location": "L264"
     },
     {
       "_callable": true,
@@ -298874,7 +300027,7 @@
       "label": ".cancelEditors()",
       "norm_label": ".canceleditors()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L251"
+      "source_location": "L276"
     },
     {
       "_callable": true,
@@ -298885,7 +300038,18 @@
       "label": ".catalogFor()",
       "norm_label": ".catalogfor()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L420"
+      "source_location": "L442"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_setup_window_setupwindow_checksandbox",
+      "label": ".checkSandbox()",
+      "norm_label": ".checksandbox()",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L501"
     },
     {
       "_callable": true,
@@ -298896,7 +300060,7 @@
       "label": ".closeApplicationSettings()",
       "norm_label": ".closeapplicationsettings()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L146"
+      "source_location": "L171"
     },
     {
       "_callable": true,
@@ -298907,7 +300071,7 @@
       "label": ".closeRequested()",
       "norm_label": ".closerequested()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L503"
+      "source_location": "L567"
     },
     {
       "_callable": true,
@@ -298918,7 +300082,7 @@
       "label": ".constructor()",
       "norm_label": ".constructor()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L34"
+      "source_location": "L58"
     },
     {
       "_callable": true,
@@ -298929,7 +300093,7 @@
       "label": ".continueSetup()",
       "norm_label": ".continuesetup()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L310"
+      "source_location": "L335"
     },
     {
       "_callable": true,
@@ -298940,7 +300104,7 @@
       "label": ".detectionMessage()",
       "norm_label": ".detectionmessage()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L387"
+      "source_location": "L409"
     },
     {
       "_callable": true,
@@ -298951,7 +300115,7 @@
       "label": ".field()",
       "norm_label": ".field()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L410"
+      "source_location": "L432"
     },
     {
       "_callable": true,
@@ -298962,7 +300126,7 @@
       "label": ".goBack()",
       "norm_label": ".goback()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L462"
+      "source_location": "L484"
     },
     {
       "_callable": true,
@@ -298973,7 +300137,7 @@
       "label": ".initialize()",
       "norm_label": ".initialize()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L508"
+      "source_location": "L572"
     },
     {
       "_callable": true,
@@ -298984,7 +300148,7 @@
       "label": ".invalidate()",
       "norm_label": ".invalidate()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L405"
+      "source_location": "L427"
     },
     {
       "_callable": true,
@@ -298995,7 +300159,7 @@
       "label": ".navigateApplicationSettings()",
       "norm_label": ".navigateapplicationsettings()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L162"
+      "source_location": "L187"
     },
     {
       "_callable": true,
@@ -299006,7 +300170,7 @@
       "label": ".openApplicationSettings()",
       "norm_label": ".openapplicationsettings()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L130"
+      "source_location": "L155"
     },
     {
       "_callable": true,
@@ -299017,7 +300181,7 @@
       "label": ".postponeSetup()",
       "norm_label": ".postponesetup()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L454"
+      "source_location": "L476"
     },
     {
       "_callable": true,
@@ -299028,7 +300192,7 @@
       "label": ".preparedProfile()",
       "norm_label": ".preparedprofile()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L293"
+      "source_location": "L318"
     },
     {
       "_callable": true,
@@ -299039,7 +300203,7 @@
       "label": ".preparedStillCurrent()",
       "norm_label": ".preparedstillcurrent()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L289"
+      "source_location": "L314"
     },
     {
       "_callable": true,
@@ -299050,7 +300214,7 @@
       "label": ".profileContainer()",
       "norm_label": ".profilecontainer()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L111"
+      "source_location": "L136"
     },
     {
       "_callable": true,
@@ -299061,7 +300225,7 @@
       "label": ".refuseAdoptedSourceLimits()",
       "norm_label": ".refuseadoptedsourcelimits()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L306"
+      "source_location": "L331"
     },
     {
       "_callable": true,
@@ -299072,7 +300236,7 @@
       "label": ".renderSummary()",
       "norm_label": ".rendersummary()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L75"
+      "source_location": "L100"
     },
     {
       "_callable": true,
@@ -299083,7 +300247,7 @@
       "label": ".reportContinueError()",
       "norm_label": ".reportcontinueerror()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L354"
+      "source_location": "L376"
     },
     {
       "_callable": true,
@@ -299094,7 +300258,7 @@
       "label": ".requestFor()",
       "norm_label": ".requestfor()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L434"
+      "source_location": "L456"
     },
     {
       "_callable": true,
@@ -299105,7 +300269,7 @@
       "label": ".reviewConfiguration()",
       "norm_label": ".reviewconfiguration()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L255"
+      "source_location": "L280"
     },
     {
       "_callable": true,
@@ -299116,7 +300280,7 @@
       "label": ".runtimeOf()",
       "norm_label": ".runtimeof()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L418"
+      "source_location": "L440"
     },
     {
       "_callable": true,
@@ -299127,7 +300291,7 @@
       "label": ".saveDraftSelections()",
       "norm_label": ".savedraftselections()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L439"
+      "source_location": "L461"
     },
     {
       "_callable": true,
@@ -299138,7 +300302,7 @@
       "label": ".selectApplication()",
       "norm_label": ".selectapplication()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L178"
+      "source_location": "L203"
     },
     {
       "_callable": true,
@@ -299149,7 +300313,7 @@
       "label": ".serialize()",
       "norm_label": ".serialize()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L422"
+      "source_location": "L444"
     },
     {
       "_callable": true,
@@ -299160,7 +300324,7 @@
       "label": ".setStep()",
       "norm_label": ".setstep()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L115"
+      "source_location": "L140"
     },
     {
       "_callable": true,
@@ -299171,7 +300335,18 @@
       "label": ".showDone()",
       "norm_label": ".showdone()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L491"
+      "source_location": "L555"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_setup_window_setupwindow_showfinish",
+      "label": ".showFinish()",
+      "norm_label": ".showfinish()",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L494"
     },
     {
       "_callable": true,
@@ -299182,7 +300357,7 @@
       "label": ".start()",
       "norm_label": ".start()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L70"
+      "source_location": "L95"
     },
     {
       "_callable": true,
@@ -299193,7 +300368,7 @@
       "label": ".updateApplicationCards()",
       "norm_label": ".updateapplicationcards()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L377"
+      "source_location": "L399"
     },
     {
       "_callable": true,
@@ -299204,7 +300379,18 @@
       "label": ".updateDiscovery()",
       "norm_label": ".updatediscovery()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L364"
+      "source_location": "L386"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_setup_window_usessandbox",
+      "label": "usesSandbox()",
+      "norm_label": "usessandbox()",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L34"
     },
     {
       "_callable": true,
@@ -300590,7 +301776,7 @@
       "label": "actionContext()",
       "norm_label": "actioncontext()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L243"
+      "source_location": "L248"
     },
     {
       "_callable": true,
@@ -300601,7 +301787,7 @@
       "label": "main()",
       "norm_label": "main()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L58"
+      "source_location": "L61"
     },
     {
       "_callable": true,
@@ -300612,7 +301798,7 @@
       "label": "modelStatusContext()",
       "norm_label": "modelstatuscontext()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L271"
+      "source_location": "L276"
     },
     {
       "_callable": true,
@@ -300623,7 +301809,7 @@
       "label": "runDrafts()",
       "norm_label": "rundrafts()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L170"
+      "source_location": "L175"
     },
     {
       "_callable": true,
@@ -300634,7 +301820,7 @@
       "label": "runGPUCorrection()",
       "norm_label": "rungpucorrection()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L151"
+      "source_location": "L156"
     },
     {
       "_callable": true,
@@ -300645,7 +301831,7 @@
       "label": "runModelCheck()",
       "norm_label": "runmodelcheck()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L257"
+      "source_location": "L262"
     },
     {
       "_callable": true,
@@ -300656,7 +301842,7 @@
       "label": "runSaveDrafts()",
       "norm_label": "runsavedrafts()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L184"
+      "source_location": "L189"
     },
     {
       "_callable": true,
@@ -300667,7 +301853,7 @@
       "label": "systemActions()",
       "norm_label": "systemactions()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L41"
+      "source_location": "L43"
     },
     {
       "_callable": true,
@@ -300811,6 +301997,17 @@
       "norm_label": "testrun()",
       "source_file": "cmd/llm-setup/main_test.go",
       "source_location": "L34"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "cmd_llm_setup_main_test_testsandboxcheckwritestheresultandrefusesroot",
+      "label": "TestSandboxCheckWritesTheResultAndRefusesRoot()",
+      "norm_label": "testsandboxcheckwritestheresultandrefusesroot()",
+      "source_file": "cmd/llm-setup/main_test.go",
+      "source_location": "L372"
     },
     {
       "_callable": true,
@@ -326392,6 +327589,116 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_setup_sandbox_check_checksandbox",
+      "label": "CheckSandbox()",
+      "norm_label": "checksandbox()",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L60"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_sandbox_check_namespacerefused",
+      "label": "namespaceRefused()",
+      "norm_label": "namespacerefused()",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L82"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_sandbox_check_profileloadedin",
+      "label": "ProfileLoadedIn()",
+      "norm_label": "profileloadedin()",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L104"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_sandbox_check_sandboxchecknow",
+      "label": "SandboxCheckNow()",
+      "norm_label": "sandboxchecknow()",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L122"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_sandbox_check_sandboxdetail",
+      "label": "sandboxDetail()",
+      "norm_label": "sandboxdetail()",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L90"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_sandbox_check_test_exitwith",
+      "label": "exitWith()",
+      "norm_label": "exitwith()",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L15"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_sandbox_check_test_profileloaded",
+      "label": "profileLoaded()",
+      "norm_label": "profileloaded()",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L24"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_sandbox_check_test_testchecksandboxboundsthedetail",
+      "label": "TestCheckSandboxBoundsTheDetail()",
+      "norm_label": "testchecksandboxboundsthedetail()",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L65"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_sandbox_check_test_testchecksandboxreportseachstate",
+      "label": "TestCheckSandboxReportsEachState()",
+      "norm_label": "testchecksandboxreportseachstate()",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L26"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_sandbox_check_test_testprofileloadedinreadsthekernellist",
+      "label": "TestProfileLoadedInReadsTheKernelList()",
+      "norm_label": "testprofileloadedinreadsthekernellist()",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L75"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_setup_serving_options_helpchoices",
       "label": "helpChoices()",
       "norm_label": "helpchoices()",
@@ -335141,7 +336448,7 @@
       "label": ".run()",
       "norm_label": ".run()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L64"
+      "source_location": "L67"
     },
     {
       "_callable": true,
@@ -335152,7 +336459,7 @@
       "label": ".runAction()",
       "norm_label": ".runaction()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L87"
+      "source_location": "L90"
     },
     {
       "_callable": true,
@@ -335163,7 +336470,7 @@
       "label": ".runDiscover()",
       "norm_label": ".rundiscover()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L163"
+      "source_location": "L168"
     },
     {
       "_callable": true,
@@ -335174,7 +336481,7 @@
       "label": ".runPlanned()",
       "norm_label": ".runplanned()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L206"
+      "source_location": "L211"
     },
     {
       "_callable": true,
@@ -335185,7 +336492,7 @@
       "label": ".runProbe()",
       "norm_label": ".runprobe()",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L195"
+      "source_location": "L200"
     },
     {
       "_callable": true,
@@ -353258,6 +354565,36 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "clients_setup_sandbox_check_test",
+      "label": "sandbox-check.test.mjs",
+      "norm_label": "sandbox-check.test.mjs",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_sandbox_check_test_installation",
+      "label": "installation",
+      "norm_label": "installation",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L8"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_sandbox_check_test_request",
+      "label": "request",
+      "norm_label": "request",
+      "source_file": "clients/setup/sandbox-check.test.mjs",
+      "source_location": "L6"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "clients_setup_serving_ui",
       "label": "serving-ui.mjs",
       "norm_label": "serving-ui.mjs",
@@ -353463,6 +354800,26 @@
       "norm_label": "setup-window.mjs",
       "source_file": "clients/setup/setup-window.mjs",
       "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_setup_window_sandboxhelper",
+      "label": "sandboxHelper",
+      "norm_label": "sandboxhelper",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L23"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_setup_window_sandboxmessages",
+      "label": "sandboxMessages",
+      "norm_label": "sandboxmessages",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L25"
     },
     {
       "_origin": "ast",
@@ -354681,6 +356038,16 @@
       "id": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_setup_request",
       "label": "github.com/mickey-kras/llm-workload-supervisor/internal/setup.Request",
       "norm_label": "github.com/mickey-kras/llm-workload-supervisor/internal/setup.request",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_setup_sandboxcheck",
+      "label": "github.com/mickey-kras/llm-workload-supervisor/internal/setup.SandboxCheck",
+      "norm_label": "github.com/mickey-kras/llm-workload-supervisor/internal/setup.sandboxcheck",
       "source_file": "",
       "source_location": ""
     },
@@ -358388,6 +359755,26 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_setup_sandbox_check",
+      "label": "sandbox_check.go",
+      "norm_label": "sandbox_check.go",
+      "source_file": "internal/setup/sandbox_check.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_sandbox_check_test",
+      "label": "sandbox_check_test.go",
+      "norm_label": "sandbox_check_test.go",
+      "source_file": "internal/setup/sandbox_check_test.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_setup_serving_options",
       "label": "setup/serving_options.go",
       "norm_label": "setup/serving_options.go",
@@ -361948,7 +363335,7 @@
       "node_kind": "heading",
       "norm_label": "acceptance",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L843"
+      "source_location": "L849"
     },
     {
       "_origin": "ast",
@@ -361959,7 +363346,7 @@
       "node_kind": "heading",
       "norm_label": "activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L798"
+      "source_location": "L804"
     },
     {
       "_origin": "ast",
@@ -361970,7 +363357,7 @@
       "node_kind": "heading",
       "norm_label": "activity definition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L825"
+      "source_location": "L831"
     },
     {
       "_origin": "ast",
@@ -361992,7 +363379,7 @@
       "node_kind": "heading",
       "norm_label": "before enablement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L792"
+      "source_location": "L798"
     },
     {
       "_origin": "ast",
@@ -362003,7 +363390,7 @@
       "node_kind": "heading",
       "norm_label": "boot and explicit recovery",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L258"
+      "source_location": "L264"
     },
     {
       "_origin": "ast",
@@ -362014,7 +363401,7 @@
       "node_kind": "heading",
       "norm_label": "boundaries",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L839"
+      "source_location": "L845"
     },
     {
       "_origin": "ast",
@@ -362025,7 +363412,7 @@
       "node_kind": "heading",
       "norm_label": "capacity admission",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L149"
+      "source_location": "L155"
     },
     {
       "_origin": "ast",
@@ -362036,7 +363423,7 @@
       "node_kind": "heading",
       "norm_label": "check the deployment",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L236"
+      "source_location": "L242"
     },
     {
       "_origin": "ast",
@@ -362047,7 +363434,7 @@
       "node_kind": "heading",
       "norm_label": "client for the gnome shell extension",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L679"
+      "source_location": "L685"
     },
     {
       "_origin": "ast",
@@ -362058,7 +363445,7 @@
       "node_kind": "heading",
       "norm_label": "configuration",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L723"
+      "source_location": "L729"
     },
     {
       "_origin": "ast",
@@ -362069,7 +363456,7 @@
       "node_kind": "heading",
       "norm_label": "continuous integration coverage",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L208"
+      "source_location": "L214"
     },
     {
       "_origin": "ast",
@@ -362080,7 +363467,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L617"
+      "source_location": "L623"
     },
     {
       "_origin": "ast",
@@ -362091,7 +363478,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation and inactivity idle plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L784"
+      "source_location": "L790"
     },
     {
       "_origin": "ast",
@@ -362113,7 +363500,7 @@
       "node_kind": "heading",
       "norm_label": "durable evidence",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L778"
+      "source_location": "L784"
     },
     {
       "_origin": "ast",
@@ -362124,7 +363511,7 @@
       "node_kind": "heading",
       "norm_label": "idle inputs",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L815"
+      "source_location": "L821"
     },
     {
       "_origin": "ast",
@@ -362135,7 +363522,7 @@
       "node_kind": "heading",
       "norm_label": "idle transition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L802"
+      "source_location": "L808"
     },
     {
       "_origin": "ast",
@@ -362146,7 +363533,7 @@
       "node_kind": "heading",
       "norm_label": "inactivity policy tick",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L649"
+      "source_location": "L655"
     },
     {
       "_origin": "ast",
@@ -362168,7 +363555,7 @@
       "node_kind": "heading",
       "norm_label": "installed applications that need correction",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L212"
+      "source_location": "L218"
     },
     {
       "_origin": "ast",
@@ -362179,7 +363566,7 @@
       "node_kind": "heading",
       "norm_label": "interrupted legacy discovery",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L283"
+      "source_location": "L289"
     },
     {
       "_origin": "ast",
@@ -362190,7 +363577,7 @@
       "node_kind": "heading",
       "norm_label": "keep or archive audit history",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L357"
+      "source_location": "L363"
     },
     {
       "_origin": "ast",
@@ -362201,7 +363588,7 @@
       "node_kind": "heading",
       "norm_label": "lifetimes and limits",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L661"
+      "source_location": "L667"
     },
     {
       "_origin": "ast",
@@ -362212,7 +363599,7 @@
       "node_kind": "heading",
       "norm_label": "limit checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L549"
+      "source_location": "L555"
     },
     {
       "_origin": "ast",
@@ -362234,7 +363621,7 @@
       "node_kind": "heading",
       "norm_label": "local operator protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L480"
+      "source_location": "L486"
     },
     {
       "_origin": "ast",
@@ -362245,7 +363632,7 @@
       "node_kind": "heading",
       "norm_label": "make a backup before an upgrade",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L382"
+      "source_location": "L388"
     },
     {
       "_origin": "ast",
@@ -362256,7 +363643,7 @@
       "node_kind": "heading",
       "norm_label": "make a backup, restore, and roll back state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L376"
+      "source_location": "L382"
     },
     {
       "_origin": "ast",
@@ -362289,7 +363676,7 @@
       "node_kind": "heading",
       "norm_label": "operator settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L595"
+      "source_location": "L601"
     },
     {
       "_origin": "ast",
@@ -362300,7 +363687,7 @@
       "node_kind": "heading",
       "norm_label": "optional requester ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L719"
+      "source_location": "L725"
     },
     {
       "_origin": "ast",
@@ -362311,7 +363698,7 @@
       "node_kind": "heading",
       "norm_label": "other programs on the gpu",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L520"
+      "source_location": "L526"
     },
     {
       "_origin": "ast",
@@ -362322,7 +363709,7 @@
       "node_kind": "heading",
       "norm_label": "ownership and unfinished work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L301"
+      "source_location": "L307"
     },
     {
       "_origin": "ast",
@@ -362333,7 +363720,7 @@
       "node_kind": "heading",
       "norm_label": "ownership transfer with an armed idle deadline",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L821"
+      "source_location": "L827"
     },
     {
       "_origin": "ast",
@@ -362344,7 +363731,7 @@
       "node_kind": "heading",
       "norm_label": "placement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L788"
+      "source_location": "L794"
     },
     {
       "_origin": "ast",
@@ -362355,7 +363742,7 @@
       "node_kind": "heading",
       "norm_label": "pre-migration snapshots",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L396"
+      "source_location": "L402"
     },
     {
       "_origin": "ast",
@@ -362366,7 +363753,7 @@
       "node_kind": "heading",
       "norm_label": "recover after a failed transfer or switch",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L327"
+      "source_location": "L333"
     },
     {
       "_origin": "ast",
@@ -362377,7 +363764,7 @@
       "node_kind": "heading",
       "norm_label": "remove and reinstall",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L202"
+      "source_location": "L208"
     },
     {
       "_origin": "ast",
@@ -362388,7 +363775,7 @@
       "node_kind": "heading",
       "norm_label": "request and response",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L488"
+      "source_location": "L494"
     },
     {
       "_origin": "ast",
@@ -362399,7 +363786,7 @@
       "node_kind": "heading",
       "norm_label": "requests and cancellation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L750"
+      "source_location": "L756"
     },
     {
       "_origin": "ast",
@@ -362410,7 +363797,7 @@
       "node_kind": "heading",
       "norm_label": "resolve orphaned work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L337"
+      "source_location": "L343"
     },
     {
       "_origin": "ast",
@@ -362421,7 +363808,7 @@
       "node_kind": "heading",
       "norm_label": "restore a backup",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L414"
+      "source_location": "L420"
     },
     {
       "_origin": "ast",
@@ -362432,7 +363819,7 @@
       "node_kind": "heading",
       "norm_label": "restore and rollback",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L183"
+      "source_location": "L189"
     },
     {
       "_origin": "ast",
@@ -362443,7 +363830,7 @@
       "node_kind": "heading",
       "norm_label": "restore state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L351"
+      "source_location": "L357"
     },
     {
       "_origin": "ast",
@@ -362454,7 +363841,7 @@
       "node_kind": "heading",
       "norm_label": "roll back a release",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L456"
+      "source_location": "L462"
     },
     {
       "_origin": "ast",
@@ -362465,7 +363852,7 @@
       "node_kind": "heading",
       "norm_label": "settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L829"
+      "source_location": "L835"
     },
     {
       "_origin": "ast",
@@ -362476,7 +363863,7 @@
       "node_kind": "heading",
       "norm_label": "setup controls",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L143"
+      "source_location": "L149"
     },
     {
       "_origin": "ast",
@@ -362487,7 +363874,7 @@
       "node_kind": "heading",
       "norm_label": "status interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L835"
+      "source_location": "L841"
     },
     {
       "_origin": "ast",
@@ -362498,7 +363885,7 @@
       "node_kind": "heading",
       "norm_label": "switch workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L248"
+      "source_location": "L254"
     },
     {
       "_origin": "ast",
@@ -362509,7 +363896,7 @@
       "node_kind": "heading",
       "norm_label": "upgrade and interrupted activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L155"
+      "source_location": "L161"
     },
     {
       "_origin": "ast",
@@ -362520,7 +363907,7 @@
       "node_kind": "heading",
       "norm_label": "use and recover workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L230"
+      "source_location": "L236"
     },
     {
       "_origin": "ast",
@@ -362531,7 +363918,7 @@
       "node_kind": "heading",
       "norm_label": "vllm kv cache and batching options",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L120"
+      "source_location": "L126"
     },
     {
       "_origin": "ast",
