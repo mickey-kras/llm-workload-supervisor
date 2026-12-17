@@ -32,6 +32,9 @@ func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 		return "", fmt.Errorf("%w: the artifact sandbox requires an owned unit name", ErrLaunchUnsupported)
 	}
 	dir := sandboxDirectory(unit)
+	if view := n.Owned.ViewFiles(); view != nil {
+		return modelViewSandbox(model, dir, view), nil
+	}
 	var b strings.Builder
 	// Keep later host mounts from replacing parts of the read-only model tree.
 	b.WriteString("PrivateUsers=yes\nProtectSystem=strict\nMountFlags=private\nReadOnlyPaths=" + model + "\n")
@@ -39,10 +42,58 @@ func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 	// A bind to a different destination makes systemd fail unit execution
 	// when mount namespacing is unavailable instead of ignoring the sandbox.
 	b.WriteString("BindReadOnlyPaths=" + sandboxModelBind(model, "%t/"+dir) + "\n")
+	writeSandboxEnvironment(&b, dir)
+	return b.String(), nil
+}
+
+// modelViewSandbox renders the sandbox of a launch with a model view. The
+// service cannot reach the model directory: it sees only a read-only
+// directory that holds the checked files, one bind each, and vLLM serves
+// that directory. Other files of the model directory, such as a quantizer
+// report, are not in the view.
+func modelViewSandbox(model, dir string, view []string) string {
+	var b strings.Builder
+	b.WriteString("PrivateUsers=yes\nProtectSystem=strict\nMountFlags=private\nInaccessiblePaths=" + model + "\n")
+	b.WriteString("ReadWritePaths=%t/" + dir + "\nRuntimeDirectory=" + dir + "\nRuntimeDirectoryMode=" + sandboxDirectoryMode + "\n")
+	b.WriteString("TemporaryFileSystem=%t/" + dir + "/" + modelViewName + ":ro\n")
+	for _, name := range view {
+		b.WriteString("BindReadOnlyPaths=" + model + "/" + name + ":%t/" + dir + "/" + modelViewName + "/" + name + "\n")
+	}
+	writeSandboxEnvironment(&b, dir)
+	return b.String()
+}
+
+// modelViewName is the directory of the model view in the runtime
+// directory of the unit.
+const modelViewName = "model"
+
+func writeSandboxEnvironment(b *strings.Builder, dir string) {
 	for _, name := range sandboxEnvironment {
 		b.WriteString("Environment=" + name + "=%t/" + dir + "\n")
 	}
-	return b.String(), nil
+}
+
+// sandboxRuntimeRoot is the systemd user runtime directory, which %t names
+// in the unit.
+func sandboxRuntimeRoot() (string, error) {
+	root := os.Getenv("XDG_RUNTIME_DIR")
+	if root == "" {
+		root = "/run/user/" + strconv.Itoa(os.Geteuid())
+	}
+	if !validSandboxPath(root) {
+		return "", fmt.Errorf("%w: invalid systemd user runtime directory", ErrLaunchUnsupported)
+	}
+	return root, nil
+}
+
+// ModelViewDirectory is the directory that vLLM serves in a launch with a
+// model view. It exists only in the service's namespace.
+func ModelViewDirectory(n control.NativeModel) (string, error) {
+	root, err := sandboxRuntimeRoot()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(root, sandboxDirectory(filepath.Base(n.LaunchFile)), modelViewName), nil
 }
 
 func sandboxModelBind(model, runtimeDir string) string {
@@ -89,15 +140,12 @@ func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) err
 	if !sandboxContains(resolved, template) {
 		return fmt.Errorf("%w: the pinned chat template resolves outside its model directory", ErrLaunchUnsupported)
 	}
-	runtimeRoot := os.Getenv("XDG_RUNTIME_DIR")
-	if runtimeRoot == "" {
-		runtimeRoot = "/run/user/" + strconv.Itoa(os.Geteuid())
+	runtimeRoot, err := sandboxRuntimeRoot()
+	if err != nil {
+		return err
 	}
 	dir := sandboxDirectory(filepath.Base(n.LaunchFile))
 	writable := filepath.Join(runtimeRoot, dir)
-	if !validSandboxPath(runtimeRoot) {
-		return fmt.Errorf("%w: invalid systemd user runtime directory", ErrLaunchUnsupported)
-	}
 	for _, excluded := range []string{writable, "/dev", "/proc", "/sys"} {
 		if sandboxContains(excluded, resolved) || sandboxContains(resolved, excluded) {
 			return fmt.Errorf("%w: model artifacts overlap a writable systemd path", ErrLaunchUnsupported)
@@ -107,12 +155,23 @@ func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) err
 	if u.loadedProperties == nil {
 		u.loadedProperties = map[string]string{}
 	}
-	for key, value := range map[string]string{
+	properties := map[string]string{
 		"Type": "exec", "PrivateUsers": "yes", "ProtectSystem": "strict", "ReadOnlyPaths": model,
 		"ReadWritePaths": writable, "RuntimeDirectory": dir, "RuntimeDirectoryMode": sandboxDirectoryMode,
 		"BindReadOnlyPaths": sandboxModelBind(model, writable),
 		"MountFlags":        "private",
-	} {
+	}
+	if view := n.Owned.ViewFiles(); view != nil {
+		viewDir := filepath.Join(writable, modelViewName)
+		binds := make([]string, len(view))
+		for i, name := range view {
+			binds[i] = model + "/" + name + ":" + viewDir + "/" + name + ":rbind"
+		}
+		properties["ReadOnlyPaths"], properties["InaccessiblePaths"] = "", model
+		properties["TemporaryFileSystem"], properties["BindReadOnlyPaths"] = viewDir+":ro", strings.Join(binds, " ")
+		u.modelView = viewDir
+	}
+	for key, value := range properties {
 		u.loadedProperties[key] = value
 	}
 	if u.environmentValues == nil {

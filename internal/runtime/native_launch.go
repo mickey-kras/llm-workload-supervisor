@@ -84,6 +84,10 @@ type parsedLaunchUnit struct {
 	environmentFile string
 	// keyFilePending marks an owned launch whose key file apply creates.
 	keyFilePending bool
+	// modelView is the directory that a launch with a model view serves.
+	// It exists only in the service's namespace; the qualification checks
+	// the model directory and chat template that the view shows.
+	modelView string
 }
 
 func parseLaunchUnit(raw []byte) (parsedLaunchUnit, error) {
@@ -279,6 +283,11 @@ func qualifyServerLaunch(args []string, unit parsedLaunchUnit, n control.NativeM
 	if err != nil {
 		return err
 	}
+	if unit.modelView != "" {
+		if flags, err = flags.outsideModelView(unit.modelView, n); err != nil {
+			return err
+		}
+	}
 	if !filepath.IsAbs(flags.model) || filepath.Clean(flags.model) != flags.model || flags.bindHost != endpoint.Hostname() || flags.port != endpoint.Port() || flags.port == "" {
 		return ErrLaunchUnsupported
 	}
@@ -300,6 +309,19 @@ func qualifyServerLaunch(args []string, unit parsedLaunchUnit, n control.NativeM
 		return ErrLaunchUnsupported
 	}
 	return qualifyHardenedServing(flags, unit, n)
+}
+
+// outsideModelView maps the model and chat template paths of a launch with
+// a model view to the files that the view shows, so the qualification
+// checks those files. The render binds exactly the view files, and the
+// unit bytes must equal the render.
+func (f serverFlags) outsideModelView(view string, n control.NativeModel) (serverFlags, error) {
+	template := view + "/" + filepath.Base(n.ChatTemplate)
+	if f.model != view || f.chatTemplate != template || n.Owned == nil {
+		return f, fmt.Errorf("%w: a launch with a model view must serve the view and its chat template", ErrLaunchUnsupported)
+	}
+	f.model, f.chatTemplate = n.Owned.ModelPath, n.ChatTemplate
+	return f, nil
 }
 
 type serverFlags struct {
