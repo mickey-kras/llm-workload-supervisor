@@ -129,12 +129,32 @@ export function candidateChoice(candidate) {
     return `${candidate.label} · ${candidateIdentity(candidate)}${statusSuffix}`;
 }
 
+// reportKind names where an entry came from, never its identity.
+function reportKind(item) {
+    if (item.unit) return 'service';
+    if (['owned', 'configuration', 'reference', 'endpoint'].includes(item.sourceKind)) return item.sourceKind;
+    return 'unknown';
+}
+
+// Discovery probes only these default addresses (application_discovery.go).
+const defaultAddresses = {comfyui: 'http://127.0.0.1:8188', vllm: 'http://127.0.0.1:8000'};
+
+// addressOnly is a default address that did not answer. Next to a real
+// installation of the same application it says only that the installation
+// is stopped, so the report leaves it out. An address that the user chose
+// stays in the report.
+function addressOnly(item) {
+    return reportKind(item) === 'endpoint' && item.endpoint === defaultAddresses[item.app] && !item.installed && !item.recognized && ['unreachable', 'candidate'].includes(item.instanceStatus);
+}
+
 // Shareable diagnostics contain only allowlisted states/codes, never local identities.
 export function diagnosticReport(candidates, errors = []) {
     const states = new Set(['candidate', 'available', 'installed', 'not-running', 'unreachable', 'missing', 'unsupported', 'invalid', 'inspection-failed', 'discovery-error', 'ambiguous']);
     const configuration = new Set(['ready', 'model-required', 'model-missing', 'gpu-unresolved', 'inspection-failed', 'unsupported']);
-    const report = (Array.isArray(candidates) ? candidates : []).slice(0, 256).filter(item => applications.some(app => app.id === item?.app)).map(item => ({
-        application: item.app, installed: Boolean(item.installed || item.recognized), qualified: candidateReady(item),
+    const known = (Array.isArray(candidates) ? candidates : []).slice(0, 256).filter(item => applications.some(app => app.id === item?.app));
+    const installedApps = new Set(known.filter(item => item.installed || item.recognized).map(item => item.app));
+    const report = known.filter(item => !(addressOnly(item) && installedApps.has(item.app))).map(item => ({
+        application: item.app, kind: reportKind(item), installed: Boolean(item.installed || item.recognized), qualified: candidateReady(item),
         state: states.has(item.instanceStatus) ? item.instanceStatus : 'unknown',
         configuration: configuration.has(item.configurationStatus) ? item.configurationStatus : 'unknown',
         blockers: candidateDiagnostics(item).slice(0, 32).map(blockerCode),

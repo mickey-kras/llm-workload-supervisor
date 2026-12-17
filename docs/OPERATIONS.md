@@ -229,7 +229,7 @@ Automatic correction requires a stopped unmanaged user service with its fragment
 
 Manual fallback: **Copy reviewed override** copies only the proposal. Ask the service administrator to review, install and reload it. A restart-policy blocker can propose `Restart=no`, disabling automatic crash recovery. Correct remaining launch, model and trust blockers. `Check again` refreshes installation and main card in place. Fresh qualification unlocks `Use installation`.
 
-**Copy diagnostic report** gives a bounded cross-installation report of application, installed and qualified states and blocker categories. It excludes paths, service identities, models, GPU UUIDs, endpoints and raw errors. Local **Copy details**/**Copy reviewed override** contain concrete local data: review before sharing.
+**Copy diagnostic report** gives a bounded cross-installation report of application, entry kind, installed and qualified states and blocker categories. On the settings page of one application, it covers that application only. The report leaves out a default address that does not answer when the same application has an installation. The report excludes paths, service identities, models, GPU UUIDs, endpoints and raw errors. Local **Copy details**/**Copy reviewed override** contain concrete local data: review before sharing.
 
 <a id="operate-and-recover-workloads"></a>
 
