@@ -169,40 +169,19 @@ func (u *parsedLaunchUnit) verifyOwnedArtifactSandbox(raw []byte, n control.Nati
 
 func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) error {
 	model := n.Owned.ModelPath
-	resolved, err := trustPath(model, kindDir)
+	resolved, err := trustedSandboxModel(n)
 	if err != nil {
 		return err
 	}
-	template, err := trustPath(n.ChatTemplate, kindFile)
+	dir, writable, cache, err := sandboxWritablePaths(n)
 	if err != nil {
 		return err
-	}
-	if !sandboxContains(resolved, template) {
-		return fmt.Errorf("%w: the pinned chat template resolves outside its model directory", ErrLaunchUnsupported)
-	}
-	runtimeRoot, err := sandboxRuntimeRoot()
-	if err != nil {
-		return err
-	}
-	dir := sandboxDirectory(filepath.Base(n.LaunchFile))
-	writable := filepath.Join(runtimeRoot, dir)
-	cache := ""
-	if n.Owned.KeepCache {
-		cacheRoot, err := sandboxCacheRoot()
-		if err != nil {
-			return err
-		}
-		cache = filepath.Join(cacheRoot, dir)
 	}
 	for _, excluded := range []string{writable, cache, "/dev", "/proc", "/sys"} {
-		if excluded == "" {
-			continue
-		}
-		if sandboxContains(excluded, resolved) || sandboxContains(resolved, excluded) {
+		if excluded != "" && (sandboxContains(excluded, resolved) || sandboxContains(resolved, excluded)) {
 			return fmt.Errorf("%w: model artifacts overlap a writable systemd path", ErrLaunchUnsupported)
 		}
 	}
-
 	if u.loadedProperties == nil {
 		u.loadedProperties = map[string]string{}
 	}
@@ -211,6 +190,48 @@ func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) err
 		u.loadedProperties[key] = value
 	}
 	u.modelView = view
+	return u.recordSandboxEnvironment(writable, cache)
+}
+
+// trustedSandboxModel resolves the model directory of n and requires the
+// pinned chat template in it.
+func trustedSandboxModel(n control.NativeModel) (string, error) {
+	resolved, err := trustPath(n.Owned.ModelPath, kindDir)
+	if err != nil {
+		return "", err
+	}
+	template, err := trustPath(n.ChatTemplate, kindFile)
+	if err != nil {
+		return "", err
+	}
+	if !sandboxContains(resolved, template) {
+		return "", fmt.Errorf("%w: the pinned chat template resolves outside its model directory", ErrLaunchUnsupported)
+	}
+	return resolved, nil
+}
+
+// sandboxWritablePaths returns the sandbox directory name of n, its runtime
+// directory and, with keepCache, its cache directory.
+func sandboxWritablePaths(n control.NativeModel) (dir, writable, cache string, err error) {
+	runtimeRoot, err := sandboxRuntimeRoot()
+	if err != nil {
+		return "", "", "", err
+	}
+	dir = sandboxDirectory(filepath.Base(n.LaunchFile))
+	writable = filepath.Join(runtimeRoot, dir)
+	if n.Owned.KeepCache {
+		cacheRoot, err := sandboxCacheRoot()
+		if err != nil {
+			return "", "", "", err
+		}
+		cache = filepath.Join(cacheRoot, dir)
+	}
+	return dir, writable, cache, nil
+}
+
+// recordSandboxEnvironment records the generated sandbox variables. The
+// cache variables name the cache directory when there is one.
+func (u *parsedLaunchUnit) recordSandboxEnvironment(writable, cache string) error {
 	if u.environmentValues == nil {
 		u.environmentValues = map[string]string{}
 	}
