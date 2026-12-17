@@ -26,7 +26,7 @@ const sandboxMessages = {
     'needs-permission': {title: 'Allow the vLLM sandbox', action: 'Allow the vLLM sandbox',
         body: 'This computer limits the user namespaces that the vLLM sandbox needs. Allowing it loads a small AppArmor profile that lets the systemd user manager create them. The profile applies to every account on this computer. Your administrator password is required.'},
     'needs-restart': {title: 'Turn on the vLLM sandbox', action: 'Turn on the sandbox',
-        body: 'The sandbox permission is installed, but your user services started before it. Setup restarts the user service manager. Running services keep running.'},
+        body: 'The sandbox permission is loaded, but your user services started before it. Setup restarts the user service manager. Running services keep running.'},
     unknown: {title: 'The vLLM sandbox was not checked', action: 'Check again',
         body: 'Setup could not check that vLLM can start in its sandbox. You can finish setup now. If vLLM fails to start, check again here.'},
 };

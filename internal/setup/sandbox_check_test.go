@@ -3,9 +3,9 @@ package setup
 import (
 	"context"
 	"errors"
-	"io/fs"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -21,32 +21,22 @@ func exitWith(t *testing.T, status string) error {
 	return err
 }
 
-func profileStat(installed bool) func(string) (os.FileInfo, error) {
-	return func(path string) (os.FileInfo, error) {
-		if path != SandboxProfilePath {
-			return nil, errors.New("unexpected path " + path)
-		}
-		if installed {
-			return nil, nil
-		}
-		return nil, fs.ErrNotExist
-	}
-}
+func profileLoaded(loaded bool) func() bool { return func() bool { return loaded } }
 
 func TestCheckSandboxReportsEachState(t *testing.T) {
 	namespace := exitWith(t, "226")
 	other := exitWith(t, "1")
 	for _, tc := range []struct {
-		name      string
-		installed bool
-		output    string
-		err       error
-		want      string
-		detail    string
+		name   string
+		loaded bool
+		output string
+		err    error
+		want   string
+		detail string
 	}{
 		{name: "ready", want: SandboxReady},
 		{name: "refused without profile", err: namespace, want: SandboxNeedsPermission},
-		{name: "refused with profile", installed: true, err: namespace, want: SandboxNeedsRestart},
+		{name: "refused with loaded profile", loaded: true, err: namespace, want: SandboxNeedsRestart},
 		{name: "refused by output", output: "Main processes terminated with: code=exited, status=226/NAMESPACE", err: other, want: SandboxNeedsPermission},
 		{name: "other failure", output: "Failed to connect to bus", err: other, want: SandboxUnknown, detail: "Failed to connect to bus"},
 		{name: "no output", err: errors.New("missing systemd-run"), want: SandboxUnknown, detail: "missing systemd-run"},
@@ -61,9 +51,9 @@ func TestCheckSandboxReportsEachState(t *testing.T) {
 				gotName, gotArgs = name, args
 				return []byte(tc.output), tc.err
 			}
-			got := CheckSandbox(context.Background(), run, profileStat(tc.installed))
-			if got.Status != tc.want || got.ProfileInstalled != tc.installed || got.Detail != tc.detail {
-				t.Fatalf("CheckSandbox = %+v; want status %s, installed %v, detail %q", got, tc.want, tc.installed, tc.detail)
+			got := CheckSandbox(context.Background(), run, profileLoaded(tc.loaded))
+			if got.Status != tc.want || got.ProfileLoaded != tc.loaded || got.Detail != tc.detail {
+				t.Fatalf("CheckSandbox = %+v; want status %s, loaded %v, detail %q", got, tc.want, tc.loaded, tc.detail)
 			}
 			if gotName != "/usr/bin/systemd-run" || !slices.Contains(gotArgs, "PrivateUsers=yes") || gotArgs[len(gotArgs)-1] != "/usr/bin/true" {
 				t.Fatalf("probe = %s %v", gotName, gotArgs)
@@ -75,7 +65,34 @@ func TestCheckSandboxReportsEachState(t *testing.T) {
 func TestCheckSandboxBoundsTheDetail(t *testing.T) {
 	long := strings.Repeat("x", sandboxDetailLimit+10)
 	run := func(context.Context, string, ...string) ([]byte, error) { return []byte(long), errors.New("failed") }
-	if got := CheckSandbox(context.Background(), run, profileStat(false)); len(got.Detail) != sandboxDetailLimit {
+	if got := CheckSandbox(context.Background(), run, profileLoaded(false)); len(got.Detail) != sandboxDetailLimit {
 		t.Fatalf("detail length = %d", len(got.Detail))
+	}
+}
+
+// An installed profile that apparmor_parser did not load is not in the
+// kernel list, so the check asks for permission again, not for a restart.
+func TestProfileLoadedInReadsTheKernelList(t *testing.T) {
+	dir := t.TempDir()
+	if ProfileLoadedIn(filepath.Join(dir, "missing")) {
+		t.Fatal("a missing list reports a loaded profile")
+	}
+	write := func(entry, name string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Join(dir, entry), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, entry, "name"), []byte(name+"\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("firefox.3", "firefox")
+	write(SandboxProfileName+"-other.4", SandboxProfileName+"-other")
+	if ProfileLoadedIn(dir) {
+		t.Fatal("other profiles report the packaged profile as loaded")
+	}
+	write(SandboxProfileName+".254", SandboxProfileName)
+	if !ProfileLoadedIn(dir) {
+		t.Fatal("the loaded profile is not found")
 	}
 }

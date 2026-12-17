@@ -108,7 +108,7 @@ The systemd user service needs a user namespace for the sandbox. Ubuntu 23.10 an
 
 Setup checks the sandbox before it lets you finish a managed vLLM workload. The check starts a temporary unit with the sandbox properties, and changes nothing. If the host refuses the namespace, setup shows **Allow the vLLM sandbox**. That button runs `/usr/libexec/llm-workload-supervisor/allow-sandbox` through `pkexec`, so you must give the administrator password.
 
-The helper installs and loads the profile. Then setup restarts the user manager with `systemctl --user daemon-reexec` and checks again. Running services keep running.
+The helper installs and loads the profile. Then setup restarts the user manager with `systemctl --user daemon-reexec` and checks again. Running services keep running. Setup asks the kernel whether it loaded the profile. If it did not, setup offers the button again, even when the file is on disk.
 
 The profile applies to the user manager of every account on the host. Installing the package does not load the profile. To do the same steps in a terminal, install the profile once as root:
 
