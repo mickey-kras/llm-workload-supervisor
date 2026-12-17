@@ -45,7 +45,7 @@ test('each stored status shows an icon and a text, never a safe model', async ()
         [{staticChecksPassed: false, reason: 'template-changed'}, 'Not scanned', 'The chat template of the launch is not the checked template.', 'action-unavailable-symbolic'],
         [{staticChecksPassed: false, reason: 'adopted-launch'}, 'Not scanned', 'Setup does not manage this vLLM service, so it cannot check its model files. Set it up as a supervisor-managed launch to start it.', 'action-unavailable-symbolic'],
         [{status: 'safe', staticChecksPassed: false, reason: 'other-directory'}, 'Not scanned', 'The stored result is for another model folder.', 'action-unavailable-symbolic'],
-        [{kind: 'image', staticChecksPassed: false}, 'No backdoor scan available for image models', null, 'dialog-information-symbolic'],
+        [{kind: 'image', staticChecksPassed: false}, 'Model checks apply to LLM workloads only', null, 'dialog-information-symbolic'],
         [{kind: 'unidentified', staticChecksPassed: false, reason: 'files-unidentified'}, 'Model files not identified', 'Setup cannot identify the model files of this workload.', 'dialog-warning-symbolic'],
         [null, 'Not scanned', 'No check result is stored for this model.', 'action-unavailable-symbolic'],
     ]) {
@@ -187,7 +187,7 @@ test('the review summary shows the status of each workload', async () => {
     // check runs after the file check passed.
     const findings = {...passed, status: 'findings', staticChecksPassed: false, checks: checks.map(check => check.name === 'chat-template' ? {...check, outcome: 'failed'} : check)};
     for (const [app, label, accept, models, title, detail, pin] of [
-        ['comfyui', 'ComfyUI', false, [], 'No backdoor scan available for image models', null],
+        ['comfyui', 'ComfyUI', false, [], 'Model checks apply to LLM workloads only', null],
         ['vllm', 'vLLM', false, [], 'Not scanned', 'No check result is stored for this model.'],
         ['vllm', 'vLLM', true, [{...findings, templateSHA256: undefined}], 'Findings detected', null],
         ['vllm', 'vLLM', 'other', [{...findings, identity: identity('model:older')}], 'Not scanned', 'The model changed in this selection. It has not been checked.'],
@@ -332,4 +332,37 @@ test('the error of a failed check goes with its note', async () => {
     await ui.click('Advanced settings'); await ui.click('Back');
     assert.ok(shown(ui, 'The model changed in this selection. It has not been checked.'));
     assert.doesNotMatch(details(), /\nError: /);
+});
+
+test('the card waits for a model and shows details only after a check', async () => {
+    const ui = await openSettings({});
+    const heading = ui.by('Model scan');
+    assert.equal(ui.visible(heading), true);
+    ui.edit(ui.by('Model directory'), 'text', '');
+    await ui.click('Advanced settings'); await ui.click('Back');
+    assert.equal(ui.visible(heading), false, 'nothing to say before a model is chosen');
+    const unchecked = await openSettings(null);
+    assert.ok(shown(unchecked, 'No check result is stored for this model.'));
+    assert.equal(unchecked.visible(unchecked.by('Scan details')), false, 'no revisions, coverage or date to show');
+    const checked = await openSettings({});
+    await checked.click('Scan details');
+    const details = checked.widgets.find(widget => widget.label?.startsWith('Checker revision'));
+    assert.equal(checked.visible(details), true);
+    checked.edit(checked.by('Model directory'), 'text', '/models/other');
+    await checked.click('Advanced settings'); await checked.click('Back');
+    assert.equal(checked.visible(checked.by('Scan details')), false);
+    assert.equal(checked.visible(details), false, 'open details close when they have nothing to show');
+});
+
+test('an image workload shows one calm line', async () => {
+    const endpoint = 'http://127.0.0.1:8188';
+    const installation = {app: 'comfyui', label: 'ComfyUI', unit: 'comfyui.service', endpoint, cgroup: '/trusted/service', location: '/installed/service.conf', recognized: true,
+        configurationStatus: 'ready', instanceStatus: 'not-running', models: [], binding: {unit: 'comfyui.service', cgroup: '/trusted/service', healthURL: `${endpoint}/health`, model: '', launchFile: '/installed/service.conf'}};
+    const ui = await launch({deferAction: 'unused', responses: {discover: {request: {profile: {statePath: '/state.db', gpuIndex: 0}, catalog: {version: 1, profiles: []}}, units: [], applications: [installation]}, 'model-status': {version: 1, models: []}}});
+    ui.edit(ui.by('Use ComfyUI'), 'active', true);
+    ui.by('Settings for ComfyUI').emit('clicked');
+    assert.ok(shown(ui, 'Model checks apply to LLM workloads only'));
+    assert.equal(statusRow(ui, 'Model checks apply to LLM workloads only').detail.visible, false);
+    assert.equal(ui.visible(ui.by('Scan details')), false);
+    assert.equal(ui.widgets.some(widget => ui.visible(widget) && /backdoor|never|not available/.test(widget.label ?? '')), false);
 });

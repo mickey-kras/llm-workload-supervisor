@@ -4375,6 +4375,18 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "clients_setup_onboarding_addressonly",
+      "source_file": "clients/setup/onboarding.mjs",
+      "source_location": "L147",
+      "target": "clients_setup_onboarding_reportkind",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "clients_setup_onboarding_applicationdraft_edit",
       "source_file": "clients/setup/onboarding.mjs",
       "source_location": "L18",
@@ -4461,7 +4473,7 @@
       "relation": "calls",
       "source": "clients_setup_onboarding_correctionpreview",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L156",
+      "source_location": "L176",
       "target": "clients_setup_onboarding_candidatediagnostics",
       "weight": 1.0
     },
@@ -4473,7 +4485,19 @@
       "relation": "calls",
       "source": "clients_setup_onboarding_diagnosticreport",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L137",
+      "source_location": "L156",
+      "target": "clients_setup_onboarding_addressonly",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_onboarding_diagnosticreport",
+      "source_file": "clients/setup/onboarding.mjs",
+      "source_location": "L157",
       "target": "clients_setup_onboarding_candidateready",
       "weight": 1.0
     },
@@ -4485,7 +4509,19 @@
       "relation": "calls",
       "source": "clients_setup_onboarding_diagnosticreport",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L140",
+      "source_location": "L157",
+      "target": "clients_setup_onboarding_reportkind",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_onboarding_diagnosticreport",
+      "source_file": "clients/setup/onboarding.mjs",
+      "source_location": "L160",
       "target": "clients_setup_onboarding_candidatediagnostics",
       "weight": 1.0
     },
@@ -4497,7 +4533,7 @@
       "relation": "calls",
       "source": "clients_setup_onboarding_recoveryguidance",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L166",
+      "source_location": "L186",
       "target": "clients_setup_onboarding_candidatediagnostics",
       "weight": 1.0
     },
@@ -4509,7 +4545,7 @@
       "relation": "calls",
       "source": "clients_setup_onboarding_recoveryguidance",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L170",
+      "source_location": "L190",
       "target": "clients_setup_onboarding_recoverysyntax",
       "weight": 1.0
     },
@@ -4521,7 +4557,7 @@
       "relation": "calls",
       "source": "clients_setup_onboarding_recoveryguidance",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L177",
+      "source_location": "L197",
       "target": "clients_setup_onboarding_legacypathfailure",
       "weight": 1.0
     },
@@ -5457,7 +5493,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_layout_createapplicationcards",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L170",
+      "source_location": "L173",
       "target": "clients_setup_onboarding_diagnosticreport",
       "weight": 1.0
     },
@@ -5469,7 +5505,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_layout_createapplicationcards",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L170",
+      "source_location": "L173",
       "target": "clients_setup_settings_pages_copysetuptext",
       "weight": 1.0
     },
@@ -5481,7 +5517,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_layout_createsandboxcard",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L185",
+      "source_location": "L190",
       "target": "clients_setup_presentation_roundedcard",
       "weight": 1.0
     },
@@ -168106,6 +168142,39 @@
       "source": "clients_setup_onboarding",
       "source_file": "clients/setup/onboarding.mjs",
       "source_location": "L133",
+      "target": "clients_setup_onboarding_reportkind",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_onboarding",
+      "source_file": "clients/setup/onboarding.mjs",
+      "source_location": "L140",
+      "target": "clients_setup_onboarding_defaultaddresses",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_onboarding",
+      "source_file": "clients/setup/onboarding.mjs",
+      "source_location": "L146",
+      "target": "clients_setup_onboarding_addressonly",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_onboarding",
+      "source_file": "clients/setup/onboarding.mjs",
+      "source_location": "L151",
       "target": "clients_setup_onboarding_diagnosticreport",
       "weight": 1.0
     },
@@ -168116,7 +168185,7 @@
       "relation": "contains",
       "source": "clients_setup_onboarding",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L144",
+      "source_location": "L164",
       "target": "clients_setup_onboarding_blockercode",
       "weight": 1.0
     },
@@ -168127,7 +168196,7 @@
       "relation": "contains",
       "source": "clients_setup_onboarding",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L155",
+      "source_location": "L175",
       "target": "clients_setup_onboarding_correctionpreview",
       "weight": 1.0
     },
@@ -168138,7 +168207,7 @@
       "relation": "contains",
       "source": "clients_setup_onboarding",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L165",
+      "source_location": "L185",
       "target": "clients_setup_onboarding_recoveryguidance",
       "weight": 1.0
     },
@@ -168149,7 +168218,7 @@
       "relation": "contains",
       "source": "clients_setup_onboarding",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L188",
+      "source_location": "L208",
       "target": "clients_setup_onboarding_recoverysyntax",
       "weight": 1.0
     },
@@ -168160,7 +168229,7 @@
       "relation": "contains",
       "source": "clients_setup_onboarding",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L210",
+      "source_location": "L230",
       "target": "clients_setup_onboarding_legacypathfailure",
       "weight": 1.0
     },
@@ -168171,7 +168240,7 @@
       "relation": "contains",
       "source": "clients_setup_onboarding",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L219",
+      "source_location": "L239",
       "target": "clients_setup_onboarding_donesteps",
       "weight": 1.0
     },
@@ -169007,7 +169076,7 @@
       "relation": "contains",
       "source": "clients_setup_setup_layout",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L184",
+      "source_location": "L189",
       "target": "clients_setup_setup_layout_createsandboxcard",
       "weight": 1.0
     },
@@ -169018,7 +169087,7 @@
       "relation": "contains",
       "source": "clients_setup_setup_layout",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L193",
+      "source_location": "L198",
       "target": "clients_setup_setup_layout_createdonepage",
       "weight": 1.0
     },
@@ -169029,7 +169098,7 @@
       "relation": "contains",
       "source": "clients_setup_setup_layout",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L203",
+      "source_location": "L208",
       "target": "clients_setup_setup_layout_createfooter",
       "weight": 1.0
     },
@@ -232742,7 +232811,7 @@
       "relation": "indirect_call",
       "source": "clients_setup_onboarding_diagnosticreport",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L140",
+      "source_location": "L160",
       "target": "clients_setup_onboarding_blockercode",
       "weight": 1.0
     },
@@ -288944,10 +289013,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "ce79492a0fec10499de6fd1f2cde1edbed8c6639a73b230d3a3925053ead00a6",
+    "content_sha256": "8cca57b7aba2a5b3eb25c036a47706218400de605f413eaa5203096f8dfa7301",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "7570cc92c8fa876fbef1f0a3bec9bb73fe38f4924dc9a57f1f79126683481688",
+    "source_sha256": "0e9028fbd252b9398dc3ff8ca74f57ac99294c444fa8e2af0246ccc225ade1b6",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -298824,6 +298893,17 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "clients_setup_onboarding_addressonly",
+      "label": "addressOnly()",
+      "norm_label": "addressonly()",
+      "source_file": "clients/setup/onboarding.mjs",
+      "source_location": "L146"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "clients_setup_onboarding_applicationdraft_accept",
       "label": ".accept()",
       "norm_label": ".accept()",
@@ -298927,7 +299007,7 @@
       "label": "blockerCode()",
       "norm_label": "blockercode()",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L144"
+      "source_location": "L164"
     },
     {
       "_callable": true,
@@ -298993,7 +299073,7 @@
       "label": "correctionPreview()",
       "norm_label": "correctionpreview()",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L155"
+      "source_location": "L175"
     },
     {
       "_callable": true,
@@ -299004,7 +299084,7 @@
       "label": "diagnosticReport()",
       "norm_label": "diagnosticreport()",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L133"
+      "source_location": "L151"
     },
     {
       "_callable": true,
@@ -299015,7 +299095,7 @@
       "label": "legacyPathFailure()",
       "norm_label": "legacypathfailure()",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L210"
+      "source_location": "L230"
     },
     {
       "_callable": true,
@@ -299048,7 +299128,7 @@
       "label": "recoveryGuidance()",
       "norm_label": "recoveryguidance()",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L165"
+      "source_location": "L185"
     },
     {
       "_callable": true,
@@ -299059,7 +299139,18 @@
       "label": "recoverySyntax()",
       "norm_label": "recoverysyntax()",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L188"
+      "source_location": "L208"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_onboarding_reportkind",
+      "label": "reportKind()",
+      "norm_label": "reportkind()",
+      "source_file": "clients/setup/onboarding.mjs",
+      "source_location": "L133"
     },
     {
       "_callable": true,
@@ -299873,7 +299964,7 @@
       "label": "createDonePage()",
       "norm_label": "createdonepage()",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L193"
+      "source_location": "L198"
     },
     {
       "_callable": true,
@@ -299884,7 +299975,7 @@
       "label": "createFooter()",
       "norm_label": "createfooter()",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L203"
+      "source_location": "L208"
     },
     {
       "_callable": true,
@@ -299895,7 +299986,7 @@
       "label": "createSandboxCard()",
       "norm_label": "createsandboxcard()",
       "source_file": "clients/setup/setup-layout.mjs",
-      "source_location": "L184"
+      "source_location": "L189"
     },
     {
       "_callable": true,
@@ -354425,11 +354516,21 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "clients_setup_onboarding_defaultaddresses",
+      "label": "defaultAddresses",
+      "norm_label": "defaultaddresses",
+      "source_file": "clients/setup/onboarding.mjs",
+      "source_location": "L140"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "clients_setup_onboarding_donesteps",
       "label": "doneSteps",
       "norm_label": "donesteps",
       "source_file": "clients/setup/onboarding.mjs",
-      "source_location": "L219"
+      "source_location": "L239"
     },
     {
       "_origin": "ast",

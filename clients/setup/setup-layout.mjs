@@ -163,19 +163,24 @@ export function createApplicationCards(ui) {
     ui.applicationPage.remove(ui.settings);
     ui.applicationPage.remove(ui.draftRows);
     ui.applicationPage.append(ui.findApplication);
+    // On an application's settings page the report covers that application only.
     const exportReport = linkButton(Gtk, 'Copy diagnostic report');
     exportReport.connect('clicked', () => {
         const current = new Map((ui.discovered ?? []).map(candidate => [candidate.id, candidate]));
         for (const editor of ui.draftEditors) { const candidate = editor.latestCandidate(); if (candidate?.id) current.set(candidate.id, candidate); }
-        copySetupText(ui.window, diagnosticReport([...current.values()], ui.discoveryErrors));
-        ui.status.label = 'Diagnostic report copied. Local paths, models, GPU UUIDs and error values are excluded.';
+        const app = ui.applicationSettings?.editor.app;
+        const entries = [...current.values()].filter(candidate => !app || candidate.app === app);
+        copySetupText(ui.window, diagnosticReport(entries, app ? [] : ui.discoveryErrors));
+        const scope = app ? ` for ${applications.find(item => item.id === app).label}` : '';
+        ui.status.label = `Diagnostic report${scope} copied. Local paths, models, GPU UUIDs and error values are excluded.`;
     });
-    ui.applicationPage.append(exportReport);
     ui.applicationPage.append(ui.settings);
     ui.applicationPage.append(ui.draftRows);
     // Keep this shared action rooted in the page. Expander rows wrap non-row
     // children, so moving the button between native containers is unsafe.
     ui.applicationPage.append(ui.saveDrafts);
+    // The report is the last item, below the settings of an application.
+    ui.applicationPage.append(exportReport);
     ui.settings.visible = false;
 }
 
