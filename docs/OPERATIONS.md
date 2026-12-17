@@ -104,7 +104,13 @@ If the active release has an earlier managed unit, the same Idle switch checks i
 
 An older managed unit cannot start until you run the setup again. Use a separate process to update model files, then repeat the model checks before serving. Adopted services keep their existing filesystem policy.
 
-The systemd user service needs a user namespace for the sandbox. Ubuntu 23.10 and later restrict unprivileged user namespaces, and the managed unit then fails with status `226/NAMESPACE`. To let only the systemd user manager create the namespace, install the packaged AppArmor profile once as root:
+The systemd user service needs a user namespace for the sandbox. Ubuntu 23.10 and later restrict unprivileged user namespaces, and the managed unit then fails with status `226/NAMESPACE`. The packaged AppArmor profile lets only the systemd user manager create the namespace.
+
+Setup checks the sandbox before it lets you finish a managed vLLM workload. The check starts a temporary unit with the sandbox properties, and changes nothing. If the host refuses the namespace, setup shows **Allow the vLLM sandbox**. That button runs `/usr/libexec/llm-workload-supervisor/allow-sandbox` through `pkexec`, so you must give the administrator password.
+
+The helper installs and loads the profile. Then setup restarts the user manager with `systemctl --user daemon-reexec` and checks again. Running services keep running.
+
+The profile applies to the user manager of every account on the host. Installing the package does not load the profile. To do the same steps in a terminal, install the profile once as root:
 
 ```sh
 sudo install -m 0644 /usr/share/llm-workload-supervisor/apparmor/llm-workload-supervisor-systemd-user /etc/apparmor.d/
@@ -113,7 +119,7 @@ sudo apparmor_parser --replace /etc/apparmor.d/llm-workload-supervisor-systemd-u
 
 The release archive has the same file at `packaging/apparmor/llm-workload-supervisor-systemd-user`. The package does not load the profile itself.
 
-Then log out and log in again, or restart `user@UID.service`. The user manager gets the profile only when it starts. Hosts without the restriction need no profile.
+Then run `systemctl --user daemon-reexec`, or log out and log in again. The user manager gets the profile only when it starts. Hosts without the restriction need no profile. To remove the profile, run `sudo apparmor_parser --remove /etc/apparmor.d/llm-workload-supervisor-systemd-user`, then delete the file.
 
 The supervisor checks the loaded service properties. The host kernel enforces write access. Keep the weights, tokenizer and metadata inside the model directory. A link to a file on a writable filesystem can leave that file outside the read-only mount. Run the model checks before serving.
 
