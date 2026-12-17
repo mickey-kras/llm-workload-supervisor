@@ -1,0 +1,20 @@
+#!/bin/sh
+# Installs and loads the packaged AppArmor profile that lets the systemd user
+# manager create the vLLM sandbox namespaces. Setup runs it through pkexec
+# when the user clicks "Allow the vLLM sandbox". It takes no arguments and
+# reads no user input.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+source_profile=/usr/share/llm-workload-supervisor/apparmor/llm-workload-supervisor-systemd-user
+target_profile=/etc/apparmor.d/llm-workload-supervisor-systemd-user
+if [ "$#" -ne 0 ]; then
+  echo "usage: allow-sandbox" >&2
+  exit 2
+fi
+if [ "$(id -u)" -ne 0 ]; then
+  echo "allow-sandbox must run as root" >&2
+  exit 1
+fi
+test -f "$source_profile"
+install -m 0644 -o root -g root "$source_profile" "$target_profile"
+apparmor_parser --replace "$target_profile"

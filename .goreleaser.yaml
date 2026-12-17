@@ -81,6 +81,9 @@ nfpms:
       - gnome-shell (>= 50)
       - gnome-shell (<< 51)
       - systemd
+    # pkexec runs the sandbox helper when the user allows the vLLM sandbox.
+    recommends:
+      - pkexec
     # Renamed from gpu-workload-supervisor: apt removes the old package on install.
     conflicts:
       - gpu-workload-supervisor
@@ -140,6 +143,13 @@ nfpms:
         dst: /usr/lib/systemd/user/llm-workload-supervisor-idle.timer
       - src: packaging/apparmor/llm-workload-supervisor-systemd-user
         dst: /usr/share/llm-workload-supervisor/apparmor/llm-workload-supervisor-systemd-user
+      # Setup runs this through pkexec only when the user allows the sandbox.
+      - src: packaging/libexec/allow-sandbox
+        dst: /usr/libexec/llm-workload-supervisor/allow-sandbox
+        file_info:
+          mode: 0755
+      - src: packaging/polkit/io.github.mickey_kras.llm-workload-supervisor.policy
+        dst: /usr/share/polkit-1/actions/io.github.mickey_kras.llm-workload-supervisor.policy
       - src: LICENSE
         dst: /usr/share/doc/llm-workload-supervisor/copyright
       - src: THIRD_PARTY_NOTICES/

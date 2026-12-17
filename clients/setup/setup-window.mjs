@@ -19,6 +19,21 @@ import {createHostProtection} from './host-page.mjs';
 import {cancelModelChecks, clearSummaryStatus, dropModelStatus, loadModelStatus, modelStatusLine, refreshModelStatus, showModelStatus} from './model-status.mjs';
 
 // The caller supplies transport; fixture callers never invoke the production subprocess.
+// sandboxHelper installs and loads the packaged AppArmor profile as root.
+export const sandboxHelper = '/usr/libexec/llm-workload-supervisor/allow-sandbox';
+
+const sandboxMessages = {
+    'needs-permission': {title: 'Allow the vLLM sandbox', action: 'Allow the vLLM sandbox',
+        body: 'This computer limits the user namespaces that the vLLM sandbox needs. Allowing it loads a small AppArmor profile that lets the systemd user manager create them. The profile applies to every account on this computer. Your administrator password is required.'},
+    'needs-restart': {title: 'Turn on the vLLM sandbox', action: 'Turn on the sandbox',
+        body: 'The sandbox permission is loaded, but your user services started before it. Setup restarts the user service manager. Running services keep running.'},
+    unknown: {title: 'The vLLM sandbox was not checked', action: 'Check again',
+        body: 'Setup could not check that vLLM can start in its sandbox. You can finish setup now. If vLLM fails to start, check again here.'},
+};
+
+function usesSandbox(items) { return items.some(profile => profile.nativeModel?.owned?.artifactSandbox === true); }
+function sandboxBlocks(check) { return ['needs-permission', 'needs-restart'].includes(check?.status); }
+
 // prepareEditor records which editor refused, so the error can name its
 // application.
 async function prepareEditor(editor) {
@@ -54,7 +69,7 @@ class SetupWindow {
         this.applicationCards = new Map();
         this.suspendedApplications = new Map();
         for (const name of ['field', 'invalidate', 'preparedStillCurrent', 'preparedProfile',
-            'continueSetup', 'saveDraftSelections', 'postponeSetup', 'goBack', 'activateConfiguration', 'closeRequested'])
+            'continueSetup', 'saveDraftSelections', 'postponeSetup', 'goBack', 'activateConfiguration', 'closeRequested', 'allowSandbox', 'checkSandbox'])
             this[name] = this[name].bind(this);
         createShell(this); createSettings(this); createApplicationCards(this); createFooter(this); createHostProtection(this);
         this.review.connect('clicked', () => {
@@ -64,6 +79,7 @@ class SetupWindow {
             return editor.settingsAction();
         });
         this.apply.connect('clicked', this.activateConfiguration);
+        this.sandboxCard.action.connect('clicked', () => this.sandbox?.status === 'unknown' ? this.checkSandbox() : this.allowSandbox());
         this.window.connect('close-request', this.closeRequested);
     }
 
@@ -219,7 +235,7 @@ class SetupWindow {
                     const items = [...this.profiles.filter(existing => existing !== replacing), prepared];
                     if (!await this.reviewConfiguration({items, current, commit}))
                         throw new Error('The configuration needs another check before confirmation. Your draft is kept.');
-                    this.ready = true; this.renderSummary(items); this.setStep(2); this.apply.sensitive = true;
+                    await this.showFinish(items);
                 } else {
                     commit();
                     this.status.label = 'Application checked. Finish setup to confirm the changes.';
@@ -341,10 +357,7 @@ class SetupWindow {
                     editor.replacing = this.addProfile(profile, false);
                 });
             };
-            if (await this.reviewConfiguration({items, current, commit})) {
-                this.ready = true; this.renderSummary(items);
-                this.setStep(2); this.apply.sensitive = true;
-            }
+            if (await this.reviewConfiguration({items, current, commit})) await this.showFinish(items);
         } catch (error) { this.reportContinueError(error); this.invalidate(); }
         finally { this.review.sensitive = true; }
     }
@@ -467,8 +480,50 @@ class SetupWindow {
         if (this.applicationSettings) this.closeApplicationSettings(); else this.setStep(this.step === 2 && this.draftEditors.some(editor => this.drafts.some(draft => draft.id === editor.id) && editor.needsModelDecision()) ? 1 : 0);
     }
 
+    // showFinish opens the Ready to finish step. A managed vLLM launch needs
+    // the sandbox, so Finish setup waits for the sandbox check.
+    async showFinish(items) {
+        this.ready = true; this.renderSummary(items); this.setStep(2);
+        this.sandboxItems = items;
+        this.apply.sensitive = false;
+        await this.checkSandbox();
+    }
+
+    async checkSandbox() {
+        const card = this.sandboxCard;
+        if (!usesSandbox(this.sandboxItems ?? [])) { card.root.visible = card.action.visible = false; this.apply.sensitive = this.ready; return; }
+        let check;
+        try { check = JSON.parse(await this.command(['/usr/bin/llm-setup', 'sandbox-check'])); } catch (error) { check = {status: 'unknown', detail: error.message}; }
+        if (this.closed || this.step !== 2) return;
+        this.sandbox = check;
+        const message = sandboxMessages[check.status] ?? sandboxMessages.unknown;
+        card.root.visible = card.action.visible = check.status !== 'ready';
+        card.title.label = message.title; card.body.label = message.body; card.action.label = message.action;
+        card.action.sensitive = true;
+        this.apply.sensitive = this.ready && !sandboxBlocks(check);
+    }
+
+    // allowSandbox installs the profile through pkexec when it is missing,
+    // re-executes the user manager so it runs under the profile, then checks
+    // again. Running services keep running.
+    async allowSandbox() {
+        const status = this.sandbox?.status;
+        this.sandboxCard.action.sensitive = false; this.apply.sensitive = false;
+        this.reportError.clear();
+        try {
+            if (status === 'needs-permission') await this.command(['/usr/bin/pkexec', sandboxHelper]);
+            await this.command(['/usr/bin/systemctl', '--user', 'daemon-reexec']);
+        } catch (error) {
+            this.reportError('The vLLM sandbox was not allowed. Enter the administrator password when asked, or follow the AppArmor steps in OPERATIONS.md in a terminal.', error);
+            this.sandboxCard.action.sensitive = true;
+            return;
+        }
+        await this.checkSandbox();
+        if (sandboxBlocks(this.sandbox)) this.reportError('The vLLM sandbox still does not work. Log out and log back in, then open setup again.', new Error(this.sandbox.detail || this.sandbox.status));
+    }
+
     async activateConfiguration() {
-        if (!this.valid || !this.ready) return;
+        if (!this.valid || !this.ready || (usesSandbox(this.sandboxItems ?? []) && sandboxBlocks(this.sandbox))) return;
         const activationRequest = this.reviewed.confirmed();
         this.apply.sensitive = false; this.review.sensitive = false; this.add.sensitive = false;
         this.rows.sensitive = false; this.settings.sensitive = false;

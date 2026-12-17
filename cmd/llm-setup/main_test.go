@@ -368,3 +368,24 @@ func TestModelCheckContext(t *testing.T) {
 		t.Fatal("a stop signal did not cancel the model check")
 	}
 }
+
+func TestSandboxCheckWritesTheResultAndRefusesRoot(t *testing.T) {
+	actions := systemActions()
+	actions.home = func() (string, error) { return "/home/operator", nil }
+	actions.euid = func() int { return 1000 }
+	actions.sandboxCheck = func(context.Context) setup.SandboxCheck {
+		return setup.SandboxCheck{Status: setup.SandboxNeedsPermission}
+	}
+	var out bytes.Buffer
+	if err := actions.run([]string{"sandbox-check"}, nil, &out); err != nil {
+		t.Fatal(err)
+	}
+	var got setup.SandboxCheck
+	if err := json.Unmarshal(out.Bytes(), &got); err != nil || got.Status != setup.SandboxNeedsPermission {
+		t.Fatalf("sandbox-check = %s, %v", out.String(), err)
+	}
+	actions.euid = func() int { return 0 }
+	if err := actions.run([]string{"sandbox-check"}, nil, &bytes.Buffer{}); err == nil {
+		t.Fatal("sandbox-check ran as root")
+	}
+}
