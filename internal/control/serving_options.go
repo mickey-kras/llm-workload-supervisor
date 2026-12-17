@@ -42,8 +42,12 @@ const (
 	MinGPUMemoryPercent     = 50
 	MaxGPUMemoryPercent     = 95
 	MaxServingNumSeqs       = 64
-	MinBatchedTokens        = 256
-	MaxBatchedTokens        = 65536
+	// StateModelMaxNumSeqs is the concurrent sequence limit that setup
+	// proposes for a hybrid model with state layers. Qwen3.8-27B NVFP4 has
+	// 119 state blocks on a 32 GB GPU, below the vLLM default of 256.
+	StateModelMaxNumSeqs = MaxServingNumSeqs
+	MinBatchedTokens     = 256
+	MaxBatchedTokens     = 65536
 	// KVCacheDTypeAuto stores the KV cache in the model data type.
 	KVCacheDTypeAuto = "auto"
 	// KVCacheDTypeFP8 needs a qualification run for the model and GPU (#453).
