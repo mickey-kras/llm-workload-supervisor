@@ -5,7 +5,7 @@
 # check_environment.py audits every declared dependency deviation.
 # Candidate Linux x86_64 / CPython 3.12.14; CPU smoke is not GPU qualification.
 torch>=2.13.0,<2.15.0
-packaging==26.0
+packaging==26.4
 huggingface_hub>=1.31.0
 peft==0.21.2
 tokenizers==0.23.3
