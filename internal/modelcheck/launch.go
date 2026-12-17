@@ -3,6 +3,7 @@ package modelcheck
 import (
 	"errors"
 	"fmt"
+	"slices"
 )
 
 // ErrLaunchRefused marks a launch that a stored model check result refuses.
@@ -19,31 +20,44 @@ var launchChecks = checkOrder[:len(checkOrder)-1]
 //
 // root is the launch's model directory, or empty when the launch does not
 // name one; templateSHA256 is the digest of the pinned --chat-template file.
+// view names the files of the launch's model view in name order, or is nil
+// for a launch that shows the whole model directory.
+//
 // AllowLaunch does not rehash the model files: it compares the stored file
-// identities and rejects any missing, extra, rewritten or replaced file.
-func (r Record) AllowLaunch(root, templateSHA256 string) error {
-	if err := r.AllowLaunchRecord(root, templateSHA256); err != nil {
+// identities. It rejects any checked file that is missing, rewritten or
+// replaced. A launch without a view also rejects any extra file, and any
+// left-out file: only a view keeps the loader from reading it.
+func (r Record) AllowLaunch(root, templateSHA256 string, view []string) error {
+	if err := r.AllowLaunchRecord(root, templateSHA256, view); err != nil {
 		return err
 	}
-	return r.FilesUnchanged()
+	return r.FilesUnchanged(view != nil)
 }
 
 // FilesUnchanged compares the model directory with the file fingerprint of
-// r: no file is missing, extra, written or replaced since the check.
-func (r Record) FilesUnchanged() error {
-	if err := filesUnchanged(r.Root, r.FileStats); err != nil {
+// r: no checked file is missing, written or replaced since the check. With
+// inView false, no file is extra either. With inView true, other files can
+// come and go: the model view of the launch shows only the checked files.
+func (r Record) FilesUnchanged(inView bool) error {
+	if err := filesUnchanged(r.Root, r.FileStats, inView); err != nil {
 		return fmt.Errorf("%w: %w", ErrLaunchRefused, err)
 	}
 	return nil
 }
 
 // AllowLaunchRecord is AllowLaunch without the read of the model directory.
-func (r Record) AllowLaunchRecord(root, templateSHA256 string) error {
+func (r Record) AllowLaunchRecord(root, templateSHA256 string, view []string) error {
 	if err := r.Validate(); err != nil {
 		return fmt.Errorf("%w: the stored result is not valid", ErrLaunchRefused)
 	}
 	if root != "" && root != r.Root {
 		return fmt.Errorf("%w: the result is for another model directory; check the model again", ErrLaunchRefused)
+	}
+	switch {
+	case view == nil && len(r.LeftOut) > 0:
+		return fmt.Errorf("%w: the model folder has files that only the model view leaves out; finish setup again", ErrLaunchRefused)
+	case view != nil && !slices.Equal(view, sortedNames(r.Files)):
+		return fmt.Errorf("%w: the checked files differ from the files of the model view; finish setup again", ErrLaunchRefused)
 	}
 	for i, name := range launchChecks {
 		if check := r.Checks[i]; check.Name != name || check.Outcome != OutcomePassed {

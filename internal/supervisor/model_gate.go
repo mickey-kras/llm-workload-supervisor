@@ -38,13 +38,14 @@ func (c *Controller) refuseModelCheck(ctx context.Context, target control.Worklo
 		return gpuruntime.UnitError(p, fmt.Errorf("read the model check result: %w", err))
 	}
 	root := ""
+	var view []string
 	if p.NativeModel.Owned != nil {
-		root = p.NativeModel.Owned.ModelPath
+		root, view = p.NativeModel.Owned.ModelPath, p.NativeModel.Owned.ViewFiles()
 	}
-	if err := record.AllowLaunchRecord(root, p.NativeModel.ChatTemplateSHA256); err != nil {
+	if err := record.AllowLaunchRecord(root, p.NativeModel.ChatTemplateSHA256, view); err != nil {
 		return gpuruntime.UnitError(p, err)
 	}
-	if err := c.modelFilesUnchanged(record); err != nil {
+	if err := c.modelFilesUnchanged(record, view != nil); err != nil {
 		return gpuruntime.UnitError(p, err)
 	}
 	return nil

@@ -33,7 +33,7 @@ func (c Checker) Run(ctx context.Context, r Request) (Record, error) {
 	if !modelPattern.MatchString(r.Model) || !cleanAbsolute(r.Root) {
 		return Record{}, errors.New("model check needs a model ID and a clean absolute root")
 	}
-	files, stats, reason, err := InventoryWithStats(ctx, r.Root)
+	files, stats, leftOut, reason, err := InventoryWithStats(ctx, r.Root)
 	if err := Stopped(ctx); err != nil {
 		return Record{}, err
 	}
@@ -41,7 +41,7 @@ func (c Checker) Run(ctx context.Context, r Request) (Record, error) {
 		return Record{}, fmt.Errorf("model files cannot be inventoried: %w", err)
 	}
 	record := Record{
-		Version: RecordVersion, Model: r.Model, Root: r.Root, Files: files, FileStats: stats,
+		Version: RecordVersion, Model: r.Model, Root: r.Root, Files: files, FileStats: stats, LeftOut: leftOut,
 		Checker: c.Version, Configuration: CurrentConfiguration(), CheckedAt: c.now(),
 	}
 	allow := outcome(CheckAllowlist, reason, err)

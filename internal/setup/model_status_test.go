@@ -76,13 +76,13 @@ func writeStatusProfile(t *testing.T, home string, profile Profile) {
 // passed for the files at root.
 func statusRecord(t *testing.T, model, root string) modelcheck.Record {
 	t.Helper()
-	files, stats, reason, err := modelcheck.InventoryWithStats(context.Background(), root)
+	files, stats, leftOut, reason, err := modelcheck.InventoryWithStats(context.Background(), root)
 	if err != nil || reason != "" {
 		t.Fatalf("inventory: %q %v", reason, err)
 	}
 	return modelcheck.Record{
 		Version: modelcheck.RecordVersion, Model: model, Root: root,
-		Files: files, FileStats: stats, Status: modelcheck.StatusNotScanned, Coverage: modelcheck.CoveragePartial,
+		Files: files, FileStats: stats, LeftOut: leftOut, Status: modelcheck.StatusNotScanned, Coverage: modelcheck.CoveragePartial,
 		Checks: []modelcheck.Check{
 			{Name: modelcheck.CheckAllowlist, Outcome: modelcheck.OutcomePassed},
 			{Name: modelcheck.CheckTemplate, Outcome: modelcheck.OutcomePassed},

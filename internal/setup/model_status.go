@@ -67,6 +67,10 @@ type ModelStatusEntry struct {
 	Checker            string              `json:"checker,omitempty"`
 	CheckedAt          *time.Time          `json:"checkedAt,omitempty"`
 	Checks             []modelcheck.Check  `json:"checks,omitempty"`
+	// LeftOut names the top-level files of the model directory that the
+	// check left out: no loader reads them and the model view of the launch
+	// does not show them. The setup client lists them; they never block.
+	LeftOut []string `json:"leftOut,omitempty"`
 	Identity           string              `json:"identity,omitempty"`
 	TemplateSHA256     string              `json:"templateSHA256,omitempty"`
 	// CheckAvailable marks an LLM workload with a model directory, which
@@ -173,8 +177,17 @@ func modelStatusEntry(ctx context.Context, db *sql.DB, results bool, p control.W
 			return entry, fmt.Errorf("recheck %s: %w", p.ID, err)
 		}
 	}
-	describeRecord(&entry, *record, root, pin)
+	describeRecord(&entry, *record, root, pin, modelView(p))
 	return entry, nil
+}
+
+// modelView returns the files of the launch's model view, or nil for a
+// launch that shows its whole model directory.
+func modelView(p control.WorkloadProfile) []string {
+	if p.NativeModel == nil || p.NativeModel.Owned == nil {
+		return nil
+	}
+	return p.NativeModel.Owned.ViewFiles()
 }
 
 // baseEntry returns the entry of a workload without a stored result, plus
@@ -203,13 +216,14 @@ func baseEntry(p control.WorkloadProfile) (entry ModelStatusEntry, root, pin str
 // describeRecord adds the fields of a result to entry, after its status
 // and reason are set. The static checks count only for a result that
 // applies.
-func describeRecord(entry *ModelStatusEntry, record modelcheck.Record, root, pin string) {
+func describeRecord(entry *ModelStatusEntry, record modelcheck.Record, root, pin string, view []string) {
 	if entry.Reason == "" {
 		entry.StaticChecksPassed = record.StaticChecksPassed()
 	}
 	checkedAt := record.CheckedAt
 	entry.Coverage, entry.Checker, entry.CheckedAt, entry.Checks = record.Coverage, record.Checker, &checkedAt, record.Checks
-	entry.LaunchBlocked = record.AllowLaunch(root, pin) != nil
+	entry.LeftOut = record.LeftOut
+	entry.LaunchBlocked = record.AllowLaunch(root, pin, view) != nil
 }
 
 // recheckEntry reads the model files of a stored result that applies, and

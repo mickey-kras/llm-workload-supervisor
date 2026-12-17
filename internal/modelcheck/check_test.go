@@ -96,8 +96,9 @@ func TestAllowlistRejectsFiles(t *testing.T) {
 		"torch state":          {"model.pth", "pickle", ReasonCodeOrPickleFile},
 		"pickle":               {"model.pkl", "pickle", ReasonCodeOrPickleFile},
 		"checkpoint":           {"model.ckpt", "pickle", ReasonCodeOrPickleFile},
-		"unlisted file":        {"notes.txt", "text", ReasonUnlistedFile},
 		"nested file":          {"original/config.json", "{}", ReasonNestedFile},
+		"control in a name":    {"notes\x01.txt", "text", ReasonUnlistedFile},
+		"unbindable shard":     {"model 2.safetensors", "x", ReasonUnbindableName},
 		"other cache file":     {".cache/other/file", "x", ReasonUnlistedFile},
 		"adapter redirect":     {"adapter_config.json", `{"base_model_name_or_path":"other/base"}`, ReasonAdapterRedirect},
 		"auto_map":             {"config.json", `{"auto_map":{"AutoModel":"x.Model"}}`, ReasonRemoteCode},
@@ -113,10 +114,6 @@ func TestAllowlistRejectsFiles(t *testing.T) {
 		"tokenizer file path":  {"tokenizer_config.json", `{"tokenizer_file":"/elsewhere/tokenizer.json"}`, ReasonFilePathRedirect},
 		"absent vocab file":    {"tokenizer_config.json", `{"vocab_file":"absent.json"}`, ReasonFilePathRedirect},
 		"numeric merges file":  {"tokenizer_config.json", `{"merges_file":1}`, ReasonFilePathRedirect},
-		"near-miss license":    {"LICENSE.txt", "text", ReasonUnlistedFile},
-		"near-miss readme":     {"readme.md", "text", ReasonUnlistedFile},
-		"other readme":         {"README.rst", "text", ReasonUnlistedFile},
-		"license variant":      {"LICENSE-APACHE", "text", ReasonUnlistedFile},
 		"fast tokenizer files": {"tokenizer_config.json", `{"fast_tokenizer_files":["x.json"]}`, ReasonFilePathRedirect},
 		"weights override":     {"config.json", `{"transformers_weights":"other.safetensors"}`, ReasonFilePathRedirect},
 		"configuration files":  {"config.json", `{"configuration_files":["other.json"]}`, ReasonModelRedirect},
@@ -136,15 +133,24 @@ func TestAllowlistRejectsFiles(t *testing.T) {
 	}
 }
 
-func TestAllowlistAcceptsLargeValidJSONAndUnloadedFiles(t *testing.T) {
+func TestAllowlistAcceptsLargeValidJSONAndLeavesOutUnloadedFiles(t *testing.T) {
 	files := modelFiles()
 	files["tokenizer.json"] = `{"a":"` + strings.Repeat("x", 2<<20) + `"}`
-	for _, name := range []string{"README", "README.md", "LICENSE", "LICENSE.md", ".gitattributes"} {
+	unloaded := []string{".gitattributes", ".quant_summary.txt", "LICENSE", "LICENSE-APACHE", "LICENSE.md", "LICENSE.txt", "README", "README.md", "README.rst", "notes.txt", "readme.md"}
+	for _, name := range unloaded {
 		files[name] = "text"
 	}
 	record := run(t, testChecker(), writeModel(t, files))
-	if record.Checks[0].Outcome != OutcomePassed || record.Checks[1].Outcome != OutcomePassed || len(record.Files) != len(files) {
+	if record.Checks[0].Outcome != OutcomePassed || record.Checks[1].Outcome != OutcomePassed || len(record.Files) != len(files)-len(unloaded) {
 		t.Fatalf("checks = %+v", record.Checks)
+	}
+	if !slices.Equal(record.LeftOut, unloaded) {
+		t.Fatalf("left out = %q; want %q in name order", record.LeftOut, unloaded)
+	}
+	for _, name := range unloaded {
+		if _, hashed := record.Files[name]; hashed {
+			t.Fatalf("%s is left out, so the check must not hash it", name)
+		}
 	}
 }
 
@@ -463,8 +469,8 @@ func TestPathValuesAreRejectedAtAnyDepth(t *testing.T) {
 	delete(files, "tokenizer.json")
 	files["tokenizer.json"] = `{"model":{"merges":["Ġ ..","/ ~"]}}`
 	record := run(t, testChecker(), writeModel(t, files))
-	if record.Checks[0].Outcome != OutcomeFailed || record.Checks[0].Reason != ReasonUnlistedFile {
-		t.Fatalf("source.spm is not on the allowlist, so it must fail as unlisted: %+v", record.Checks[0])
+	if record.Checks[0].Outcome != OutcomeFailed || record.Checks[0].Reason != ReasonFilePathRedirect || !slices.Contains(record.LeftOut, "source.spm") {
+		t.Fatalf("source.spm is left out of the model view, so a key that names it must fail as a redirect: %+v", record.Checks[0])
 	}
 	delete(files, "source.spm")
 	files["tokenizer_config.json"] = `{"vocab_file":"vocab.json","name_or_path":"/home/user/model","_name_or_path":"org/name","chat_template":[{"name":"default","template":"{{ '../x' }}"}],"eos_token":"...","additional_special_tokens":["...","~x","/ok"]}`

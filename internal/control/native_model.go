@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"net/url"
 	"path/filepath"
+	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -117,6 +119,55 @@ type OwnedLaunch struct {
 	// ArtifactSandbox is setup-derived. Its absence preserves the previous
 	// unit fingerprint so setup can prove and replace the installed file.
 	ArtifactSandbox bool `json:"artifactSandbox,omitempty"`
+	// ModelFiles is setup-derived: the checked top-level model files, in
+	// name order and separated by one space, that the artifact sandbox
+	// binds into the model view of the unit. vLLM serves the view and
+	// cannot see any other file of the model directory. Absent keeps the
+	// whole-directory sandbox and its unit bytes; present needs
+	// ArtifactSandbox and catalog version 8. A string keeps OwnedLaunch
+	// comparable, as for Conflicts.
+	ModelFiles string `json:"modelFiles,omitempty"`
+}
+
+// MaxModelViewFiles bounds the files of one model view.
+const MaxModelViewFiles = 1024
+
+var modelViewName = regexp.MustCompile(`^[A-Za-z0-9_+][A-Za-z0-9._+-]{0,254}$`)
+
+// ValidModelViewName reports whether a model view can bind a file of this
+// name: a plain name with no space, colon, quote or systemd specifier.
+func ValidModelViewName(name string) bool {
+	return modelViewName.MatchString(name)
+}
+
+// ViewFiles returns the files of the model view in name order, or nil when
+// the launch shows the whole model directory.
+func (o OwnedLaunch) ViewFiles() []string {
+	if o.ModelFiles == "" {
+		return nil
+	}
+	return strings.Split(o.ModelFiles, " ")
+}
+
+func (n NativeModel) validateModelView() error {
+	files := n.Owned.ViewFiles()
+	if files == nil {
+		return nil
+	}
+	if !n.Owned.ArtifactSandbox || len(files) == 0 || len(files) > MaxModelViewFiles {
+		return fmt.Errorf("owned model view needs the artifact sandbox and 1 to %d files", MaxModelViewFiles)
+	}
+	weights := false
+	for i, name := range files {
+		if !ValidModelViewName(name) || (i > 0 && files[i-1] >= name) {
+			return errors.New("owned model view needs distinct plain file names in name order")
+		}
+		weights = weights || strings.HasSuffix(name, ".safetensors")
+	}
+	if !weights || !slices.Contains(files, filepath.Base(n.ChatTemplate)) {
+		return errors.New("owned model view needs safetensors weights and the pinned chat template")
+	}
+	return nil
 }
 
 // ValidNativeModelIdentity applies the catalog's model-identity rule
@@ -208,6 +259,9 @@ func (n NativeModel) validateOwned() error {
 	}
 	if o.ArtifactSandbox && (!n.Hardened() || filepath.Dir(n.ChatTemplate) != o.ModelPath) {
 		return errors.New("owned artifact sandbox requires a hardened binding with its chat template in the model directory")
+	}
+	if err := n.validateModelView(); err != nil {
+		return err
 	}
 	if o.Executable != "" && !ValidOwnedExecutable(n.Runtime, o.Executable) {
 		return errors.New("owned executable must be a supported absolute direct path")
