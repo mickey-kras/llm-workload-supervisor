@@ -1,5 +1,5 @@
 // aislop-ignore-next-line ai-slop/hallucinated-import -- GNOME 50 GJS runtime supplies this native module, not npm.
-import Gio from 'gi://Gio';
+import GioUnix from 'gi://GioUnix';
 // aislop-ignore-next-line ai-slop/hallucinated-import -- GNOME 50 GJS runtime supplies this native module, not npm.
 import GLib from 'gi://GLib';
 // aislop-ignore-next-line ai-slop/hallucinated-import -- GNOME 50 GJS runtime supplies this native module, not npm.
@@ -102,7 +102,7 @@ export default class GPUControl extends Extension {
             this._reload(),
         );
         this._setup = this._toggle.menu.addAction('Manage workloads…', () => {
-            Gio.DesktopAppInfo.new(
+            GioUnix.DesktopAppInfo.new(
                 'llm-workload-supervisor-setup.desktop',
             )?.launch([], globalThis.global.create_app_launch_context(0, -1));
         });
