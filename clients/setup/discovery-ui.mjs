@@ -12,13 +12,20 @@ export function addErrorReporter({Adw, Gtk, parent, status}) {
     const text = new Gtk.Label({wrap: true, xalign: 0, selectable: true});
     details.add_row(text);
     if (parent.add) parent.add(details); else parent.append(details);
-    return (summary, error) => {
+    const report = (summary, error) => {
         status.label = summary; status.visible = true;
         text.label = error.message;
         details.expanded = false;
         details.visible = true;
     };
+    // clear hides the details of an earlier error, so they do not stay on a
+    // later step or after the cause is fixed.
+    report.clear = () => { text.label = ''; details.expanded = false; details.visible = false; };
+    return report;
 }
+
+// modelMissing is the error when a selected application has no model yet.
+export const modelMissing = 'Choose an existing model.';
 
 export function addDraftEditor(options) { return new DraftEditor(options).view(); }
 
@@ -437,7 +444,7 @@ class DraftEditor {
         const input = this.draft.snapshot();
         const generation = this.draft.generation;
         const selectedModel = this.draft.needsModel ? input.model || input.binding?.owned?.modelPath || '' : '';
-        if (this.draft.needsModel && !selectedModel) throw new Error('Choose an existing model.');
+        if (this.draft.needsModel && !selectedModel) throw new Error(modelMissing);
         checkFormLimits(this.limits, input);
         checkFormServing(this.serving, input);
         const value = this.modelInput(input, selectedModel);

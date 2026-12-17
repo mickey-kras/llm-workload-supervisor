@@ -3,7 +3,7 @@ import Adw from 'gi://Adw?version=1';
 // aislop-ignore-next-line ai-slop/hallucinated-import -- GJS runtime supplies this native module, not npm.
 import Gtk from 'gi://Gtk?version=4.0';
 import {installSetupStyle, applicationHeader, roundedCard, linkButton} from './presentation.mjs';
-import {applications, diagnosticReport} from './onboarding.mjs';
+import {applications, diagnosticReport, doneSteps} from './onboarding.mjs';
 import {copySetupText} from './settings-pages.mjs';
 import {editableOwnedLaunch} from './profile-ui.mjs';
 import {addErrorReporter} from './discovery-ui.mjs';
@@ -61,6 +61,8 @@ export function createShell(ui) {
     ui.box.append(ui.modelPage);
     ui.finishPage = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 10, visible: false});
     ui.box.append(ui.finishPage);
+    ui.donePage = createDonePage();
+    ui.box.append(ui.donePage);
     ui.summary = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 10});
     ui.finishPage.append(ui.summary);
     ui.explanations = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 8, margin_top: 6});
@@ -175,6 +177,16 @@ export function createApplicationCards(ui) {
     ui.settings.visible = false;
 }
 
+function createDonePage() {
+    const page = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 12, visible: false});
+    page.append(new Gtk.Image({icon_name: 'emblem-ok-symbolic', pixel_size: 48, halign: Gtk.Align.START}));
+    doneSteps.forEach((step, index) => page.append(new Gtk.Label({label: `${index + 1}. ${step}`, wrap: true, xalign: 0})));
+    const note = new Gtk.Label({label: 'No workload was started. You can change workloads later with Manage workloads… in GPU Control.', wrap: true, xalign: 0});
+    note.add_css_class('dim-label');
+    page.append(note);
+    return page;
+}
+
 export function createFooter(ui) {
     ui.saveDrafts.connect('clicked', ui.saveDraftSelections);
     ui.later = new Gtk.Button({label: 'Set up later'});
@@ -187,8 +199,14 @@ export function createFooter(ui) {
     ui.actions.append(ui.back);
     ui.actions.append(ui.later);
     ui.actions.append(new Gtk.Box({hexpand: true}));
+    ui.progress = new Adw.Spinner({visible: false});
+    ui.actions.append(ui.progress);
     ui.actions.append(ui.review);
     ui.actions.append(ui.apply);
+    ui.close = new Gtk.Button({label: 'Close', visible: false});
+    ui.close.add_css_class('suggested-action');
+    ui.close.connect('clicked', () => ui.window.close());
+    ui.actions.append(ui.close);
     ui.footer.append(ui.actions);
     ui.footer.add_css_class('toolbar');
     ui.toolbar.add_bottom_bar(ui.footer);

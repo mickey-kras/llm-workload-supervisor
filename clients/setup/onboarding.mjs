@@ -213,3 +213,11 @@ function legacyPathFailure(message) {
         /application script trust:.*launch source component \d+: (?:ownership is outside root or the desktop account|group or world write permission permits replacement|source is not a readable regular file)/.test(message) ||
         /(?:executable|interpreter|application script)(?: trust| target| ancestor| path| alias| component|:).*?(?:not root-owned|group or world writable|group\/world writable|cannot be opened without following links|target unavailable|alias ancestry|alias resolution|alias target unavailable)/.test(message);
 }
+
+// The steps after a successful Finish setup. GPU Control lives in the GNOME
+// extension, which the shell finds only after the next login.
+export const doneSteps = [
+    'Log out and log back in.',
+    'Open Extensions and turn on “LLM Workload Supervisor”.',
+    'Open GPU Control in the top-right Quick Settings menu, then start a workload.',
+];
