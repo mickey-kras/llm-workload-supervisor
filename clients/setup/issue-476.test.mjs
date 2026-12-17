@@ -158,3 +158,35 @@ test('discovery from another editor refreshes GPU inventory and discards its rev
     assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label?.includes('GPU inventory query was unavailable.')));
     assert.equal(ui.calls.filter(call => call.argv[1] === 'correct-gpu').length, 1);
 });
+
+test('the report leaves out a default address next to an installation and names each entry kind', () => {
+    const service = {...blocked, installed: true, recognized: true};
+    const address = {id: 'address', app: 'comfyui', label: 'ComfyUI', sourceKind: 'endpoint', endpoint: 'http://127.0.0.1:8188', recognized: false, instanceStatus: 'unreachable'};
+    const owned = {id: 'owned', app: 'vllm', label: 'vLLM', sourceKind: 'owned', installed: true, recognized: true, instanceStatus: 'not-running'};
+    const vllmAddress = {...address, id: 'vllm-address', app: 'vllm', endpoint: 'http://127.0.0.1:8000'};
+    const answering = {...address, id: 'answering', instanceStatus: 'available'};
+    const report = JSON.parse(diagnosticReport([service, address, owned, vllmAddress, answering, {...address, id: 'odd', sourceKind: 'other'}]));
+    assert.deepEqual(report.installations.map(item => [item.application, item.kind, item.state]), [
+        ['comfyui', 'service', 'not-running'], ['vllm', 'owned', 'not-running'], ['comfyui', 'endpoint', 'available'], ['comfyui', 'unknown', 'unreachable'],
+    ]);
+    const alone = JSON.parse(diagnosticReport([vllmAddress, {id: 'config', app: 'comfyui', sourceKind: 'configuration', instanceStatus: 'candidate'}]));
+    assert.deepEqual(alone.installations.map(item => item.kind), ['endpoint', 'configuration'], 'an address with no installation stays in the report');
+});
+
+test('the report on an application page covers that application only and sits below its settings', async () => {
+    const other = {id: 'other-address', app: 'vllm', label: 'vLLM', sourceKind: 'endpoint', endpoint: 'http://127.0.0.1:8000', recognized: false, instanceStatus: 'unreachable'};
+    const ui = await launch({deferAction: 'unused', responses: {discover: () => ({request, units: [], applications: [blocked, other], errors: ['private-discovery-secret']})}});
+    const window = ui.widgets.find(widget => widget.title === 'LLM Workload Setup');
+    await ui.click('Copy diagnostic report');
+    assert.deepEqual(JSON.parse(window.clipboard).installations.map(item => item.application), ['comfyui', 'vllm']);
+    assert.ok(ui.by('Diagnostic report copied. Local paths, models, GPU UUIDs and error values are excluded.'));
+    await ui.click('Settings for ComfyUI');
+    await ui.click('Copy diagnostic report');
+    const report = JSON.parse(window.clipboard);
+    assert.deepEqual(report.installations.map(item => item.application), ['comfyui']);
+    assert.equal(report.discoveryErrorCount, 0);
+    assert.ok(ui.by('Diagnostic report for ComfyUI copied. Local paths, models, GPU UUIDs and error values are excluded.'));
+    const button = ui.by('Copy diagnostic report');
+    const page = ui.widgets.find(widget => widget.children.includes(button));
+    assert.equal(page.children.at(-1), button, 'the report is the last item of the page');
+});
