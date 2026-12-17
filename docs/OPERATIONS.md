@@ -136,7 +136,7 @@ A managed launch can have a `serving` object in its owned launch. Without the ob
 | `--enable-chunked-prefill` | Always | None |
 | `--enable-prefix-caching` | Always, except for diagnosis | `disablePrefixCaching: true` renders `--no-enable-prefix-caching` |
 | `--prefix-caching-hash-algo` | `sha256`, with prefix caching | None. SHA-256 prevents hash collisions between prefixes |
-| `--max-num-seqs` | Not set | `maxNumSeqs`: 1 to 64 |
+| `--max-num-seqs` | Not set, or `64` for a hybrid model | `maxNumSeqs`: 1 to 64 |
 | `--max-num-batched-tokens` | Not set | `maxNumBatchedTokens`: 256 to 65536. This is the chunked prefill budget |
 
 `--max-model-len` (`maxModelLen`) stays the main control of the KV cache size. The `fp8` KV cache needs a qualification run for the model and the GPU ([#453](https://github.com/mickey-kras/llm-workload-supervisor/issues/453)). Until that run exists, the supervisor refuses `fp8`. The supervisor does not support CPU offload of the KV cache, disaggregated prefill or `--calculate-kv-scales`.
@@ -151,6 +151,8 @@ Adopted launches are grammar-bounded but not help-checked: by design, no pinned 
 In setup, the Launch details page of a managed vLLM launch has a "KV cache and batching" group. A new managed draft carries the pinned defaults, so the unit renders them explicitly from the first apply. An earlier draft without the object keeps its earlier bytes until the operator enables the group. Disabling the group restores the earlier bytes again.
 
 GPU memory use is 0.50 to 0.95, shown as the exact rendered value (default 0.90). Maximum concurrent sequences is 1 to 64. The chunked prefill budget is 256 to 65536 tokens. An empty field keeps the vLLM default, and the KV cache dtype stays `auto`. `fp8` needs a qualification run first ([#453](https://github.com/mickey-kras/llm-workload-supervisor/issues/453)). The diagnosis-only switch disables prefix caching (`--no-enable-prefix-caching`) and never combines with the prefix caching flags.
+
+A hybrid model has state layers, such as Mamba or linear attention layers. Qwen3.8 and Qwen4 are examples. vLLM keeps one state block for each running sequence. Its default of 256 sequences can need more blocks than fit on the GPU, and the engine then fails at start. Setup reads `config.json` of the model. For a hybrid model with an empty field, setup renders 64 sequences, and the review shows the limit. A value that you set stays.
 
 #### Capacity admission
 
