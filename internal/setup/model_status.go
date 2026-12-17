@@ -70,9 +70,9 @@ type ModelStatusEntry struct {
 	// LeftOut names the top-level files of the model directory that the
 	// check left out: no loader reads them and the model view of the launch
 	// does not show them. The setup client lists them; they never block.
-	LeftOut []string `json:"leftOut,omitempty"`
-	Identity           string              `json:"identity,omitempty"`
-	TemplateSHA256     string              `json:"templateSHA256,omitempty"`
+	LeftOut        []string `json:"leftOut,omitempty"`
+	Identity       string   `json:"identity,omitempty"`
+	TemplateSHA256 string   `json:"templateSHA256,omitempty"`
 	// CheckAvailable marks an LLM workload with a model directory, which
 	// llm-setup model-check can check.
 	CheckAvailable bool `json:"checkAvailable"`
