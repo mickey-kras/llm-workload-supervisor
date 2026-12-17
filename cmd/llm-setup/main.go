@@ -22,6 +22,7 @@ const (
 	cmdVerifyBindings = "verify-bindings"
 	cmdModelStatus    = "model-status"
 	cmdModelCheck     = "model-check"
+	cmdSandboxCheck   = "sandbox-check"
 )
 
 type setupActions struct {
@@ -36,6 +37,7 @@ type setupActions struct {
 	verify        func(context.Context, setup.Request) error
 	inspect       func(string, control.NativeModel) (control.NativeModel, string, error)
 	managerCgroup func(context.Context, string) (string, error)
+	sandboxCheck  func(context.Context) setup.SandboxCheck
 }
 
 func systemActions() setupActions {
@@ -52,6 +54,7 @@ func systemActions() setupActions {
 		verify:        backend.VerifyBindings,
 		inspect:       runtime.BindHardenedNativeLaunch,
 		managerCgroup: backend.ManagerCgroup,
+		sandboxCheck:  setup.SandboxCheckNow,
 	}
 }
 
@@ -67,7 +70,7 @@ func (a setupActions) run(args []string, input io.Reader, output io.Writer) erro
 		return err
 	}
 	if len(args) != 1 {
-		return errors.New("usage: llm-setup -version|temporary-status|temporary-cleanup|discover|probe|prepare|correct-gpu|fingerprint|render-owned|drafts|save-drafts|verify-bindings|validate|apply|reconcile|idle-policy-tick|remove-integration|model-status|model-check")
+		return errors.New("usage: llm-setup -version|temporary-status|temporary-cleanup|discover|probe|prepare|correct-gpu|fingerprint|render-owned|drafts|save-drafts|verify-bindings|validate|apply|reconcile|idle-policy-tick|remove-integration|model-status|model-check|sandbox-check")
 	}
 	ctx, cancel := actionContext(args[0])
 	defer cancel()
@@ -76,7 +79,7 @@ func (a setupActions) run(args []string, input io.Reader, output io.Writer) erro
 		return err
 	}
 	switch args[0] {
-	case "temporary-status", "temporary-cleanup", "correct-gpu", "discover", "fingerprint", "probe", "prepare", "reconcile", "idle-policy-tick", "drafts", "save-drafts", "remove-integration", cmdVerifyBindings, "validate", "apply", "render-owned", cmdModelStatus, cmdModelCheck:
+	case "temporary-status", "temporary-cleanup", "correct-gpu", "discover", "fingerprint", "probe", "prepare", "reconcile", "idle-policy-tick", "drafts", "save-drafts", "remove-integration", cmdVerifyBindings, "validate", "apply", "render-owned", cmdModelStatus, cmdModelCheck, cmdSandboxCheck:
 		if a.euid() == 0 {
 			return errors.New("run guided setup as the desktop account, not root")
 		}
@@ -118,6 +121,8 @@ func (a setupActions) runAction(ctx context.Context, home, action string, input 
 		return json.NewEncoder(output).Encode(report)
 	case cmdModelCheck:
 		return runModelCheck(ctx, home, input, output)
+	case cmdSandboxCheck:
+		return json.NewEncoder(output).Encode(a.sandboxCheck(ctx))
 	case "drafts":
 		return runDrafts(home, output)
 	case "save-drafts":

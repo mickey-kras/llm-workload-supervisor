@@ -280,7 +280,7 @@ func sandboxContains(parent, path string) bool {
 // ErrSandboxNamespace reports that systemd could not create the namespaces of
 // the artifact sandbox, usually because the host restricts unprivileged user
 // namespaces.
-var ErrSandboxNamespace = errors.New("the host does not let the systemd user manager create the artifact sandbox namespaces; install /usr/share/llm-workload-supervisor/apparmor/llm-workload-supervisor-systemd-user in /etc/apparmor.d, load it with `sudo apparmor_parser --replace`, then restart the user manager")
+var ErrSandboxNamespace = errors.New("the host does not let the systemd user manager create the artifact sandbox namespaces; open LLM Workload Setup and click Allow the vLLM sandbox, or install /usr/share/llm-workload-supervisor/apparmor/llm-workload-supervisor-systemd-user in /etc/apparmor.d, load it with `sudo apparmor_parser --replace`, then run `systemctl --user daemon-reexec`")
 
 // exitNamespace is the systemd exit status of a failed namespace setup.
 const exitNamespace = "226"

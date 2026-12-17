@@ -63,6 +63,8 @@ export function createShell(ui) {
     ui.box.append(ui.finishPage);
     ui.donePage = createDonePage();
     ui.box.append(ui.donePage);
+    ui.sandboxCard = createSandboxCard();
+    ui.finishPage.append(ui.sandboxCard.root);
     ui.summary = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 10});
     ui.finishPage.append(ui.summary);
     ui.explanations = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 8, margin_top: 6});
@@ -175,6 +177,17 @@ export function createApplicationCards(ui) {
     // children, so moving the button between native containers is unsafe.
     ui.applicationPage.append(ui.saveDrafts);
     ui.settings.visible = false;
+}
+
+// The sandbox card asks for the one fix that a managed vLLM launch needs on
+// hosts that restrict user namespaces. It stays hidden while the check passes.
+function createSandboxCard() {
+    const root = roundedCard(Gtk); root.add_css_class('setup-summary-card'); root.visible = false;
+    const title = new Gtk.Label({wrap: true, xalign: 0}); title.add_css_class('heading');
+    const body = new Gtk.Label({wrap: true, xalign: 0});
+    const action = new Gtk.Button({halign: Gtk.Align.START, visible: false}); action.add_css_class('suggested-action');
+    for (const child of [title, body, action]) root.append(child);
+    return {root, title, body, action};
 }
 
 function createDonePage() {
