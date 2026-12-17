@@ -1,1 +1,1 @@
-{"uuid":"llm-workload-supervisor@local","name":"LLM Workload Supervisor","description":"Local GPU ownership and workload controls","shell-version":["50"],"version":1,"url":"https://github.com/mickey-kras/llm-workload-supervisor"}
+{"uuid":"llm-workload-supervisor@local","name":"LLM Workload Supervisor","description":"Switch the GPU between your desktop and local LLM and image workloads","shell-version":["50"],"version":1,"url":"https://github.com/mickey-kras/llm-workload-supervisor"}

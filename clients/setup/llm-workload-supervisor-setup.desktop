@@ -1,9 +1,10 @@
 [Desktop Entry]
 Type=Application
 Name=LLM Workload Setup
-Comment=Configure local GPU workload controls
+Comment=Set up local LLM and image workloads for GPU Control
 Exec=/usr/bin/gjs -m /usr/share/llm-workload-supervisor/setup.js
 Icon=preferences-system
 Terminal=false
-Categories=Settings;System;
+Categories=Settings;HardwareSettings;
 StartupNotify=true
+StartupWMClass=io.github.mickey_kras.LLMWorkloadSupervisor.Setup

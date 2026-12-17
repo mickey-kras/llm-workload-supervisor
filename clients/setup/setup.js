@@ -20,6 +20,6 @@ function command(argv, input = null, cancellable = null) {
         });
     });
 }
-const app = new Adw.Application({application_id: 'local.GPUWorkload.Setup'});
+const app = new Adw.Application({application_id: 'io.github.mickey_kras.LLMWorkloadSupervisor.Setup'});
 app.connect('activate', () => createSetupWindow({app, command}));
 app.run([]);
