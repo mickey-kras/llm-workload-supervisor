@@ -165,10 +165,11 @@ test('the report leaves out a default address next to an installation and names 
     const owned = {id: 'owned', app: 'vllm', label: 'vLLM', sourceKind: 'owned', installed: true, recognized: true, instanceStatus: 'not-running'};
     const vllmAddress = {...address, id: 'vllm-address', app: 'vllm', endpoint: 'http://127.0.0.1:8000'};
     const answering = {...address, id: 'answering', instanceStatus: 'available'};
-    const report = JSON.parse(diagnosticReport([service, address, owned, vllmAddress, answering, {...address, id: 'odd', sourceKind: 'other'}]));
+    const chosen = {...vllmAddress, id: 'chosen', endpoint: 'http://127.0.0.1:9000'};
+    const report = JSON.parse(diagnosticReport([service, address, owned, vllmAddress, answering, chosen, {...address, id: 'odd', sourceKind: 'other'}]));
     assert.deepEqual(report.installations.map(item => [item.application, item.kind, item.state]), [
-        ['comfyui', 'service', 'not-running'], ['vllm', 'owned', 'not-running'], ['comfyui', 'endpoint', 'available'], ['comfyui', 'unknown', 'unreachable'],
-    ]);
+        ['comfyui', 'service', 'not-running'], ['vllm', 'owned', 'not-running'], ['comfyui', 'endpoint', 'available'], ['vllm', 'endpoint', 'unreachable'], ['comfyui', 'unknown', 'unreachable'],
+    ], 'an address that the user chose stays in the report');
     const alone = JSON.parse(diagnosticReport([vllmAddress, {id: 'config', app: 'comfyui', sourceKind: 'configuration', instanceStatus: 'candidate'}]));
     assert.deepEqual(alone.installations.map(item => item.kind), ['endpoint', 'configuration'], 'an address with no installation stays in the report');
 });

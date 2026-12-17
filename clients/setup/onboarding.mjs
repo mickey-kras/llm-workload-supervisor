@@ -136,11 +136,15 @@ function reportKind(item) {
     return 'unknown';
 }
 
+// Discovery probes only these default addresses (application_discovery.go).
+const defaultAddresses = {comfyui: 'http://127.0.0.1:8188', vllm: 'http://127.0.0.1:8000'};
+
 // addressOnly is a default address that did not answer. Next to a real
 // installation of the same application it says only that the installation
-// is stopped, so the report leaves it out.
+// is stopped, so the report leaves it out. An address that the user chose
+// stays in the report.
 function addressOnly(item) {
-    return reportKind(item) === 'endpoint' && !item.installed && !item.recognized && ['unreachable', 'candidate'].includes(item.instanceStatus);
+    return reportKind(item) === 'endpoint' && item.endpoint === defaultAddresses[item.app] && !item.installed && !item.recognized && ['unreachable', 'candidate'].includes(item.instanceStatus);
 }
 
 // Shareable diagnostics contain only allowlisted states/codes, never local identities.
