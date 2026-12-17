@@ -231,3 +231,40 @@ func openRegular(file string) (*os.File, error) {
 	}
 	return f, nil
 }
+
+// ViewNames returns the files of root that the model view of a launch
+// binds, in name order and separated by one space: the top-level regular
+// files that the allowlist accepts and a loader reads. It reads only the
+// names and types of the entries, not their contents. The model checks
+// decide whether the files can launch; ViewNames only lists them. It returns
+// "" when root has no such file or more than maxViewFiles of them.
+func ViewNames(root string) (string, error) {
+	if !cleanAbsolute(root) {
+		return "", errors.New("model root must be a clean absolute path")
+	}
+	if err := noParentLinks(root); err != nil {
+		return "", err
+	}
+	entries, err := readDirectory(root, MaxModelFiles+1)
+	if errors.Is(err, errTooManyEntries) {
+		return "", nil
+	}
+	if err != nil {
+		return "", err
+	}
+	var names []string
+	for _, entry := range entries {
+		name := entry.Name()
+		if entry.Type().IsRegular() && allowed(name) == "" && !LeftOut(name) && bindableName(name) {
+			names = append(names, name)
+		}
+	}
+	if len(names) > maxViewFiles {
+		return "", nil
+	}
+	return strings.Join(names, " "), nil
+}
+
+// maxViewFiles is control.MaxModelViewFiles; modelcheck does not import
+// control.
+const maxViewFiles = 1024
