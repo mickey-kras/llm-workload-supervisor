@@ -154,6 +154,13 @@ func (r *stoppingRunner) Run(ctx context.Context, name string, args ...string) (
 
 func newOwnedFixture(t *testing.T, endpoint string, sandbox bool) (*SystemdManager, *fakeRunner) {
 	t.Helper()
+	return newOwnedFixtureWith(t, endpoint, func(o *control.OwnedLaunch) { o.ArtifactSandbox = sandbox })
+}
+
+// newOwnedFixtureWith is newOwnedFixture with a change to the owned launch
+// before the render.
+func newOwnedFixtureWith(t *testing.T, endpoint string, change func(*control.OwnedLaunch)) (*SystemdManager, *fakeRunner) {
+	t.Helper()
 	dir := t.TempDir()
 	key := filepath.Join(dir, "vllm.env")
 	tpl := filepath.Join(dir, "chat_template.jinja")
@@ -176,7 +183,8 @@ func newOwnedFixture(t *testing.T, endpoint string, sandbox bool) (*SystemdManag
 	}
 	p := control.WorkloadProfile{ID: "text", Label: "Text", Adapter: "systemd", Unit: "lws-owned-text.service", Cgroup: "/user.test/app.slice/lws-owned-text.service", HealthURL: endpoint + "/health",
 		NativeModel: &control.NativeModel{Runtime: "vllm", Instance: "local", Endpoint: endpoint, Model: dir, GPUUUID: ownedGPU, LaunchFile: filepath.Join(dir, "lws-owned-text.service"), ChatTemplate: tpl, ChatTemplateSHA256: fmt.Sprintf("%x", sha256.Sum256([]byte("{{ messages }}"))), EnvironmentFile: key,
-			Owned: &control.OwnedLaunch{ArtifactSandbox: sandbox, Executable: executable, ModelPath: dir, Port: uint16(port), Serving: control.ServingOptions{Version: 1}}}}
+			Owned: &control.OwnedLaunch{Executable: executable, ModelPath: dir, Port: uint16(port), Serving: control.ServingOptions{Version: 1}}}}
+	change(p.NativeModel.Owned)
 	raw, err := RenderOwnedUnit(p)
 	if err != nil {
 		t.Fatal(err)

@@ -38,51 +38,55 @@ const toolMetadata = ".cache"
 // the inventory could not complete. Canceling ctx stops it, even partway
 // through a large file.
 func Inventory(ctx context.Context, root string) (map[string]string, string, error) {
-	return inventory(ctx, root, nil)
-}
-
-// InventoryWithStats is like Inventory but also returns the identity of each
-// hashed file, for the launch gate.
-func InventoryWithStats(ctx context.Context, root string) (map[string]string, map[string]FileStat, string, error) {
-	stats := map[string]FileStat{}
-	files, reason, err := inventory(ctx, root, stats)
-	return files, stats, reason, err
-}
-
-// inventory also records the identity of each file in stats when stats is
-// not nil.
-func inventory(ctx context.Context, root string, stats map[string]FileStat) (map[string]string, string, error) {
-	if !cleanAbsolute(root) {
-		return nil, "", errors.New("model root must be a clean absolute path")
-	}
-	if err := noParentLinks(root); err != nil {
-		return nil, "", err
-	}
-	entries, err := readDirectory(root, MaxModelFiles+1)
-	if errors.Is(err, errTooManyEntries) {
-		return map[string]string{}, ReasonTooManyFiles, nil
-	}
-	if err != nil {
-		return nil, "", err
-	}
-	files := map[string]string{}
-	for _, entry := range entries {
-		if err := ctx.Err(); err != nil {
-			return nil, "", err
-		}
-		reason, err := addEntry(ctx, root, entry, files, stats)
-		if err != nil || reason != "" {
-			return files, reason, err
-		}
-	}
-	if len(files) > MaxModelFiles {
-		return files, ReasonTooManyFiles, nil
-	}
-	reason, err := checkShardIndexes(ctx, root, files)
+	files, _, reason, err := inventory(ctx, root, nil)
 	return files, reason, err
 }
 
-func addEntry(ctx context.Context, root string, entry os.DirEntry, files map[string]string, stats map[string]FileStat) (string, error) {
+// InventoryWithStats is like Inventory but also returns the identity of each
+// hashed file, for the launch gate, and the names of the left-out files.
+func InventoryWithStats(ctx context.Context, root string) (map[string]string, map[string]FileStat, []string, string, error) {
+	stats := map[string]FileStat{}
+	files, leftOut, reason, err := inventory(ctx, root, stats)
+	return files, stats, leftOut, reason, err
+}
+
+// inventory also records the identity of each file in stats when stats is
+// not nil. A top-level regular file that no loader reads and that the model
+// view leaves out is not hashed: inventory returns its name in leftOut,
+// in name order.
+func inventory(ctx context.Context, root string, stats map[string]FileStat) (map[string]string, []string, string, error) {
+	if !cleanAbsolute(root) {
+		return nil, nil, "", errors.New("model root must be a clean absolute path")
+	}
+	if err := noParentLinks(root); err != nil {
+		return nil, nil, "", err
+	}
+	entries, err := readDirectory(root, MaxModelFiles+1)
+	if errors.Is(err, errTooManyEntries) {
+		return map[string]string{}, nil, ReasonTooManyFiles, nil
+	}
+	if err != nil {
+		return nil, nil, "", err
+	}
+	files := map[string]string{}
+	var leftOut []string
+	for _, entry := range entries {
+		if err := ctx.Err(); err != nil {
+			return nil, nil, "", err
+		}
+		reason, err := addEntry(ctx, root, entry, files, stats, &leftOut)
+		if err != nil || reason != "" {
+			return files, leftOut, reason, err
+		}
+	}
+	if len(files) > MaxModelFiles {
+		return files, leftOut, ReasonTooManyFiles, nil
+	}
+	reason, err := checkShardIndexes(ctx, root, files)
+	return files, leftOut, reason, err
+}
+
+func addEntry(ctx context.Context, root string, entry os.DirEntry, files map[string]string, stats map[string]FileStat, leftOut *[]string) (string, error) {
 	name := entry.Name()
 	switch {
 	case entry.IsDir() && name == toolMetadata:
@@ -91,6 +95,11 @@ func addEntry(ctx context.Context, root string, entry os.DirEntry, files map[str
 		return ReasonNestedFile, nil
 	case !entry.Type().IsRegular():
 		return ReasonLinkOrNonRegular, nil
+	case LeftOut(name):
+		*leftOut = append(*leftOut, name)
+		return "", nil
+	case allowed(name) == "" && !bindableName(name):
+		return ReasonUnbindableName, nil
 	}
 	digest, stat, err := digestFile(ctx, filepath.Join(root, name))
 	if ctxErr := ctx.Err(); ctxErr != nil {

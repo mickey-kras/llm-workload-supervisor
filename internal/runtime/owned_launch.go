@@ -94,15 +94,28 @@ func renderVLLMExecStart(n control.NativeModel, executable string, hardened bool
 			return "", fmt.Errorf(ownedRenderErrorFormat, ErrOwnedRender, err)
 		}
 	}
-	execStart := executable + " serve " + o.ModelPath + " --host " + hardenedBindHost + " --port " + strconv.Itoa(int(o.Port))
+	model, template, alias := o.ModelPath, n.ChatTemplate, o.Alias
+	if o.ViewFiles() != nil {
+		// vLLM serves the model view. The served name stays the model
+		// directory, as for a launch without a view.
+		view, err := ModelViewDirectory(n)
+		if err != nil {
+			return "", fmt.Errorf(ownedRenderErrorFormat, ErrOwnedRender, err)
+		}
+		model, template = view, view+"/"+filepath.Base(n.ChatTemplate)
+		if alias == "" {
+			alias = o.ModelPath
+		}
+	}
+	execStart := executable + " serve " + model + " --host " + hardenedBindHost + " --port " + strconv.Itoa(int(o.Port))
 	if hardened {
-		execStart += " --load-format safetensors --chat-template " + n.ChatTemplate
+		execStart += " --load-format safetensors --chat-template " + template
 	}
 	if o.MaxModelLen != 0 {
 		execStart += " --max-model-len " + strconv.FormatUint(uint64(o.MaxModelLen), 10)
 	}
-	if o.Alias != "" {
-		execStart += " --served-model-name " + o.Alias
+	if alias != "" {
+		execStart += " --served-model-name " + alias
 	}
 	if serving := o.Serving.Args(); len(serving) > 0 {
 		execStart += " " + strings.Join(serving, " ")

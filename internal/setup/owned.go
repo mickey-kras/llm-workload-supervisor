@@ -9,11 +9,13 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/modelcheck"
 	gpuruntime "github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
 )
 
@@ -129,6 +131,7 @@ func OwnedProfile(d Draft, managerCgroup, home string) (control.WorkloadProfile,
 		},
 	}
 	profile.Cgroup = gpuruntime.OwnedCgroup(managerCgroup, profile)
+	deriveModelView(profile.NativeModel)
 	raw, err := gpuruntime.RenderOwnedUnit(profile)
 	if err != nil {
 		return control.WorkloadProfile{}, nil, err
@@ -150,6 +153,30 @@ const ownedChatTemplateName = "chat_template.jinja"
 // workload.
 func OwnedEnvironmentFile(home string, id control.Workload) string {
 	return filepath.Join(home, ".config/llm-workload-supervisor/vllm", string(id)+".env")
+}
+
+// deriveModelView lists the model files that the artifact sandbox of n
+// binds into its model view, so vLLM cannot see the files that the model
+// checks leave out, such as a quantizer report. A model directory that
+// cannot be read keeps the recorded list; one without its weights or chat
+// template gets the whole-directory sandbox, which the model checks then
+// refuse.
+func deriveModelView(n *control.NativeModel) {
+	o := n.Owned
+	if !o.ArtifactSandbox || !n.Hardened() {
+		o.ModelFiles = ""
+		return
+	}
+	names, err := modelcheck.ViewNames(o.ModelPath)
+	if err != nil {
+		return
+	}
+	files := strings.Fields(names)
+	weights := slices.ContainsFunc(files, func(name string) bool { return strings.HasSuffix(name, ".safetensors") })
+	if !weights || !slices.Contains(files, filepath.Base(n.ChatTemplate)) {
+		names = ""
+	}
+	o.ModelFiles = names
 }
 
 func ownedProfileModel(owned control.OwnedLaunch) string {
@@ -194,6 +221,7 @@ func deriveOwnedBackstops(request Request) (Request, error) {
 		}
 		p.NativeModel.Owned.Conflicts = request.Catalog.OwnedConflictUnits(*p)
 		p.NativeModel.Owned.ArtifactSandbox = p.NativeModel.Owned.ArtifactSandbox || p.NativeModel.Hardened()
+		deriveModelView(p.NativeModel)
 		raw, err := gpuruntime.RenderOwnedUnit(*p)
 		if err != nil {
 			return request, err

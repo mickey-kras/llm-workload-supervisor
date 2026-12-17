@@ -81,8 +81,22 @@ export function modelStatusDetails(entry, failedAction = '') {
         const line = `${checkNames[check.name] ?? check.name}: ${outcomes[check.outcome] ?? check.outcome}`;
         lines.push(check.reason ? `${line}. ${reasonText(check.reason)}` : line);
     }
+    const leftOut = leftOutLine(entry?.leftOut);
+    if (leftOut) lines.push(leftOut);
     if (failedAction) lines.push(`Error: the ${actionNames[failedAction] ?? 'status'} action of llm-setup failed.`);
     return [...lines, defensiveNote].join('\n');
+}
+
+// maxLeftOutNames bounds the left-out file names that the details show.
+const maxLeftOutNames = 8;
+
+// leftOutLine names the files that the check left out: vLLM does not need
+// them and cannot see them, so they never block a launch.
+export function leftOutLine(names) {
+    if (!Array.isArray(names) || names.length === 0) return '';
+    const shown = names.slice(0, maxLeftOutNames).join(', ');
+    const more = names.length > maxLeftOutNames ? ` and ${names.length - maxLeftOutNames} more` : '';
+    return `Left out, not needed by vLLM: ${shown}${more}. vLLM does not see these files.`;
 }
 
 function checkDate(at) {

@@ -36,8 +36,12 @@ func statOf(f *os.File) (FileStat, error) {
 var errFilesChanged = errors.New("the model files changed after the check; check the model again")
 
 // filesUnchanged confirms, without reading file contents, that root holds
-// exactly the checked files and that each has its checked file identity.
-func filesUnchanged(root string, stats map[string]FileStat) error {
+// each checked file with its checked file identity. With inView false, root
+// holds exactly the checked files.
+func filesUnchanged(root string, stats map[string]FileStat, inView bool) error {
+	if inView {
+		return checkedFilesUnchanged(root, stats)
+	}
 	if err := noParentLinks(root); err != nil {
 		return errFilesChanged
 	}
@@ -62,6 +66,20 @@ func filesUnchanged(root string, stats map[string]FileStat) error {
 	}
 	if seen != len(stats) {
 		return errFilesChanged
+	}
+	return nil
+}
+
+// checkedFilesUnchanged compares each checked file and ignores other
+// entries of root.
+func checkedFilesUnchanged(root string, stats map[string]FileStat) error {
+	if len(stats) == 0 || noParentLinks(root) != nil {
+		return errFilesChanged
+	}
+	for name, want := range stats {
+		if got, err := statPath(filepath.Join(root, name)); err != nil || got != want {
+			return errFilesChanged
+		}
 	}
 	return nil
 }

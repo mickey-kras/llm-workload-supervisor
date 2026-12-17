@@ -102,7 +102,9 @@ type Controller struct {
 	now     func() time.Time
 	id      func() (string, error)
 	// modelFilesUnchanged reads the model directory for the launch gate.
-	modelFilesUnchanged func(modelcheck.Record) error
+	// inView is true for a launch whose model view shows only the checked
+	// files.
+	modelFilesUnchanged func(record modelcheck.Record, inView bool) error
 }
 
 func New(stateStore *store.Store, runtime Runtime, config Config) (*Controller, error) {

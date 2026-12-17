@@ -109,9 +109,10 @@ An enabled catalog contains 1-32 profiles:
 | 5 | Version 4 plus `limits` on owned launches |
 | 6 | Version 5 plus vLLM `serving` options |
 | 7 | Version 6 plus `artifactSandbox` on owned vLLM launches |
+| 8 | Version 7 plus `modelFiles`, the [model view](MODEL-CHECKS.md#model-view) of an owned vLLM launch |
 | Later | Rejected until a separate feature adds support |
 
-Setup writes the lowest version that supports all profiles in the catalog. The validator rejects unknown versions and fields that need a later version. Setup upgrades hardened managed vLLM launches to version 7 when you apply the configuration.
+Setup writes the lowest version that supports all profiles in the catalog. The validator rejects unknown versions and fields that need a later version. Setup upgrades hardened managed vLLM launches to version 8 when you apply the configuration and the model folder holds its weights and chat template.
 
 Setup writes limits only on owned inference units, after the setup checks of the runtime pass. See [setup of unit limits](RESOURCE-LIMITS.md#setup-of-unit-limits).
 
@@ -128,7 +129,7 @@ Setup removal of the last application writes `{"version":1,"profiles":[],"disabl
 | Unit and cgroup | Unique units and absolute, clean, non-root, non-overlapping cgroups |
 | Endpoint | Loopback HTTP(S). No credentials or fragments |
 | JSON | No unknown fields, duplicate keys or trailing values |
-| Size | 256 KiB canonical input. Only valid derived owned conflicts can use another 96 KiB. Full file limit: 352 KiB |
+| Size | 256 KiB canonical input. Only valid derived owned conflicts can use another 96 KiB, and derived model view file names another 64 KiB. Full file limit: 416 KiB |
 
 `systemd` stops the unit and verifies recursive cgroup release. Compatibility `media-unload` additionally requires `releaseURL`. HTTP unload success never proves GPU release. A live opposing unload runtime blocks admission until independently stopped. The controller checks every opposing runtime before target start.
 
@@ -506,8 +507,8 @@ Pending activation replays original hashes exactly. Only a later preview after r
 
 A vLLM binding without the hardened fields also keeps its exact earlier unit bytes and fingerprint, so setup can remove or replace the unit. It never qualifies for execution, and setup does not upgrade it. Configure the model again or remove it, as [Hardened vLLM launch](#hardened-vllm-launch) describes.
 
-This release migrates the database to schema v19 for the `limit_stops` table. Future features get separate schema versions. Catalog limits remain 256 KiB plus 96 KiB for the supported 32-unit graph.
+This release migrates the database to schema v19 for the `limit_stops` table. Future features get separate schema versions. Catalog limits remain 256 KiB plus 96 KiB for the supported 32-unit graph, plus 64 KiB for the file names of the [model views](MODEL-CHECKS.md#model-view).
 
-Other fields cannot use that allowance. Full validation and readback allows 352 KiB. Setup requests allow 416 KiB, reserving 64 KiB for profile and envelope.
+Other fields cannot use that allowance. Full validation and readback allows 416 KiB. Setup requests allow 480 KiB, reserving 64 KiB for profile and envelope.
 
 Keep host evidence and hardware or build identifiers outside the repository. This release has the runtime checks of owned unit limits and the advisory escape route report. Setup writes unit limits and shows the root step of the host cap. While a supervisor-owned state keeps the error latch, the policy tick runs the limit stop. It can stop a running unit whose limits fail. See [resource limits](RESOURCE-LIMITS.md).

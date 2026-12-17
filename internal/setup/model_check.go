@@ -207,6 +207,6 @@ func storedEntry(ctx context.Context, st *store.Store, target checkTarget) (Mode
 func recordEntry(target checkTarget, record modelcheck.Record) ModelStatusEntry {
 	entry, _, _ := baseEntry(target.profile)
 	entry.Status, entry.Reason = modelcheck.StoredStatus(record, string(target.profile.ID), target.root, target.pin)
-	describeRecord(&entry, record, target.root, target.pin)
+	describeRecord(&entry, record, target.root, target.pin, modelView(target.profile))
 	return entry
 }
