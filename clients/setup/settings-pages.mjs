@@ -132,7 +132,7 @@ export class InstallationSettings {
         this.status.label = candidateMessage(candidate);
         const diagnostics = candidateDiagnostics(candidate);
         if (!diagnostics.length && /HOME.*(unsupported|expansion|whitespace)/i.test(candidate.nextStep ?? '')) this.status.label = 'HOME uses an unsupported format.';
-        if (this.ready) this.status.label = 'GPU operation has not been tested.';
+        if (this.ready) this.status.label = 'Checks passed. The workload runs on the GPU when you first start it.';
         this.diagnosticIdentity.label = candidateChoice(candidate);
         this.diagnosticSummary.label = this.ready ? 'Configuration details' : 'Configuration needs attention';
         this.rawDiagnostic = diagnosticDetails(candidate, diagnostics);

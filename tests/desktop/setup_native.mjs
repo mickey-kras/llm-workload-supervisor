@@ -584,7 +584,7 @@ app.connect('activate', () => {
             if (!ready) assert(widgets(notice[0]).includes(named(ui, 'View details')), 'View details belongs to the warning card');
             await settingsTree(ui, `settings-${state}`, 'Back', [{name: identity}, button('Use installation', ready), button('Cancel')],
                 ['Display name', 'Health endpoint', 'Measured VRAM requirement (MiB; optional)', 'Copy details'],
-                ready ? ['Ready for setup', 'GPU operation has not been tested.'] : state === 'unsupported-home' ? ['HOME uses an unsupported format.'] : state === 'gpu-unresolved' ? ['Needs setup', 'GPU identity needs setup. Review'] : ['Needs setup']);
+                ready ? ['Ready for setup', 'Checks passed. The workload runs on the GPU when you first start it.'] : state === 'unsupported-home' ? ['HOME uses an unsupported format.'] : state === 'gpu-unresolved' ? ['Needs setup', 'GPU identity needs setup. Review'] : ['Needs setup']);
             await capture(ui, `settings-${state}`);
             if (state === 'ready') {
                 await capture(ui, 'settings-stopped');

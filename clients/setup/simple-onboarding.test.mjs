@@ -25,7 +25,7 @@ for (const [index, app] of ['comfyui', 'vllm'].entries()) {
         }});
         ui.edit(ui.by(`Use ${['ComfyUI', 'vLLM'][index]}`), 'active', true);
         assert.equal(ui.by('Detected instance').visible, false);
-        assert.ok(ui.widgets.some(widget => widget.label?.includes('Installed and stopped. Ready to configure.')));
+        assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'Installed · Stopped · Ready to configure'));
         if (app === 'comfyui') assert.equal(ui.by('Model'), undefined);
         else assert.equal(ui.by('Model').visible, false, 'existing launch model needs no new decision');
         assert.equal(ui.visible(ui.by('Existing service')), false);

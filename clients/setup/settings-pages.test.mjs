@@ -57,7 +57,7 @@ test('ready settings have one review action and keep activation explicit', async
     assert.equal(ui.visible(ui.by('Remove this application')), false);
     assert.equal(ui.visible(ui.by('View details')), false);
     assert.equal(ui.widgets.filter(widget => widget.cssClasses?.includes('suggested-action') && ui.visible(widget)).length, 1);
-    assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'GPU operation has not been tested.'));
+    assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'Checks passed. The workload runs on the GPU when you first start it.'));
     await ui.click('Use installation');
     assert.equal(ui.by('Finish setup').sensitive, true);
     assert.equal(ui.calls.some(call => call.argv[1] === 'apply'), false);
@@ -394,7 +394,7 @@ test('rechecking a repaired service updates the main card without reopening or s
     await ui.click('Settings for ComfyUI'); await ui.click('View details');
     const selections = ui.widgets.filter(widget => widget.widgetType === 'CheckButton').map(widget => Boolean(widget.active));
     await ui.click('Check again'); await ui.click('Cancel');
-    assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'Installed and stopped. Ready to configure.'));
+    assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'Installed · Stopped · Ready to configure'));
     assert.deepEqual(ui.widgets.filter(widget => widget.widgetType === 'CheckButton').map(widget => Boolean(widget.active)), selections);
     await ui.click('Settings for ComfyUI');
     assert.equal(ui.by('Use installation').sensitive, true);

@@ -419,7 +419,7 @@ class SetupWindow {
         const state = states[selected.instanceStatus];
         if (state) return state;
         if (selected.configurationStatus === 'model-required') return 'Installed · Choose an existing model';
-        if (selected.instanceStatus === 'not-running') return 'Installed and stopped. Ready to configure.';
+        if (selected.instanceStatus === 'not-running') return 'Installed · Stopped · Ready to configure';
         if (selected.instanceStatus === 'installed') return 'Installed · Preview a managed launch';
         return 'Detected';
     }

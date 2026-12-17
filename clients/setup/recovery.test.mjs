@@ -141,7 +141,7 @@ for (const [app, label, port] of [['vllm', 'vLLM', 8000]]) {
         await ui.click('Check again'); await ui.click('Back');
         assert.equal(ui.by('Use installation').sensitive, true);
         assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'Installed'));
-        assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'GPU operation has not been tested.'));
+        assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'Checks passed. The workload runs on the GPU when you first start it.'));
         assert.equal(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'Reachable'), false);
         assert.equal(ui.calls.some(call => ['apply', 'render-owned', 'prepare'].includes(call.argv[1])), false);
         await ui.click('Advanced settings'); await ui.click('Launch details'); await ui.click('Save selections for later');
