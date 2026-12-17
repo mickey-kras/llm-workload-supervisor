@@ -18,9 +18,17 @@ import (
 
 // TestSystemdOwnedVLLMModelView starts a real unit with a model view: the
 // service sees only the checked files, read-only, and cannot reach the
-// model folder or the left-out quantizer report in it.
+// model folder or the left-out quantizer report in it. It cannot write the
+// home directory. With keepCache, the kernel caches go to the cache
+// directory of the unit, which stays after the service stops.
 func TestSystemdOwnedVLLMModelView(t *testing.T) {
 	systemdCommand(t, "show", "--property=ControlGroup", "--value", "--", "-.slice")
+	for _, keep := range []bool{false, true} {
+		t.Run(fmt.Sprintf("keepCache=%v", keep), func(t *testing.T) { runModelViewUnit(t, keep) })
+	}
+}
+
+func runModelViewUnit(t *testing.T, keepCache bool) {
 	dir := t.TempDir()
 	model := filepath.Join(dir, "model")
 	if err := os.Mkdir(model, 0o700); err != nil {
@@ -57,6 +65,13 @@ if cat "$folder/.quant_summary.txt" >/dev/null 2>&1; then exit 46; fi
 if touch "$view/new.safetensors" 2>/dev/null; then exit 47; fi
 if ( : > "$view/model.safetensors" ) 2>/dev/null; then exit 48; fi
 [ "${TMPDIR:-}" = "$RUNTIME_DIRECTORY" ] && printf temp > "$TMPDIR/qualification-temp" || exit 49
+if ( : > "$HOME/.lws-home-probe" ) 2>/dev/null; then exit 50; fi
+if [ -n "${CACHE_DIRECTORY:-}" ]; then
+  [ "$VLLM_CACHE_ROOT" = "$CACHE_DIRECTORY" ] && [ "$TRITON_CACHE_DIR" = "$CACHE_DIRECTORY" ] || exit 51
+  printf kernel > "$VLLM_CACHE_ROOT/qualification-kernel" || exit 52
+else
+  [ "$VLLM_CACHE_ROOT" = "$RUNTIME_DIRECTORY" ] || exit 53
+fi
 : > "$RUNTIME_DIRECTORY/qualification-ready"
 exec /usr/bin/sleep infinity
 `
@@ -74,7 +89,7 @@ exec /usr/bin/sleep infinity
 		ChatTemplateSHA256: fmt.Sprintf("%x", sha256.Sum256([]byte(templateContents))),
 		EnvironmentFile:    key,
 		Owned: &control.OwnedLaunch{ModelPath: model, Executable: executable, Port: 9100, ArtifactSandbox: true,
-			ModelFiles: "chat_template.jinja config.json model.safetensors"},
+			ModelFiles: "chat_template.jinja config.json model.safetensors", KeepCache: keepCache},
 	}}
 	rendered, err := gpuruntime.RenderOwnedUnit(profile)
 	if err != nil {
@@ -109,6 +124,21 @@ exec /usr/bin/sleep infinity
 	} {
 		if !slices.Contains(strings.Split(properties, "\n"), property) {
 			t.Errorf("loaded unit missing %q in:\n%s", property, properties)
+		}
+	}
+	if _, err := os.Stat(filepath.Join(os.Getenv("HOME"), ".lws-home-probe")); !os.IsNotExist(err) {
+		t.Fatalf("the service wrote the home directory: %v", err)
+	}
+	if keepCache {
+		cacheRoot := os.Getenv("XDG_CACHE_HOME")
+		if cacheRoot == "" {
+			cacheRoot = filepath.Join(os.Getenv("HOME"), ".cache")
+		}
+		cache := filepath.Join(cacheRoot, runtimeDirectory)
+		t.Cleanup(func() { _ = os.RemoveAll(cache) })
+		systemdCommand(t, "stop", unit)
+		if got, err := os.ReadFile(filepath.Join(cache, "qualification-kernel")); err != nil || string(got) != "kernel" {
+			t.Fatalf("the cache did not stay after the stop: %q %v", got, err)
 		}
 	}
 	artifacts[launch] = string(rendered)

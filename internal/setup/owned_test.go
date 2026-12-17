@@ -696,11 +696,19 @@ func TestOwnedProfileDerivesTheModelView(t *testing.T) {
 	if err := record.AllowLaunch(root, profile.NativeModel.ChatTemplateSHA256, profile.NativeModel.Owned.ViewFiles()); err != nil {
 		t.Fatalf("the gate refuses the view launch: %v (left out %q)", err, record.LeftOut)
 	}
+	if !strings.Contains(string(raw), "\nProtectHome=read-only\n") || strings.Contains(string(raw), "CacheDirectory=") {
+		t.Fatalf("view unit without keepCache:\n%s", raw)
+	}
+	draft.Binding.Owned.KeepCache = true
+	profile, raw, err = OwnedProfile(draft, "/user.slice/user-1000.slice/user@1000.service", home)
+	if err != nil || !profile.NativeModel.Owned.KeepCache || !strings.Contains(string(raw), "\nCacheDirectory=") {
+		t.Fatalf("keepCache view unit = %v:\n%s", err, raw)
+	}
 	if err := os.Remove(filepath.Join(root, "model.safetensors")); err != nil {
 		t.Fatal(err)
 	}
 	profile, _, err = OwnedProfile(draft, "/user.slice/user-1000.slice/user@1000.service", home)
-	if err != nil || profile.NativeModel.Owned.ModelFiles != "" {
-		t.Fatalf("a folder without weights gets the whole-folder sandbox: %q %v", profile.NativeModel.Owned.ModelFiles, err)
+	if err != nil || profile.NativeModel.Owned.ModelFiles != "" || profile.NativeModel.Owned.KeepCache {
+		t.Fatalf("a folder without weights gets the whole-folder sandbox without a cache: %+v %v", profile.NativeModel.Owned, err)
 	}
 }

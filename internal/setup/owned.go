@@ -100,6 +100,7 @@ func OwnedProfile(d Draft, managerCgroup, home string) (control.WorkloadProfile,
 		Limits:          d.Binding.Owned.Limits,
 		Serving:         d.Binding.Owned.Serving,
 		ArtifactSandbox: true,
+		KeepCache:       d.Binding.Owned.KeepCache,
 	}
 	model := ownedProfileModel(owned)
 	id := control.Workload(d.ID)
@@ -164,11 +165,12 @@ func OwnedEnvironmentFile(home string, id control.Workload) string {
 func deriveModelView(n *control.NativeModel) {
 	o := n.Owned
 	if !o.ArtifactSandbox || !n.Hardened() {
-		o.ModelFiles = ""
+		o.ModelFiles, o.KeepCache = "", false
 		return
 	}
 	names, err := modelcheck.ViewNames(o.ModelPath)
 	if err != nil {
+		o.KeepCache = o.KeepCache && o.ModelFiles != ""
 		return
 	}
 	files := strings.Fields(names)
@@ -176,7 +178,8 @@ func deriveModelView(n *control.NativeModel) {
 	if !weights || !slices.Contains(files, filepath.Base(n.ChatTemplate)) {
 		names = ""
 	}
-	o.ModelFiles = names
+	// Only the model view sandbox can keep a cache.
+	o.ModelFiles, o.KeepCache = names, o.KeepCache && names != ""
 }
 
 func ownedProfileModel(owned control.OwnedLaunch) string {

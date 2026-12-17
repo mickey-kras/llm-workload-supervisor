@@ -36,6 +36,9 @@ type DraftOwnedLaunch struct {
 	// Serving are the optional vLLM KV cache and batching options. Absent
 	// keeps the exact bytes of a draft without them.
 	Serving control.ServingOptions `json:"serving,omitzero"`
+	// KeepCache keeps the vLLM kernel caches between runs. It applies only
+	// to a launch with a model view.
+	KeepCache bool `json:"keepCache,omitempty"`
 }
 
 // hasServing reports owned launch serving options.

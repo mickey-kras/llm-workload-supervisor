@@ -1,5 +1,16 @@
 import {applications, profileIDFromModel, recordFingerprint} from './onboarding.mjs';
 import {PlainLimitError} from './limits-ui.mjs';
+import {wrappedCheckButton} from './presentation.mjs';
+
+const keepCacheLabel = 'Keep vLLM caches between runs';
+
+// keepCacheField shows the keepCache choice as a check button with the
+// text protocol of the entry rows, so the field sync and the cancel
+// snapshot treat it as one more field: 'true' or ''.
+function keepCacheField(Gtk, active) {
+    const button = wrappedCheckButton(Gtk, keepCacheLabel, {active});
+    return {button, get text() { return button.active ? 'true' : ''; }, set text(value) { button.active = value === 'true'; }};
+}
 
 export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, checkLimits, command, bind, changed, taken, status, reportError, parent, removed, isSyncing, edited}) {
     const launch = new Adw.PreferencesGroup({title: 'Supervisor-managed launch',
@@ -17,7 +28,8 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
         const owned = {};
         for (const [key, field] of Object.entries(fields).filter(([, field]) => typeof field !== 'function')) {
             if (key === 'instance' || field.text === '') continue;
-            owned[key] = ['port', 'maxModelLen'].includes(key) ? Number(field.text) : field.text;
+            if (key === 'keepCache') owned.keepCache = true;
+            else owned[key] = ['port', 'maxModelLen'].includes(key) ? Number(field.text) : field.text;
         }
         const previous = draft.snapshot();
         if (!owned.modelPath && previous.referenceKind === expectedModelReference && previous.reference) owned.modelPath = previous.reference;
@@ -33,6 +45,14 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
         if (options.some(([option]) => option === key)) advanced.add(row); else launch.add(row);
         row.connect('changed', () => save());
     }
+    // The service can write only its own runtime directory, which systemd
+    // removes when it stops. Keeping the caches saves the compiled kernels
+    // for the next start, in a cache directory of this launch only.
+    fields.keepCache = keepCacheField(Gtk, defaults.keepCache === true);
+    const cacheNote = new Gtk.Label({label: 'vLLM can write only its own temporary folder, which is removed when it stops. Turn this on to keep its compiled kernels in a cache folder for this model, so the next start is faster. Leave it off for a model that you do not fully trust.', wrap: true, xalign: 0});
+    cacheNote.add_css_class('dim-label');
+    advanced.add(fields.keepCache.button); advanced.add(cacheNote);
+    fields.keepCache.button.connect('toggled', () => save());
     launch.add(advanced);
     const preview = new Gtk.Button({label: 'Preview managed launch and add for review'}); launch.add(preview);
     preview.connect('clicked', async () => {
