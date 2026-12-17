@@ -2,7 +2,8 @@
 // holds a path or file content, and the text does not either.
 const reasonTexts = {
     'code-or-pickle-file': 'The model folder has a code or pickle file.',
-    'unlisted-file': 'The model folder has a file that the allowlist does not accept.',
+    'unlisted-file': 'The model folder has a file that the allowlist does not accept, such as a file with an unprintable name or an unexpected file in .cache.',
+    'unbindable-file-name': 'A model file has a name that setup cannot pass to vLLM, such as a name with a space or a colon. Rename the file, then run the checks again.',
     'nested-file': 'The model folder has a subfolder.',
     'adapter-redirect': 'A configuration file points to an adapter.',
     'model-redirect': 'A configuration file points to another model.',

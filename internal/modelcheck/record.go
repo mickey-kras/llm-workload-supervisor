@@ -116,11 +116,15 @@ type Record struct {
 	// FileStats holds the file identity of each file in Files. The launch
 	// gate compares it instead of hashing the weights again. A record
 	// without it cannot allow a launch.
-	FileStats          map[string]FileStat `json:"fileStats,omitempty"`
-	Status             Status              `json:"status"`
-	Coverage           Coverage            `json:"coverage"`
-	Checks             []Check             `json:"checks"`
-	ChatTemplateSHA256 string              `json:"chatTemplateSHA256,omitempty"`
+	FileStats map[string]FileStat `json:"fileStats,omitempty"`
+	// LeftOut names, in name order, the top-level files that no loader
+	// reads, such as README.md or a quantizer report. The check does not
+	// hash them and the model view of a launch does not show them.
+	LeftOut            []string `json:"leftOut,omitempty"`
+	Status             Status   `json:"status"`
+	Coverage           Coverage `json:"coverage"`
+	Checks             []Check  `json:"checks"`
+	ChatTemplateSHA256 string   `json:"chatTemplateSHA256,omitempty"`
 	// TemplateFile names the first file of the model that holds the
 	// template, such as chat_template.jinja, when the record has a pin.
 	TemplateFile  string        `json:"templateFile,omitempty"`
@@ -154,6 +158,9 @@ func (r Record) Validate() error {
 	if err := validFileStats(r.Files, r.FileStats); err != nil {
 		return err
 	}
+	if !validLeftOut(r.LeftOut, r.Files) {
+		return fmt.Errorf("model check record needs valid left-out names in name order, at most %d", MaxModelFiles)
+	}
 	if !r.validTemplate() {
 		return errors.New("model check record has template fields that do not follow from the template check")
 	}
@@ -177,6 +184,23 @@ func validFiles(files map[string]string, complete bool) bool {
 	}
 	for name, digest := range files {
 		if !filepath.IsLocal(name) || !sha256Pattern.MatchString(digest) {
+			return false
+		}
+	}
+	return true
+}
+
+// validLeftOut needs distinct left-out names in name order, none of them a
+// checked file. An empty list is nil, so the record has one canonical form.
+func validLeftOut(names []string, files map[string]string) bool {
+	if names != nil && len(names) == 0 || len(names) > MaxModelFiles {
+		return false
+	}
+	for i, name := range names {
+		if !LeftOut(name) || (i > 0 && names[i-1] >= name) {
+			return false
+		}
+		if _, checked := files[name]; checked {
 			return false
 		}
 	}

@@ -42,6 +42,7 @@ test('serving options need catalog version 6', () => {
     assert.equal(lowestCatalogVersion([serving]), 6);
     assert.equal(lowestCatalogVersion([limited, serving]), 6);
     assert.equal(lowestCatalogVersion([serving, {nativeModel: {owned: {artifactSandbox: true}}}]), 7);
+    assert.equal(lowestCatalogVersion([serving, {nativeModel: {owned: {artifactSandbox: true, modelFiles: 'config.json model.safetensors'}}}]), 8);
     for (const options of [{}, null, {version: 0}])
         assert.equal(lowestCatalogVersion([{nativeModel: {owned: {port: 8000, serving: options}}}]), 2, JSON.stringify(options));
 });

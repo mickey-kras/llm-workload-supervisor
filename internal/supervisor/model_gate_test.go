@@ -81,7 +81,7 @@ func TestModelCheckGate(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			ctx := context.Background()
 			c, s, r := gateController(t, tc.template)
-			c.modelFilesUnchanged = func(modelcheck.Record) error { return tc.files }
+			c.modelFilesUnchanged = func(modelcheck.Record, bool) error { return tc.files }
 			if tc.record != nil {
 				if err := s.PutModelCheck(ctx, *tc.record); err != nil {
 					t.Fatal(err)
@@ -155,7 +155,7 @@ func TestModelCheckGateRefusesActivation(t *testing.T) {
 func TestModelCheckGateSkipsPreservingTakeover(t *testing.T) {
 	ctx := context.Background()
 	c, s, r := gateController(t, gatePin)
-	c.modelFilesUnchanged = func(modelcheck.Record) error { return nil }
+	c.modelFilesUnchanged = func(modelcheck.Record, bool) error { return nil }
 	if err := s.PutModelCheck(ctx, gateRecord()); err != nil {
 		t.Fatal(err)
 	}
@@ -185,14 +185,14 @@ func TestModelCheckGateSkipsPreservingTakeover(t *testing.T) {
 func TestModelCheckGateSkipsSwitchToRunningWorkload(t *testing.T) {
 	ctx := context.Background()
 	c, s, r := gateController(t, gatePin)
-	c.modelFilesUnchanged = func(modelcheck.Record) error { return nil }
+	c.modelFilesUnchanged = func(modelcheck.Record, bool) error { return nil }
 	if err := s.PutModelCheck(ctx, gateRecord()); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := c.Switch(ctx, "speech", "test"); err != nil {
 		t.Fatal(err)
 	}
-	c.modelFilesUnchanged = func(modelcheck.Record) error {
+	c.modelFilesUnchanged = func(modelcheck.Record, bool) error {
 		return fmt.Errorf("%w: files changed", modelcheck.ErrLaunchRefused)
 	}
 	r.calls = nil

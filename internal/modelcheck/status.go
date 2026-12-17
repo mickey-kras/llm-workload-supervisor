@@ -6,7 +6,10 @@ import "context"
 // of another version reads as not scanned, so a new checker checks each
 // model again. The setup action that runs the checks, llm-setup
 // model-check, sets Checker.Version to CheckerVersion.
-const CheckerVersion = "1"
+//
+// Version 2 leaves out the top-level files that no loader reads instead of
+// failing on them; see LeftOut.
+const CheckerVersion = "2"
 
 // Reasons of a display status that differs from the stored status. They
 // never hold paths or file content. See also ReasonFilesChanged.

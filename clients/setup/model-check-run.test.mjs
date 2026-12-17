@@ -262,3 +262,14 @@ test('the Cancel button goes while the card reads the stored status', async () =
     ui.finish(); await running; await settle();
     assert.equal(ui.by('Run checks').focused, true);
 });
+
+test('the details name the files that the check left out', async () => {
+    const leftOut = ['.gitattributes', '.quant_summary.txt', 'LICENSE', 'README.md'];
+    const ui = await openSettings({leftOut});
+    const details = ui.widgets.find(widget => widget.label?.startsWith('Checker revision')).label;
+    assert.match(details, /\nLeft out, not needed by vLLM: \.gitattributes, \.quant_summary\.txt, LICENSE, README\.md\. vLLM does not see these files\.\n/);
+    const many = await openSettings({leftOut: Array.from({length: 11}, (_, i) => `notes-${i}.txt`)});
+    assert.match(many.widgets.find(widget => widget.label?.startsWith('Checker revision')).label, /notes-7\.txt and 3 more\. vLLM/);
+    const none = await openSettings({});
+    assert.doesNotMatch(none.widgets.find(widget => widget.label?.startsWith('Checker revision')).label, /Left out/);
+});

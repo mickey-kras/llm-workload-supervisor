@@ -92,7 +92,7 @@ Every vLLM launch also needs the [hardened settings](INTEGRATION.md#hardened-vll
 
 ### Model files in a managed vLLM launch
 
-The generated user service mounts the model directory read-only. This includes the weights, tokenizer, configuration and chat template. Systemd gives the service a private writable directory for cache and temporary files.
+The generated user service mounts the model directory read-only. This includes the weights, tokenizer, configuration and chat template. Systemd gives the service a private writable directory for cache and temporary files. A unit from this release serves a [model view](MODEL-CHECKS.md#model-view) instead: the service sees only the checked files, read-only, and cannot reach the model directory. Files that no loader reads, such as a quantizer report, stay in the folder and do not block the launch.
 
 The unit uses private mount propagation so later host mounts cannot replace parts of the read-only model tree. Stop the unit before unmounting host storage that it uses. The running unit retains its mounts until it stops.
 
@@ -163,6 +163,8 @@ After each committed activation, setup keeps the three newest `activation-*` tup
 The snapshot also keeps the API key file of each managed vLLM workload in `owned-keys/`, with mode `0600`. A key file that did not exist is not in the snapshot. After rollback, run setup again to create it.
 
 Stored [model check](MODEL-CHECKS.md#results) results have format version 3. A result of another version reads as `not_scanned` until the checker checks the model again. After an upgrade, run the checks of each LLM workload again. An earlier release reads version 3 results as stale. After a rollback, run the checks again.
+
+Checker revision 2 leaves out files that no loader reads, so a result of revision 1 reads as `not_scanned` with `checker-changed`. A managed unit gets its model view when you run the setup again. Until then, a model folder with a left-out file refuses the launch.
 
 Setup shows the stored model check status of each workload. See [Status display](MODEL-CHECKS.md#status-display). To read the status, run `llm-setup model-status` as the desktop account with the request `{"version":1}` on standard input. The action changes nothing. It writes one JSON object to standard output: `{"version":1,"models":[...]}`. The `models` list has one entry for each accepted workload.
 
