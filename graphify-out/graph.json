@@ -4569,7 +4569,7 @@
       "relation": "calls",
       "source": "clients_setup_presentation_applicationheader",
       "source_file": "clients/setup/presentation.mjs",
-      "source_location": "L70",
+      "source_location": "L71",
       "target": "clients_setup_presentation_applicationicon",
       "weight": 1.0
     },
@@ -168602,7 +168602,7 @@
       "relation": "contains",
       "source": "clients_setup_presentation",
       "source_file": "clients/setup/presentation.mjs",
-      "source_location": "L42",
+      "source_location": "L43",
       "target": "clients_setup_presentation_roundedcard",
       "weight": 1.0
     },
@@ -168613,7 +168613,7 @@
       "relation": "contains",
       "source": "clients_setup_presentation",
       "source_file": "clients/setup/presentation.mjs",
-      "source_location": "L48",
+      "source_location": "L49",
       "target": "clients_setup_presentation_applicationicon",
       "weight": 1.0
     },
@@ -168624,19 +168624,8 @@
       "relation": "contains",
       "source": "clients_setup_presentation",
       "source_file": "clients/setup/presentation.mjs",
-      "source_location": "L68",
+      "source_location": "L69",
       "target": "clients_setup_presentation_applicationheader",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "clients_setup_presentation",
-      "source_file": "clients/setup/presentation.mjs",
-      "source_location": "L79",
-      "target": "clients_setup_presentation_linkbutton",
       "weight": 1.0
     },
     {
@@ -168657,7 +168646,18 @@
       "relation": "contains",
       "source": "clients_setup_presentation",
       "source_file": "clients/setup/presentation.mjs",
-      "source_location": "L85",
+      "source_location": "L80",
+      "target": "clients_setup_presentation_linkbutton",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_presentation",
+      "source_file": "clients/setup/presentation.mjs",
+      "source_location": "L86",
       "target": "clients_setup_presentation_wrappedcheckbutton",
       "weight": 1.0
     },
@@ -289378,10 +289378,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "09e1e862a45eaab0712c4ea12dfe0a072286685db99945ba6745d91e35527c02",
+    "content_sha256": "e0e4650e48eec33555a92aa71747ce105f54c37e7bd2b485a68470792d2f89ba",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "1f15f964b7d7f8ba888be4ec36fd0fe18e5c9333543b2b62899238e3217962ee",
+    "source_sha256": "a3e9347f1cbceccf3395e4304e007017625566de2adb0b4dad88a3761546b34e",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -299537,7 +299537,7 @@
       "label": "applicationHeader()",
       "norm_label": "applicationheader()",
       "source_file": "clients/setup/presentation.mjs",
-      "source_location": "L68"
+      "source_location": "L69"
     },
     {
       "_callable": true,
@@ -299548,7 +299548,7 @@
       "label": "applicationIcon()",
       "norm_label": "applicationicon()",
       "source_file": "clients/setup/presentation.mjs",
-      "source_location": "L48"
+      "source_location": "L49"
     },
     {
       "_callable": true,
@@ -299570,7 +299570,7 @@
       "label": "linkButton()",
       "norm_label": "linkbutton()",
       "source_file": "clients/setup/presentation.mjs",
-      "source_location": "L79"
+      "source_location": "L80"
     },
     {
       "_callable": true,
@@ -299581,7 +299581,7 @@
       "label": "roundedCard()",
       "norm_label": "roundedcard()",
       "source_file": "clients/setup/presentation.mjs",
-      "source_location": "L42"
+      "source_location": "L43"
     },
     {
       "_callable": true,
@@ -299592,7 +299592,7 @@
       "label": "wrappedCheckButton()",
       "norm_label": "wrappedcheckbutton()",
       "source_file": "clients/setup/presentation.mjs",
-      "source_location": "L85"
+      "source_location": "L86"
     },
     {
       "_callable": true,
