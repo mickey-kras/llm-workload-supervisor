@@ -92,10 +92,13 @@ async function shell() {
         Cancellable: class { cancel() {} },
         SubprocessFlags: { STDIN_PIPE: 1, STDOUT_PIPE: 2, STDERR_SILENCE: 4 },
         Subprocess: { new() { throw new Error('Operator unavailable'); } },
+    };
+    const GioUnix = {
         DesktopAppInfo: { new: () => ({ launch: (args, context) => launches.push(context) }) },
     };
     const native = {
         'gi://Gio': { default: Gio },
+        'gi://GioUnix': { default: GioUnix },
         'gi://GLib': { default: GLib },
         'gi://GObject': { default: { registerClass: cls => cls } },
         'gi://Clutter': { default: { KEY_Escape: 65307 } },

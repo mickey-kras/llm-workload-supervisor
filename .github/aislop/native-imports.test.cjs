@@ -19,7 +19,7 @@ const files = [
   'tests/desktop/setup_native.mjs',
 ];
 const nativeModules = new Set([
-  'gi://Adw?version=1', 'gi://Gtk?version=4.0', 'gi://Gio', 'gi://GLib',
+  'gi://Adw?version=1', 'gi://Gtk?version=4.0', 'gi://Gio', 'gi://GioUnix', 'gi://GLib',
   'gi://GObject', 'gi://Gdk?version=4.0', 'gi://Pango', 'gi://Clutter', 'gi://St',
   'resource:///org/gnome/shell/extensions/extension.js',
   'resource:///org/gnome/shell/ui/main.js',

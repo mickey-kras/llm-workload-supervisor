@@ -166,7 +166,7 @@ if (theme === 'highcontrast') {
     desktop.set_string('gtk-theme', 'HighContrast');
     new Gio.Settings({schema_id: 'org.gnome.desktop.a11y.interface'}).set_boolean('high-contrast', true);
 }
-const app = new Adw.Application({application_id: 'local.GPUWorkload.NativeFixture'});
+const app = new Adw.Application({application_id: 'io.github.mickey_kras.LLMWorkloadSupervisor.NativeFixture'});
 let failed = false;
 app.connect('activate', () => {
     app.hold(); // Keep the event loop alive while retained closed windows are tested.
