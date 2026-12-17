@@ -10,7 +10,7 @@ import {applicationHeader, roundedCard} from './presentation.mjs';
 import {createShell, createSettings, createApplicationCards, createFooter} from './setup-layout.mjs';
 import {ReviewedConfiguration, draftsVersion, hasLimits, lowestCatalogVersion} from './review.mjs';
 import {createProfileEditor} from './profile-ui.mjs';
-import {addDraftEditor} from './discovery-ui.mjs';
+import {addDraftEditor, modelMissing} from './discovery-ui.mjs';
 import {applications, candidateDiagnostics, recordFingerprint} from './onboarding.mjs';
 import {labelledLimitCheck, limitSummary, refuseAdoptedLimits} from './limits-ui.mjs';
 import {servingSummary, servingSummaries} from './serving-ui.mjs';
@@ -19,6 +19,15 @@ import {createHostProtection} from './host-page.mjs';
 import {cancelModelChecks, clearSummaryStatus, dropModelStatus, loadModelStatus, modelStatusLine, refreshModelStatus, showModelStatus} from './model-status.mjs';
 
 // The caller supplies transport; fixture callers never invoke the production subprocess.
+// prepareEditor records which editor refused, so the error can name its
+// application.
+async function prepareEditor(editor) {
+    try { return await editor.prepare(); } catch (error) {
+        if (error instanceof Error && !error.editor) error.editor = editor;
+        throw error;
+    }
+}
+
 export function createSetupWindow(options) { const ui = new SetupWindow(options); ui.start(); return ui; }
 
 class SetupWindow {
@@ -105,6 +114,7 @@ class SetupWindow {
 
     setStep(next) {
         if (next !== 0 && this.applicationSettings) this.closeApplicationSettings(false);
+        this.reportError.clear();
         this.step = next;
         this.box.spacing = this.step === 2 ? 10 : 14;
         this.heading.label = ['Choose your applications', 'Choose models', 'Ready to finish'][this.step];
@@ -306,11 +316,12 @@ class SetupWindow {
         const editors = this.draftEditors.filter(editor => this.drafts.some(draft => draft.id === editor.id));
         if (editors.some(editor => editor.checking())) { this.status.label = 'Wait for the installation check to finish before continuing.'; this.status.visible = true; return; }
         if (this.step === 0 && editors.some(editor => editor.needsModelDecision())) { this.setStep(1); return; }
+        this.reportError.clear();
         this.review.sensitive = false;
         const generation = this.draftGeneration;
         try {
             const prepared = [];
-            for (const editor of editors) prepared.push({editor, result: await editor.prepare()});
+            for (const editor of editors) prepared.push({editor, result: await prepareEditor(editor)});
             const current = () => !this.closed && generation === this.draftGeneration && prepared.every(this.preparedStillCurrent);
             if (!current()) { this.status.label = 'The selected application changed while checking it. Reopen setup to refresh.'; this.status.visible = true; return; }
             const replaced = new Set(prepared.flatMap(({editor}) => editor.replacing ? [editor.replacing] : []));
@@ -334,8 +345,20 @@ class SetupWindow {
                 this.ready = true; this.renderSummary(items);
                 this.setStep(2); this.apply.sensitive = true;
             }
-        } catch (error) { this.reportError(limitSummary(error) ?? 'Setup needs attention. Check the selected applications and models, then continue again.', error); this.invalidate(); }
+        } catch (error) { this.reportContinueError(error); this.invalidate(); }
         finally { this.review.sensitive = true; }
+    }
+
+    // reportContinueError names the application and the fix when an editor
+    // refused to continue, and opens the step that holds the control.
+    reportContinueError(error) {
+        const label = applications.find(app => app.id === error.editor?.app)?.label;
+        if (label && error.message === modelMissing) {
+            this.setStep(1);
+            return this.reportError(`Choose a model for ${label}, or untick ${label} to set it up later.`, error);
+        }
+        this.reportError(limitSummary(error) ?? (label ? `${label} needs attention. Open its settings, check the installation and model, then continue again.` :
+            'Setup needs attention. Check the selected applications and models, then continue again.'), error);
     }
 
     updateDiscovery(discovery) {
@@ -450,15 +473,31 @@ class SetupWindow {
         this.apply.sensitive = false; this.review.sensitive = false; this.add.sensitive = false;
         this.rows.sensitive = false; this.settings.sensitive = false;
         this.draftRows.sensitive = false; this.applicationGroup.sensitive = false; this.back.sensitive = false; this.saveDrafts.sensitive = false; this.later.sensitive = false;
-        this.status.label = 'Applying configuration. Keep this window open; interrupted activation can be resumed.';
+        this.reportError.clear();
+        this.status.label = 'Applying the configuration. Keep this window open. If it is interrupted, setup can resume it.';
+        this.progress.visible = true; this.progress.spinning = true;
         try {
             await this.command(['/usr/bin/llm-setup', 'apply'], activationRequest);
-            this.status.label = 'Configuration activated. Reconciliation is enabled for future logins. Log out and back in to discover the extension, then enable “LLM Workload Supervisor” in Extensions. GPU Control appears in the top-right Quick Settings menu. No workload was started.';
+            this.showDone();
         } catch (error) {
             this.reportError(limitSummary(error) ?? 'Setup needs attention. Switch to Idle and finish active jobs before changing configured workloads. Reopen Manage workloads to refresh or resume an interrupted activation. State and backups are preserved.', error);
             this.review.sensitive = true; this.later.sensitive = true;
         }
-        finally { this.invalidate(); }
+        finally { this.progress.spinning = false; this.progress.visible = false; this.invalidate(); }
+    }
+
+    // showDone replaces the review with the next steps and a Close button, so
+    // a finished setup never looks stuck.
+    showDone() {
+        this.done = true;
+        this.reportError.clear();
+        this.heading.label = 'Setup is complete';
+        this.introduction.label = 'Supervisor now controls the selected workloads. Reconciliation is on for future logins.';
+        this.applicationPage.visible = false; this.modelPage.visible = false; this.finishPage.visible = false; this.donePage.visible = true;
+        this.status.visible = false;
+        for (const button of [this.back, this.later, this.review, this.apply]) button.visible = false;
+        this.close.visible = true; this.close.grab_focus();
+        this.scroll.get_vadjustment().value = 0;
     }
 
     closeRequested() {
