@@ -269,7 +269,8 @@ UID can forge a result. This is an accepted limit.
 The desktop setup shows the status of each workload. The status is on the
 main page of the application settings and in the review summary. The
 `llm-setup model-status` action reads it from the stored results. This
-action changes nothing and runs no check.
+action changes nothing and runs no check. The settings card of an LLM
+workload stays hidden until the workload has a model.
 
 | Display | Cause |
 | --- | --- |
@@ -278,7 +279,7 @@ action changes nothing and runs no check.
 | Findings detected | The status is `findings` |
 | Scan failed | The status is `error` |
 | Scan not available for this model | The status is `unsupported` |
-| No backdoor scan available for image models | The workload is a ComfyUI workload |
+| Model checks apply to LLM workloads only | The workload is a ComfyUI workload |
 | Model files not identified | Setup cannot identify the model files of the workload |
 | Scan status not available | Setup cannot run `llm-setup model-status`, the action fails, or the report has a version that setup cannot read |
 | Reading scan status… | Setup did not get the status yet |
@@ -320,7 +321,8 @@ stored result.
 coverage, the check date and the outcome of each check. The scanner
 revision is "not available" until the behavioral scan is available. The
 details also show this note: "These checks are a defensive layer, not
-complete backdoor detection."
+complete backdoor detection." The card shows "Scan details" only when
+setup has a stored check result.
 
 The status uses the stored digests. It does not hash the model files each
 time that setup opens, because the weights can be large.

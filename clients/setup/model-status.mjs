@@ -20,7 +20,7 @@ const states = {
     error: ['dialog-error-symbolic', 'Scan failed'],
     unsupported: ['dialog-information-symbolic', 'Scan not available for this model'],
     not_scanned: ['action-unavailable-symbolic', 'Not scanned'],
-    image: ['dialog-information-symbolic', 'No backdoor scan available for image models'],
+    image: ['dialog-information-symbolic', 'Model checks apply to LLM workloads only'],
     unidentified: ['dialog-warning-symbolic', 'Model files not identified'],
     loading: ['content-loading-symbolic', 'Reading scan status…'],
     unavailable: ['dialog-warning-symbolic', 'Scan status not available'],
@@ -175,7 +175,8 @@ export function showModelStatus(ui, editor) {
         // also compares the pin.
         const proposed = () => {
             const draft = ui.drafts?.find(item => item.id === editor.id);
-            return draft ? {identity: modelIdentity(draft.model ?? draft.binding?.model, draft.binding?.owned?.modelPath), path: draft.binding?.owned?.modelPath} : null;
+            const model = draft?.model ?? draft?.binding?.model;
+            return draft ? {identity: modelIdentity(model, draft.binding?.owned?.modelPath), path: draft.binding?.owned?.modelPath, model} : null;
         };
         const view = new StatusView(ui, editor.id, editor.app, proposed, true);
         editor.mainPage.append(view.root); ui.modelStatusViews.set(editor, view);
@@ -253,6 +254,13 @@ class StatusView {
         const {icon, title, detail} = modelStatusText(entry, this.app, status.state);
         this.icon.icon_name = icon; this.title.label = title; this.detail.label = detail; this.detail.visible = Boolean(detail);
         if (!this.details) { this.blocked.update(status.state === 'loaded' && entry?.launchBlocked === true ? entry : null); return; }
+        // The card says nothing before an LLM workload has a model.
+        const proposed = this.proposed();
+        this.root.visible = this.app === 'comfyui' || proposed === null || Boolean(proposed.model || proposed.path);
+        // Details without a stored check would read only "not available",
+        // "none" and "never", so the card shows them only after a check.
+        this.toggle.visible = Boolean(entry?.checkedAt || entry?.checks?.length);
+        if (!this.toggle.visible && this.details.visible) this.toggle.emit('clicked');
         // Clear the last-check note when the card switches to another entry,
         // for example after a model change.
         if (this.noted && !this.cancellable && entry !== this.noted.entry) { this.setNote(''); this.noted = null; this.failedAction = null; }
