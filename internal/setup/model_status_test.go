@@ -49,7 +49,7 @@ func statusFixture(t *testing.T) (string, string) {
 		Cgroup: "/user.slice/other", HealthURL: "http://127.0.0.1:9173/health", BootPolicy: "stop-to-idle"}
 	state := filepath.Join(home, "state/state.db")
 	s := openStoreAt(t, state)
-	if _, err := s.ReplaceCatalog(context.Background(), "", control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{owned, adopted, image, other}}); err != nil {
+	if _, err := s.ReplaceCatalog(context.Background(), "", lowestVersion(control.Catalog{Profiles: []control.WorkloadProfile{owned, adopted, image, other}})); err != nil {
 		t.Fatal(err)
 	}
 	if err := s.PutModelCheck(context.Background(), statusRecord(t, "status-owned", root)); err != nil {
@@ -76,13 +76,13 @@ func writeStatusProfile(t *testing.T, home string, profile Profile) {
 // passed for the files at root.
 func statusRecord(t *testing.T, model, root string) modelcheck.Record {
 	t.Helper()
-	files, stats, reason, err := modelcheck.InventoryWithStats(context.Background(), root)
+	files, stats, leftOut, reason, err := modelcheck.InventoryWithStats(context.Background(), root)
 	if err != nil || reason != "" {
 		t.Fatalf("inventory: %q %v", reason, err)
 	}
 	return modelcheck.Record{
 		Version: modelcheck.RecordVersion, Model: model, Root: root,
-		Files: files, FileStats: stats, Status: modelcheck.StatusNotScanned, Coverage: modelcheck.CoveragePartial,
+		Files: files, FileStats: stats, LeftOut: leftOut, Status: modelcheck.StatusNotScanned, Coverage: modelcheck.CoveragePartial,
 		Checks: []modelcheck.Check{
 			{Name: modelcheck.CheckAllowlist, Outcome: modelcheck.OutcomePassed},
 			{Name: modelcheck.CheckTemplate, Outcome: modelcheck.OutcomePassed},
@@ -304,4 +304,10 @@ func TestModelStatusRefusesInvalidRequests(t *testing.T) {
 			t.Fatalf("%s request: %v", name, err)
 		}
 	}
+}
+
+// lowestVersion gives c the lowest catalog version that its profiles need.
+func lowestVersion(c control.Catalog) control.Catalog {
+	c.Version = control.LowestCatalogVersion(c)
+	return c
 }

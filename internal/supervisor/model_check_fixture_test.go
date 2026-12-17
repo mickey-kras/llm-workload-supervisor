@@ -27,5 +27,5 @@ func allowCheckedModels(t *testing.T, c *Controller, s *store.Store) {
 			t.Fatal(err)
 		}
 	}
-	c.modelFilesUnchanged = func(modelcheck.Record) error { return nil }
+	c.modelFilesUnchanged = func(modelcheck.Record, bool) error { return nil }
 }

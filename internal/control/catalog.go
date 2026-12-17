@@ -80,12 +80,17 @@ type CatalogSnapshot struct {
 const MaxCatalogInputBytes = 256 * 1024
 const MaxOwnedConflictBytes = 96 * 1024
 
-// MaxCatalogBytes is the full wire/storage bound, including derived conflicts.
-// Validation also enforces the input budget so other fields cannot consume the
-// reserved allowance. File and database readers share the full bound.
-const MaxCatalogBytes = MaxCatalogInputBytes + MaxOwnedConflictBytes
+// MaxModelViewBytes bounds the derived model view file names of all
+// profiles together.
+const MaxModelViewBytes = 64 * 1024
 
-var ErrCatalogTooLarge = errors.New("catalog exceeds 256 KiB input or 352 KiB total")
+// MaxCatalogBytes is the full wire/storage bound, including derived conflicts
+// and model views. Validation also enforces the input budget so other fields
+// cannot consume the reserved allowance. File and database readers share the
+// full bound.
+const MaxCatalogBytes = MaxCatalogInputBytes + MaxOwnedConflictBytes + MaxModelViewBytes
+
+var ErrCatalogTooLarge = errors.New("catalog exceeds 256 KiB input or 416 KiB total")
 
 func DecodeCatalog(r io.Reader) (Catalog, error) {
 	var c Catalog
@@ -121,16 +126,20 @@ const CatalogVersionServing = 6
 // CatalogVersionArtifactSandbox is the first version with the owned artifact sandbox.
 const CatalogVersionArtifactSandbox = 7
 
+// CatalogVersionModelView is the first version with the model view of an
+// owned artifact sandbox.
+const CatalogVersionModelView = 8
+
 // ErrUnsupportedCatalogVersion rejects a catalog version that no reader knows.
 var ErrUnsupportedCatalogVersion = errors.New("unsupported catalog version")
 
 // SupportedCatalogVersion reports whether v is a known catalog version.
 func SupportedCatalogVersion(v int) bool {
-	return v == CatalogVersionLegacy || v == CatalogVersionOwned || v == CatalogVersionTrainer || v == CatalogVersionLimits || v == CatalogVersionServing || v == CatalogVersionArtifactSandbox
+	return v == CatalogVersionLegacy || v == CatalogVersionOwned || v == CatalogVersionTrainer || v == CatalogVersionLimits || v == CatalogVersionServing || v == CatalogVersionArtifactSandbox || v == CatalogVersionModelView
 }
 
 // LowestCatalogVersion is the one version rule for every catalog writer:
-// 7 with an artifact sandbox, 6 with serving options, 5 with limits, 4 with a
+// 8 with a model view, 7 with an artifact sandbox, 6 with serving options, 5 with limits, 4 with a
 // trainer binding, 2 with an owned launch, else 1.
 // The setup client mirrors it in clients/setup/review.mjs; the backend
 // recomputes the version before preview and apply.
@@ -138,8 +147,10 @@ func LowestCatalogVersion(c Catalog) int {
 	version := CatalogVersionLegacy
 	for _, p := range c.Profiles {
 		switch {
+		case p.HasModelView():
+			return CatalogVersionModelView
 		case p.HasArtifactSandbox():
-			return CatalogVersionArtifactSandbox
+			version = max(version, CatalogVersionArtifactSandbox)
 		case p.HasServingOptions():
 			version = max(version, CatalogVersionServing)
 		case p.HasLimits():
@@ -151,6 +162,12 @@ func LowestCatalogVersion(c Catalog) int {
 		}
 	}
 	return version
+}
+
+// HasModelView reports whether the artifact sandbox of the owned inference
+// unit shows only the listed model files.
+func (p WorkloadProfile) HasModelView() bool {
+	return p.HasArtifactSandbox() && p.NativeModel.Owned.ModelFiles != ""
 }
 
 // HasArtifactSandbox reports whether the owned inference unit has a filesystem sandbox.
@@ -246,12 +263,18 @@ func (c Catalog) validateSize() error {
 		return ErrCatalogTooLarge
 	}
 	base := c.Clone()
+	viewBytes := 0
 	for i := range base.Profiles {
 		n := base.Profiles[i].NativeModel
 		if n != nil && n.Owned != nil {
+			viewBytes += len(n.Owned.ModelFiles)
 			n.Owned.Conflicts = ""
 			n.Owned.ArtifactSandbox = false
+			n.Owned.ModelFiles = ""
 		}
+	}
+	if viewBytes > MaxModelViewBytes {
+		return ErrCatalogTooLarge
 	}
 	encoded, err = json.Marshal(base)
 	if err != nil {
@@ -267,6 +290,8 @@ func (c Catalog) validateSize() error {
 // predates.
 func validateProfileVersion(version int, p WorkloadProfile) error {
 	switch {
+	case version < CatalogVersionModelView && p.HasModelView():
+		return errors.New("owned model view requires catalog version 8 or later")
 	case version < CatalogVersionArtifactSandbox && p.HasArtifactSandbox():
 		return errors.New("owned artifact sandbox requires catalog version 7 or later")
 	case p.Trainer != nil && version < CatalogVersionTrainer:

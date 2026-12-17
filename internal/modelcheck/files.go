@@ -15,8 +15,10 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 
 	"golang.org/x/sys/unix"
@@ -71,6 +73,9 @@ const adapterConfig = "adapter_config.json"
 const (
 	ReasonCodeOrPickleFile = "code-or-pickle-file"
 	ReasonUnlistedFile     = "unlisted-file"
+	// ReasonUnbindableName marks a model file whose name the model view
+	// cannot bind, such as a name with a space or a colon.
+	ReasonUnbindableName   = "unbindable-file-name"
 	ReasonNestedFile       = "nested-file"
 	ReasonAdapterRedirect  = "adapter-redirect"
 	ReasonRemoteCode       = "remote-code-mapping"
@@ -106,6 +111,31 @@ func allowed(name string) string {
 		return ""
 	}
 	return ReasonUnlistedFile
+}
+
+// LeftOut reports whether name is a top-level file that no loader reads and
+// that the model view of a launch leaves out, such as a quantizer report.
+// It does not fail the allowlist. Files that can run code or redirect a
+// loader (see allowed) and names that the result cannot show still fail.
+func LeftOut(name string) bool {
+	return (allowed(name) == ReasonUnlistedFile || unloadedNames[name]) && displayableName(name)
+}
+
+// displayableName limits a left-out name to one short printable line.
+func displayableName(name string) bool {
+	return name != "" && len(name) <= maxNameBytes && utf8.ValidString(name) && filepath.IsLocal(name) &&
+		!strings.ContainsRune(name, '/') && strings.IndexFunc(name, unicode.IsControl) < 0
+}
+
+const maxNameBytes = 255
+
+// bindablePattern is the name rule of a file in the model view: the unit
+// names each file in a BindReadOnlyPaths path, which takes no space, colon,
+// quote or systemd specifier.
+var bindablePattern = regexp.MustCompile(`^[A-Za-z0-9_+][A-Za-z0-9._+-]{0,254}$`)
+
+func bindableName(name string) bool {
+	return bindablePattern.MatchString(name)
 }
 
 // checkAllowlist checks the inventoried files in name order. It reads each
@@ -201,3 +231,40 @@ func openRegular(file string) (*os.File, error) {
 	}
 	return f, nil
 }
+
+// ViewNames returns the files of root that the model view of a launch
+// binds, in name order and separated by one space: the top-level regular
+// files that the allowlist accepts and a loader reads. It reads only the
+// names and types of the entries, not their contents. The model checks
+// decide whether the files can launch; ViewNames only lists them. It returns
+// "" when root has no such file or more than maxViewFiles of them.
+func ViewNames(root string) (string, error) {
+	if !cleanAbsolute(root) {
+		return "", errors.New("model root must be a clean absolute path")
+	}
+	if err := noParentLinks(root); err != nil {
+		return "", err
+	}
+	entries, err := readDirectory(root, MaxModelFiles+1)
+	if errors.Is(err, errTooManyEntries) {
+		return "", nil
+	}
+	if err != nil {
+		return "", err
+	}
+	var names []string
+	for _, entry := range entries {
+		name := entry.Name()
+		if entry.Type().IsRegular() && allowed(name) == "" && !LeftOut(name) && bindableName(name) {
+			names = append(names, name)
+		}
+	}
+	if len(names) > maxViewFiles {
+		return "", nil
+	}
+	return strings.Join(names, " "), nil
+}
+
+// maxViewFiles is control.MaxModelViewFiles; modelcheck does not import
+// control.
+const maxViewFiles = 1024

@@ -11,6 +11,7 @@ import (
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/modelcheck"
 	gpuruntime "github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/store"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/vllmkey"
@@ -657,5 +658,49 @@ func TestOwnedProfileTellsAMissingModelFolder(t *testing.T) {
 		if err == nil || !strings.Contains(err.Error(), "the model folder "+folder) || strings.Contains(err.Error(), "--chat-template") {
 			t.Errorf("%s: a missing model folder must name the folder, not the template remedy: %v", name, err)
 		}
+	}
+}
+
+// TestOwnedProfileDerivesTheModelView renders the unit of a model folder
+// with a quantizer report: the view binds only the checked files, and the
+// launch gate accepts the check result for that view.
+func TestOwnedProfileDerivesTheModelView(t *testing.T) {
+	home := t.TempDir()
+	draft := ownedDraft("view", 9131)
+	root := draft.Binding.Owned.ModelPath
+	for name, content := range map[string]string{
+		"config.json": `{"architectures":["Qwen3ForCausalLM"],"model_type":"qwen3"}`, "tokenizer.json": `{"model":{"vocab":{}}}`,
+		"tokenizer_config.json": `{"chat_template":"{{ messages }}"}`, "model.safetensors": "weights",
+		".quant_summary.txt": "quantizer table", "README.md": "text",
+	} {
+		if err := os.WriteFile(filepath.Join(root, name), []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	profile, raw, err := OwnedProfile(draft, "/user.slice/user-1000.slice/user@1000.service", home)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const want = "chat_template.jinja config.json model.safetensors tokenizer.json tokenizer_config.json"
+	if profile.NativeModel.Owned.ModelFiles != want || !profile.HasModelView() {
+		t.Fatalf("model view = %q; want %q", profile.NativeModel.Owned.ModelFiles, want)
+	}
+	if !strings.Contains(string(raw), "\nInaccessiblePaths="+root+"\n") || strings.Contains(string(raw), ".quant_summary.txt") {
+		t.Fatalf("unit does not hide the model folder behind the view:\n%s", raw)
+	}
+	checker := modelcheck.Checker{Version: modelcheck.CheckerVersion}
+	record, err := checker.Run(t.Context(), modelcheck.Request{Model: "view", Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := record.AllowLaunch(root, profile.NativeModel.ChatTemplateSHA256, profile.NativeModel.Owned.ViewFiles()); err != nil {
+		t.Fatalf("the gate refuses the view launch: %v (left out %q)", err, record.LeftOut)
+	}
+	if err := os.Remove(filepath.Join(root, "model.safetensors")); err != nil {
+		t.Fatal(err)
+	}
+	profile, _, err = OwnedProfile(draft, "/user.slice/user-1000.slice/user@1000.service", home)
+	if err != nil || profile.NativeModel.Owned.ModelFiles != "" {
+		t.Fatalf("a folder without weights gets the whole-folder sandbox: %q %v", profile.NativeModel.Owned.ModelFiles, err)
 	}
 }
