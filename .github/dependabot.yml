@@ -66,3 +66,34 @@ updates:
       default-days: 7
     rebase-strategy: auto
     open-pull-requests-limit: 3
+    # Axolotl pins these exactly at the locked commit. check_environment.py
+    # rejects any other version, so a bump waits for a new Axolotl commit.
+    ignore:
+      - dependency-name: packaging
+      - dependency-name: peft
+      - dependency-name: tokenizers
+      - dependency-name: transformers
+      - dependency-name: accelerate
+      - dependency-name: datasets
+      - dependency-name: trl
+      - dependency-name: typing-extensions
+      - dependency-name: optimum
+      - dependency-name: pydantic
+      - dependency-name: PyYAML
+      - dependency-name: typer
+      - dependency-name: evaluate
+      - dependency-name: nvidia-ml-py
+      - dependency-name: zstandard
+      - dependency-name: langdetect
+      - dependency-name: immutabledict
+      - dependency-name: antlr4-python3-runtime
+      - dependency-name: schedulefree
+      - dependency-name: axolotl-contribs-lgpl
+      - dependency-name: axolotl-contribs-mit
+      - dependency-name: posthog
+      - dependency-name: mistral-common
+      - dependency-name: bitsandbytes
+      - dependency-name: liger-kernel
+      - dependency-name: torchao
+      - dependency-name: fla-core
+      - dependency-name: flash-linear-attention
