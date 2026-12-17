@@ -199,7 +199,8 @@ export function createFooter(ui) {
     ui.actions.append(ui.back);
     ui.actions.append(ui.later);
     ui.actions.append(new Gtk.Box({hexpand: true}));
-    ui.progress = new Adw.Spinner({visible: false});
+    // Gtk.Spinner: Adw.Spinner needs libadwaita 1.6.
+    ui.progress = new Gtk.Spinner({visible: false, spinning: false});
     ui.actions.append(ui.progress);
     ui.actions.append(ui.review);
     ui.actions.append(ui.apply);

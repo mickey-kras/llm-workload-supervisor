@@ -23,9 +23,9 @@ export async function launch({units = [], profiles = [], pending = false, fail =
     };
     const styleProviders = new Set();
     const native = {
-        'gi://Adw?version=1': {default: {StyleManager: {get_default: () => appearance}, ...Object.fromEntries(['Application', 'ApplicationWindow', 'HeaderBar', 'ToolbarView', 'PreferencesGroup', 'EntryRow', 'ComboRow', 'ExpanderRow', 'Spinner'].map(name => [name, class extends Widget { constructor(properties) { super(properties); this.widgetType = name; } }]))}},
+        'gi://Adw?version=1': {default: {StyleManager: {get_default: () => appearance}, ...Object.fromEntries(['Application', 'ApplicationWindow', 'HeaderBar', 'ToolbarView', 'PreferencesGroup', 'EntryRow', 'ComboRow', 'ExpanderRow'].map(name => [name, class extends Widget { constructor(properties) { super(properties); this.widgetType = name; } }]))}},
         'gi://Gtk?version=4.0': {default: {
-            ...Object.fromEntries(['Box', 'Label', 'ScrolledWindow', 'Button', 'CheckButton', 'Image', 'Picture', 'Separator', 'Expander'].map(name => [name, class extends Widget { constructor(properties) { super(properties); this.widgetType = name; } }])),
+            ...Object.fromEntries(['Box', 'Label', 'ScrolledWindow', 'Button', 'CheckButton', 'Image', 'Picture', 'Separator', 'Expander', 'Spinner'].map(name => [name, class extends Widget { constructor(properties) { super(properties); this.widgetType = name; } }])),
             IconTheme: {get_for_display: () => ({lookup_by_gicon: (icon, size, scale) => ({icon, size, scale})})},
             TextDirection: {NONE: 0}, IconLookupFlags: {FORCE_REGULAR: 1},
             CssProvider: class { load_from_data(data) { this.data = data; } }, StyleContext: {add_provider_for_display(display, provider) { styleProviders.add(provider); },

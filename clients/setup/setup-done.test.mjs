@@ -39,7 +39,8 @@ test('a successful Finish setup shows the next steps and a Close button instead 
     for (const label of ['Back', 'Set up later', 'Continue', 'Finish setup']) assert.equal(ui.by(label).visible, false, label);
     assert.equal(ui.by('Close').visible, true);
     assert.ok(ui.by('Close').cssClasses.includes('suggested-action'));
-    assert.equal(ui.widgets.find(widget => widget.widgetType === 'Spinner').visible, false, 'the spinner stops after apply');
+    const spinner = ui.widgets.find(widget => widget.widgetType === 'Spinner');
+    assert.equal(spinner.visible || spinner.spinning, false, 'the spinner stops after apply');
     assert.equal(details(ui).visible, false);
     const window = ui.widgets.find(widget => widget.widgetType === 'ApplicationWindow');
     ui.by('Close').emit('clicked');

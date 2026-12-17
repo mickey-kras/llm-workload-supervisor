@@ -475,7 +475,7 @@ class SetupWindow {
         this.draftRows.sensitive = false; this.applicationGroup.sensitive = false; this.back.sensitive = false; this.saveDrafts.sensitive = false; this.later.sensitive = false;
         this.reportError.clear();
         this.status.label = 'Applying the configuration. Keep this window open. If it is interrupted, setup can resume it.';
-        this.progress.visible = true;
+        this.progress.visible = true; this.progress.spinning = true;
         try {
             await this.command(['/usr/bin/llm-setup', 'apply'], activationRequest);
             this.showDone();
@@ -483,7 +483,7 @@ class SetupWindow {
             this.reportError(limitSummary(error) ?? 'Setup needs attention. Switch to Idle and finish active jobs before changing configured workloads. Reopen Manage workloads to refresh or resume an interrupted activation. State and backups are preserved.', error);
             this.review.sensitive = true; this.later.sensitive = true;
         }
-        finally { this.progress.visible = false; this.invalidate(); }
+        finally { this.progress.spinning = false; this.progress.visible = false; this.invalidate(); }
     }
 
     // showDone replaces the review with the next steps and a Close button, so
