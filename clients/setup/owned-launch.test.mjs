@@ -235,3 +235,12 @@ test('selecting a detected service preserves custom managed options in saved dra
     assert.equal(reopened.by('Launch port').text, '12345');
     assert.equal(reopened.by('Instance name').text, 'custom');
 });
+
+test('the keep cache choice goes in the managed launch draft and is off by default', async () => {
+    const ui = await launch({responses: {drafts: {drafts: [draft]}, 'render-owned': {profile: owned}}, deferAction: 'unused'});
+    assert.equal(ui.by('Keep vLLM caches between runs').active, false);
+    ui.edit(ui.by('Keep vLLM caches between runs'), 'active', true);
+    await ui.by('Preview managed launch and add for review').emit('clicked');
+    const rendered = JSON.parse(ui.calls.find(call => call.argv[1] === 'render-owned').input);
+    assert.deepEqual(rendered.draft.binding, {instance: 'local', owned: {port: 8000, keepCache: true}});
+});

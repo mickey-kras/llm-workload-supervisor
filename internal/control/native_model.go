@@ -127,6 +127,12 @@ type OwnedLaunch struct {
 	// ArtifactSandbox and catalog version 8. A string keeps OwnedLaunch
 	// comparable, as for Conflicts.
 	ModelFiles string `json:"modelFiles,omitempty"`
+	// KeepCache is an operator choice for a launch with a model view. The
+	// sandbox keeps the vLLM, Triton, CUDA and FlashInfer caches in one
+	// persistent cache directory of the unit, so a restart reuses compiled
+	// kernels. Absent keeps them in the runtime directory, which systemd
+	// removes when the service stops. Present needs ModelFiles.
+	KeepCache bool `json:"keepCache,omitempty"`
 }
 
 // MaxModelViewFiles bounds the files of one model view.
@@ -152,6 +158,9 @@ func (o OwnedLaunch) ViewFiles() []string {
 func (n NativeModel) validateModelView() error {
 	files := n.Owned.ViewFiles()
 	if files == nil {
+		if n.Owned.KeepCache {
+			return errors.New("owned keepCache needs a model view")
+		}
 		return nil
 	}
 	if !n.Owned.ArtifactSandbox || len(files) == 0 || len(files) > MaxModelViewFiles {

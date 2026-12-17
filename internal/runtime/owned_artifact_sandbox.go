@@ -33,7 +33,7 @@ func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 	}
 	dir := sandboxDirectory(unit)
 	if view := n.Owned.ViewFiles(); view != nil {
-		return modelViewSandbox(model, dir, view), nil
+		return modelViewSandbox(model, dir, view, n.Owned.KeepCache), nil
 	}
 	var b strings.Builder
 	// Keep later host mounts from replacing parts of the read-only model tree.
@@ -42,7 +42,7 @@ func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 	// A bind to a different destination makes systemd fail unit execution
 	// when mount namespacing is unavailable instead of ignoring the sandbox.
 	b.WriteString("BindReadOnlyPaths=" + sandboxModelBind(model, "%t/"+dir) + "\n")
-	writeSandboxEnvironment(&b, dir)
+	writeSandboxEnvironment(&b, dir, false)
 	return b.String(), nil
 }
 
@@ -51,15 +51,23 @@ func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 // directory that holds the checked files, one bind each, and vLLM serves
 // that directory. Other files of the model directory, such as a quantizer
 // report, are not in the view.
-func modelViewSandbox(model, dir string, view []string) string {
+//
+// The home directory is read-only, so the runtime directory is the only
+// place that the service can write. With keepCache, the service can also
+// write its own cache directory, which keeps the compiled kernels of the
+// vLLM, Triton, CUDA and FlashInfer caches after the service stops.
+func modelViewSandbox(model, dir string, view []string, keepCache bool) string {
 	var b strings.Builder
-	b.WriteString("PrivateUsers=yes\nProtectSystem=strict\nMountFlags=private\nInaccessiblePaths=" + model + "\n")
+	b.WriteString("PrivateUsers=yes\nProtectSystem=strict\nProtectHome=read-only\nMountFlags=private\nInaccessiblePaths=" + model + "\n")
 	b.WriteString("ReadWritePaths=%t/" + dir + "\nRuntimeDirectory=" + dir + "\nRuntimeDirectoryMode=" + sandboxDirectoryMode + "\n")
+	if keepCache {
+		b.WriteString("CacheDirectory=" + dir + "\nCacheDirectoryMode=" + sandboxDirectoryMode + "\n")
+	}
 	b.WriteString("TemporaryFileSystem=%t/" + dir + "/" + modelViewName + ":ro\n")
 	for _, name := range view {
 		b.WriteString("BindReadOnlyPaths=" + model + "/" + name + ":%t/" + dir + "/" + modelViewName + "/" + name + "\n")
 	}
-	writeSandboxEnvironment(&b, dir)
+	writeSandboxEnvironment(&b, dir, keepCache)
 	return b.String()
 }
 
@@ -67,10 +75,42 @@ func modelViewSandbox(model, dir string, view []string) string {
 // directory of the unit.
 const modelViewName = "model"
 
-func writeSandboxEnvironment(b *strings.Builder, dir string) {
+func writeSandboxEnvironment(b *strings.Builder, dir string, keepCache bool) {
 	for _, name := range sandboxEnvironment {
-		b.WriteString("Environment=" + name + "=%t/" + dir + "\n")
+		root := "%t/"
+		if keepCache && cacheEnvironment(name) {
+			root = "%C/"
+		}
+		b.WriteString("Environment=" + name + "=" + root + dir + "\n")
 	}
+}
+
+// cacheEnvironment reports the variables that name a compiled kernel
+// cache. With keepCache they name the cache directory of the unit; the
+// other variables keep the runtime directory.
+func cacheEnvironment(name string) bool {
+	switch name {
+	case "XDG_CACHE_HOME", "VLLM_CACHE_ROOT", "CUDA_CACHE_PATH", "TRITON_CACHE_DIR", "FLASHINFER_WORKSPACE_BASE":
+		return true
+	}
+	return false
+}
+
+// sandboxCacheRoot is the systemd user cache directory, which %C names in
+// the unit.
+func sandboxCacheRoot() (string, error) {
+	root := os.Getenv("XDG_CACHE_HOME")
+	if root == "" {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return "", fmt.Errorf("%w: no home directory for the systemd user cache directory", ErrLaunchUnsupported)
+		}
+		root = filepath.Join(home, ".cache")
+	}
+	if !validSandboxPath(root) {
+		return "", fmt.Errorf("%w: invalid systemd user cache directory", ErrLaunchUnsupported)
+	}
+	return root, nil
 }
 
 // sandboxRuntimeRoot is the systemd user runtime directory, which %t names
@@ -129,37 +169,69 @@ func (u *parsedLaunchUnit) verifyOwnedArtifactSandbox(raw []byte, n control.Nati
 
 func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) error {
 	model := n.Owned.ModelPath
-	resolved, err := trustPath(model, kindDir)
+	resolved, err := trustedSandboxModel(n)
 	if err != nil {
 		return err
 	}
-	template, err := trustPath(n.ChatTemplate, kindFile)
+	dir, writable, cache, err := sandboxWritablePaths(n)
 	if err != nil {
 		return err
 	}
-	if !sandboxContains(resolved, template) {
-		return fmt.Errorf("%w: the pinned chat template resolves outside its model directory", ErrLaunchUnsupported)
-	}
-	runtimeRoot, err := sandboxRuntimeRoot()
-	if err != nil {
-		return err
-	}
-	dir := sandboxDirectory(filepath.Base(n.LaunchFile))
-	writable := filepath.Join(runtimeRoot, dir)
-	for _, excluded := range []string{writable, "/dev", "/proc", "/sys"} {
-		if sandboxContains(excluded, resolved) || sandboxContains(resolved, excluded) {
+	for _, excluded := range []string{writable, cache, "/dev", "/proc", "/sys"} {
+		if excluded != "" && (sandboxContains(excluded, resolved) || sandboxContains(resolved, excluded)) {
 			return fmt.Errorf("%w: model artifacts overlap a writable systemd path", ErrLaunchUnsupported)
 		}
 	}
-
 	if u.loadedProperties == nil {
 		u.loadedProperties = map[string]string{}
 	}
-	properties, view := loadedSandboxProperties(model, dir, writable, n.Owned.ViewFiles())
+	properties, view := loadedSandboxProperties(model, dir, writable, n.Owned.ViewFiles(), cache != "")
 	for key, value := range properties {
 		u.loadedProperties[key] = value
 	}
 	u.modelView = view
+	return u.recordSandboxEnvironment(writable, cache)
+}
+
+// trustedSandboxModel resolves the model directory of n and requires the
+// pinned chat template in it.
+func trustedSandboxModel(n control.NativeModel) (string, error) {
+	resolved, err := trustPath(n.Owned.ModelPath, kindDir)
+	if err != nil {
+		return "", err
+	}
+	template, err := trustPath(n.ChatTemplate, kindFile)
+	if err != nil {
+		return "", err
+	}
+	if !sandboxContains(resolved, template) {
+		return "", fmt.Errorf("%w: the pinned chat template resolves outside its model directory", ErrLaunchUnsupported)
+	}
+	return resolved, nil
+}
+
+// sandboxWritablePaths returns the sandbox directory name of n, its runtime
+// directory and, with keepCache, its cache directory.
+func sandboxWritablePaths(n control.NativeModel) (dir, writable, cache string, err error) {
+	runtimeRoot, err := sandboxRuntimeRoot()
+	if err != nil {
+		return "", "", "", err
+	}
+	dir = sandboxDirectory(filepath.Base(n.LaunchFile))
+	writable = filepath.Join(runtimeRoot, dir)
+	if n.Owned.KeepCache {
+		cacheRoot, err := sandboxCacheRoot()
+		if err != nil {
+			return "", "", "", err
+		}
+		cache = filepath.Join(cacheRoot, dir)
+	}
+	return dir, writable, cache, nil
+}
+
+// recordSandboxEnvironment records the generated sandbox variables. The
+// cache variables name the cache directory when there is one.
+func (u *parsedLaunchUnit) recordSandboxEnvironment(writable, cache string) error {
 	if u.environmentValues == nil {
 		u.environmentValues = map[string]string{}
 	}
@@ -168,13 +240,16 @@ func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) err
 			return environmentError(name, "overrides the generated artifact sandbox")
 		}
 		u.environmentValues[name] = writable
+		if cache != "" && cacheEnvironment(name) {
+			u.environmentValues[name] = cache
+		}
 	}
 	return nil
 }
 
 // loadedSandboxProperties returns the systemctl show values of the sandbox
 // and, for a launch with a model view, the directory that vLLM serves.
-func loadedSandboxProperties(model, dir, writable string, view []string) (map[string]string, string) {
+func loadedSandboxProperties(model, dir, writable string, view []string, keepCache bool) (map[string]string, string) {
 	properties := map[string]string{
 		"Type": "exec", "PrivateUsers": "yes", "ProtectSystem": "strict", "ReadOnlyPaths": model,
 		"ReadWritePaths": writable, "RuntimeDirectory": dir, "RuntimeDirectoryMode": sandboxDirectoryMode,
@@ -191,6 +266,10 @@ func loadedSandboxProperties(model, dir, writable string, view []string) (map[st
 	}
 	properties["ReadOnlyPaths"], properties["InaccessiblePaths"] = "", model
 	properties["TemporaryFileSystem"], properties["BindReadOnlyPaths"] = viewDir+":ro", strings.Join(binds, " ")
+	properties["ProtectHome"], properties["CacheDirectory"] = "read-only", ""
+	if keepCache {
+		properties["CacheDirectory"], properties["CacheDirectoryMode"] = dir, sandboxDirectoryMode
+	}
 	return properties, viewDir
 }
 

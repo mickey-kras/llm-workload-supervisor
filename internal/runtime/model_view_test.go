@@ -129,3 +129,92 @@ func TestOwnedModelViewNeedsTheTemplateAndWeights(t *testing.T) {
 		t.Fatal("a view without the artifact sandbox must not count as a model view")
 	}
 }
+
+func TestOwnedModelViewProtectsHomeAndKeepsCacheOnRequest(t *testing.T) {
+	root := t.TempDir()
+	model := filepath.Join(root, "model")
+	if err := os.Mkdir(model, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	runtimeRoot, cacheRoot := filepath.Join(root, "run"), filepath.Join(root, "cache")
+	t.Setenv("XDG_RUNTIME_DIR", runtimeRoot)
+	t.Setenv("XDG_CACHE_HOME", cacheRoot)
+	const dir = "lws-a5300679297dd25314e5f11f"
+	for _, keep := range []bool{false, true} {
+		p := ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ModelPath: model, Port: 9100, ArtifactSandbox: true, ModelFiles: viewFiles, KeepCache: keep})
+		n := p.NativeModel
+		if err := os.WriteFile(n.ChatTemplate, []byte("template"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		raw, err := RenderOwnedUnit(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		unit := string(raw)
+		if !strings.Contains(unit, "\nProtectSystem=strict\nProtectHome=read-only\n") {
+			t.Fatalf("model view unit leaves the home directory writable:\n%s", unit)
+		}
+		if got := strings.Contains(unit, "\nCacheDirectory="+dir+"\nCacheDirectoryMode=0700\n"); got != keep {
+			t.Fatalf("keepCache %v: cache directory in unit = %v", keep, got)
+		}
+		parsed, err := parseOwnedLaunchUnit(raw, *n)
+		if err != nil {
+			t.Fatal(err)
+		}
+		wantCache := ""
+		if keep {
+			wantCache = dir
+		}
+		if parsed.loadedProperties["ProtectHome"] != "read-only" || parsed.loadedProperties["CacheDirectory"] != wantCache {
+			t.Fatalf("keepCache %v: loaded properties = %v", keep, parsed.loadedProperties)
+		}
+		for _, name := range sandboxEnvironment {
+			want, line := filepath.Join(runtimeRoot, dir), "Environment="+name+"=%t/"+dir+"\n"
+			if keep && cacheEnvironment(name) {
+				want, line = filepath.Join(cacheRoot, dir), "Environment="+name+"=%C/"+dir+"\n"
+			}
+			if parsed.environmentValues[name] != want || !strings.Contains(unit, "\n"+line) {
+				t.Errorf("keepCache %v: %s = %q", keep, name, parsed.environmentValues[name])
+			}
+		}
+		if _, err := parseOwnedLaunchUnit([]byte(strings.Replace(unit, "ProtectHome=read-only\n", "", 1)), *n); !errors.Is(err, ErrLaunchUnsupported) {
+			t.Fatalf("keepCache %v: unit without ProtectHome accepted: %v", keep, err)
+		}
+	}
+	// The whole-directory sandbox keeps its earlier bytes.
+	p := ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ModelPath: model, Port: 9100, ArtifactSandbox: true})
+	raw, err := RenderOwnedUnit(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(raw), "ProtectHome") || strings.Contains(string(raw), "CacheDirectory") {
+		t.Fatalf("whole-directory sandbox changed:\n%s", raw)
+	}
+}
+
+func TestOwnedKeepCacheNeedsAModelView(t *testing.T) {
+	p := ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ModelPath: "/models/vision", Port: 9100, ArtifactSandbox: true, KeepCache: true})
+	c := control.Catalog{Version: control.CatalogVersionModelView, Profiles: []control.WorkloadProfile{p}}
+	if err := c.Validate(); err == nil {
+		t.Fatal("keepCache without a model view validated")
+	}
+}
+
+func TestOwnedModelViewQualifiesTheCacheDirectory(t *testing.T) {
+	t.Setenv("XDG_RUNTIME_DIR", "/run/user/1000")
+	t.Setenv("XDG_CACHE_HOME", "/home/operator/.cache")
+	m, r := newOwnedFixtureWith(t, "http://127.0.0.1:9113", func(o *control.OwnedLaunch) {
+		o.ArtifactSandbox, o.ModelFiles, o.KeepCache = true, viewFiles, true
+	})
+	p := m.config.Catalog.Profiles[0]
+	if err := m.verifyNativeBinding(context.Background(), p); err != nil {
+		t.Fatalf("keepCache binding = %v", err)
+	}
+	command := r.calls[len(r.calls)-1]
+	good := string(r.outputs[command])
+	for _, key := range []string{"ProtectHome", "CacheDirectory", "CacheDirectoryMode"} {
+		t.Run(key, func(t *testing.T) {
+			checkSandboxReadbackKey(t, m, r, p.ID, command, good, key)
+		})
+	}
+}

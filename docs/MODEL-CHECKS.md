@@ -426,6 +426,22 @@ launch. The checked files can later differ from the view, for example after
 a new download adds a tokenizer file. The gate then refuses the launch until
 you run the setup again.
 
+A unit with a model view also makes the home directory read-only. The
+service can write only its runtime directory, and systemd removes that
+directory when the service stops. So nothing that the service writes stays
+after a stop.
+
+### Keep caches between runs
+
+In the launch options, the check box to keep the caches of vLLM between runs
+is off by default. When you turn it on, the unit also gets its own cache directory in
+`~/.cache/lws-…`. The vLLM, Triton, CUDA and FlashInfer caches go there, so
+the next start can reuse the compiled kernels. The service can write no
+other place.
+
+A kept cache stays after a stop, and vLLM loads it at the next start. Keep
+the option off for a model that you do not fully trust.
+
 ## Launch gate
 
 The supervisor checks the stored result before it starts a vLLM workload.

@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-var loadedLaunchPropertyNames = [...]string{"WorkingDirectory", "Wants", "KillSignal", "NoNewPrivileges", "PrivateTmp", "ProtectHome", "Type", "ProtectSystem", "PrivateUsers", "MountFlags", "ReadOnlyPaths", "ReadWritePaths", "BindReadOnlyPaths", "RuntimeDirectory", "RuntimeDirectoryMode", "InaccessiblePaths", "TemporaryFileSystem"}
+var loadedLaunchPropertyNames = [...]string{"WorkingDirectory", "Wants", "KillSignal", "NoNewPrivileges", "PrivateTmp", "ProtectHome", "Type", "ProtectSystem", "PrivateUsers", "MountFlags", "ReadOnlyPaths", "ReadWritePaths", "BindReadOnlyPaths", "RuntimeDirectory", "RuntimeDirectoryMode", "InaccessiblePaths", "TemporaryFileSystem", "CacheDirectory", "CacheDirectoryMode"}
 
 // qualifiedLoadedProperty describes the canonical systemctl show evidence for
 // explicitly configured directives that affect paths, dependencies or isolation.

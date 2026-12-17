@@ -94,6 +94,8 @@ Every vLLM launch also needs the [hardened settings](INTEGRATION.md#hardened-vll
 
 The generated user service mounts the model directory read-only. This includes the weights, tokenizer, configuration and chat template. Systemd gives the service a private writable directory for cache and temporary files. A unit from this release serves a [model view](MODEL-CHECKS.md#model-view) instead: the service sees only the checked files, read-only, and cannot reach the model directory. Files that no loader reads, such as a quantizer report, stay in the folder and do not block the launch.
 
+A unit with a model view also makes the home directory read-only, so the private directory is the only place that the service can write. The launch option to [keep caches between runs](MODEL-CHECKS.md#keep-caches-between-runs) adds a cache directory of the unit.
+
 The unit uses private mount propagation so later host mounts cannot replace parts of the read-only model tree. Stop the unit before unmounting host storage that it uses. The running unit retains its mounts until it stops.
 
 Before upgrading an active installation, use the currently activated release and its matching runtime flags to switch to Idle. Use `llm-mode -target idle switch` for Supervisor ownership or `llm-mode -target idle user-switch` for User ownership. Cold-stop any service left sleeping with `systemctl --user stop UNIT` before setup. A newer binary cannot use state marked for a previous release.
