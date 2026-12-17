@@ -86,8 +86,8 @@ a left-out file, and the result lists its name (`leftOut`). A left-out file
 never fails the check. The [model view](#model-view) of a managed launch does
 not show it, so vLLM cannot read it. The check rejects a file whose name it
 cannot show, such as a name with a control character (`unlisted-file`). It
-also rejects an accepted file whose name the model view cannot bind, such as
-a name with a space or a colon (`unbindable-file-name`).
+also rejects an accepted file with a name that the view cannot bind, such
+as a name with a space or a colon (`unbindable-file-name`).
 
 Checker revision 2 leaves out these files. Revision 1 rejected them, apart
 from `README`, `README.md`, `LICENSE`, `LICENSE.md` and `.gitattributes`.
