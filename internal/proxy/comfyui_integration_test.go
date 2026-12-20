@@ -171,7 +171,6 @@ func dropEnqueueReply(t *testing.T, w http.ResponseWriter) {
 		return
 	}
 	connection.Close()
-	return
 }
 
 func writeAttemptHistory(terminal bool, w http.ResponseWriter, admitted store.ComfyUIAttempt) {
