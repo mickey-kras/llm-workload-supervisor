@@ -48,51 +48,10 @@ func checkBackstopResume(t *testing.T, phase string) {
 		t.Fatal(err)
 	}
 	root := filepath.Join(home, ".config/llm-workload-supervisor")
-	for _, dir := range []string{root, filepath.Dir(request.Profile.StatePath), ownedUnitDirectory(home)} {
-		if err := os.MkdirAll(dir, 0700); err != nil {
-			t.Fatal(err)
-		}
-	}
-	prefence := strings.HasPrefix(phase, "prefence-")
-	maintenance := !prefence && phase != "postcommit-fence-cleared"
-	if !prefence {
-		if err := deployment.Write(request.Profile.StatePath, deployment.Marker{Version: 1, Release: deployment.Release, Maintenance: maintenance}); err != nil {
-			t.Fatal(err)
-		}
-	}
-	journalPhase := ownedJournalPending
-	if phase == "postcommit-after-pin" || phase == "postcommit-fence-cleared" {
-		journalPhase = ownedJournalCommitted
-	}
-	journal := unitJournal{Version: 1, StatePath: request.Profile.StatePath, Writes: map[string]string{a.Unit: digest(rawA), z.Unit: digest(rawZ)}, Deletes: map[string]string{}, Phase: journalPhase}
-	if err := writeOwnedUnitJournal(root, journal); err != nil {
-		t.Fatal(err)
-	}
-	// Materialize the derived writes from the interrupted activation.
-	for unit, raw := range map[string][]byte{a.Unit: rawA, z.Unit: rawZ} {
-		if err := os.WriteFile(filepath.Join(ownedUnitDirectory(home), unit), raw, 0600); err != nil {
-			t.Fatal(err)
-		}
-	}
+	units := map[string][]byte{a.Unit: rawA, z.Unit: rawZ}
+	maintenance := stageInterruptedUnits(t, home, root, phase, request.Profile.StatePath, units)
 	if strings.HasPrefix(phase, "postcommit-") {
-		s := openStoreAt(t, request.Profile.StatePath)
-		snapshot, err := s.ReplaceCatalog(context.Background(), "", candidate.Catalog)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if !maintenance {
-			if err := initializeIdleState(context.Background(), s); err != nil {
-				t.Fatal(err)
-			}
-		}
-		s.Close()
-		// The fence-cleared case models an idempotent activation of
-		// an already accepted catalog, so its original revision remains
-		// current without bypassing the normal revision guard.
-		if !maintenance {
-			request.ExpectedRevision = snapshot.Revision
-			candidate.ExpectedRevision = snapshot.Revision
-		}
+		restorePostcommitCatalog(t, &request, &candidate, maintenance)
 	}
 	prepareRecoveryRecord(t, phase, candidate, root)
 	encoded, err := json.Marshal(request)
@@ -117,7 +76,7 @@ func checkBackstopResume(t *testing.T, phase string) {
 	}
 	accepted, err := ReadCatalog(context.Background(), request.Profile.StatePath)
 	checkCommittedHashes(t, err, accepted, candidate)
-	for unit, want := range map[string][]byte{a.Unit: rawA, z.Unit: rawZ} {
+	for unit, want := range units {
 		checkRecoveredUnit(t, home, unit, want)
 	}
 	marker, err := deployment.Read(request.Profile.StatePath)
@@ -125,6 +84,63 @@ func checkBackstopResume(t *testing.T, phase string) {
 	checkRetiredJournal(t, root)
 	if err := backend.Reconcile(context.Background(), home); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func stageInterruptedUnits(t *testing.T, home, root, phase, statePath string, units map[string][]byte) bool {
+	t.Helper()
+	for _, dir := range []string{root, filepath.Dir(statePath), ownedUnitDirectory(home)} {
+		if err := os.MkdirAll(dir, 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	prefence := strings.HasPrefix(phase, "prefence-")
+	maintenance := !prefence && phase != "postcommit-fence-cleared"
+	if !prefence {
+		if err := deployment.Write(statePath, deployment.Marker{Version: 1, Release: deployment.Release, Maintenance: maintenance}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	journalPhase := ownedJournalPending
+	if phase == "postcommit-after-pin" || phase == "postcommit-fence-cleared" {
+		journalPhase = ownedJournalCommitted
+	}
+	writes := make(map[string]string, len(units))
+	for unit, raw := range units {
+		writes[unit] = digest(raw)
+	}
+	journal := unitJournal{Version: 1, StatePath: statePath, Writes: writes, Deletes: map[string]string{}, Phase: journalPhase}
+	if err := writeOwnedUnitJournal(root, journal); err != nil {
+		t.Fatal(err)
+	}
+	// Materialize the derived writes from the interrupted activation.
+	for unit, raw := range units {
+		if err := os.WriteFile(filepath.Join(ownedUnitDirectory(home), unit), raw, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return maintenance
+}
+
+func restorePostcommitCatalog(t *testing.T, request, candidate *Request, maintenance bool) {
+	t.Helper()
+	s := openStoreAt(t, request.Profile.StatePath)
+	snapshot, err := s.ReplaceCatalog(context.Background(), "", candidate.Catalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !maintenance {
+		if err := initializeIdleState(context.Background(), s); err != nil {
+			t.Fatal(err)
+		}
+	}
+	s.Close()
+	// The fence-cleared case models an idempotent activation of
+	// an already accepted catalog, so its original revision remains
+	// current without bypassing the normal revision guard.
+	if !maintenance {
+		request.ExpectedRevision = snapshot.Revision
+		candidate.ExpectedRevision = snapshot.Revision
 	}
 }
 

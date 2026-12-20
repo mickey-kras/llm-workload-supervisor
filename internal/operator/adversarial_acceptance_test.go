@@ -236,7 +236,7 @@ func TestAcceptanceControllerStalePreconditionsHaveZeroEffects(t *testing.T) {
 	}{
 		{"restored incarnation", func(e *Expected) { e.Incarnation = "old-restored-incarnation" }, StaleState},
 		{"stale version", func(e *Expected) { e.Version = strconv.FormatUint(before.Version+1, 10) }, StaleState},
-		{"wrong owner", func(e *Expected) { changeExpectedOwner(e) }, WrongOwner},
+		{"wrong owner", changeExpectedOwner, WrongOwner},
 		{"changed configuration", func(e *Expected) { e.ConfigurationRevision = "old-revision" }, StaleState},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -246,22 +246,7 @@ func TestAcceptanceControllerStalePreconditionsHaveZeroEffects(t *testing.T) {
 			if r.Code != tc.code || r.Status != nil {
 				t.Fatalf("response %+v", r)
 			}
-			after, err := db.State(ctx)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !reflect.DeepEqual(before, after) {
-				t.Fatalf("state changed: before=%+v after=%+v", before, after)
-			}
-			afterCatalog, err := db.Catalog(ctx)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !reflect.DeepEqual(snap, afterCatalog) {
-				t.Fatal("catalog changed")
-			}
-			pending, err := db.InProgressTransition(ctx)
-			checkNoTransition(t, err, pending)
+			checkUnchangedController(t, ctx, db, before, snap)
 		})
 	}
 	// Idle is a session workload but never an activation target: the
@@ -273,6 +258,26 @@ func TestAcceptanceControllerStalePreconditionsHaveZeroEffects(t *testing.T) {
 	if after, err := db.State(ctx); err != nil || !reflect.DeepEqual(before, after) {
 		t.Fatalf("state changed: %+v %v", after, err)
 	}
+}
+
+func checkUnchangedController(t *testing.T, ctx context.Context, db *store.Store, before control.State, snap control.CatalogSnapshot) {
+	t.Helper()
+	after, err := db.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(before, after) {
+		t.Fatalf("state changed: before=%+v after=%+v", before, after)
+	}
+	afterCatalog, err := db.Catalog(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(snap, afterCatalog) {
+		t.Fatal("catalog changed")
+	}
+	pending, err := db.InProgressTransition(ctx)
+	checkNoTransition(t, err, pending)
 }
 
 func changeExpectedOwner(e *Expected) {

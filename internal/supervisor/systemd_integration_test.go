@@ -52,45 +52,9 @@ func newSystemdFixture(t *testing.T) *systemdFixture {
 func newSystemdFixtureWithBackstops(t *testing.T, backstops bool) *systemdFixture {
 	requireUserSystemd(t)
 	f := &systemdFixture{t: t, path: filepath.Join(t.TempDir(), "state.db"), unitDir: t.TempDir()}
-	unitDir := f.unitDir
 	prefix := fmt.Sprintf("lws-qualification-%d-%d", os.Getpid(), time.Now().UnixNano())
 	t.Cleanup(func() { cleanupSystemdUnits(t, f) })
-	for _, kind := range []string{"text", "media"} {
-		unit := prefix + "-" + kind + ".service"
-		if backstops {
-			unit = control.OwnedUnitName(control.Workload(prefix + "-" + kind))
-		}
-		f.units = append(f.units, unit)
-	}
-	for i, unit := range f.units {
-		data := "[Unit]\nDescription=Isolated workload qualification fixture\n[Service]\nType=exec\nExecStart=/usr/bin/sleep infinity\nKillMode=control-group\nTimeoutStopSec=2\n"
-		if backstops {
-			// Use the production dependency render with disposable sleep work.
-			// These fixture-only commands do not qualify a native GPU runtime.
-			other := f.units[1-i]
-			p := control.WorkloadProfile{ID: control.Workload(prefix + "-" + []string{"text", "media"}[i]), Unit: unit,
-				NativeModel: &control.NativeModel{Runtime: "vllm", Instance: "fixture", LaunchFile: filepath.Join(unitDir, unit),
-					Owned: &control.OwnedLaunch{ModelPath: "/fixture", Port: 9100, Conflicts: other}}}
-			rendered, err := gpuruntime.RenderOwnedUnit(p)
-			if err != nil {
-				t.Fatal(err)
-			}
-			head, _, _ := strings.Cut(string(rendered), "ExecStart=")
-			script := filepath.Join(unitDir, fmt.Sprintf("events-%d.sh", i))
-			events := filepath.Join(unitDir, "events")
-			scriptData := fmt.Sprintf("#!/bin/sh\nif [ \"$1\" = stop ]; then sleep 0.1; fi\necho \"$1 %d\" >> '%s'\n", i, events)
-			if err := os.WriteFile(script, []byte(scriptData), 0700); err != nil {
-				t.Fatal(err)
-			}
-			data = head + "ExecStart=/usr/bin/sleep infinity\nExecStartPre=" + script + " start\nExecStopPost=" + script + " stop\nKillMode=control-group\nTimeoutStopSec=2\n"
-		}
-		path := filepath.Join(unitDir, unit)
-		if err := os.WriteFile(path, []byte(data), 0600); err != nil {
-			t.Fatal(err)
-		}
-		systemdCommand(t, "link", path)
-	}
-
+	linkFixtureUnits(t, f, prefix, backstops)
 	systemdCommand(t, "daemon-reload")
 	groups := make([]string, 2)
 	for i, unit := range f.units {
@@ -135,6 +99,46 @@ func newSystemdFixtureWithBackstops(t *testing.T, backstops bool) *systemdFixtur
 		}
 	})
 	return f
+}
+
+func linkFixtureUnits(t *testing.T, f *systemdFixture, prefix string, backstops bool) {
+	t.Helper()
+	unitDir := f.unitDir
+	for _, kind := range []string{"text", "media"} {
+		unit := prefix + "-" + kind + ".service"
+		if backstops {
+			unit = control.OwnedUnitName(control.Workload(prefix + "-" + kind))
+		}
+		f.units = append(f.units, unit)
+	}
+	for i, unit := range f.units {
+		data := "[Unit]\nDescription=Isolated workload qualification fixture\n[Service]\nType=exec\nExecStart=/usr/bin/sleep infinity\nKillMode=control-group\nTimeoutStopSec=2\n"
+		if backstops {
+			// Use the production dependency render with disposable sleep work.
+			// These fixture-only commands do not qualify a native GPU runtime.
+			other := f.units[1-i]
+			p := control.WorkloadProfile{ID: control.Workload(prefix + "-" + []string{"text", "media"}[i]), Unit: unit,
+				NativeModel: &control.NativeModel{Runtime: "vllm", Instance: "fixture", LaunchFile: filepath.Join(unitDir, unit),
+					Owned: &control.OwnedLaunch{ModelPath: "/fixture", Port: 9100, Conflicts: other}}}
+			rendered, err := gpuruntime.RenderOwnedUnit(p)
+			if err != nil {
+				t.Fatal(err)
+			}
+			head, _, _ := strings.Cut(string(rendered), "ExecStart=")
+			script := filepath.Join(unitDir, fmt.Sprintf("events-%d.sh", i))
+			events := filepath.Join(unitDir, "events")
+			scriptData := fmt.Sprintf("#!/bin/sh\nif [ \"$1\" = stop ]; then sleep 0.1; fi\necho \"$1 %d\" >> '%s'\n", i, events)
+			if err := os.WriteFile(script, []byte(scriptData), 0700); err != nil {
+				t.Fatal(err)
+			}
+			data = head + "ExecStart=/usr/bin/sleep infinity\nExecStartPre=" + script + " start\nExecStopPost=" + script + " stop\nKillMode=control-group\nTimeoutStopSec=2\n"
+		}
+		path := filepath.Join(unitDir, unit)
+		if err := os.WriteFile(path, []byte(data), 0600); err != nil {
+			t.Fatal(err)
+		}
+		systemdCommand(t, "link", path)
+	}
 }
 
 func requireUserSystemd(t *testing.T) {
@@ -254,6 +258,20 @@ func checkColdAdmission(t *testing.T, err error, initial control.State) {
 
 func checkDirectedTransitions(t *testing.T, ctx context.Context, f *systemdFixture, owner control.Owner, workloads []control.Workload) {
 	t.Helper()
+	for _, source := range workloads {
+		for _, target := range workloads {
+			if source == target {
+				continue
+			}
+			t.Run(string(owner)+"/"+string(source)+"-to-"+string(target), func(t *testing.T) {
+				checkDirectedTransition(t, ctx, f, owner, source, target)
+			})
+		}
+	}
+}
+
+func checkDirectedTransition(t *testing.T, ctx context.Context, f *systemdFixture, owner control.Owner, source, target control.Workload) {
+	t.Helper()
 	change := f.controller.Switch
 	reject := f.controller.SwitchUser
 	wantError := ErrSupervisorOwned
@@ -262,34 +280,25 @@ func checkDirectedTransitions(t *testing.T, ctx context.Context, f *systemdFixtu
 		reject = f.controller.Switch
 		wantError = ErrUserOwned
 	}
-	for _, source := range workloads {
-		for _, target := range workloads {
-			if source == target {
-				continue
-			}
-			t.Run(string(owner)+"/"+string(source)+"-to-"+string(target), func(t *testing.T) {
-				if _, err := change(ctx, source, "qualification"); err != nil {
-					t.Fatal(err)
-				}
-				before, err := f.store.State(ctx)
-				if err != nil {
-					t.Fatal(err)
-				}
-				if _, err := reject(ctx, target, "wrong-owner"); !errors.Is(err, wantError) {
-					t.Fatalf("wrong owner: %v", err)
-				}
-				afterReject, err := f.store.State(ctx)
-				checkRejectedState(t, err, afterReject, before)
-				state, err := change(ctx, target, "qualification")
-				if err != nil {
-					t.Fatal(err)
-				}
-				f.assertState(state, owner, target)
-				if _, err := f.store.AdmitWorkToken(ctx, "stale", "", control.WorkloadText, before.LeaseFence); !errors.Is(err, store.ErrStaleFence) {
-					t.Fatalf("stale fence accepted: %v", err)
-				}
-			})
-		}
+	if _, err := change(ctx, source, "qualification"); err != nil {
+		t.Fatal(err)
+	}
+	before, err := f.store.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := reject(ctx, target, "wrong-owner"); !errors.Is(err, wantError) {
+		t.Fatalf("wrong owner: %v", err)
+	}
+	afterReject, err := f.store.State(ctx)
+	checkRejectedState(t, err, afterReject, before)
+	state, err := change(ctx, target, "qualification")
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.assertState(state, owner, target)
+	if _, err := f.store.AdmitWorkToken(ctx, "stale", "", control.WorkloadText, before.LeaseFence); !errors.Is(err, store.ErrStaleFence) {
+		t.Fatalf("stale fence accepted: %v", err)
 	}
 }
 

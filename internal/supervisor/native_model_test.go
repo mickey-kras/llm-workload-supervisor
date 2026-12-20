@@ -44,15 +44,7 @@ func checkModelSwitch(t *testing.T, family string) {
 	}
 	checkReleaseBoundary(t, r, releaseBefore, state)
 	r.calls = nil
-	same, err := c.Switch(ctx, "speech", "test")
-	if err != nil || same.ActiveWorkload != state.ActiveWorkload {
-		t.Fatalf("same-model switch was not a no-op: %v %v", r.calls, err)
-	}
-	for _, call := range r.calls {
-		if call == "stop speech" || call == "start speech" {
-			t.Fatal("same-model request restarted selected service", r.calls)
-		}
-	}
+	checkSameModelSwitch(t, ctx, c, r, state)
 	for _, target := range []control.Workload{"media", "speech", control.WorkloadIdle} {
 		if _, err = c.Switch(ctx, target, "test"); err != nil {
 			t.Fatal(target, err)
@@ -62,16 +54,34 @@ func checkModelSwitch(t *testing.T, family string) {
 		t.Fatal(err)
 	}
 	r.calls = nil
+	checkBlockedModelRelease(t, ctx, c, r)
+}
+
+func checkBlockedModelRelease(t *testing.T, ctx context.Context, c *Controller, r *acceptanceRuntime) {
+	t.Helper()
 	r.blockRelease = true
 	c.config.VerifyTimeout = 5 * time.Millisecond
 	c.config.CleanupTimeout = 5 * time.Millisecond
-	state, err = c.Switch(ctx, "speech", "test")
+	state, err := c.Switch(ctx, "speech", "test")
 	if err == nil || state.Admission != control.AdmissionClosed {
 		t.Fatal("release failure did not close admission", state, err)
 	}
 	for _, call := range r.calls {
 		if call == "start speech" {
 			t.Fatal("started model before GPU release")
+		}
+	}
+}
+
+func checkSameModelSwitch(t *testing.T, ctx context.Context, c *Controller, r *acceptanceRuntime, state control.State) {
+	t.Helper()
+	same, err := c.Switch(ctx, "speech", "test")
+	if err != nil || same.ActiveWorkload != state.ActiveWorkload {
+		t.Fatalf("same-model switch was not a no-op: %v %v", r.calls, err)
+	}
+	for _, call := range r.calls {
+		if call == "stop speech" || call == "start speech" {
+			t.Fatal("same-model request restarted selected service", r.calls)
 		}
 	}
 }
