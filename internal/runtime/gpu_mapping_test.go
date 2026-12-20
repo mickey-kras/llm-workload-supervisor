@@ -9,13 +9,14 @@ import (
 	"net/http/httptest"
 	"os"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
 
 func TestFullUUIDMappingRemainsConsistentAcrossRuntimeGates(t *testing.T) {
-	httpCalls := 0
+	var httpCalls atomic.Int32
 	server := httptest.NewServer(servingAPI(func(w http.ResponseWriter, r *http.Request) {
-		httpCalls++
+		httpCalls.Add(1)
 		if r.URL.Path == "/v1/models" {
 			fmt.Fprint(w, `{"data":[{"id":"selected"}]}`)
 		}
@@ -57,16 +58,16 @@ func TestFullUUIDMappingRemainsConsistentAcrossRuntimeGates(t *testing.T) {
 		{name: "unavailable", err: errors.New("PRIVATE_QUERY_ERROR")},
 	} {
 		t.Run(evidence.name, func(t *testing.T) {
-			checkUUIDMapping(t, runner, query, evidence, httpCalls, actions)
+			checkUUIDMapping(t, runner, query, evidence, &httpCalls, actions)
 		})
 	}
 }
 
-func checkUUIDMapping(t *testing.T, runner *fakeRunner, query string, evidence uuidMappingCase, httpCalls int, actions map[string]func() error) {
+func checkUUIDMapping(t *testing.T, runner *fakeRunner, query string, evidence uuidMappingCase, httpCalls *atomic.Int32, actions map[string]func() error) {
 	t.Helper()
 	runner.outputs[query] = []byte(evidence.output)
 	runner.errs = map[string]error{query: evidence.err}
-	beforeHTTP := httpCalls
+	beforeHTTP := httpCalls.Load()
 	for name, action := range actions {
 		runner.calls = nil
 		if err := action(); !errors.Is(err, ErrLaunchUnsupported) || strings.Contains(err.Error(), "PRIVATE_QUERY_ERROR") {
@@ -78,7 +79,7 @@ func checkUUIDMapping(t *testing.T, runner *fakeRunner, query string, evidence u
 			}
 		}
 	}
-	if httpCalls != beforeHTTP {
+	if httpCalls.Load() != beforeHTTP {
 		t.Fatal("health endpoint substituted for physical GPU identity evidence")
 	}
 }
