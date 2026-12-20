@@ -53,51 +53,61 @@ func adoptedProfiles() []control.WorkloadProfile {
 func TestAdoptedProfilesPreserveAcceptedCatalogOnDriftOrStaleRevision(t *testing.T) {
 	for _, failure := range []string{"carried binding drift", "stale revision", "precommit drift"} {
 		t.Run(failure, func(t *testing.T) {
-			backend, home, request := fixture(t)
-			request.Catalog.Profiles = adoptedProfiles()
-			if err := backend.Apply(t.Context(), home, request); err != nil {
-				t.Fatal(err)
-			}
-			accepted, err := ReadCatalog(t.Context(), request.Profile.StatePath)
-			if err != nil {
-				t.Fatal(err)
-			}
-			request.ExpectedRevision = accepted.Revision
-			checks := 0
-			precommitChecked := false
-			backend.makeRuntime = func(got Request) (supervisor.Runtime, error) {
-				return launchPreflightRuntime{verify: func() error {
-					checks++
-					marker, err := deployment.Read(request.Profile.StatePath)
-					precommitChecked = err == nil && marker.Maintenance && reflect.DeepEqual(got.Catalog, request.Catalog)
-					if failure == "carried binding drift" || precommitChecked {
-						return gpuruntime.ErrLaunchChanged
-					}
-					return nil
-				}}, nil
-			}
-			if failure != "carried binding drift" {
-				request.Catalog.Profiles[1].Label = "Edited"
-			}
-			if failure == "stale revision" {
-				request.ExpectedRevision = "stale"
-			}
-			if err := backend.Apply(t.Context(), home, request); err == nil {
-				t.Fatal("unsafe adopted catalog accepted")
-			}
-			snapshot, err := ReadCatalog(t.Context(), request.Profile.StatePath)
-			if err != nil || !reflect.DeepEqual(snapshot, accepted) {
-				t.Fatalf("accepted catalog changed: %v %v", snapshot, err)
-			}
-			if failure == "carried binding drift" && checks != 1 {
-				t.Fatalf("carried bindings skipped final preflight: %d", checks)
-			}
-			if failure == "stale revision" && checks != 0 {
-				t.Fatalf("stale revision reached runtime: %d", checks)
-			}
-			if failure == "precommit drift" && !precommitChecked {
-				t.Fatal("drift was not injected at the precommit check")
-			}
+			checkAdoptedCatalog(t, failure)
 		})
+	}
+}
+
+func checkAdoptedCatalog(t *testing.T, failure string) {
+	t.Helper()
+	backend, home, request := fixture(t)
+	request.Catalog.Profiles = adoptedProfiles()
+	if err := backend.Apply(t.Context(), home, request); err != nil {
+		t.Fatal(err)
+	}
+	accepted, err := ReadCatalog(t.Context(), request.Profile.StatePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.ExpectedRevision = accepted.Revision
+	checks := 0
+	precommitChecked := false
+	backend.makeRuntime = func(got Request) (supervisor.Runtime, error) {
+		return launchPreflightRuntime{verify: func() error {
+			checks++
+			marker, err := deployment.Read(request.Profile.StatePath)
+			precommitChecked = err == nil && marker.Maintenance && reflect.DeepEqual(got.Catalog, request.Catalog)
+			if failure == "carried binding drift" || precommitChecked {
+				return gpuruntime.ErrLaunchChanged
+			}
+			return nil
+		}}, nil
+	}
+	if failure != "carried binding drift" {
+		request.Catalog.Profiles[1].Label = "Edited"
+	}
+	if failure == "stale revision" {
+		request.ExpectedRevision = "stale"
+	}
+	if err := backend.Apply(t.Context(), home, request); err == nil {
+		t.Fatal("unsafe adopted catalog accepted")
+	}
+	snapshot, err := ReadCatalog(t.Context(), request.Profile.StatePath)
+	if err != nil || !reflect.DeepEqual(snapshot, accepted) {
+		t.Fatalf("accepted catalog changed: %v %v", snapshot, err)
+	}
+	checkCarriedPreflight(t, failure, checks, precommitChecked)
+}
+
+func checkCarriedPreflight(t *testing.T, failure string, checks int, precommitChecked bool) {
+	t.Helper()
+	if failure == "carried binding drift" && checks != 1 {
+		t.Fatalf("carried bindings skipped final preflight: %d", checks)
+	}
+	if failure == "stale revision" && checks != 0 {
+		t.Fatalf("stale revision reached runtime: %d", checks)
+	}
+	if failure == "precommit drift" && !precommitChecked {
+		t.Fatal("drift was not injected at the precommit check")
 	}
 }

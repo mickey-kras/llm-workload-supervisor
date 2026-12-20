@@ -28,30 +28,7 @@ func automaticFixture(t *testing.T, app string) (Backend, Draft, map[string]map[
 	}
 	fragment := metadata[app+".service"]["FragmentPath"]
 	b := Backend{runCommand: func(ctx context.Context, name string, args ...string) ([]byte, error) {
-		if name != "/usr/bin/systemctl" {
-			t.Fatal(name)
-		}
-		for _, arg := range args {
-			if arg == "start" || arg == "stop" {
-				t.Fatal("discovery mutated service")
-			}
-		}
-		if len(args) == 1 && args[0] == "--version" {
-			return []byte("systemd 255"), nil
-		}
-		if strings.Contains(strings.Join(args, " "), "list-unit-files") {
-			return []byte(app + ".service disabled\n"), nil
-		}
-		unit := args[len(args)-1]
-		v, ok := metadata[unit]
-		if !ok {
-			return nil, errors.New("missing metadata")
-		}
-		var out strings.Builder
-		for k, x := range v {
-			out.WriteString(k + "=" + x + "\n")
-		}
-		return []byte(out.String()), nil
+		return automaticFixtureCommand(t, name, args, app, metadata)
 	}, inspectAutomatic: func(path, kind string) (gpuruntime.AutomaticLaunch, error) {
 		if path != fragment || kind != app {
 			return gpuruntime.AutomaticLaunch{}, errors.New("wrong fragment")
@@ -66,41 +43,74 @@ func automaticFixture(t *testing.T, app string) (Backend, Draft, map[string]map[
 	}
 	return b, Draft{ID: "chosen", Label: "Chosen installation", App: app, Binding: &DraftBinding{Unit: app + ".service"}, Model: model}, metadata
 }
+
+func automaticFixtureCommand(t *testing.T, name string, args []string, app string, metadata map[string]map[string]string) ([]byte, error) {
+	t.Helper()
+	if name != "/usr/bin/systemctl" {
+		t.Fatal(name)
+	}
+	for _, arg := range args {
+		if arg == "start" || arg == "stop" {
+			t.Fatal("discovery mutated service")
+		}
+	}
+	if len(args) == 1 && args[0] == "--version" {
+		return []byte("systemd 255"), nil
+	}
+	if strings.Contains(strings.Join(args, " "), "list-unit-files") {
+		return []byte(app + ".service disabled\n"), nil
+	}
+	unit := args[len(args)-1]
+	v, ok := metadata[unit]
+	if !ok {
+		return nil, errors.New("missing metadata")
+	}
+	var out strings.Builder
+	for k, x := range v {
+		out.WriteString(k + "=" + x + "\n")
+	}
+	return []byte(out.String()), nil
+}
 func TestPrepareStoppedApplicationsFromMetadata(t *testing.T) {
 	for _, app := range []string{"comfyui", "vllm"} {
 		t.Run(app, func(t *testing.T) {
-			b, d, _ := automaticFixture(t, app)
-			if app == "comfyui" {
-				d.Model = ""
-			}
-			got, err := b.Prepare(context.Background(), PrepareRequest{Draft: d})
-			if err != nil {
-				t.Fatal(err)
-			}
-			p := got.Profile
-			if p.ID != "chosen" || p.SystemdSlice != "app.slice" || p.SystemdVersion != 255 || p.Cgroup != "/manager/app.slice/"+app+".service" {
-				t.Fatalf("%+v", p)
-			}
-			if app == "comfyui" {
-				if p.NativeModel != nil || p.LaunchBinding == nil {
-					t.Fatal(p)
-				}
-			} else {
-				if p.NativeModel == nil || p.NativeModel.Owned != nil {
-					t.Fatal(p)
-				}
-				if p.NativeModel.Model != "served-model" {
-					t.Fatal(p.NativeModel)
-				}
-			}
-			d.Binding.Cgroup = "/attacker"
-			d.Binding.LaunchFile = "/attacker"
-			d.Endpoint = "http://127.0.0.1:6666"
-			second, err := b.Prepare(context.Background(), PrepareRequest{Draft: d})
-			if err == nil {
-				t.Fatal("mismatched override accepted", second, err)
-			}
+			checkStoppedPreparation(t, app)
 		})
+	}
+}
+
+func checkStoppedPreparation(t *testing.T, app string) {
+	t.Helper()
+	b, d, _ := automaticFixture(t, app)
+	if app == "comfyui" {
+		d.Model = ""
+	}
+	got, err := b.Prepare(context.Background(), PrepareRequest{Draft: d})
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := got.Profile
+	if p.ID != "chosen" || p.SystemdSlice != "app.slice" || p.SystemdVersion != 255 || p.Cgroup != "/manager/app.slice/"+app+".service" {
+		t.Fatalf("%+v", p)
+	}
+	if app == "comfyui" {
+		if p.NativeModel != nil || p.LaunchBinding == nil {
+			t.Fatal(p)
+		}
+	} else {
+		if p.NativeModel == nil || p.NativeModel.Owned != nil {
+			t.Fatal(p)
+		}
+		if p.NativeModel.Model != "served-model" {
+			t.Fatal(p.NativeModel)
+		}
+	}
+	d.Binding.Cgroup = "/attacker"
+	d.Binding.LaunchFile = "/attacker"
+	d.Endpoint = "http://127.0.0.1:6666"
+	second, err := b.Prepare(context.Background(), PrepareRequest{Draft: d})
+	if err == nil {
+		t.Fatal("mismatched override accepted", second, err)
 	}
 }
 func TestPrepareRefusesMissingChangedAndUnsupportedEvidence(t *testing.T) {
@@ -203,9 +213,9 @@ func TestLaunchBindingCatalogCloneAndValidation(t *testing.T) {
 		t.Fatal("clone shares launch evidence")
 	}
 	for _, mutate := range []func(*control.WorkloadProfile){func(p *control.WorkloadProfile) { p.SystemdVersion = 999 }, func(p *control.WorkloadProfile) { p.LaunchBinding.Runtime = "other" }, func(p *control.WorkloadProfile) { p.HealthURL = "http://127.0.0.1:8080/other" }, func(p *control.WorkloadProfile) { p.LaunchBinding.LaunchSHA256 = "bad" }} {
-		copy := c.Clone()
-		mutate(&copy.Profiles[0])
-		if err := copy.Validate(); err == nil {
+		cloned := c.Clone()
+		mutate(&cloned.Profiles[0])
+		if err := cloned.Validate(); err == nil {
 			t.Fatal("invalid launch binding accepted")
 		}
 	}
@@ -310,35 +320,40 @@ func TestKeywordlessApplicationWithRepeatedSystemctlPreCommandsIsDiscovered(t *t
 func TestReferenceResolutionSkipsUnrelatedInspectionFailures(t *testing.T) {
 	for _, kind := range []string{"endpoint", "application-directory"} {
 		t.Run(kind, func(t *testing.T) {
-			b, d, _ := automaticFixture(t, "comfyui")
-			d.Binding = nil
-			if kind == "endpoint" {
-				d.Endpoint = "http://127.0.0.1:8080"
-			} else {
-				d.ReferenceKind = kind
-				d.Reference = "/opt/ComfyUI"
-			}
-			run := b.runCommand
-			var failed []string
-			b.runCommand = func(ctx context.Context, exe string, args ...string) ([]byte, error) {
-				if strings.Contains(strings.Join(args, " "), "list-unit-files") {
-					return []byte("disappeared.service disabled\ncomfyui.service enabled\nuninspectable.service disabled\n"), nil
-				}
-				unit := args[len(args)-1]
-				if unit == "disappeared.service" || unit == "uninspectable.service" {
-					failed = append(failed, unit)
-					return nil, errors.New("unrelated service unavailable")
-				}
-				return run(ctx, exe, args...)
-			}
-			got, err := b.Prepare(context.Background(), PrepareRequest{Draft: d})
-			if err != nil {
-				t.Fatal(err)
-			}
-			if got.Profile.Unit != "comfyui.service" || len(failed) != 2 {
-				t.Fatalf("matching installation lost or enumeration cut short: %+v %v", got, failed)
-			}
+			checkReferenceMatch(t, kind)
 		})
+	}
+}
+
+func checkReferenceMatch(t *testing.T, kind string) {
+	t.Helper()
+	b, d, _ := automaticFixture(t, "comfyui")
+	d.Binding = nil
+	if kind == "endpoint" {
+		d.Endpoint = "http://127.0.0.1:8080"
+	} else {
+		d.ReferenceKind = kind
+		d.Reference = "/opt/ComfyUI"
+	}
+	run := b.runCommand
+	var failed []string
+	b.runCommand = func(ctx context.Context, exe string, args ...string) ([]byte, error) {
+		if strings.Contains(strings.Join(args, " "), "list-unit-files") {
+			return []byte("disappeared.service disabled\ncomfyui.service enabled\nuninspectable.service disabled\n"), nil
+		}
+		unit := args[len(args)-1]
+		if unit == "disappeared.service" || unit == "uninspectable.service" {
+			failed = append(failed, unit)
+			return nil, errors.New("unrelated service unavailable")
+		}
+		return run(ctx, exe, args...)
+	}
+	got, err := b.Prepare(context.Background(), PrepareRequest{Draft: d})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Profile.Unit != "comfyui.service" || len(failed) != 2 {
+		t.Fatalf("matching installation lost or enumeration cut short: %+v %v", got, failed)
 	}
 }
 
@@ -346,122 +361,158 @@ func TestReferenceResolutionRetainsMissingAmbiguousAndInspectionFailureErrors(t 
 	for _, kind := range []string{"endpoint", "application-directory"} {
 		for _, scenario := range []string{"no-match", "ambiguous", "all-uninspectable", "unsafe-launch"} {
 			t.Run(kind+"/"+scenario, func(t *testing.T) {
-				b, d, metadata := automaticFixture(t, "comfyui")
-				d.Binding = nil
-				if kind == "endpoint" {
-					d.Endpoint = "http://127.0.0.1:8080"
-				} else {
-					d.ReferenceKind = kind
-					d.Reference = "/opt/ComfyUI"
-				}
-				if scenario == "no-match" {
-					d.Endpoint = "http://127.0.0.1:9999"
-					if kind == "application-directory" {
-						d.Endpoint = ""
-						d.Reference = "/missing"
-					}
-				}
-				metadata["second.service"] = metadata["comfyui.service"]
-				listing := "uninspectable.service disabled\ncomfyui.service enabled\n"
-				if scenario == "ambiguous" {
-					listing += "second.service enabled\n"
-				}
-				if scenario == "all-uninspectable" {
-					listing = "uninspectable.service disabled\nmissing.service disabled\n"
-				}
-				cause := errors.New("service inspection unavailable")
-				run := b.runCommand
-				b.runCommand = func(ctx context.Context, exe string, args ...string) ([]byte, error) {
-					if strings.Contains(strings.Join(args, " "), "list-unit-files") {
-						return []byte(listing), nil
-					}
-					unit := args[len(args)-1]
-					if unit == "uninspectable.service" || unit == "missing.service" {
-						return nil, cause
-					}
-					return run(ctx, exe, args...)
-				}
-				if scenario == "unsafe-launch" {
-					b.inspectAutomatic = func(string, string) (gpuruntime.AutomaticLaunch, error) {
-						return gpuruntime.AutomaticLaunch{}, errors.New("untrusted executable")
-					}
-				}
-				_, err := b.Prepare(context.Background(), PrepareRequest{Draft: d})
-				if err == nil {
-					t.Fatal("unsafe reference resolved", scenario)
-				}
-				if scenario == "all-uninspectable" && (!errors.Is(err, cause) || !strings.Contains(err.Error(), "could not be inspected")) {
-					t.Fatal("systemic inspection failure hidden", err)
-				}
-				if scenario == "ambiguous" && !strings.Contains(err.Error(), "multiple installations") {
-					t.Fatal("ambiguity was not retained", err)
-				}
-				if scenario == "no-match" && !strings.Contains(err.Error(), "no supported loaded installation") {
-					t.Fatal("no-match gate changed", err)
-				}
+				checkUnsafeReference(t, kind, scenario)
 			})
 		}
+	}
+}
+
+func checkUnsafeReference(t *testing.T, kind string, scenario string) {
+	t.Helper()
+	b, d, metadata := automaticFixture(t, "comfyui")
+	d.Binding = nil
+	if kind == "endpoint" {
+		d.Endpoint = "http://127.0.0.1:8080"
+	} else {
+		d.ReferenceKind = kind
+		d.Reference = "/opt/ComfyUI"
+	}
+	if scenario == "no-match" {
+		d.Endpoint = "http://127.0.0.1:9999"
+		if kind == "application-directory" {
+			d.Endpoint = ""
+			d.Reference = "/missing"
+		}
+	}
+	metadata["second.service"] = metadata["comfyui.service"]
+	listing := "uninspectable.service disabled\ncomfyui.service enabled\n"
+	if scenario == "ambiguous" {
+		listing += "second.service enabled\n"
+	}
+	if scenario == "all-uninspectable" {
+		listing = "uninspectable.service disabled\nmissing.service disabled\n"
+	}
+	cause := errors.New("service inspection unavailable")
+	run := b.runCommand
+	b.runCommand = func(ctx context.Context, exe string, args ...string) ([]byte, error) {
+		return referenceListing(args, listing, cause, run, ctx, exe)
+	}
+	if scenario == "unsafe-launch" {
+		b.inspectAutomatic = func(string, string) (gpuruntime.AutomaticLaunch, error) {
+			return gpuruntime.AutomaticLaunch{}, errors.New("untrusted executable")
+		}
+	}
+	_, err := b.Prepare(context.Background(), PrepareRequest{Draft: d})
+	if err == nil {
+		t.Fatal("unsafe reference resolved", scenario)
+	}
+	if scenario == "all-uninspectable" && (!errors.Is(err, cause) || !strings.Contains(err.Error(), "could not be inspected")) {
+		t.Fatal("systemic inspection failure hidden", err)
+	}
+	checkAmbiguousReference(t, scenario, err)
+}
+
+func referenceListing(args []string, listing string, cause error, run gpuruntime.CommandFunc, ctx context.Context, exe string) ([]byte, error) {
+	if strings.Contains(strings.Join(args, " "), "list-unit-files") {
+		return []byte(listing), nil
+	}
+	unit := args[len(args)-1]
+	if unit == "uninspectable.service" || unit == "missing.service" {
+		return nil, cause
+	}
+	return run(ctx, exe, args...)
+}
+
+func checkAmbiguousReference(t *testing.T, scenario string, err error) {
+	t.Helper()
+	if scenario == "ambiguous" && !strings.Contains(err.Error(), "multiple installations") {
+		t.Fatal("ambiguity was not retained", err)
+	}
+	if scenario == "no-match" && !strings.Contains(err.Error(), "no supported loaded installation") {
+		t.Fatal("no-match gate changed", err)
 	}
 }
 
 func TestReferenceResolutionCancellationDoesNotBecomeFallback(t *testing.T) {
 	for _, stage := range []string{"before-listing", "listing", "before-match", "after-match", "successful-observation", "launch-inspection", "wrapped-listing", "wrapped-observation", "wrapped-launch"} {
 		t.Run(stage, func(t *testing.T) {
-			b, d, _ := automaticFixture(t, "comfyui")
-			d.Binding = nil
-			d.Endpoint = "http://127.0.0.1:8080"
-			ctx, cancel := context.WithCancel(context.Background())
-			defer cancel()
-			run := b.runCommand
-			listing := "before.service disabled\ncomfyui.service enabled\nafter.service disabled\n"
-			b.runCommand = func(ctx context.Context, exe string, args ...string) ([]byte, error) {
-				if strings.Contains(strings.Join(args, " "), "list-unit-files") {
-					if stage == "listing" {
-						cancel()
-					}
-					if stage == "wrapped-listing" {
-						return nil, fmt.Errorf("command: %w", context.DeadlineExceeded)
-					}
-					return []byte(listing), nil
-				}
-				unit := args[len(args)-1]
-				if unit == "before.service" || unit == "after.service" {
-					if (stage == "before-match" && unit == "before.service") || (stage == "after-match" && unit == "after.service") {
-						cancel()
-					}
-					if stage == "wrapped-observation" {
-						return nil, fmt.Errorf("command: %w", context.Canceled)
-					}
-					return nil, errors.New("unrelated service unavailable")
-				}
-				result, err := run(ctx, exe, args...)
-				if stage == "successful-observation" {
-					cancel()
-				}
-				return result, err
-			}
-			inspect := b.inspectAutomatic
-			b.inspectAutomatic = func(path, app string) (gpuruntime.AutomaticLaunch, error) {
-				if stage == "launch-inspection" {
-					cancel()
-				}
-				if stage == "wrapped-launch" {
-					return gpuruntime.AutomaticLaunch{}, fmt.Errorf("inspect: %w", context.DeadlineExceeded)
-				}
-				return inspect(path, app)
-			}
-			if stage == "before-listing" {
-				cancel()
-			}
-			_, err := b.Prepare(ctx, PrepareRequest{Draft: d})
-			want := context.Canceled
-			if stage == "wrapped-listing" || stage == "wrapped-launch" {
-				want = context.DeadlineExceeded
-			}
-			if !errors.Is(err, want) {
-				t.Fatalf("cancellation changed into fallback: %v", err)
-			}
+			checkCancelledResolution(t, stage)
 		})
+	}
+}
+
+func checkCancelledResolution(t *testing.T, stage string) {
+	t.Helper()
+	b, d, _ := automaticFixture(t, "comfyui")
+	d.Binding = nil
+	d.Endpoint = "http://127.0.0.1:8080"
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	run := b.runCommand
+	listing := "before.service disabled\ncomfyui.service enabled\nafter.service disabled\n"
+	b.runCommand = func(ctx context.Context, exe string, args ...string) ([]byte, error) {
+		if strings.Contains(strings.Join(args, " "), "list-unit-files") {
+			return cancelledUnitListing(stage, cancel, listing)
+		}
+		unit := args[len(args)-1]
+		if unit == "before.service" || unit == "after.service" {
+			cancelAtUnit(stage, unit, cancel)
+			if stage == "wrapped-observation" {
+				return nil, fmt.Errorf("command: %w", context.Canceled)
+			}
+			return nil, errors.New("unrelated service unavailable")
+		}
+		result, err := run(ctx, exe, args...)
+		if stage == "successful-observation" {
+			cancel()
+		}
+		return result, err
+	}
+	inspect := b.inspectAutomatic
+	b.inspectAutomatic = func(path, app string) (gpuruntime.AutomaticLaunch, error) {
+		return inspectCancelledLaunch(stage, cancel, inspect, path, app)
+	}
+	if stage == "before-listing" {
+		cancel()
+	}
+	_, err := b.Prepare(ctx, PrepareRequest{Draft: d})
+	checkResolutionCancellation(t, stage, err)
+}
+
+func cancelledUnitListing(stage string, cancel context.CancelFunc, listing string) ([]byte, error) {
+	if stage == "listing" {
+		cancel()
+	}
+	if stage == "wrapped-listing" {
+		return nil, fmt.Errorf("command: %w", context.DeadlineExceeded)
+	}
+	return []byte(listing), nil
+}
+
+func cancelAtUnit(stage string, unit string, cancel context.CancelFunc) {
+	if (stage == "before-match" && unit == "before.service") || (stage == "after-match" && unit == "after.service") {
+		cancel()
+	}
+}
+
+func inspectCancelledLaunch(stage string, cancel context.CancelFunc, inspect func(string, string) (gpuruntime.AutomaticLaunch, error), path string, app string) (gpuruntime.AutomaticLaunch, error) {
+	if stage == "launch-inspection" {
+		cancel()
+	}
+	if stage == "wrapped-launch" {
+		return gpuruntime.AutomaticLaunch{}, fmt.Errorf("inspect: %w", context.DeadlineExceeded)
+	}
+	return inspect(path, app)
+}
+
+func checkResolutionCancellation(t *testing.T, stage string, err error) {
+	t.Helper()
+	want := context.Canceled
+	if stage == "wrapped-listing" || stage == "wrapped-launch" {
+		want = context.DeadlineExceeded
+	}
+	if !errors.Is(err, want) {
+		t.Fatalf("cancellation changed into fallback: %v", err)
 	}
 }
 

@@ -103,9 +103,7 @@ func TestUpgradeTemporarySessionBlocksSetupUntilVerifiedCleanup(t *testing.T) {
 		}
 		cleanupErr := b.TemporaryCleanup(ctx, home, cleanup)
 		held.Close()
-		if cleanupErr == nil || runtime.stops != 0 {
-			t.Fatal("cleanup bypassed lifetime gate", suffix, cleanupErr)
-		}
+		checkCleanupGate(t, cleanupErr, runtime, suffix)
 	}
 	if err := b.TemporaryCleanup(ctx, home, cleanup); err == nil {
 		t.Fatal("unreleased session completed")
@@ -130,5 +128,12 @@ func TestUpgradeTemporarySessionBlocksSetupUntilVerifiedCleanup(t *testing.T) {
 	}
 	if err := b.Apply(ctx, home, r); err != nil {
 		t.Fatal("cleanup did not restore setup", err)
+	}
+}
+
+func checkCleanupGate(t *testing.T, cleanupErr error, runtime *cleanupRuntime, suffix string) {
+	t.Helper()
+	if cleanupErr == nil || runtime.stops != 0 {
+		t.Fatal("cleanup bypassed lifetime gate", suffix, cleanupErr)
 	}
 }

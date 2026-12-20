@@ -128,6 +128,8 @@ class SamplingTests(unittest.TestCase):
         original_observe = accessibility.observe_until_ready
         def observe(sample, validate, advance):
             return original_observe(sample, validate, advance, clock=lambda: ticks[0])
+        def clock() -> float:
+            return ticks[0]
         def sleep(_seconds: float) -> None:
             ticks[0] += 1
         argv = ['setup_accessibility.py', str(output), screen, 'Continue']
@@ -135,7 +137,7 @@ class SamplingTests(unittest.TestCase):
             argv.append(str(contract))
         with patch.object(accessibility, 'pyatspi', native), patch.object(accessibility, 'GLib', context.glib()), \
                 patch.object(accessibility, 'observe_until_ready', observe), \
-                patch.object(accessibility.time, 'monotonic', lambda: ticks[0]), \
+                patch.object(accessibility.time, 'monotonic', side_effect=clock), \
                 patch.object(accessibility.time, 'sleep', sleep), \
                 patch.object(sys, 'argv', argv), \
                 contextlib.redirect_stdout(io.StringIO()):
@@ -180,8 +182,9 @@ class SamplingTests(unittest.TestCase):
         with patch.object(accessibility, 'sample_in_main_context', lambda sample, _deadline, clock: sample()), \
                 tempfile.TemporaryDirectory() as directory:
             output = pathlib.Path(directory) / 'snapshot.json'
+            tree = model_tree()
             with self.assertRaisesRegex(AssertionError, 'missing model choice: Model'):
-                self.run_main(model_tree(), output)
+                self.run_main(tree, output)
             self.assertEqual(set(self.registry.native_depths), {0})
             self.assertEqual(len(json.loads(output.read_text())), 1)
 
@@ -198,8 +201,9 @@ class SamplingTests(unittest.TestCase):
     def test_initialization_counts_toward_existing_deadline(self):
         with tempfile.TemporaryDirectory() as directory:
             output = pathlib.Path(directory) / 'snapshot.json'
+            tree = model_tree()
             with self.assertRaisesRegex(AssertionError, 'after deadline'):
-                self.run_main(model_tree(), output, startup_seconds=4)
+                self.run_main(tree, output, startup_seconds=4)
             self.assertEqual(self.context.sources, {})
             accessibility.validate_tree(json.loads(output.read_text()), 'models', 'Continue')
 
@@ -319,8 +323,9 @@ class ReadinessTests(unittest.TestCase):
         complete = model_tree()
         with tempfile.TemporaryDirectory() as directory:
             output = pathlib.Path(directory) / 'snapshot.json'
+            samples = [model_tree(focus=False), complete]
             with self.assertRaisesRegex(AssertionError, 'after deadline'):
-                self.observe([model_tree(focus=False), complete], output, advance_seconds=4, timeout=3)
+                self.observe(samples, output, advance_seconds=4, timeout=3)
             self.assertEqual(json.loads(output.read_text()), complete)
 
 

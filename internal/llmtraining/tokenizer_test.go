@@ -53,12 +53,7 @@ func TestCompileAppliesTheSharedLoaderKeys(t *testing.T) {
 	}
 	for key, want := range cases {
 		t.Run(key, func(t *testing.T) {
-			r := fixture(t)
-			inventory := &r.Tokenizer.Inventory
-			inventory.Files["tokenizer_config.json"] = writeFixture(t, filepath.Join(inventory.Root, "tokenizer_config.json"), `{"`+key+`":{}}`)
-			if _, err := Compile(r, math.MaxUint64, math.MaxUint64); err == nil || err.Error() != want {
-				t.Fatalf("key %s: error = %v, want %q", key, err, want)
-			}
+			checkRecipeKey(t, key, want)
 		})
 	}
 	for _, key := range FilePathKeys {
@@ -80,5 +75,15 @@ func TestCompileAppliesTheSharedLoaderKeys(t *testing.T) {
 				t.Fatalf("key %s with a bound file name: %v", key, err)
 			}
 		})
+	}
+}
+
+func checkRecipeKey(t *testing.T, key string, want string) {
+	t.Helper()
+	r := fixture(t)
+	inventory := &r.Tokenizer.Inventory
+	inventory.Files["tokenizer_config.json"] = writeFixture(t, filepath.Join(inventory.Root, "tokenizer_config.json"), `{"`+key+`":{}}`)
+	if _, err := Compile(r, math.MaxUint64, math.MaxUint64); err == nil || err.Error() != want {
+		t.Fatalf("key %s: error = %v, want %q", key, err, want)
 	}
 }

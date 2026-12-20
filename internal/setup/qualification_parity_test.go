@@ -66,9 +66,7 @@ func TestSetupAndActivatedProfileValidationParity(t *testing.T) {
 			setupErr := Validate(Request{Version: 1, Profile: p, Catalog: catalog})
 			runtimeErr := p.Validate()
 			if tc.want == "" {
-				if setupErr != nil || runtimeErr != nil {
-					t.Fatalf("setup=%v activated=%v", setupErr, runtimeErr)
-				}
+				checkValidationParity(t, setupErr, runtimeErr)
 				return
 			}
 			if setupErr == nil || runtimeErr == nil || setupErr.Error() != runtimeErr.Error() || !strings.Contains(setupErr.Error(), tc.want) {
@@ -85,6 +83,13 @@ func TestSetupAndActivatedProfileValidationParity(t *testing.T) {
 		if err := p.Validate(); err == nil {
 			t.Fatalf("activated release %q accepted", release)
 		}
+	}
+}
+
+func checkValidationParity(t *testing.T, setupErr error, runtimeErr error) {
+	t.Helper()
+	if setupErr != nil || runtimeErr != nil {
+		t.Fatalf("setup=%v activated=%v", setupErr, runtimeErr)
 	}
 }
 

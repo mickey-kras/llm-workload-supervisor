@@ -46,39 +46,44 @@ func TestCUDAVisibilityBindsPhysicalIdentityForAdmissionAndRelease(t *testing.T)
 	}
 	for _, bindingKind := range []string{"native", "comfyui"} {
 		t.Run(bindingKind, func(t *testing.T) {
-			p := control.WorkloadProfile{ID: "chosen", Unit: "chosen.service"}
-			if bindingKind == "native" {
-				p.NativeModel = &control.NativeModel{GPUUUID: testPhysicalUUID}
-			} else {
-				p.LaunchBinding = &control.LaunchBinding{GPUUUID: testPhysicalUUID}
-			}
-			r := &identityRunner{output: []byte(testPhysicalUUID + "\n")}
-			m := &SystemdManager{config: SystemdConfig{GPUIndex: 2, NvidiaSMIPath: "/usr/bin/nvidia-smi", Catalog: &control.Catalog{Profiles: []control.WorkloadProfile{p}}}, runner: r}
-			if err := m.verifyProfileGPU(context.Background(), p); err != nil {
-				t.Fatal(err)
-			}
-			if len(r.calls) != 1 || !strings.Contains(r.calls[0], "-i 2") {
-				t.Fatal("did not resolve configured physical index", r.calls)
-			}
-			for _, failure := range []string{"GPU-ffffffff-ffff-ffff-ffff-ffffffffffff\n", testPhysicalUUID + "\n" + testPhysicalUUID, "unexpected"} {
-				r.output = []byte(failure)
-				r.calls = nil
-				if err := m.Start(context.Background(), p.ID); err == nil {
-					t.Fatal("started mismatched GPU")
-				}
-				if len(r.calls) != 1 || strings.Contains(r.calls[0], " start ") {
-					t.Fatal("startup before GPU proof", r.calls)
-				}
-				if err := m.ReleasedFor(context.Background(), p.ID); err == nil {
-					t.Fatal("release accepted mismatched GPU")
-				}
-			}
-			r.err = errors.New("PRIVATE_QUERY_FAILURE")
-			r.calls = nil
-			if err := m.verifyProfileGPU(context.Background(), p); err == nil || strings.Contains(err.Error(), "PRIVATE_QUERY_FAILURE") {
-				t.Fatal("query failure disclosed or accepted", err)
-			}
+			checkCUDAVisibility(t, bindingKind)
 		})
+	}
+}
+
+func checkCUDAVisibility(t *testing.T, bindingKind string) {
+	t.Helper()
+	p := control.WorkloadProfile{ID: "chosen", Unit: "chosen.service"}
+	if bindingKind == "native" {
+		p.NativeModel = &control.NativeModel{GPUUUID: testPhysicalUUID}
+	} else {
+		p.LaunchBinding = &control.LaunchBinding{GPUUUID: testPhysicalUUID}
+	}
+	r := &identityRunner{output: []byte(testPhysicalUUID + "\n")}
+	m := &SystemdManager{config: SystemdConfig{GPUIndex: 2, NvidiaSMIPath: "/usr/bin/nvidia-smi", Catalog: &control.Catalog{Profiles: []control.WorkloadProfile{p}}}, runner: r}
+	if err := m.verifyProfileGPU(context.Background(), p); err != nil {
+		t.Fatal(err)
+	}
+	if len(r.calls) != 1 || !strings.Contains(r.calls[0], "-i 2") {
+		t.Fatal("did not resolve configured physical index", r.calls)
+	}
+	for _, failure := range []string{"GPU-ffffffff-ffff-ffff-ffff-ffffffffffff\n", testPhysicalUUID + "\n" + testPhysicalUUID, "unexpected"} {
+		r.output = []byte(failure)
+		r.calls = nil
+		if err := m.Start(context.Background(), p.ID); err == nil {
+			t.Fatal("started mismatched GPU")
+		}
+		if len(r.calls) != 1 || strings.Contains(r.calls[0], " start ") {
+			t.Fatal("startup before GPU proof", r.calls)
+		}
+		if err := m.ReleasedFor(context.Background(), p.ID); err == nil {
+			t.Fatal("release accepted mismatched GPU")
+		}
+	}
+	r.err = errors.New("PRIVATE_QUERY_FAILURE")
+	r.calls = nil
+	if err := m.verifyProfileGPU(context.Background(), p); err == nil || strings.Contains(err.Error(), "PRIVATE_QUERY_FAILURE") {
+		t.Fatal("query failure disclosed or accepted", err)
 	}
 }
 func TestCUDAUUIDSourceBindingCannotBeOmittedOrDrifted(t *testing.T) {

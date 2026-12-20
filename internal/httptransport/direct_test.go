@@ -21,38 +21,43 @@ func TestDirectTransportBoundsHeaderWait(t *testing.T) {
 			name = "HTTP2"
 		}
 		t.Run(name, func(t *testing.T) {
-			upstream := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				if http2 && r.ProtoMajor != 2 {
-					t.Errorf("protocol = %s, want HTTP/2", r.Proto)
-				}
-				<-r.Context().Done()
-			}))
-			upstream.EnableHTTP2 = http2
-			upstream.StartTLS()
-			defer upstream.Close()
-			transport := NewDirect()
-			defer transport.CloseIdleConnections()
-			if transport.ResponseHeaderTimeout <= 0 {
-				t.Fatal("default transport leaves response-header waits unbounded")
-			}
-			transport.ResponseHeaderTimeout = 50 * time.Millisecond
-			transport.TLSClientConfig = upstream.Client().Transport.(*http.Transport).TLSClientConfig.Clone()
-			client := &http.Client{Transport: transport}
-			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-			defer cancel()
-			request, err := http.NewRequestWithContext(ctx, http.MethodGet, upstream.URL, nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-			response, err := client.Do(request)
-			if response != nil {
-				response.Body.Close()
-			}
-			var timeout net.Error
-			if !errors.As(err, &timeout) || !timeout.Timeout() || ctx.Err() != nil {
-				t.Fatalf("header wait error = %v, request context = %v", err, ctx.Err())
-			}
+			checkHeaderTimeout(t, http2)
 		})
+	}
+}
+
+func checkHeaderTimeout(t *testing.T, http2 bool) {
+	t.Helper()
+	upstream := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if http2 && r.ProtoMajor != 2 {
+			t.Errorf("protocol = %s, want HTTP/2", r.Proto)
+		}
+		<-r.Context().Done()
+	}))
+	upstream.EnableHTTP2 = http2
+	upstream.StartTLS()
+	defer upstream.Close()
+	transport := NewDirect()
+	defer transport.CloseIdleConnections()
+	if transport.ResponseHeaderTimeout <= 0 {
+		t.Fatal("default transport leaves response-header waits unbounded")
+	}
+	transport.ResponseHeaderTimeout = 50 * time.Millisecond
+	transport.TLSClientConfig = upstream.Client().Transport.(*http.Transport).TLSClientConfig.Clone()
+	client := &http.Client{Transport: transport}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, upstream.URL, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	response, err := client.Do(request)
+	if response != nil {
+		response.Body.Close()
+	}
+	var timeout net.Error
+	if !errors.As(err, &timeout) || !timeout.Timeout() || ctx.Err() != nil {
+		t.Fatalf("header wait error = %v, request context = %v", err, ctx.Err())
 	}
 }
 
@@ -178,23 +183,10 @@ func TestDirectTransportReusesBurstConnections(t *testing.T) {
 					return
 				}
 				_, err = io.Copy(io.Discard, response.Body)
-				closeErr := response.Body.Close()
-				if err != nil {
-					errs <- err
-				} else if closeErr != nil {
-					errs <- closeErr
-				}
+				closeBurstResponse(response, err, errs)
 			}()
 		}
-		for i := 0; i < parallel; i++ {
-			select {
-			case <-arrivals[wave]:
-			case <-time.After(5 * time.Second):
-				close(releases[wave])
-				t.Fatal("upstream did not receive full burst")
-			}
-		}
-		close(releases[wave])
+		waitForBurst(t, parallel, arrivals, wave, releases)
 		wg.Wait()
 		close(errs)
 		for err := range errs {
@@ -209,4 +201,26 @@ func TestDirectTransportReusesBurstConnections(t *testing.T) {
 	if got := dials.Load(); got != parallel {
 		t.Fatalf("reused burst dials = %d, want %d", got, parallel)
 	}
+}
+
+func closeBurstResponse(response *http.Response, err error, errs chan error) {
+	closeErr := response.Body.Close()
+	if err != nil {
+		errs <- err
+	} else if closeErr != nil {
+		errs <- closeErr
+	}
+}
+
+func waitForBurst(t *testing.T, parallel int, arrivals [2]chan struct{}, wave int, releases [2]chan struct{}) {
+	t.Helper()
+	for i := 0; i < parallel; i++ {
+		select {
+		case <-arrivals[wave]:
+		case <-time.After(5 * time.Second):
+			close(releases[wave])
+			t.Fatal("upstream did not receive full burst")
+		}
+	}
+	close(releases[wave])
 }

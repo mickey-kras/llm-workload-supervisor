@@ -30,17 +30,17 @@ func TestComfyLaunchBindingRecheckedBeforeStarting(t *testing.T) {
 	}
 	saved := *p.LaunchBinding
 	for _, field := range []string{"hash", "endpoint", "path", "runtime"} {
-		copy := saved
-		p.LaunchBinding = &copy
+		binding := saved
+		p.LaunchBinding = &binding
 		switch field {
 		case "hash":
-			copy.LaunchSHA256 = strings.Repeat("0", 64)
+			binding.LaunchSHA256 = strings.Repeat("0", 64)
 		case "endpoint":
-			copy.Endpoint = "http://127.0.0.1:1"
+			binding.Endpoint = "http://127.0.0.1:1"
 		case "path":
-			copy.LaunchFile = "/missing"
+			binding.LaunchFile = "/missing"
 		case "runtime":
-			copy.Runtime = "unsupported"
+			binding.Runtime = "unsupported"
 		}
 		if err := m.verifyNativeBinding(context.Background(), p); err == nil {
 			t.Fatal(field)

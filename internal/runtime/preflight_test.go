@@ -112,51 +112,56 @@ func TestStopFailedUnitResetsOnlyAfterVerifiedEmptyCgroup(t *testing.T) {
 	for _, adapter := range []string{"systemd", control.AdapterMediaUnload} {
 		for _, scenario := range []string{"removed", "empty", "populated", "missing events", "missing metadata", "reset failure", "still failed"} {
 			t.Run(adapter+"/"+scenario, func(t *testing.T) {
-				r := &failedStopRunner{fakeRunner: fakeRunner{outputs: map[string][]byte{
-					textShowCommand:  []byte("LoadState=loaded\nActiveState=failed\nSubState=failed\nControlGroup=\n"),
-					mediaShowCommand: stoppedOutput(),
-				}}}
-				m := strictManager(t, r)
-				m.config.Catalog.Profiles[1].Adapter = adapter
-				if adapter == control.AdapterMediaUnload {
-					m.config.Catalog.Profiles[1].ReleaseURL = "http://127.0.0.1:8188/free"
-				}
-				root := fixtureCgroups(t, m)
-				switch scenario {
-				case "empty":
-					writeEvents(t, root, "text.service", "populated 0\n")
-				case "populated":
-					writeEvents(t, root, "text.service", "populated 1\n")
-				case "missing events":
-					writeEvents(t, root, "text.service", "populated 0\n")
-					if err := os.Remove(filepath.Join(root, "text.service", "cgroup.events")); err != nil {
-						t.Fatal(err)
-					}
-				case "missing metadata":
-					r.outputs[textShowCommand] = []byte("LoadState=loaded\nActiveState=failed\nSubState=failed\n")
-				case "reset failure":
-					r.resetError = errors.New("reset rejected")
-				case "still failed":
-					r.remainFailed = true
-				}
-				err := m.StopForRecovery(context.Background())
-				wantSuccess := scenario == "removed" || scenario == "empty"
-				if (err == nil) != wantSuccess {
-					t.Fatalf("stop recovery: %v", err)
-				}
-				reset := false
-				for _, call := range r.calls {
-					if call == "/usr/bin/true --user reset-failed -- text.service" {
-						reset = true
-					}
-				}
-				if (scenario == "populated" || scenario == "missing events" || scenario == "missing metadata") && reset {
-					t.Fatal("reset failure before verifying empty group")
-				}
-				if wantSuccess && m.ReleasedFor(context.Background(), control.WorkloadIdle) != nil {
-					t.Fatal("recovered stopped unit failed release")
-				}
+				checkStopRecovery(t, adapter, scenario)
 			})
 		}
+	}
+}
+
+func checkStopRecovery(t *testing.T, adapter string, scenario string) {
+	t.Helper()
+	r := &failedStopRunner{fakeRunner: fakeRunner{outputs: map[string][]byte{
+		textShowCommand:  []byte("LoadState=loaded\nActiveState=failed\nSubState=failed\nControlGroup=\n"),
+		mediaShowCommand: stoppedOutput(),
+	}}}
+	m := strictManager(t, r)
+	m.config.Catalog.Profiles[1].Adapter = adapter
+	if adapter == control.AdapterMediaUnload {
+		m.config.Catalog.Profiles[1].ReleaseURL = "http://127.0.0.1:8188/free"
+	}
+	root := fixtureCgroups(t, m)
+	switch scenario {
+	case "empty":
+		writeEvents(t, root, "text.service", "populated 0\n")
+	case "populated":
+		writeEvents(t, root, "text.service", "populated 1\n")
+	case "missing events":
+		writeEvents(t, root, "text.service", "populated 0\n")
+		if err := os.Remove(filepath.Join(root, "text.service", "cgroup.events")); err != nil {
+			t.Fatal(err)
+		}
+	case "missing metadata":
+		r.outputs[textShowCommand] = []byte("LoadState=loaded\nActiveState=failed\nSubState=failed\n")
+	case "reset failure":
+		r.resetError = errors.New("reset rejected")
+	case "still failed":
+		r.remainFailed = true
+	}
+	err := m.StopForRecovery(context.Background())
+	wantSuccess := scenario == "removed" || scenario == "empty"
+	if (err == nil) != wantSuccess {
+		t.Fatalf("stop recovery: %v", err)
+	}
+	reset := false
+	for _, call := range r.calls {
+		if call == "/usr/bin/true --user reset-failed -- text.service" {
+			reset = true
+		}
+	}
+	if (scenario == "populated" || scenario == "missing events" || scenario == "missing metadata") && reset {
+		t.Fatal("reset failure before verifying empty group")
+	}
+	if wantSuccess && m.ReleasedFor(context.Background(), control.WorkloadIdle) != nil {
+		t.Fatal("recovered stopped unit failed release")
 	}
 }

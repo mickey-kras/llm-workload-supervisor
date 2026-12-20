@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"os"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
@@ -29,39 +30,44 @@ func TestComfyUIRealGzipEvidenceRemainsUnresolved(t *testing.T) {
 	a := comfyUIFixtureAttempt()
 	for _, compressedRoute := range []string{"history", "queue"} {
 		t.Run(compressedRoute, func(t *testing.T) {
-			runtime := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				if r.Header.Get("Accept-Encoding") != "identity" {
-					t.Error("runtime evidence requested compression")
-				}
-				raw := comfyUIFixtureHistory(a)
-				route := "history"
-				if r.URL.Path == "/queue" {
-					raw = `{"queue_running":[],"queue_pending":[]}`
-					route = "queue"
-				}
-				if route != compressedRoute {
-					io.WriteString(w, raw)
-					return
-				}
-				w.Header().Set("Content-Encoding", "gzip")
-				encoded := gzip.NewWriter(w)
-				if _, err := io.WriteString(encoded, raw); err != nil {
-					t.Error(err)
-				}
-				if err := encoded.Close(); err != nil {
-					t.Error(err)
-				}
-			}))
-			defer runtime.Close()
-			u, _ := url.Parse(runtime.URL)
-			s := &comfyUIFakeStore{attempts: []store.ComfyUIAttempt{a}}
-			adapter := &comfyUIAdapter{store: s, upstream: u, transport: httptransport.NewDirect(), workload: a.Workload}
-			err := adapter.reconcile(context.Background())
-			var unresolved *ComfyUIUnresolvedError
-			if !errors.As(err, &unresolved) || len(s.finished) != 0 {
-				t.Fatalf("compressed evidence accepted: %v completions=%d", err, len(s.finished))
-			}
+			checkCompressedEvidence(t, a, compressedRoute)
 		})
+	}
+}
+
+func checkCompressedEvidence(t *testing.T, a store.ComfyUIAttempt, compressedRoute string) {
+	t.Helper()
+	runtime := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Accept-Encoding") != "identity" {
+			t.Error("runtime evidence requested compression")
+		}
+		raw := comfyUIFixtureHistory(a)
+		route := "history"
+		if r.URL.Path == "/queue" {
+			raw = `{"queue_running":[],"queue_pending":[]}`
+			route = "queue"
+		}
+		if route != compressedRoute {
+			io.WriteString(w, raw)
+			return
+		}
+		w.Header().Set("Content-Encoding", "gzip")
+		encoded := gzip.NewWriter(w)
+		if _, err := io.WriteString(encoded, raw); err != nil {
+			t.Error(err)
+		}
+		if err := encoded.Close(); err != nil {
+			t.Error(err)
+		}
+	}))
+	defer runtime.Close()
+	u, _ := url.Parse(runtime.URL)
+	s := &comfyUIFakeStore{attempts: []store.ComfyUIAttempt{a}}
+	adapter := &comfyUIAdapter{store: s, upstream: u, transport: httptransport.NewDirect(), workload: a.Workload}
+	err := adapter.reconcile(context.Background())
+	var unresolved *ComfyUIUnresolvedError
+	if !errors.As(err, &unresolved) || len(s.finished) != 0 {
+		t.Fatalf("compressed evidence accepted: %v completions=%d", err, len(s.finished))
 	}
 }
 
@@ -132,10 +138,7 @@ func TestComfyUIPromptCorrelationReplacesCallerIdentityWithoutStoringGraph(t *te
 func TestComfyUICompletionRequiresCorrelatedTerminalAndQueueAbsence(t *testing.T) {
 	a := comfyUIFixtureAttempt()
 	valid := comfyUIFixtureHistory(a)
-	for _, tc := range []struct {
-		name, history, queue string
-		complete             bool
-	}{
+	for _, tc := range []completionEvidenceCase{
 		{"success", valid, `{"queue_running":[],"queue_pending":[]}`, true},
 		{"acceptance-only", `{}`, `{"queue_running":[],"queue_pending":[]}`, false},
 		{"wrong-attempt", strings.ReplaceAll(valid, a.AttemptID, "foreign"), `{"queue_running":[],"queue_pending":[]}`, false},
@@ -166,43 +169,53 @@ func TestComfyUICompletionRequiresCorrelatedTerminalAndQueueAbsence(t *testing.T
 		{"duplicate-history", `{"x":{},"x":{}}`, `{"queue_running":[],"queue_pending":[]}`, false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			posts := 0
-			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				if r.Method != "GET" {
-					posts++
-					t.Error("recovery dispatched execution")
-				}
-				if strings.HasPrefix(r.URL.Path, "/history/") {
-					w.Write([]byte(tc.history))
-				} else {
-					w.Write([]byte(tc.queue))
-				}
-			}))
-			defer server.Close()
-			upstream, _ := url.Parse(server.URL)
-			s := &comfyUIFakeStore{attempts: []store.ComfyUIAttempt{a}}
-			adapter := &comfyUIAdapter{store: s, upstream: upstream, transport: http.DefaultTransport, workload: a.Workload}
-			err := adapter.reconcile(context.Background())
-			if (len(s.finished) == 1) != tc.complete || posts != 0 {
-				t.Fatalf("premature/lost completion: %v %v", s.finished, err)
-			}
-			if !tc.complete {
-				var unresolved *ComfyUIUnresolvedError
-				if !errors.As(err, &unresolved) {
-					t.Fatalf("untyped uncertainty %v", err)
-				}
-				if strings.Contains(err.Error(), a.RegistrationToken) {
-					t.Fatal("token leaked")
-				}
-			}
-			if tc.complete && (s.finished[0].Fence != a.Fence || s.finished[0].RegistrationToken != a.RegistrationToken) {
-				t.Fatal("lost admitted tuple")
-			}
-			// Cursor wraps without ever re-enqueueing an ambiguous attempt.
-			if err := adapter.reconcile(context.Background()); err != nil || adapter.cursor != "" {
-				t.Fatal("cursor did not wrap")
-			}
+			checkCompletionEvidence(t, tc, a)
 		})
+	}
+}
+
+func checkCompletionEvidence(t *testing.T, tc completionEvidenceCase, a store.ComfyUIAttempt) {
+	t.Helper()
+	var posts atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != "GET" {
+			posts.Add(1)
+			t.Error("recovery dispatched execution")
+		}
+		if strings.HasPrefix(r.URL.Path, "/history/") {
+			w.Write([]byte(tc.history))
+		} else {
+			w.Write([]byte(tc.queue))
+		}
+	}))
+	defer server.Close()
+	checkTerminalPolling(t, server, a, tc, &posts)
+}
+
+func checkTerminalPolling(t *testing.T, server *httptest.Server, a store.ComfyUIAttempt, tc completionEvidenceCase, posts *atomic.Int32) {
+	t.Helper()
+	upstream, _ := url.Parse(server.URL)
+	s := &comfyUIFakeStore{attempts: []store.ComfyUIAttempt{a}}
+	adapter := &comfyUIAdapter{store: s, upstream: upstream, transport: http.DefaultTransport, workload: a.Workload}
+	err := adapter.reconcile(context.Background())
+	if (len(s.finished) == 1) != tc.complete || posts.Load() != 0 {
+		t.Fatalf("premature/lost completion: %v %v", s.finished, err)
+	}
+	if !tc.complete {
+		var unresolved *ComfyUIUnresolvedError
+		if !errors.As(err, &unresolved) {
+			t.Fatalf("untyped uncertainty %v", err)
+		}
+		if strings.Contains(err.Error(), a.RegistrationToken) {
+			t.Fatal("token leaked")
+		}
+	}
+	if tc.complete && (s.finished[0].Fence != a.Fence || s.finished[0].RegistrationToken != a.RegistrationToken) {
+		t.Fatal("lost admitted tuple")
+	}
+	// Cursor wraps without ever re-enqueueing an ambiguous attempt.
+	if err := adapter.reconcile(context.Background()); err != nil || adapter.cursor != "" {
+		t.Fatal("cursor did not wrap")
 	}
 }
 
@@ -229,33 +242,38 @@ func TestComfyUIBoundsAndTransportUncertainty(t *testing.T) {
 	a := comfyUIFixtureAttempt()
 	for _, mode := range []string{"transport", "read", "oversize", "invalid-url", "cancelled"} {
 		t.Run(mode, func(t *testing.T) {
-			adapter := &comfyUIAdapter{store: &comfyUIFakeStore{attempts: []store.ComfyUIAttempt{a}}, upstream: upstream, workload: a.Workload}
-			adapter.transport = comfyUIRoundTripFunc(func(r *http.Request) (*http.Response, error) {
-				if mode == "transport" {
-					return nil, errors.New("fixture")
-				}
-				var body = io.NopCloser(strings.NewReader(strings.Repeat("x", comfyUIBodyLimit+1)))
-				if mode == "read" {
-					body = io.NopCloser(comfyUIBrokenReader{})
-				}
-				return &http.Response{StatusCode: 200, Header: make(http.Header), Body: body}, nil
-			})
-			if mode == "invalid-url" {
-				adapter.upstream = &url.URL{Scheme: ":"}
-			}
-			ctx, cancel := context.WithCancel(context.Background())
-			defer cancel()
-			if mode == "cancelled" {
-				cancel()
-				if err := adapter.reconcile(ctx); !errors.Is(err, context.Canceled) {
-					t.Fatalf("cancelled pass: %v", err)
-				}
-				return
-			}
-			if err := adapter.reconcile(ctx); err == nil {
-				t.Fatal("uncertainty accepted")
-			}
+			checkPollBounds(t, a, upstream, mode)
 		})
+	}
+}
+
+func checkPollBounds(t *testing.T, a store.ComfyUIAttempt, upstream *url.URL, mode string) {
+	t.Helper()
+	adapter := &comfyUIAdapter{store: &comfyUIFakeStore{attempts: []store.ComfyUIAttempt{a}}, upstream: upstream, workload: a.Workload}
+	adapter.transport = comfyUIRoundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if mode == "transport" {
+			return nil, errors.New("fixture")
+		}
+		var body = io.NopCloser(strings.NewReader(strings.Repeat("x", comfyUIBodyLimit+1)))
+		if mode == "read" {
+			body = io.NopCloser(comfyUIBrokenReader{})
+		}
+		return &http.Response{StatusCode: 200, Header: make(http.Header), Body: body}, nil
+	})
+	if mode == "invalid-url" {
+		adapter.upstream = &url.URL{Scheme: ":"}
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	if mode == "cancelled" {
+		cancel()
+		if err := adapter.reconcile(ctx); !errors.Is(err, context.Canceled) {
+			t.Fatalf("cancelled pass: %v", err)
+		}
+		return
+	}
+	if err := adapter.reconcile(ctx); err == nil {
+		t.Fatal("uncertainty accepted")
 	}
 }
 
@@ -263,42 +281,56 @@ func TestComfyUIRuntimeFailuresAndCompletionFailureRemainUnresolved(t *testing.T
 	a := comfyUIFixtureAttempt()
 	for _, mode := range []string{"history-error", "queue-error", "redirect", "compressed", "truncated", "completion-error", "missing-store"} {
 		t.Run(mode, func(t *testing.T) {
-			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				if mode == "redirect" {
-					w.Header().Set("Location", "/prompt")
-					w.WriteHeader(302)
-					return
-				}
-				if mode == "compressed" {
-					w.Header().Set("Content-Encoding", "gzip")
-				}
-				if mode == "history-error" || mode == "queue-error" && r.URL.Path == "/queue" {
-					w.WriteHeader(503)
-					return
-				}
-				if mode == "truncated" {
-					w.Write([]byte(`{"unfinished":`))
-					return
-				}
-				if r.URL.Path == "/queue" {
-					w.Write([]byte(`{"queue_running":[],"queue_pending":[]}`))
-					return
-				}
-				w.Write([]byte(comfyUIFixtureHistory(a)))
-			}))
-			defer server.Close()
-			upstream, _ := url.Parse(server.URL)
-			s := &comfyUIFakeStore{attempts: []store.ComfyUIAttempt{a}}
-			if mode == "completion-error" {
-				s.finishErr = errors.New("fixture")
-			}
-			if mode == "missing-store" {
-				s.listErr = errors.New("fixture")
-			}
-			adapter := &comfyUIAdapter{store: s, upstream: upstream, transport: http.DefaultTransport, workload: a.Workload}
-			if err := adapter.reconcile(context.Background()); err == nil {
-				t.Fatal("uncertainty accepted")
-			}
+			checkRuntimeUncertainty(t, mode, a)
 		})
 	}
+}
+
+func checkRuntimeUncertainty(t *testing.T, mode string, a store.ComfyUIAttempt) {
+	t.Helper()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		serveUncertainResponse(mode, w, r, a)
+	}))
+	defer server.Close()
+	upstream, _ := url.Parse(server.URL)
+	s := &comfyUIFakeStore{attempts: []store.ComfyUIAttempt{a}}
+	if mode == "completion-error" {
+		s.finishErr = errors.New("fixture")
+	}
+	if mode == "missing-store" {
+		s.listErr = errors.New("fixture")
+	}
+	adapter := &comfyUIAdapter{store: s, upstream: upstream, transport: http.DefaultTransport, workload: a.Workload}
+	if err := adapter.reconcile(context.Background()); err == nil {
+		t.Fatal("uncertainty accepted")
+	}
+}
+
+func serveUncertainResponse(mode string, w http.ResponseWriter, r *http.Request, a store.ComfyUIAttempt) {
+	if mode == "redirect" {
+		w.Header().Set("Location", "/prompt")
+		w.WriteHeader(302)
+		return
+	}
+	if mode == "compressed" {
+		w.Header().Set("Content-Encoding", "gzip")
+	}
+	if mode == "history-error" || mode == "queue-error" && r.URL.Path == "/queue" {
+		w.WriteHeader(503)
+		return
+	}
+	if mode == "truncated" {
+		w.Write([]byte(`{"unfinished":`))
+		return
+	}
+	if r.URL.Path == "/queue" {
+		w.Write([]byte(`{"queue_running":[],"queue_pending":[]}`))
+		return
+	}
+	w.Write([]byte(comfyUIFixtureHistory(a)))
+}
+
+type completionEvidenceCase struct {
+	name, history, queue string
+	complete             bool
 }

@@ -74,8 +74,9 @@ class SubsetTests(unittest.TestCase):
     def test_active_markers_and_transitive_conflicts_are_checked(self):
         installed = [distribution("parent", requires=["child>=2", "absent; python_version<'3'", "extra-only; extra=='optional'"]), distribution("child", "1")]
         self.assertEqual(checker.deviations(installed), {("parent", "child", ">=2", "version")})
+        duplicates = [distribution("same_name"), distribution("same-name")]
         with self.assertRaisesRegex(ValueError, "duplicate"):
-            checker.deviations([distribution("same_name"), distribution("same-name")])
+            checker.deviations(duplicates)
 
     def test_requested_extras_propagate_through_cycles_and_check_versions(self):
         # Put requesters last so one forward pass cannot discover the closure.

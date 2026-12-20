@@ -47,55 +47,60 @@ func trainingContractStore(t *testing.T) (*Store, string, string) {
 func TestTrainingContractCompetingReservations(t *testing.T) {
 	for _, sameID := range []bool{false, true} {
 		t.Run(map[bool]string{false: "distinct", true: "duplicate"}[sameID], func(t *testing.T) {
-			s, path, revision := trainingContractStore(t)
-			other, err := Open(context.Background(), path)
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer other.Close()
-			start := make(chan struct{})
-			results := make(chan error, 2)
-			var wg sync.WaitGroup
-			for i, db := range []*Store{s, other} {
-				wg.Add(1)
-				go func(i int, db *Store) {
-					defer wg.Done()
-					<-start
-					id := "job-a"
-					if i == 1 && !sameID {
-						id = "job-b"
-					}
-					_, err := reserveTrainingFixture(context.Background(), db, id, revision)
-					results <- err
-				}(i, db)
-			}
-			close(start)
-			wg.Wait()
-			close(results)
-			success := 0
-			for err := range results {
-				if err == nil {
-					success++
-				}
-			}
-			if success != 1 {
-				t.Fatalf("got %d successful reservations", success)
-			}
-			pending, err := s.PendingWork(context.Background())
-			if err != nil {
-				t.Fatal(err)
-			}
-			if pending != 1 {
-				t.Fatalf("pending work=%d", pending)
-			}
-			state, err := s.State(context.Background())
-			if err != nil {
-				t.Fatal(err)
-			}
-			if state.Admission != control.AdmissionClosed || state.ActiveWorkload != "trainer" {
-				t.Fatalf("invalid reserved state: %+v", state)
-			}
+			checkReservationCount(t, sameID)
 		})
+	}
+}
+
+func checkReservationCount(t *testing.T, sameID bool) {
+	t.Helper()
+	s, path, revision := trainingContractStore(t)
+	other, err := Open(context.Background(), path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer other.Close()
+	start := make(chan struct{})
+	results := make(chan error, 2)
+	var wg sync.WaitGroup
+	for i, db := range []*Store{s, other} {
+		wg.Add(1)
+		go func(i int, db *Store) {
+			defer wg.Done()
+			<-start
+			id := "job-a"
+			if i == 1 && !sameID {
+				id = "job-b"
+			}
+			_, err := reserveTrainingFixture(context.Background(), db, id, revision)
+			results <- err
+		}(i, db)
+	}
+	close(start)
+	wg.Wait()
+	close(results)
+	success := 0
+	for err := range results {
+		if err == nil {
+			success++
+		}
+	}
+	if success != 1 {
+		t.Fatalf("got %d successful reservations", success)
+	}
+	pending, err := s.PendingWork(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if pending != 1 {
+		t.Fatalf("pending work=%d", pending)
+	}
+	state, err := s.State(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if state.Admission != control.AdmissionClosed || state.ActiveWorkload != "trainer" {
+		t.Fatalf("invalid reserved state: %+v", state)
 	}
 }
 
@@ -409,43 +414,48 @@ func TestTrainingContractRejectsCanonicalStateOutputThroughAncestorAlias(t *test
 func TestTrainingContractDoesNotClaimDemandIdentity(t *testing.T) {
 	for _, reserved := range []bool{false, true} {
 		t.Run(map[bool]string{false: "queued", true: "reserved"}[reserved], func(t *testing.T) {
-			ctx := context.Background()
-			s, _, revision := trainingContractStore(t)
-			d := testDemand()
-			if err := s.QueueDemand(ctx, d); err != nil {
-				t.Fatal(err)
-			}
-			if reserved {
-				if _, err := s.ReserveDemand(ctx, d); err != nil {
-					t.Fatal(err)
-				}
-			}
-			before, err := s.State(ctx)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if _, err := reserveTrainingFixture(ctx, s, d.RequestID, revision); !errors.Is(err, ErrRequestConflict) {
-				t.Fatalf("demand identity claimed: %v", err)
-			}
-			after, err := s.State(ctx)
-			if err != nil || before != after {
-				t.Fatalf("state changed: %v", err)
-			}
-			if n, err := s.PendingWork(ctx); err != nil || n != 0 {
-				t.Fatalf("unexpected admission: %d %v", n, err)
-			}
-			var status string
-			if err := s.db.QueryRow(`SELECT status FROM broker_demands WHERE request_id=?`, d.RequestID).Scan(&status); err != nil {
-				t.Fatal(err)
-			}
-			want := "queued"
-			if reserved {
-				want = "reserved"
-			}
-			if status != want {
-				t.Fatalf("demand=%s", status)
-			}
+			checkDemandIdentity(t, reserved)
 		})
+	}
+}
+
+func checkDemandIdentity(t *testing.T, reserved bool) {
+	t.Helper()
+	ctx := context.Background()
+	s, _, revision := trainingContractStore(t)
+	d := testDemand()
+	if err := s.QueueDemand(ctx, d); err != nil {
+		t.Fatal(err)
+	}
+	if reserved {
+		if _, err := s.ReserveDemand(ctx, d); err != nil {
+			t.Fatal(err)
+		}
+	}
+	before, err := s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := reserveTrainingFixture(ctx, s, d.RequestID, revision); !errors.Is(err, ErrRequestConflict) {
+		t.Fatalf("demand identity claimed: %v", err)
+	}
+	after, err := s.State(ctx)
+	if err != nil || before != after {
+		t.Fatalf("state changed: %v", err)
+	}
+	if n, err := s.PendingWork(ctx); err != nil || n != 0 {
+		t.Fatalf("unexpected admission: %d %v", n, err)
+	}
+	var status string
+	if err := s.db.QueryRow(`SELECT status FROM broker_demands WHERE request_id=?`, d.RequestID).Scan(&status); err != nil {
+		t.Fatal(err)
+	}
+	want := "queued"
+	if reserved {
+		want = "reserved"
+	}
+	if status != want {
+		t.Fatalf("demand=%s", status)
 	}
 }
 
@@ -531,43 +541,48 @@ func TestTrainingContractReservationWriteFailureRollsBack(t *testing.T) {
 func TestTrainingContractFinishWriteFailurePreservesAdmission(t *testing.T) {
 	for _, table := range []string{"training_jobs", "registered_work", "idle_policy_state", "control_state"} {
 		t.Run(table, func(t *testing.T) {
-			ctx := context.Background()
-			s, _, revision := trainingContractStore(t)
-			job, err := reserveTrainingFixture(ctx, s, "job-finish-failure", revision)
-			if err != nil {
-				t.Fatal(err)
-			}
-			before, err := s.State(ctx)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if _, err := s.db.Exec("CREATE TRIGGER reject_training_write BEFORE UPDATE ON " + table + " BEGIN SELECT RAISE(ABORT, 'injected persistence failure'); END"); err != nil {
-				t.Fatal(err)
-			}
-			if _, err := s.FinishTraining(ctx, job, "interrupted"); err == nil {
-				t.Fatal("failed finalization accepted")
-			}
-			after, err := s.State(ctx)
-			if err != nil || before != after {
-				t.Fatalf("partial authority mutation: %v", err)
-			}
-			if n, err := s.PendingWork(ctx); err != nil || n != 1 {
-				t.Fatalf("lost admission: %d %v", n, err)
-			}
-			saved, err := s.TrainingJob(ctx, job.ID)
-			if err != nil || saved != job {
-				t.Fatalf("partial terminal mutation: %v", err)
-			}
-			if _, err := s.db.Exec("DROP TRIGGER reject_training_write"); err != nil {
-				t.Fatal(err)
-			}
-			if _, err := s.FinishTraining(ctx, job, "interrupted"); err != nil {
-				t.Fatalf("finalization retry: %v", err)
-			}
-			if n, err := s.PendingWork(ctx); err != nil || n != 0 {
-				t.Fatalf("retry did not finalize: %d %v", n, err)
-			}
+			checkTrainingFinalization(t, table)
 		})
+	}
+}
+
+func checkTrainingFinalization(t *testing.T, table string) {
+	t.Helper()
+	ctx := context.Background()
+	s, _, revision := trainingContractStore(t)
+	job, err := reserveTrainingFixture(ctx, s, "job-finish-failure", revision)
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, err := s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.db.Exec("CREATE TRIGGER reject_training_write BEFORE UPDATE ON " + table + " BEGIN SELECT RAISE(ABORT, 'injected persistence failure'); END"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.FinishTraining(ctx, job, "interrupted"); err == nil {
+		t.Fatal("failed finalization accepted")
+	}
+	after, err := s.State(ctx)
+	if err != nil || before != after {
+		t.Fatalf("partial authority mutation: %v", err)
+	}
+	if n, err := s.PendingWork(ctx); err != nil || n != 1 {
+		t.Fatalf("lost admission: %d %v", n, err)
+	}
+	saved, err := s.TrainingJob(ctx, job.ID)
+	if err != nil || saved != job {
+		t.Fatalf("partial terminal mutation: %v", err)
+	}
+	if _, err := s.db.Exec("DROP TRIGGER reject_training_write"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.FinishTraining(ctx, job, "interrupted"); err != nil {
+		t.Fatalf("finalization retry: %v", err)
+	}
+	if n, err := s.PendingWork(ctx); err != nil || n != 0 {
+		t.Fatalf("retry did not finalize: %d %v", n, err)
 	}
 }
 

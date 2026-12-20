@@ -37,11 +37,7 @@ func ownedRenderProfile(runtimeName, id string, owned *control.OwnedLaunch) cont
 }
 
 func TestRenderOwnedUnitGolden(t *testing.T) {
-	cases := map[string]struct {
-		profile control.WorkloadProfile
-		want    string
-		wantErr error
-	}{
+	cases := map[string]ownedRenderingCase{
 		"vllm minimal": {
 			profile: ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ModelPath: "/models/v", Port: 9100}),
 			want: "[Unit]\nDescription=Supervisor-owned vllm launch for vision\n\n[Service]\nType=simple\nRestart=no\n" +
@@ -63,23 +59,28 @@ func TestRenderOwnedUnitGolden(t *testing.T) {
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
-			raw, err := RenderOwnedUnit(tc.profile)
-			if tc.wantErr != nil {
-				if !errors.Is(err, tc.wantErr) || len(raw) != 0 {
-					t.Fatalf("external unit rendered: raw=%q err=%v", raw, err)
-				}
-				return
-			}
-			if err != nil {
-				t.Fatal(err)
-			}
-			if string(raw) != tc.want {
-				t.Fatalf("render drift:\n%s", raw)
-			}
-			if _, err := RenderOwnedUnit(tc.profile); err != nil || string(raw) != tc.want {
-				t.Fatal("render not deterministic")
-			}
+			checkOwnedRendering(t, tc)
 		})
+	}
+}
+
+func checkOwnedRendering(t *testing.T, tc ownedRenderingCase) {
+	t.Helper()
+	raw, err := RenderOwnedUnit(tc.profile)
+	if tc.wantErr != nil {
+		if !errors.Is(err, tc.wantErr) || len(raw) != 0 {
+			t.Fatalf("external unit rendered: raw=%q err=%v", raw, err)
+		}
+		return
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(raw) != tc.want {
+		t.Fatalf("render drift:\n%s", raw)
+	}
+	if _, err := RenderOwnedUnit(tc.profile); err != nil || string(raw) != tc.want {
+		t.Fatal("render not deterministic")
 	}
 }
 
@@ -423,4 +424,10 @@ func TestPreflightDerivesHomeFromAccountRecord(t *testing.T) {
 	if got != filepath.Join(account.HomeDir, ".config/systemd/user") {
 		t.Fatalf("scan derived from ambient HOME: %s", got)
 	}
+}
+
+type ownedRenderingCase struct {
+	profile control.WorkloadProfile
+	want    string
+	wantErr error
 }

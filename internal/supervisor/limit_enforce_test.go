@@ -457,11 +457,7 @@ func TestLimitStopWithUncheckedReleaseKeepsUnknownWorkload(t *testing.T) {
 // catalog stays, and the tick exits nonzero.
 func TestLimitTickClearsSettledRecord(t *testing.T) {
 	ctx := context.Background()
-	for _, tc := range []struct {
-		name     string
-		w        control.Workload
-		stopping bool
-	}{{"stopped elsewhere", "vision", false}, {"unconfigured", "other", false}, {"unconfigured started", "other", true}} {
+	for _, tc := range []settledLimitCase{{"stopped elsewhere", "vision", false}, {"unconfigured", "other", false}, {"unconfigured started", "other", true}} {
 		f := latchedVision(t, false)
 		f.r.visionActive = false
 		if _, err := f.s.MarkLimitFailure(ctx, tc.w, true, time.Now()); err != nil {
@@ -480,9 +476,14 @@ func TestLimitTickClearsSettledRecord(t *testing.T) {
 			}
 			continue
 		}
-		if err != nil || ok || f.stopCount() != 0 {
-			t.Errorf("%s: enforce = %v; record %v; calls %v", tc.name, err, ok, f.r.calls)
-		}
+		checkSettledLimit(t, err, ok, f, tc)
+	}
+}
+
+func checkSettledLimit(t *testing.T, err error, ok bool, f *limitFixture, tc settledLimitCase) {
+	t.Helper()
+	if err != nil || ok || f.stopCount() != 0 {
+		t.Errorf("%s: enforce = %v; record %v; calls %v", tc.name, err, ok, f.r.calls)
 	}
 }
 
@@ -594,12 +595,7 @@ func (s *limitStore) FinishTransition(ctx context.Context, id, status string, ve
 func TestLimitTickStoreFailures(t *testing.T) {
 	ctx := context.Background()
 	boom := errors.New("store failed")
-	for name, tc := range map[string]struct {
-		edit   func(*limitStore)
-		stored bool
-		want   error
-		stops  int
-	}{
+	for name, tc := range map[string]limitStoreCase{
 		"state without record": {func(s *limitStore) { s.stateErr = boom }, false, boom, 0},
 		"state with record":    {func(s *limitStore) { s.stateErr = boom }, true, ErrLimitStopDeferred, 0},
 		"record read":          {func(s *limitStore) { s.recordErr = boom }, false, ErrLimitStopFailed, 0},
@@ -614,26 +610,31 @@ func TestLimitTickStoreFailures(t *testing.T) {
 		"unloading phase":      {func(s *limitStore) { s.phaseErrs = map[control.Phase]error{control.PhaseUnloading: boom} }, false, ErrLimitStopFailed, 0},
 		"verifying phase":      {func(s *limitStore) { s.phaseErrs = map[control.Phase]error{control.PhaseVerifying: boom} }, false, ErrLimitStopped, 1},
 	} {
-		f := latchedVision(t, false)
-		s := &limitStore{storeGateway: f.s}
-		if tc.stored {
-			if _, err := f.s.MarkLimitFailure(ctx, "vision", false, time.Now()); err != nil {
-				t.Fatal(err)
-			}
+		checkLimitStore(t, tc, ctx, name, boom)
+	}
+}
+
+func checkLimitStore(t *testing.T, tc limitStoreCase, ctx context.Context, name string, boom error) {
+	t.Helper()
+	f := latchedVision(t, false)
+	s := &limitStore{storeGateway: f.s}
+	if tc.stored {
+		if _, err := f.s.MarkLimitFailure(ctx, "vision", false, time.Now()); err != nil {
+			t.Fatal(err)
 		}
-		tc.edit(s)
-		f.c.store = s
-		err := f.c.EnforceLimits(ctx)
-		quiet := tc.want == ErrLimitStopDeferred || tc.want == ErrLimitCheckSkipped || name == "running transition"
-		if !errors.Is(err, tc.want) || f.stopCount() != tc.stops || (!quiet && !errors.Is(err, boom)) ||
-			(tc.stops == 0 && errors.Is(err, ErrLimitStopped)) {
-			t.Errorf("%s: enforce = %v; calls %v", name, err, f.r.calls)
-		}
-		var log bytes.Buffer
-		if errors.Is(err, ErrLimitStopDeferred) || errors.Is(err, ErrLimitCheckSkipped) {
-			if tickErr := f.c.LimitTick(ctx, &log); tickErr != nil || log.Len() == 0 {
-				t.Errorf("%s: deferred tick = %v; log %q", name, tickErr, log.String())
-			}
+	}
+	tc.edit(s)
+	f.c.store = s
+	err := f.c.EnforceLimits(ctx)
+	quiet := tc.want == ErrLimitStopDeferred || tc.want == ErrLimitCheckSkipped || name == "running transition"
+	if !errors.Is(err, tc.want) || f.stopCount() != tc.stops || (!quiet && !errors.Is(err, boom)) ||
+		(tc.stops == 0 && errors.Is(err, ErrLimitStopped)) {
+		t.Errorf("%s: enforce = %v; calls %v", name, err, f.r.calls)
+	}
+	var log bytes.Buffer
+	if errors.Is(err, ErrLimitStopDeferred) || errors.Is(err, ErrLimitCheckSkipped) {
+		if tickErr := f.c.LimitTick(ctx, &log); tickErr != nil || log.Len() == 0 {
+			t.Errorf("%s: deferred tick = %v; log %q", name, tickErr, log.String())
 		}
 	}
 }
@@ -1253,4 +1254,17 @@ func TestLimitTickChecksUnitBesideFailedPeer(t *testing.T) {
 	if err := h.c.LimitTick(ctx, &log); !errors.Is(err, errFailedPeer) {
 		t.Fatalf("passing check beside a failed peer = %v", err)
 	}
+}
+
+type limitStoreCase struct {
+	edit   func(*limitStore)
+	stored bool
+	want   error
+	stops  int
+}
+
+type settledLimitCase struct {
+	name     string
+	w        control.Workload
+	stopping bool
 }

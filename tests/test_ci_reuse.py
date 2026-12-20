@@ -76,9 +76,9 @@ class CoverageReuseTests(unittest.TestCase):
 
     def test_partial_rerun_cannot_reuse_earlier_attempt_coverage(self):
         artifact = self.stage('go')
-        with mock.patch.dict(os.environ, {'GITHUB_RUN_ATTEMPT': '2'}):
-            with self.assertRaisesRegex(ValueError, 're-run all jobs'):
-                coverage.restore('go', artifact)
+        with mock.patch.dict(os.environ, {'GITHUB_RUN_ATTEMPT': '2'}), \
+                self.assertRaisesRegex(ValueError, 're-run all jobs'):
+            coverage.restore('go', artifact)
         self.assertFalse(coverage.REPORTS['go'].exists())
 
     def test_missing_changed_or_unreadable_reports_do_not_create_coverage(self):

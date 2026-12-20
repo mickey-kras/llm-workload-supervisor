@@ -18,51 +18,56 @@ import (
 func TestComfyUICorrelatedPendingPollsAreQuietAndRemainUnfinished(t *testing.T) {
 	for _, queueKey := range []string{"queue_pending", "queue_running"} {
 		t.Run(queueKey, func(t *testing.T) {
-			ctx := context.Background()
-			f := newContractFixture(t)
-			attempt := comfyUIFixtureAttempt()
-			attempt.Fence = f.state.LeaseFence
-			var historyReads, queueReads atomic.Int64
-			runtime := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				if r.URL.Path != "/queue" {
-					historyReads.Add(1)
-					w.Write([]byte(`{}`))
-					return
-				}
-				queueReads.Add(1)
-				queue := map[string][][]json.RawMessage{"queue_running": {}, "queue_pending": {}}
-				var history map[string]json.RawMessage
-				json.Unmarshal([]byte(comfyUIFixtureHistory(attempt)), &history)
-				var entry map[string]json.RawMessage
-				json.Unmarshal(history[attempt.PromptID], &entry)
-				var tuple []json.RawMessage
-				json.Unmarshal(entry["prompt"], &tuple)
-				queue[queueKey] = append(queue[queueKey], tuple)
-				json.NewEncoder(w).Encode(queue)
-			}))
-			defer runtime.Close()
-			upstream, _ := url.Parse(runtime.URL)
-			attempt.Upstream = runtime.URL
-			attempt.Contract = ComfyUIContract
-			if _, err := f.store.AdmitComfyUIWork(ctx, attempt, ""); err != nil {
-				t.Fatal(err)
-			}
-			h, err := NewWithContext(ctx, f.store, comfyUIConfig(upstream))
-			if err != nil {
-				t.Fatal(err)
-			}
-			for poll := 0; poll < 6; poll++ {
-				if err := h.comfyUI.reconcile(ctx); err != nil {
-					t.Fatalf("normal pending poll reported operational error: %v", err)
-				}
-			}
-			if pending, err := f.store.PendingWork(ctx); err != nil || pending != 1 {
-				t.Fatalf("pending work falsely completed: %d %v", pending, err)
-			}
-			if historyReads.Load() != 3 || queueReads.Load() != 3 {
-				t.Fatalf("poll fetch budget changed: history=%d queue=%d", historyReads.Load(), queueReads.Load())
-			}
+			checkPendingCorrelation(t, queueKey)
 		})
+	}
+}
+
+func checkPendingCorrelation(t *testing.T, queueKey string) {
+	t.Helper()
+	ctx := context.Background()
+	f := newContractFixture(t)
+	attempt := comfyUIFixtureAttempt()
+	attempt.Fence = f.state.LeaseFence
+	var historyReads, queueReads atomic.Int64
+	runtime := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/queue" {
+			historyReads.Add(1)
+			w.Write([]byte(`{}`))
+			return
+		}
+		queueReads.Add(1)
+		queue := map[string][][]json.RawMessage{"queue_running": {}, "queue_pending": {}}
+		var history map[string]json.RawMessage
+		json.Unmarshal([]byte(comfyUIFixtureHistory(attempt)), &history)
+		var entry map[string]json.RawMessage
+		json.Unmarshal(history[attempt.PromptID], &entry)
+		var tuple []json.RawMessage
+		json.Unmarshal(entry["prompt"], &tuple)
+		queue[queueKey] = append(queue[queueKey], tuple)
+		json.NewEncoder(w).Encode(queue)
+	}))
+	defer runtime.Close()
+	upstream, _ := url.Parse(runtime.URL)
+	attempt.Upstream = runtime.URL
+	attempt.Contract = ComfyUIContract
+	if _, err := f.store.AdmitComfyUIWork(ctx, attempt, ""); err != nil {
+		t.Fatal(err)
+	}
+	h, err := NewWithContext(ctx, f.store, comfyUIConfig(upstream))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for poll := 0; poll < 6; poll++ {
+		if err := h.comfyUI.reconcile(ctx); err != nil {
+			t.Fatalf("normal pending poll reported operational error: %v", err)
+		}
+	}
+	if pending, err := f.store.PendingWork(ctx); err != nil || pending != 1 {
+		t.Fatalf("pending work falsely completed: %d %v", pending, err)
+	}
+	if historyReads.Load() != 3 || queueReads.Load() != 3 {
+		t.Fatalf("poll fetch budget changed: history=%d queue=%d", historyReads.Load(), queueReads.Load())
 	}
 }
 

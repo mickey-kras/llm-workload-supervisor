@@ -15,48 +15,53 @@ func TestLaunchSemicolonArgumentsRejectedBeforeLoadedCommandVerification(t *test
 	for _, app := range []string{"vllm"} {
 		for _, field := range []string{"model path", "alias"} {
 			t.Run(app+"/"+field, func(t *testing.T) {
-				n := control.NativeModel{Runtime: app, Endpoint: "http://127.0.0.1:9000", Model: "selected"}
-				raw := string(nativeLaunchFixture(t, &n))
-				command := strings.TrimSpace(strings.Split(raw, "ExecStart=")[1])
-				args := strings.Fields(command)
-				modelPath := args[2]
-				if field == "model path" {
-					badPath := modelPath + ";part"
-					if app == "vllm" {
-						if err := os.Mkdir(badPath, 0700); err != nil {
-							t.Fatal(err)
-						}
-					} else {
-						if err := os.WriteFile(badPath, []byte("model"), 0600); err != nil {
-							t.Fatal(err)
-						}
-					}
-					raw = strings.Replace(raw, modelPath, badPath, 1)
-				} else {
-					n.Model = "a;b"
-					raw = strings.Replace(raw, "selected", n.Model, 1)
-				}
-				command = strings.TrimSpace(strings.Split(raw, "ExecStart=")[1])
-				loaded := "{ path=" + args[0] + " ; argv[]=" + command + " ; ignore_errors=no ; }"
-				if !errors.Is(CheckLoadedLaunchCommand(loaded, command), ErrLaunchChanged) {
-					t.Fatal("fixture did not reproduce the loaded-command delimiter mismatch")
-				}
-				if err := qualifyFixtureLaunch([]byte(raw), n); !errors.Is(err, ErrLaunchUnsupported) {
-					t.Fatalf("owned source accepted an unverifiable command: %v", err)
-				}
-				path := filepath.Join(t.TempDir(), "model.service")
-				if err := os.WriteFile(path, []byte(raw), 0600); err != nil {
-					t.Fatal(err)
-				}
-				if _, err := inspectAutomaticLaunchSourcesWithValidator(path, app, nil, fixtureExecutableValidator); !errors.Is(err, ErrLaunchUnsupported) {
-					t.Fatalf("adopted source accepted an unverifiable command: %v", err)
-				}
-				unchanged, err := os.ReadFile(path)
-				if err != nil || !bytes.Equal(unchanged, []byte(raw)) {
-					t.Fatal("rejected source was modified")
-				}
+				checkLaunchSemicolon(t, app, field)
 			})
 		}
+	}
+}
+
+func checkLaunchSemicolon(t *testing.T, app string, field string) {
+	t.Helper()
+	n := control.NativeModel{Runtime: app, Endpoint: "http://127.0.0.1:9000", Model: "selected"}
+	raw := string(nativeLaunchFixture(t, &n))
+	command := strings.TrimSpace(strings.Split(raw, "ExecStart=")[1])
+	args := strings.Fields(command)
+	modelPath := args[2]
+	if field == "model path" {
+		badPath := modelPath + ";part"
+		if app == "vllm" {
+			if err := os.Mkdir(badPath, 0700); err != nil {
+				t.Fatal(err)
+			}
+		} else {
+			if err := os.WriteFile(badPath, []byte("model"), 0600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		raw = strings.Replace(raw, modelPath, badPath, 1)
+	} else {
+		n.Model = "a;b"
+		raw = strings.Replace(raw, "selected", n.Model, 1)
+	}
+	command = strings.TrimSpace(strings.Split(raw, "ExecStart=")[1])
+	loaded := "{ path=" + args[0] + " ; argv[]=" + command + " ; ignore_errors=no ; }"
+	if !errors.Is(CheckLoadedLaunchCommand(loaded, command), ErrLaunchChanged) {
+		t.Fatal("fixture did not reproduce the loaded-command delimiter mismatch")
+	}
+	if err := qualifyFixtureLaunch([]byte(raw), n); !errors.Is(err, ErrLaunchUnsupported) {
+		t.Fatalf("owned source accepted an unverifiable command: %v", err)
+	}
+	path := filepath.Join(t.TempDir(), "model.service")
+	if err := os.WriteFile(path, []byte(raw), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := inspectAutomaticLaunchSourcesWithValidator(path, app, nil, fixtureExecutableValidator); !errors.Is(err, ErrLaunchUnsupported) {
+		t.Fatalf("adopted source accepted an unverifiable command: %v", err)
+	}
+	unchanged, err := os.ReadFile(path)
+	if err != nil || !bytes.Equal(unchanged, []byte(raw)) {
+		t.Fatal("rejected source was modified")
 	}
 }
 

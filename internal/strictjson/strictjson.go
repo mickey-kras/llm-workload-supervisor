@@ -16,15 +16,15 @@ var ErrDuplicateKey = errors.New("duplicate JSON key")
 // for delimiters, so the duplicate-key walk must bound its own recursion.
 const maxNestingDepth = 10000
 
-// DecodeLimited reads at most max bytes from r and decodes one JSON value
+// DecodeLimited reads at most maxBytes bytes from r and decodes one JSON value
 // into v, rejecting duplicate keys, unknown fields, and trailing values.
-func DecodeLimited(r io.Reader, max int64, v any) error {
-	raw, err := io.ReadAll(io.LimitReader(r, max+1))
+func DecodeLimited(r io.Reader, maxBytes int64, v any) error {
+	raw, err := io.ReadAll(io.LimitReader(r, maxBytes+1))
 	if err != nil {
 		return err
 	}
-	if int64(len(raw)) > max {
-		return fmt.Errorf("json exceeds %d bytes", max)
+	if int64(len(raw)) > maxBytes {
+		return fmt.Errorf("json exceeds %d bytes", maxBytes)
 	}
 	if err := Check(json.NewDecoder(bytes.NewReader(raw))); err != nil {
 		return err

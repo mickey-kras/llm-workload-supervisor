@@ -126,15 +126,7 @@ func TestFreshCLIUserIdleRecoveryWiresConfiguredCgroups(t *testing.T) {
 		os.Args = []string{"llm-mode", "-state", statePath, "-systemctl", "/usr/bin/true", "-target", "idle", "recover-user"}
 		runtime := &stoppedRecoveryRuntime{}
 		factory := func(config gpuruntime.SystemdConfig) (supervisor.Runtime, error) {
-			if config.Catalog == nil {
-				t.Fatalf("accepted catalog not pinned: %#v", config)
-			}
-			text, _ := config.Catalog.Profile("text")
-			media, _ := config.Catalog.Profile("media")
-			if text.Cgroup != "/workloads/text.service" || media.Cgroup != "/workloads/media.service" {
-				t.Fatalf("CLI dropped accepted identity: %#v", config.Catalog)
-			}
-			return runtime, nil
+			return newStoppedRecoveryRuntime(t, config, runtime)
 		}
 		if err := runWithRuntimeFactory(factory); err != nil {
 			t.Fatal(err)
@@ -151,4 +143,17 @@ func TestFreshCLIUserIdleRecoveryWiresConfiguredCgroups(t *testing.T) {
 		}
 		before = state
 	}
+}
+
+func newStoppedRecoveryRuntime(t *testing.T, config gpuruntime.SystemdConfig, runtime *stoppedRecoveryRuntime) (supervisor.Runtime, error) {
+	t.Helper()
+	if config.Catalog == nil {
+		t.Fatalf("accepted catalog not pinned: %#v", config)
+	}
+	text, _ := config.Catalog.Profile("text")
+	media, _ := config.Catalog.Profile("media")
+	if text.Cgroup != "/workloads/text.service" || media.Cgroup != "/workloads/media.service" {
+		t.Fatalf("CLI dropped accepted identity: %#v", config.Catalog)
+	}
+	return runtime, nil
 }

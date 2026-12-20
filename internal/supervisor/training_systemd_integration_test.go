@@ -73,20 +73,7 @@ func TestSystemdTrainingRetainsInvocationUntilExplicitStop(t *testing.T) {
 	}
 	ticker := time.NewTicker(20 * time.Millisecond)
 	defer ticker.Stop()
-	for {
-		state := properties(unit)
-		if state["ActiveState"] == "active" && state["SubState"] == "exited" {
-			if state["InvocationID"] != invocation {
-				t.Fatalf("natural exit lost invocation: %v", state)
-			}
-			break
-		}
-		select {
-		case <-ctx.Done():
-			t.Fatal("trainer did not reach retained active/exited state")
-		case <-ticker.C:
-		}
-	}
+	checkNaturalExit(t, properties, unit, invocation, ctx, ticker)
 	job := control.TrainingJob{ID: "job-one", Token: "token-one", Fence: control.Fence{Incarnation: "session-one", Epoch: 7}, RecipeSHA256: "recipe-one", InvocationID: invocation}
 	evidence, err := f.manager.TrainingTerminal(ctx, p, job)
 	if err != nil || evidence.Outcome != "completed" || !evidence.Matches(job) {
@@ -105,5 +92,23 @@ func TestSystemdTrainingRetainsInvocationUntilExplicitStop(t *testing.T) {
 	raw, err = os.ReadFile(events)
 	if !os.IsNotExist(err) && (err != nil || !strings.Contains("\n"+string(raw), "\npopulated 0\n")) {
 		t.Fatalf("trainer cgroup not released after stop: events=%q error=%v", raw, err)
+	}
+}
+
+func checkNaturalExit(t *testing.T, properties func(unit string) map[string]string, unit string, invocation string, ctx context.Context, ticker *time.Ticker) {
+	t.Helper()
+	for {
+		state := properties(unit)
+		if state["ActiveState"] == "active" && state["SubState"] == "exited" {
+			if state["InvocationID"] != invocation {
+				t.Fatalf("natural exit lost invocation: %v", state)
+			}
+			break
+		}
+		select {
+		case <-ctx.Done():
+			t.Fatal("trainer did not reach retained active/exited state")
+		case <-ticker.C:
+		}
 	}
 }

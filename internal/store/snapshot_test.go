@@ -103,46 +103,48 @@ func TestStateSnapshotAcrossTransitionFinishAndArm(t *testing.T) {
 }
 
 func TestSettingsSnapshotAcrossPolicyChanges(t *testing.T) {
-	for _, change := range []struct {
-		name     string
-		from, to int
-	}{
+	for _, change := range []settingsSnapshotCase{
 		{"enable and arm", 0, 5},
 		{"change timeout", 5, 30},
 		{"disable", 5, 0},
 	} {
 		t.Run(change.name, func(t *testing.T) {
-			ctx := context.Background()
-			s, _ := policyFixture(t)
-			if change.from != 0 {
-				enablePolicy(t, s)
-				armForTest(t, s, policyEpoch.Add(5*time.Minute), policyEpoch)
-			}
-			before, err := s.Settings(ctx)
-			if err != nil {
-				t.Fatal(err)
-			}
-			e := snapshotSettingsPrecondition(t, s, before.SettingsRevision)
-			writer := snapshotWriter(t, s)
-			q := &snapshotQuerier{db: s.db, commit: func(ctx context.Context) error {
-				_, err := writer.SetIdlePolicy(ctx, e, control.IdlePolicy{TimeoutMinutes: change.to})
-				if err != nil || change.to != 5 {
-					return err
-				}
-				return armRow(ctx, writer, policyEpoch.Add(5*time.Minute), policyEpoch)
-			}}
-			got, err := readPolicyState(ctx, q)
-			if q.err != nil {
-				t.Fatalf("concurrent settings change: %v", q.err)
-			}
-			if err != nil || !reflect.DeepEqual(got, before) {
-				t.Fatalf("settings mixed revisions: got=%+v before=%+v err=%v", got, before, err)
-			}
-			after, err := s.Settings(ctx)
-			if err != nil || after.SettingsRevision == before.SettingsRevision || after.Policy.TimeoutMinutes != change.to || (after.ArmedDeadline != nil) != (change.to == 5) {
-				t.Fatalf("settings change did not commit: %+v, %v", after, err)
-			}
+			checkSettingsSnapshot(t, change)
 		})
+	}
+}
+
+func checkSettingsSnapshot(t *testing.T, change settingsSnapshotCase) {
+	t.Helper()
+	ctx := context.Background()
+	s, _ := policyFixture(t)
+	if change.from != 0 {
+		enablePolicy(t, s)
+		armForTest(t, s, policyEpoch.Add(5*time.Minute), policyEpoch)
+	}
+	before, err := s.Settings(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e := snapshotSettingsPrecondition(t, s, before.SettingsRevision)
+	writer := snapshotWriter(t, s)
+	q := &snapshotQuerier{db: s.db, commit: func(ctx context.Context) error {
+		_, err := writer.SetIdlePolicy(ctx, e, control.IdlePolicy{TimeoutMinutes: change.to})
+		if err != nil || change.to != 5 {
+			return err
+		}
+		return armRow(ctx, writer, policyEpoch.Add(5*time.Minute), policyEpoch)
+	}}
+	got, err := readPolicyState(ctx, q)
+	if q.err != nil {
+		t.Fatalf("concurrent settings change: %v", q.err)
+	}
+	if err != nil || !reflect.DeepEqual(got, before) {
+		t.Fatalf("settings mixed revisions: got=%+v before=%+v err=%v", got, before, err)
+	}
+	after, err := s.Settings(ctx)
+	if err != nil || after.SettingsRevision == before.SettingsRevision || after.Policy.TimeoutMinutes != change.to || (after.ArmedDeadline != nil) != (change.to == 5) {
+		t.Fatalf("settings change did not commit: %+v, %v", after, err)
 	}
 }
 
@@ -235,4 +237,9 @@ func TestStateAndSettingsReadOnlyWhileWriterHeld(t *testing.T) {
 			}
 		})
 	}
+}
+
+type settingsSnapshotCase struct {
+	name     string
+	from, to int
 }

@@ -38,32 +38,37 @@ func TestOwnershipTransferMatrix(t *testing.T) {
 		for _, workload := range []control.Workload{control.WorkloadText, control.WorkloadMedia, control.WorkloadIdle} {
 			for _, target := range []control.Workload{control.WorkloadText, control.WorkloadMedia, control.WorkloadIdle} {
 				t.Run(string(source)+"/"+string(workload)+"/"+string(target), func(t *testing.T) {
-					stateStore := openStore(t)
-					before := ownershipState(t, stateStore, source, workload)
-					runtime := &fakeRuntime{active: workload, mediaReady: true}
-					controller := testController(t, stateStore, runtime)
-					change := controller.TransferToUser
-					wantOwner := control.OwnerUser
-					if source == control.OwnerUser {
-						change, wantOwner = controller.TransferToSupervisor, control.OwnerSupervisor
-					}
-					state, err := change(context.Background(), target, "operator")
-					if err != nil {
-						t.Fatal(err)
-					}
-					admission := control.AdmissionClosed
-					if wantOwner == control.OwnerSupervisor && target != control.WorkloadIdle {
-						admission = control.AdmissionOpen
-					}
-					if state.Owner != wantOwner || state.ActiveWorkload != target || state.DesiredWorkload != target || state.Phase != control.PhaseStable || state.Health != control.HealthHealthy || state.Admission != admission || state.LeaseFence.Epoch != before.LeaseFence.Epoch+1 {
-						t.Fatalf("bad transfer: %#v", state)
-					}
-					if _, err := stateStore.AdmitWorkToken(context.Background(), "stale", "", target, before.LeaseFence); !errors.Is(err, store.ErrStaleFence) && target != control.WorkloadIdle {
-						t.Fatalf("old fence accepted: %v", err)
-					}
+					checkOwnershipTransfer(t, source, workload, target)
 				})
 			}
 		}
+	}
+}
+
+func checkOwnershipTransfer(t *testing.T, source control.Owner, workload control.Workload, target control.Workload) {
+	t.Helper()
+	stateStore := openStore(t)
+	before := ownershipState(t, stateStore, source, workload)
+	runtime := &fakeRuntime{active: workload, mediaReady: true}
+	controller := testController(t, stateStore, runtime)
+	change := controller.TransferToUser
+	wantOwner := control.OwnerUser
+	if source == control.OwnerUser {
+		change, wantOwner = controller.TransferToSupervisor, control.OwnerSupervisor
+	}
+	state, err := change(context.Background(), target, "operator")
+	if err != nil {
+		t.Fatal(err)
+	}
+	admission := control.AdmissionClosed
+	if wantOwner == control.OwnerSupervisor && target != control.WorkloadIdle {
+		admission = control.AdmissionOpen
+	}
+	if state.Owner != wantOwner || state.ActiveWorkload != target || state.DesiredWorkload != target || state.Phase != control.PhaseStable || state.Health != control.HealthHealthy || state.Admission != admission || state.LeaseFence.Epoch != before.LeaseFence.Epoch+1 {
+		t.Fatalf("bad transfer: %#v", state)
+	}
+	if _, err := stateStore.AdmitWorkToken(context.Background(), "stale", "", target, before.LeaseFence); !errors.Is(err, store.ErrStaleFence) && target != control.WorkloadIdle {
+		t.Fatalf("old fence accepted: %v", err)
 	}
 }
 
@@ -132,6 +137,24 @@ func TestTransferDrainsRegisteredWorkBeforeChangingRuntime(t *testing.T) {
 		state, err := controller.TransferToUser(context.Background(), control.WorkloadMedia, "test")
 		done <- result{state, err}
 	}()
+	checkTransferDrain(t, stateStore)
+	select {
+	case got := <-done:
+		t.Fatalf("finished before work: %#v", got)
+	default:
+	}
+	if err := stateStore.FinishWorkToken(context.Background(), "job", control.WorkloadText, before.LeaseFence, token, store.WorkCompleted); err != nil {
+		t.Fatal(err)
+	}
+	got := <-done
+	if got.err != nil || got.state.Owner != control.OwnerUser {
+		t.Fatalf("drained transfer: %#v", got)
+	}
+	assertCalls(t, runtime.calls, "stop text", "start media")
+}
+
+func checkTransferDrain(t *testing.T, stateStore *store.Store) {
+	t.Helper()
 	deadline := time.Now().Add(time.Second)
 	for {
 		state, err := stateStore.State(context.Background())
@@ -152,60 +175,52 @@ func TestTransferDrainsRegisteredWorkBeforeChangingRuntime(t *testing.T) {
 		}
 		time.Sleep(time.Millisecond)
 	}
-	select {
-	case got := <-done:
-		t.Fatalf("finished before work: %#v", got)
-	default:
-	}
-	if err := stateStore.FinishWorkToken(context.Background(), "job", control.WorkloadText, before.LeaseFence, token, store.WorkCompleted); err != nil {
-		t.Fatal(err)
-	}
-	got := <-done
-	if got.err != nil || got.state.Owner != control.OwnerUser {
-		t.Fatalf("drained transfer: %#v", got)
-	}
-	assertCalls(t, runtime.calls, "stop text", "start media")
 }
 
 func TestFailedUserChangesNeverRestartStoppedWork(t *testing.T) {
 	for _, transfer := range []bool{false, true} {
 		for _, failure := range []string{"start", "health", "cancel", "phase"} {
 			t.Run(failure+map[bool]string{false: "/switch", true: "/return"}[transfer], func(t *testing.T) {
-				stateStore := openStore(t)
-				ownershipState(t, stateStore, control.OwnerUser, control.WorkloadText)
-				runtime := &fakeRuntime{active: control.WorkloadText, mediaReady: true}
-				controller := testController(t, stateStore, runtime)
-				controller.config.VerifyTimeout = 5 * time.Millisecond
-				ctx, cancel := context.WithCancel(context.Background())
-				defer cancel()
-				switch failure {
-				case "start":
-					runtime.startErr = errors.New("failed start")
-				case "health":
-					runtime.healthFailures = 1000
-				case "cancel":
-					runtime.cancelOnStop = cancel
-				case "phase":
-					controller.store = &phaseFailureAfterStop{storeGateway: stateStore}
-				}
-				change := controller.SwitchUser
-				if transfer {
-					change = controller.TransferToSupervisor
-				}
-				state, err := change(ctx, control.WorkloadMedia, "operator")
-				if err == nil || state.Owner != control.OwnerUser || state.Health != control.HealthError || state.Admission != control.AdmissionClosed || state.ActiveWorkload != control.WorkloadUnknown {
-					t.Fatalf("failure: %#v %v", state, err)
-				}
-				for _, call := range runtime.calls {
-					if call == "start text" {
-						t.Fatalf("resurrected user work: %v", runtime.calls)
-					}
-				}
-				if _, err := change(context.Background(), control.WorkloadText, "operator"); !errors.Is(err, ErrRecoveryRequired) {
-					t.Fatalf("unrecovered change: %v", err)
-				}
+				checkFailedUserChange(t, failure, transfer)
 			})
 		}
+	}
+}
+
+func checkFailedUserChange(t *testing.T, failure string, transfer bool) {
+	t.Helper()
+	stateStore := openStore(t)
+	ownershipState(t, stateStore, control.OwnerUser, control.WorkloadText)
+	runtime := &fakeRuntime{active: control.WorkloadText, mediaReady: true}
+	controller := testController(t, stateStore, runtime)
+	controller.config.VerifyTimeout = 5 * time.Millisecond
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	switch failure {
+	case "start":
+		runtime.startErr = errors.New("failed start")
+	case "health":
+		runtime.healthFailures = 1000
+	case "cancel":
+		runtime.cancelOnStop = cancel
+	case "phase":
+		controller.store = &phaseFailureAfterStop{storeGateway: stateStore}
+	}
+	change := controller.SwitchUser
+	if transfer {
+		change = controller.TransferToSupervisor
+	}
+	state, err := change(ctx, control.WorkloadMedia, "operator")
+	if err == nil || state.Owner != control.OwnerUser || state.Health != control.HealthError || state.Admission != control.AdmissionClosed || state.ActiveWorkload != control.WorkloadUnknown {
+		t.Fatalf("failure: %#v %v", state, err)
+	}
+	for _, call := range runtime.calls {
+		if call == "start text" {
+			t.Fatalf("resurrected user work: %v", runtime.calls)
+		}
+	}
+	if _, err := change(context.Background(), control.WorkloadText, "operator"); !errors.Is(err, ErrRecoveryRequired) {
+		t.Fatalf("unrecovered change: %v", err)
 	}
 }
 
@@ -287,96 +302,108 @@ func TestOwnershipCrashBoundariesPreserveCommittedOwner(t *testing.T) {
 	for _, source := range []control.Owner{control.OwnerSupervisor, control.OwnerUser} {
 		for _, point := range []string{"draining", "unloading", "loading", "verifying", "commit", "committed"} {
 			t.Run(string(source)+"/"+point, func(t *testing.T) {
-				ctx := context.Background()
-				path := filepath.Join(t.TempDir(), "state.db")
-				stateStore, err := store.Open(ctx, path)
-				if err != nil {
-					t.Fatal(err)
-				}
-				before := ownershipState(t, stateStore, source, control.WorkloadText)
-				runtime := &fakeRuntime{active: control.WorkloadText, mediaReady: true}
-				controller := testController(t, crashStore{stateStore, point}, runtime)
-				change := controller.TransferToUser
-				targetOwner := control.OwnerUser
-				if source == control.OwnerUser {
-					change = controller.TransferToSupervisor
-					targetOwner = control.OwnerSupervisor
-				}
-				func() {
-					defer func() {
-						if p := recover(); p != nil && p != "process stopped" {
-							panic(p)
-						}
-					}()
-					_, _ = change(ctx, control.WorkloadMedia, "operator")
-				}()
-				if err := stateStore.Close(); err != nil {
-					t.Fatal(err)
-				}
-				reopened, err := store.Open(ctx, path)
-				if err != nil {
-					t.Fatal(err)
-				}
-				defer reopened.Close()
-				stored, err := reopened.State(ctx)
-				if err != nil {
-					t.Fatal(err)
-				}
-				if stored.LeaseFence.Epoch != before.LeaseFence.Epoch+1 {
-					t.Fatalf("restart fence: %#v", stored)
-				}
-				wantOwner := source
-				if point == "committed" {
-					wantOwner = targetOwner
-				}
-				if stored.Owner != wantOwner {
-					t.Fatalf("premature owner commit: %#v", stored)
-				}
-				if point != "committed" {
-					runtime.calls = nil
-					fresh := testController(t, reopened, runtime)
-					state, err := fresh.Reconcile(ctx)
-					if source == control.OwnerSupervisor {
-						if !errors.Is(err, ErrRecoveryRequired) || state.Owner != source || state.Admission != control.AdmissionClosed || len(runtime.calls) > 0 {
-							t.Fatalf("restart recovery: %#v %v %v", state, err, runtime.calls)
-						}
-						if _, err := fresh.Recover(ctx); err != nil {
-							t.Fatal(err)
-						}
-					} else {
-						if !errors.Is(err, ErrUserOwned) || state.Owner != source || len(runtime.calls) > 0 {
-							t.Fatalf("restart recovery: %#v %v %v", state, err, runtime.calls)
-						}
-						_, _ = fresh.RecoverUser(ctx, control.WorkloadText, "operator")
-					}
-				}
-				// Ownership and target are retained in the durable transition audit.
-				db, err := sql.Open("sqlite", path)
-				if err != nil {
-					t.Fatal(err)
-				}
-				defer db.Close()
-				var sourceJSON, targetJSON []byte
-				var status, initiator string
-				if err := db.QueryRow(`SELECT source_state,target_state,status,initiator FROM transitions`).Scan(&sourceJSON, &targetJSON, &status, &initiator); err != nil {
-					t.Fatal(err)
-				}
-				var auditSource, auditTarget control.State
-				if err := json.Unmarshal(sourceJSON, &auditSource); err != nil {
-					t.Fatal(err)
-				}
-				if err := json.Unmarshal(targetJSON, &auditTarget); err != nil {
-					t.Fatal(err)
-				}
-				wantStatus := "failed"
-				if point == "committed" {
-					wantStatus = "committed"
-				}
-				if auditSource.Owner != source || auditTarget.Owner != targetOwner || auditTarget.DesiredWorkload != control.WorkloadMedia || status != wantStatus || initiator != "operator" {
-					t.Fatalf("audit source=%#v target=%#v status=%s initiator=%s", auditSource, auditTarget, status, initiator)
-				}
+				checkOwnershipCrash(t, source, point)
 			})
 		}
+	}
+}
+
+func checkOwnershipCrash(t *testing.T, source control.Owner, point string) {
+	t.Helper()
+	ctx := context.Background()
+	path := filepath.Join(t.TempDir(), "state.db")
+	stateStore, err := store.Open(ctx, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	before := ownershipState(t, stateStore, source, control.WorkloadText)
+	runtime := &fakeRuntime{active: control.WorkloadText, mediaReady: true}
+	controller := testController(t, crashStore{stateStore, point}, runtime)
+	change := controller.TransferToUser
+	targetOwner := control.OwnerUser
+	if source == control.OwnerUser {
+		change = controller.TransferToSupervisor
+		targetOwner = control.OwnerSupervisor
+	}
+	func() { triggerOwnershipCrash(change, ctx) }()
+	if err := stateStore.Close(); err != nil {
+		t.Fatal(err)
+	}
+	reopened, err := store.Open(ctx, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reopened.Close()
+	stored, err := reopened.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if stored.LeaseFence.Epoch != before.LeaseFence.Epoch+1 {
+		t.Fatalf("restart fence: %#v", stored)
+	}
+	wantOwner := source
+	if point == "committed" {
+		wantOwner = targetOwner
+	}
+	if stored.Owner != wantOwner {
+		t.Fatalf("premature owner commit: %#v", stored)
+	}
+	if point != "committed" {
+		runtime.calls = nil
+		fresh := testController(t, reopened, runtime)
+		checkRestartRecovery(t, fresh, ctx, source, runtime)
+	}
+	// Ownership and target are retained in the durable transition audit.
+	db, err := sql.Open("sqlite", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	var sourceJSON, targetJSON []byte
+	var status, initiator string
+	if err := db.QueryRow(`SELECT source_state,target_state,status,initiator FROM transitions`).Scan(&sourceJSON, &targetJSON, &status, &initiator); err != nil {
+		t.Fatal(err)
+	}
+	var auditSource, auditTarget control.State
+	if err := json.Unmarshal(sourceJSON, &auditSource); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(targetJSON, &auditTarget); err != nil {
+		t.Fatal(err)
+	}
+	wantStatus := "failed"
+	if point == "committed" {
+		wantStatus = "committed"
+	}
+	if auditSource.Owner != source || auditTarget.Owner != targetOwner || auditTarget.DesiredWorkload != control.WorkloadMedia || status != wantStatus || initiator != "operator" {
+		t.Fatalf("audit source=%#v target=%#v status=%s initiator=%s", auditSource, auditTarget, status, initiator)
+	}
+}
+
+func triggerOwnershipCrash(change func(ctx context.Context, target control.Workload, initiator string) (control.State, error), ctx context.Context) {
+	defer func() {
+		if p := recover(); p != nil && p != "process stopped" {
+			panic(p)
+		}
+	}()
+	_, _ = change(ctx, control.WorkloadMedia, "operator")
+}
+
+func checkRestartRecovery(t *testing.T, fresh *Controller, ctx context.Context, source control.Owner, runtime *fakeRuntime) {
+	t.Helper()
+	state, err := fresh.Reconcile(ctx)
+	if source == control.OwnerSupervisor {
+		if !errors.Is(err, ErrRecoveryRequired) || state.Owner != source || state.Admission != control.AdmissionClosed || len(runtime.calls) > 0 {
+			t.Fatalf("restart recovery: %#v %v %v", state, err, runtime.calls)
+		}
+		if _, err := fresh.Recover(ctx); err != nil {
+			t.Fatal(err)
+		}
+	} else {
+		if !errors.Is(err, ErrUserOwned) || state.Owner != source || len(runtime.calls) > 0 {
+			t.Fatalf("restart recovery: %#v %v %v", state, err, runtime.calls)
+		}
+		_, _ = fresh.RecoverUser(ctx, control.WorkloadText, "operator")
 	}
 }
 

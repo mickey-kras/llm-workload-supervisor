@@ -13,7 +13,8 @@ from unittest.mock import MagicMock, patch
 
 WORKER = Path(__file__).resolve().parents[2] / "internal/llmtraining/worker.py"
 SPEC = importlib.util.spec_from_file_location("training_worker", WORKER)
-assert SPEC is not None and SPEC.loader is not None
+assert SPEC is not None
+assert SPEC.loader is not None
 worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
 

@@ -1552,31 +1552,7 @@ func TestResumeFinishesCommittedDeleteBeforeReAdd(t *testing.T) {
 // AtomicWrite faults on create and overwrite: the visibly mutated file is
 // covered by rollback, not skipped.
 func TestAtomicWriteLandedErrorIsRolledBack(t *testing.T) {
-	t.Run("create", func(t *testing.T) {
-		backend, home, r := fixture(t)
-		backend.runCommand = fakeOwnedCommandFor(home)
-		profile, _ := ownedFixtureProfile(t, home, "vision", 9100)
-		r.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{profile}}
-		restore := ownedAtomicWrite
-		ownedAtomicWrite = func(path string, data []byte) error {
-			// The rename lands, then the parent-dir sync reports failure.
-			if err := deployment.AtomicWrite(path, data); err != nil {
-				return err
-			}
-			return errors.New("dir sync fault")
-		}
-		defer func() { ownedAtomicWrite = restore }()
-		if err := backend.Apply(context.Background(), home, r); err == nil {
-			t.Fatal("fault swallowed")
-		}
-		ownedAtomicWrite = restore
-		if _, err := os.Lstat(filepath.Join(ownedUnitDirectory(home), profile.Unit)); !errors.Is(err, os.ErrNotExist) {
-			t.Fatal("landed unit left orphaned after rollback")
-		}
-		if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); present {
-			t.Fatal("journal left behind after covered rollback")
-		}
-	})
+	t.Run("create", checkLandedWriteRollback)
 
 	t.Run("overwrite", func(t *testing.T) {
 		backend, home, r := fixture(t)
@@ -1615,6 +1591,33 @@ func TestAtomicWriteLandedErrorIsRolledBack(t *testing.T) {
 			t.Fatal("journal left behind after covered rollback")
 		}
 	})
+}
+
+func checkLandedWriteRollback(t *testing.T) {
+	t.Helper()
+	backend, home, r := fixture(t)
+	backend.runCommand = fakeOwnedCommandFor(home)
+	profile, _ := ownedFixtureProfile(t, home, "vision", 9100)
+	r.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{profile}}
+	restore := ownedAtomicWrite
+	ownedAtomicWrite = func(path string, data []byte) error {
+		// The rename lands, then the parent-dir sync reports failure.
+		if err := deployment.AtomicWrite(path, data); err != nil {
+			return err
+		}
+		return errors.New("dir sync fault")
+	}
+	defer func() { ownedAtomicWrite = restore }()
+	if err := backend.Apply(context.Background(), home, r); err == nil {
+		t.Fatal("fault swallowed")
+	}
+	ownedAtomicWrite = restore
+	if _, err := os.Lstat(filepath.Join(ownedUnitDirectory(home), profile.Unit)); !errors.Is(err, os.ErrNotExist) {
+		t.Fatal("landed unit left orphaned after rollback")
+	}
+	if _, present, _ := readOwnedUnitJournal(filepath.Join(home, ".config/llm-workload-supervisor")); present {
+		t.Fatal("journal left behind after covered rollback")
+	}
 }
 
 // TestUndetectableWriteRetainsJournal injects a write fault whose landing

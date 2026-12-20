@@ -96,43 +96,48 @@ func temporaryManagerFixture(t *testing.T) (*SystemdManager, *temporaryUnitRunne
 func TestLegacyTemporaryCleanupStopsOnlyRecordedInvocation(t *testing.T) {
 	for _, mode := range []string{"recorded", "unknown", "replaced", "changed-file", "changed-source", "populated", "stopped"} {
 		t.Run(mode, func(t *testing.T) {
-			m, r, v := temporaryManagerFixture(t)
-			r.active = true
-			r.invocation = strings.Repeat("a", 32)
-			invocation := r.invocation
-			switch mode {
-			case "unknown":
-				invocation = ""
-			case "replaced":
-				invocation = strings.Repeat("b", 32)
-			case "changed-file":
-				if err := os.WriteFile(v.LaunchFile, []byte("changed"), 0600); err != nil {
-					t.Fatal(err)
-				}
-			case "changed-source":
-				r.changed = true
-			case "populated":
-				writeEvents(t, m.cgroups.root, "user.test/app.slice/ollama.service", "populated 1\n")
-			case "stopped":
-				r.active = false
-				invocation = ""
-			}
-			err := m.StopTemporaryDiscovery(t.Context(), v, invocation)
-			if mode == "recorded" || mode == "stopped" {
-				if err != nil {
-					t.Fatal(err)
-				}
-			} else if err == nil {
-				t.Fatal("unsafe cleanup accepted")
-			}
-			expectedStops := 0
-			if mode == "recorded" || mode == "populated" {
-				expectedStops = 1
-			}
-			if r.stops != expectedStops || r.starts != 0 {
-				t.Fatal("unexpected lifecycle command", r.stops, r.starts)
-			}
+			checkLegacyCleanup(t, mode)
 		})
+	}
+}
+
+func checkLegacyCleanup(t *testing.T, mode string) {
+	t.Helper()
+	m, r, v := temporaryManagerFixture(t)
+	r.active = true
+	r.invocation = strings.Repeat("a", 32)
+	invocation := r.invocation
+	switch mode {
+	case "unknown":
+		invocation = ""
+	case "replaced":
+		invocation = strings.Repeat("b", 32)
+	case "changed-file":
+		if err := os.WriteFile(v.LaunchFile, []byte("changed"), 0600); err != nil {
+			t.Fatal(err)
+		}
+	case "changed-source":
+		r.changed = true
+	case "populated":
+		writeEvents(t, m.cgroups.root, "user.test/app.slice/ollama.service", "populated 1\n")
+	case "stopped":
+		r.active = false
+		invocation = ""
+	}
+	err := m.StopTemporaryDiscovery(t.Context(), v, invocation)
+	if mode == "recorded" || mode == "stopped" {
+		if err != nil {
+			t.Fatal(err)
+		}
+	} else if err == nil {
+		t.Fatal("unsafe cleanup accepted")
+	}
+	expectedStops := 0
+	if mode == "recorded" || mode == "populated" {
+		expectedStops = 1
+	}
+	if r.stops != expectedStops || r.starts != 0 {
+		t.Fatal("unexpected lifecycle command", r.stops, r.starts)
 	}
 }
 

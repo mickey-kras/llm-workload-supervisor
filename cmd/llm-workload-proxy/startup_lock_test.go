@@ -265,57 +265,62 @@ func TestProxyServiceRetainsLockThroughSignalAndHandlerDrain(t *testing.T) {
 func TestProxyStartupLockStopsWhileMaintenanceIsActive(t *testing.T) {
 	for _, reason := range []string{"timeout", "cancellation"} {
 		t.Run(reason, func(t *testing.T) {
-			statePath := filepath.Join(t.TempDir(), "state.db")
-			holder, err := lock.TryAcquire(statePath + ".proxy.lock")
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer holder.Close()
-			ctx, cancel := context.WithCancel(context.Background())
-			defer cancel()
-			timeout := 40 * time.Millisecond
-			want := context.DeadlineExceeded
-			if reason == "cancellation" {
-				timeout = time.Second
-				want = context.Canceled
-			}
-			done := make(chan error, 1)
-			go func() {
-				shared, err := acquireProxyLifetimeLock(ctx, statePath, timeout)
-				if shared != nil {
-					shared.Close()
-				}
-				done <- err
-			}()
-			if reason == "cancellation" {
-				select {
-				case err := <-done:
-					t.Fatalf("startup did not wait for maintenance: %v", err)
-				case <-time.After(20 * time.Millisecond):
-				}
-				cancel()
-			}
-			select {
-			case err := <-done:
-				if !errors.Is(err, want) || !strings.Contains(err.Error(), "exclusive maintenance") {
-					t.Fatalf("startup error = %v, want clear contention error wrapping %v", err, want)
-				}
-			case <-time.After(time.Second):
-				t.Fatal("startup did not stop waiting")
-			}
-			if _, err := os.Stat(statePath); !os.IsNotExist(err) {
-				t.Fatalf("startup touched state before acquiring its lock: %v", err)
-			}
-			if err := holder.Close(); err != nil {
-				t.Fatal(err)
-			}
-			maintenance, err := lock.TryAcquire(statePath + ".proxy.lock")
-			if err != nil {
-				t.Fatalf("canceled startup retained a shared lock: %v", err)
-			}
-			maintenance.Close()
+			checkProxyMaintenanceLock(t, reason)
 		})
 	}
+}
+
+func checkProxyMaintenanceLock(t *testing.T, reason string) {
+	t.Helper()
+	statePath := filepath.Join(t.TempDir(), "state.db")
+	holder, err := lock.TryAcquire(statePath + ".proxy.lock")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer holder.Close()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	timeout := 40 * time.Millisecond
+	want := context.DeadlineExceeded
+	if reason == "cancellation" {
+		timeout = time.Second
+		want = context.Canceled
+	}
+	done := make(chan error, 1)
+	go func() {
+		shared, err := acquireProxyLifetimeLock(ctx, statePath, timeout)
+		if shared != nil {
+			shared.Close()
+		}
+		done <- err
+	}()
+	if reason == "cancellation" {
+		select {
+		case err := <-done:
+			t.Fatalf("startup did not wait for maintenance: %v", err)
+		case <-time.After(20 * time.Millisecond):
+		}
+		cancel()
+	}
+	select {
+	case err := <-done:
+		if !errors.Is(err, want) || !strings.Contains(err.Error(), "exclusive maintenance") {
+			t.Fatalf("startup error = %v, want clear contention error wrapping %v", err, want)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("startup did not stop waiting")
+	}
+	if _, err := os.Stat(statePath); !os.IsNotExist(err) {
+		t.Fatalf("startup touched state before acquiring its lock: %v", err)
+	}
+	if err := holder.Close(); err != nil {
+		t.Fatal(err)
+	}
+	maintenance, err := lock.TryAcquire(statePath + ".proxy.lock")
+	if err != nil {
+		t.Fatalf("canceled startup retained a shared lock: %v", err)
+	}
+	maintenance.Close()
 }
 
 func TestProxyStartupLockAcquiresAfterMaintenanceAndRetainsLifetime(t *testing.T) {

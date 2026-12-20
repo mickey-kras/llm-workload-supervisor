@@ -35,73 +35,77 @@ func (r *recoverySafetyRuntime) Observe(ctx context.Context) (gpuruntime.Snapsho
 func TestRecoverInitiallyOpenFailureClosesAdmission(t *testing.T) {
 	for _, failure := range []string{"observation", "stop", "release", "health", "cancellation"} {
 		t.Run(failure, func(t *testing.T) {
-			ctx, cancel := context.WithCancel(context.Background())
-			defer cancel()
-			s := openStore(t)
-			r := &recoverySafetyRuntime{fakeRuntime: fakeRuntime{active: control.WorkloadText}}
-			c := testController(t, s, r)
-			before, err := c.Reconcile(ctx)
-			if err != nil {
-				t.Fatal(err)
-			}
-			c.config.ActionTimeout = 5 * time.Millisecond
-			c.config.VerifyTimeout = 10 * time.Millisecond
-			switch failure {
-			case "observation":
-				r.observeErr = errors.New("observation failed")
-			case "health":
-				r.healthFailures = 1000000
-			case "stop":
-				r.active = control.WorkloadMedia
-				r.stopErr = errors.New("stop failed")
-			case "release":
-				r.active = control.WorkloadMedia
-				r.blockRelease = true
-			case "cancellation":
-				r.onObserve = cancel
-				r.observeErr = context.Canceled
-			}
-			if failure == "stop" || failure == "release" {
-				before.ActiveWorkload = control.WorkloadMedia
-				before.DesiredWorkload = control.WorkloadMedia
-				before, err = s.UpdateState(ctx, before.Version, before)
-				if err != nil {
-					t.Fatal(err)
-				}
-			}
-			_, err = c.Recover(ctx)
-			if err == nil {
-				t.Fatal("recovery unexpectedly succeeded")
-			}
-			after, err := s.State(context.Background())
-			if err != nil {
-				t.Fatal(err)
-			}
-			if after.Admission != control.AdmissionClosed || after.Health != control.HealthError || after.ActiveWorkload != control.WorkloadUnknown || after.Phase != control.PhaseReconciling {
-				t.Fatalf("failed recovery left unsafe state: %#v", after)
-			}
-			if after.LeaseFence == before.LeaseFence {
-				t.Fatal("recovery did not fence old admissions")
-			}
-			if _, err := s.AdmitWorkToken(context.Background(), "after-failure", "", control.WorkloadText, after.LeaseFence); !errors.Is(err, store.ErrAdmissionClosed) {
-				t.Fatalf("admission after failure = %v", err)
-			}
-			upstream, _ := url.Parse("http://127.0.0.1:1")
-			handler, err := proxy.NewWithContext(context.Background(), s, proxy.Config{Upstream: upstream, Workload: before.ActiveWorkload, ExecutionRoutes: []proxy.Route{{Method: http.MethodPost, Path: "/execute"}}})
-			if err != nil {
-				t.Fatal(err)
-			}
-			request := httptest.NewRequest(http.MethodPost, "/execute", nil)
-			request.Header.Set(proxy.DefaultRequestIDHeader, "proxy-after-failure")
-			request.Header.Set(proxy.DefaultFenceIDHeader, after.LeaseFence.Incarnation)
-			request.Header.Set(proxy.DefaultFenceEpochHeader, strconv.FormatUint(after.LeaseFence.Epoch, 10))
-			response := httptest.NewRecorder()
-			handler.ServeHTTP(response, request)
-			if response.Code != http.StatusServiceUnavailable {
-				t.Fatalf("proxy admission after failure = %d: %s", response.Code, response.Body.String())
-			}
-
+			checkInitialRecovery(t, failure)
 		})
+	}
+}
+
+func checkInitialRecovery(t *testing.T, failure string) {
+	t.Helper()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	s := openStore(t)
+	r := &recoverySafetyRuntime{fakeRuntime: fakeRuntime{active: control.WorkloadText}}
+	c := testController(t, s, r)
+	before, err := c.Reconcile(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.config.ActionTimeout = 5 * time.Millisecond
+	c.config.VerifyTimeout = 10 * time.Millisecond
+	switch failure {
+	case "observation":
+		r.observeErr = errors.New("observation failed")
+	case "health":
+		r.healthFailures = 1000000
+	case "stop":
+		r.active = control.WorkloadMedia
+		r.stopErr = errors.New("stop failed")
+	case "release":
+		r.active = control.WorkloadMedia
+		r.blockRelease = true
+	case "cancellation":
+		r.onObserve = cancel
+		r.observeErr = context.Canceled
+	}
+	if failure == "stop" || failure == "release" {
+		before.ActiveWorkload = control.WorkloadMedia
+		before.DesiredWorkload = control.WorkloadMedia
+		before, err = s.UpdateState(ctx, before.Version, before)
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	_, err = c.Recover(ctx)
+	if err == nil {
+		t.Fatal("recovery unexpectedly succeeded")
+	}
+	after, err := s.State(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if after.Admission != control.AdmissionClosed || after.Health != control.HealthError || after.ActiveWorkload != control.WorkloadUnknown || after.Phase != control.PhaseReconciling {
+		t.Fatalf("failed recovery left unsafe state: %#v", after)
+	}
+	if after.LeaseFence == before.LeaseFence {
+		t.Fatal("recovery did not fence old admissions")
+	}
+	if _, err := s.AdmitWorkToken(context.Background(), "after-failure", "", control.WorkloadText, after.LeaseFence); !errors.Is(err, store.ErrAdmissionClosed) {
+		t.Fatalf("admission after failure = %v", err)
+	}
+	upstream, _ := url.Parse("http://127.0.0.1:1")
+	handler, err := proxy.NewWithContext(context.Background(), s, proxy.Config{Upstream: upstream, Workload: before.ActiveWorkload, ExecutionRoutes: []proxy.Route{{Method: http.MethodPost, Path: "/execute"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	request := httptest.NewRequest(http.MethodPost, "/execute", nil)
+	request.Header.Set(proxy.DefaultRequestIDHeader, "proxy-after-failure")
+	request.Header.Set(proxy.DefaultFenceIDHeader, after.LeaseFence.Incarnation)
+	request.Header.Set(proxy.DefaultFenceEpochHeader, strconv.FormatUint(after.LeaseFence.Epoch, 10))
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	if response.Code != http.StatusServiceUnavailable {
+		t.Fatalf("proxy admission after failure = %d: %s", response.Code, response.Body.String())
 	}
 }
 
