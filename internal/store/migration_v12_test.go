@@ -51,20 +51,25 @@ func TestMigratesV11SeedingSettingsOffAndPreservingRows(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if settings.Policy.TimeoutMinutes != 0 {
-			t.Errorf("upgraded policy = %#v, want seeded Off", settings.Policy)
-		}
-		if settings.SettingsRevision != "22222222-2222-4222-8222-222222222222" {
-			t.Errorf("seeded settings revision = %q", settings.SettingsRevision)
-		}
-		if settings.LastActivityAt == nil || !settings.LastActivityAt.Equal(fixedClock()()) {
-			t.Errorf("seeded last activity = %v, want migration time", settings.LastActivityAt)
-		}
-		if settings.ArmedDeadline != nil || settings.AttestationAt != nil {
-			t.Errorf("seeded policy state armed: %#v", settings)
-		}
+		checkMigratedPolicy(t, settings)
 		if err := s.Close(); err != nil {
 			t.Fatal(err)
 		}
+	}
+}
+
+func checkMigratedPolicy(t *testing.T, settings control.PolicyState) {
+	t.Helper()
+	if settings.Policy.TimeoutMinutes != 0 {
+		t.Errorf("upgraded policy = %#v, want seeded Off", settings.Policy)
+	}
+	if settings.SettingsRevision != "22222222-2222-4222-8222-222222222222" {
+		t.Errorf("seeded settings revision = %q", settings.SettingsRevision)
+	}
+	if settings.LastActivityAt == nil || !settings.LastActivityAt.Equal(fixedClock()()) {
+		t.Errorf("seeded last activity = %v, want migration time", settings.LastActivityAt)
+	}
+	if settings.ArmedDeadline != nil || settings.AttestationAt != nil {
+		t.Errorf("seeded policy state armed: %#v", settings)
 	}
 }

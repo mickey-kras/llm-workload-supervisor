@@ -91,26 +91,7 @@ func TestPruneCompletedWorkPreservesActiveAndRunningSnapshot(t *testing.T) {
 	if err != nil || count != 2 {
 		t.Fatalf("prune = %d, %v; want 2", count, err)
 	}
-	for _, id := range []string{"old", "terminal"} {
-		if retentionWorkExists(t, s, id) {
-			t.Fatalf("%s was not pruned", id)
-		}
-	}
-	for _, id := range []string{"running", "active", "recent"} {
-		if !retentionWorkExists(t, s, id) {
-			t.Fatalf("%s was pruned", id)
-		}
-	}
-	var terminalLinks, runningLinks int
-	if err := s.db.QueryRow(`SELECT COUNT(*) FROM transition_work WHERE transition_id = 'done'`).Scan(&terminalLinks); err != nil {
-		t.Fatal(err)
-	}
-	if err := s.db.QueryRow(`SELECT COUNT(*) FROM transition_work WHERE transition_id = 'in-progress'`).Scan(&runningLinks); err != nil {
-		t.Fatal(err)
-	}
-	if terminalLinks != 0 || runningLinks != 1 {
-		t.Fatalf("snapshot links: terminal=%d running=%d", terminalLinks, runningLinks)
-	}
+	checkPrunedRows(t, s)
 	events, err := s.TransitionEvents(ctx, "done")
 	if err != nil || len(events) != 1 || events[0].Action != "complete" {
 		t.Fatalf("transition audit events = %#v, %v", events, err)
@@ -131,6 +112,30 @@ func TestPruneCompletedWorkPreservesActiveAndRunningSnapshot(t *testing.T) {
 	count, err = s.PruneCompletedWork(ctx, fixedClock()().Add(-24*time.Hour), 256)
 	if err != nil || count != 1 || retentionWorkExists(t, s, "running") {
 		t.Fatalf("prune after terminal transition = %d, %v", count, err)
+	}
+}
+
+func checkPrunedRows(t *testing.T, s *Store) {
+	t.Helper()
+	for _, id := range []string{"old", "terminal"} {
+		if retentionWorkExists(t, s, id) {
+			t.Fatalf("%s was not pruned", id)
+		}
+	}
+	for _, id := range []string{"running", "active", "recent"} {
+		if !retentionWorkExists(t, s, id) {
+			t.Fatalf("%s was pruned", id)
+		}
+	}
+	var terminalLinks, runningLinks int
+	if err := s.db.QueryRow(`SELECT COUNT(*) FROM transition_work WHERE transition_id = 'done'`).Scan(&terminalLinks); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.db.QueryRow(`SELECT COUNT(*) FROM transition_work WHERE transition_id = 'in-progress'`).Scan(&runningLinks); err != nil {
+		t.Fatal(err)
+	}
+	if terminalLinks != 0 || runningLinks != 1 {
+		t.Fatalf("snapshot links: terminal=%d running=%d", terminalLinks, runningLinks)
 	}
 }
 

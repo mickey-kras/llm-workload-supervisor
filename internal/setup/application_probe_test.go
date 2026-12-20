@@ -232,10 +232,7 @@ func TestApplicationAliasSelectionDefersToExecutableTrust(t *testing.T) {
 		if app != "vllm" || path != alias {
 			t.Fatal("selected application identity changed before trust validation")
 		}
-		info, err := os.Lstat(path)
-		if err != nil || info.Mode()&os.ModeSymlink == 0 {
-			t.Fatal("alias did not reach executable validation")
-		}
+		checkAliasValidation(t, path)
 		return nil
 	}
 	got, err := probeReferenceWithExecutableValidator(context.Background(), r, candidate(r), validated)
@@ -259,6 +256,14 @@ func TestApplicationAliasSelectionDefersToExecutableTrust(t *testing.T) {
 	got, err = probeReferenceWithExecutableValidator(context.Background(), r, candidate(r), validated)
 	if err != nil || got.InstanceStatus != "missing" || calls != 1 {
 		t.Fatalf("missing selection behavior changed: %+v %v calls=%d", got, err, calls)
+	}
+}
+
+func checkAliasValidation(t *testing.T, path string) {
+	t.Helper()
+	info, err := os.Lstat(path)
+	if err != nil || info.Mode()&os.ModeSymlink == 0 {
+		t.Fatal("alias did not reach executable validation")
 	}
 }
 

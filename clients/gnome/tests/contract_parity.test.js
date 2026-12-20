@@ -26,21 +26,9 @@ const extractCodeBlock = (source) => {
         .map((m) => m[1])
         .filter((code) => code !== 'ok');
 };
-const goCodes = extractCodeBlock(go);
-assert.ok(goCodes.length > 0, 'no go Code values extracted');
-
-const structBlock = go.match(/type Expected struct \{([\s\S]*?)\}/);
-assert.ok(structBlock, 'go Expected struct not found');
-const goFields = [...structBlock[1].matchAll(/json:"([^",]+)[^"]*"/g)].map(
-    (m) => m[1]
-);
-assert.ok(goFields.length > 0, 'no go Expected json tags extracted');
-
-const keysBlock = client.match(/keys\(s\.expected, \[([\s\S]*?)\]\)/);
-assert.ok(keysBlock, 'client validateExpected field list not found');
-const clientFields = [...keysBlock[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
-
 test('client error codes match the go operator codes', () => {
+    const goCodes = extractCodeBlock(go);
+    assert.ok(goCodes.length > 0, 'no go Code values extracted');
     assert.deepEqual([...ERROR_CODES].sort(), [...goCodes].sort());
 });
 
@@ -69,6 +57,16 @@ const (
 });
 
 test('client expected fields match the go Expected json tags', () => {
+    const structBlock = go.match(/type Expected struct \{([\s\S]*?)\}/);
+    assert.ok(structBlock, 'go Expected struct not found');
+    const goFields = [...structBlock[1].matchAll(/json:"([^",]+)[^"]*"/g)].map(
+        (m) => m[1]
+    );
+    assert.ok(goFields.length > 0, 'no go Expected json tags extracted');
+
+    const keysBlock = client.match(/keys\(s\.expected, \[([\s\S]*?)\]\)/);
+    assert.ok(keysBlock, 'client validateExpected field list not found');
+    const clientFields = [...keysBlock[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
     assert.deepEqual([...clientFields].sort(), [...goFields].sort());
 });
 

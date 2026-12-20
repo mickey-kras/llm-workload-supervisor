@@ -28,117 +28,127 @@ func TestExportBindsConfigurationAndTokenizerAcrossReload(t *testing.T) {
 	saved := map[string]string{processorConfigName: savedProcessorFixture, "config.json": testdataPath("smoke-output/saved_config.json")}
 	for _, name := range []string{"adapter_config.json", "tokenizer_config.json", "tokenizer.json", "added_tokens.json", processorConfigName, "config.json"} {
 		t.Run(name, func(t *testing.T) {
-			r, e, jobPath := executionFixture(t, executionScript)
-			script := executionScript + "printf x > '" + filepath.Join(r.OutputDirectory, "adapter_model.safetensors") + "'\n"
-			target := filepath.Join(r.OutputDirectory, name)
-			if source, ok := saved[name]; ok {
-				script += "if [ \"$5\" = train ]; then cp '" + source + "' '" + target + "'; fi\n"
-				script += "if [ \"$5\" = reload ]; then printf ' ' >> '" + target + "'; fi\n"
-			} else {
-				script += "if [ \"$5\" = reload ]; then printf '{}' > '" + target + "'; fi\n"
-			}
-			if name == "tokenizer_config.json" || name == "tokenizer.json" {
-				script = strings.ReplaceAll(script, "then printf '{}'", "then printf '{\"changed\":true}'")
-			}
-			updateExecutionScript(t, r, &e, jobPath, script)
-			err := RunJob(context.Background(), jobPath, executionInvocation, executionGPU)
-			if err == nil {
-				t.Fatal("accepted changed export")
-			}
-			if _, ok := saved[name]; ok && !strings.Contains(err.Error(), "changed during reload") {
-				t.Fatalf("error = %v, want the reload binding", err)
-			}
-			for _, path := range []string{e.TerminalFile, filepath.Join(r.OutputDirectory, provenanceName)} {
-				if _, err := os.Stat(path); !os.IsNotExist(err) {
-					t.Fatal("published evidence for changed export", err)
-				}
-			}
+			checkExportMutation(t, name, saved)
 		})
+	}
+}
+
+func checkExportMutation(t *testing.T, name string, saved map[string]string) {
+	t.Helper()
+	r, e, jobPath := executionFixture(t, executionScript)
+	script := executionScript + "printf x > '" + filepath.Join(r.OutputDirectory, "adapter_model.safetensors") + "'\n"
+	target := filepath.Join(r.OutputDirectory, name)
+	if source, ok := saved[name]; ok {
+		script += "if [ \"$5\" = train ]; then cp '" + source + "' '" + target + "'; fi\n"
+		script += "if [ \"$5\" = reload ]; then printf ' ' >> '" + target + "'; fi\n"
+	} else {
+		script += "if [ \"$5\" = reload ]; then printf '{}' > '" + target + "'; fi\n"
+	}
+	if name == "tokenizer_config.json" || name == "tokenizer.json" {
+		script = strings.ReplaceAll(script, "then printf '{}'", "then printf '{\"changed\":true}'")
+	}
+	updateExecutionScript(t, r, &e, jobPath, script)
+	err := RunJob(context.Background(), jobPath, executionInvocation, executionGPU)
+	if err == nil {
+		t.Fatal("accepted changed export")
+	}
+	if _, ok := saved[name]; ok && !strings.Contains(err.Error(), "changed during reload") {
+		t.Fatalf("error = %v, want the reload binding", err)
+	}
+	for _, path := range []string{e.TerminalFile, filepath.Join(r.OutputDirectory, provenanceName)} {
+		if _, err := os.Stat(path); !os.IsNotExist(err) {
+			t.Fatal("published evidence for changed export", err)
+		}
 	}
 }
 
 func TestImportPreparationBindsRecipeAndEveryExportedAsset(t *testing.T) {
 	for _, mutation := range []string{"none", "recipe", "weights", "adapter config", "tokenizer", "extra tokenizer", "model", "runtime", "provenance", "legacy", "null files", "bad invocation", "negative loss", "unknown key"} {
 		t.Run(mutation, func(t *testing.T) {
-			r, e := completedArtifact(t)
-			provenancePath := filepath.Join(r.OutputDirectory, provenanceName)
-			switch mutation {
-			case "recipe":
-				raw, err := os.ReadFile(e.RecipeFile)
-				if err != nil {
-					t.Fatal(err)
-				}
-				writeFixture(t, e.RecipeFile, string(raw)+" ")
-			case "weights":
-				writeFixture(t, filepath.Join(r.OutputDirectory, "adapter_model.safetensors"), "changed")
-			case "adapter config":
-				writeFixture(t, filepath.Join(r.OutputDirectory, "adapter_config.json"), "{}")
-			case "tokenizer":
-				writeFixture(t, filepath.Join(r.OutputDirectory, "tokenizer.json"), "changed")
-			case "extra tokenizer":
-				writeFixture(t, filepath.Join(r.OutputDirectory, "added_tokens.json"), "{}")
-			case "model":
-				writeFixture(t, filepath.Join(r.Model.Inventory.Root, "config.json"), "{}")
-			case "runtime":
-				writeFixture(t, filepath.Join(r.Runtime.Inventory.Root, "axolotl"), "changed")
-			case "provenance":
-				writeFixture(t, provenancePath, "{malformed")
-			case "legacy", "null files", "bad invocation", "negative loss", "unknown key":
-				raw, err := os.ReadFile(provenancePath)
-				if err != nil {
-					t.Fatal(err)
-				}
-				var fields map[string]json.RawMessage
-				if err := json.Unmarshal(raw, &fields); err != nil {
-					t.Fatal(err)
-				}
-				switch mutation {
-				case "legacy":
-					fields["version"] = json.RawMessage(`1`)
-				case "null files":
-					fields["files"] = json.RawMessage(`null`)
-				case "bad invocation":
-					fields["invocationId"] = json.RawMessage(`"00000000000000000000000000000000"`)
-				case "negative loss":
-					fields["evalLoss"] = json.RawMessage(`-1`)
-				case "unknown key":
-					fields["extra"] = json.RawMessage(`true`)
-				}
-				updated, err := json.Marshal(fields)
-				if err != nil {
-					t.Fatal(err)
-				}
-				writeFixture(t, provenancePath, string(updated))
-			}
-			parent := filepath.Join(t.TempDir(), "private")
-			if err := os.Mkdir(parent, 0700); err != nil {
-				t.Fatal(err)
-			}
-			plan := filepath.Join(parent, "import.json")
-			err := PrepareImport(e.RecipeFile, plan, "peft")
-			if mutation != "none" {
-				if err == nil {
-					t.Fatal("accepted changed artifact identity")
-				}
-				if _, statErr := os.Stat(plan); !os.IsNotExist(statErr) {
-					t.Fatal("published rejected import", statErr)
-				}
-				return
-			}
-			if err != nil {
-				t.Fatal(err)
-			}
-			raw, err := os.ReadFile(plan)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !strings.Contains(string(raw), `"status":"unqualified"`) || !strings.Contains(string(raw), `"servingQualified":false`) || strings.Contains(string(raw), e.Job.Token) {
-				t.Fatal("import plan made an unsupported or sensitive claim")
-			}
-			if PrepareImport(e.RecipeFile, plan, "peft") == nil {
-				t.Fatal("replaced existing plan")
-			}
+			checkImportIdentity(t, mutation)
 		})
+	}
+}
+
+func checkImportIdentity(t *testing.T, mutation string) {
+	t.Helper()
+	r, e := completedArtifact(t)
+	provenancePath := filepath.Join(r.OutputDirectory, provenanceName)
+	switch mutation {
+	case "recipe":
+		raw, err := os.ReadFile(e.RecipeFile)
+		if err != nil {
+			t.Fatal(err)
+		}
+		writeFixture(t, e.RecipeFile, string(raw)+" ")
+	case "weights":
+		writeFixture(t, filepath.Join(r.OutputDirectory, "adapter_model.safetensors"), "changed")
+	case "adapter config":
+		writeFixture(t, filepath.Join(r.OutputDirectory, "adapter_config.json"), "{}")
+	case "tokenizer":
+		writeFixture(t, filepath.Join(r.OutputDirectory, "tokenizer.json"), "changed")
+	case "extra tokenizer":
+		writeFixture(t, filepath.Join(r.OutputDirectory, "added_tokens.json"), "{}")
+	case "model":
+		writeFixture(t, filepath.Join(r.Model.Inventory.Root, "config.json"), "{}")
+	case "runtime":
+		writeFixture(t, filepath.Join(r.Runtime.Inventory.Root, "axolotl"), "changed")
+	case "provenance":
+		writeFixture(t, provenancePath, "{malformed")
+	case "legacy", "null files", "bad invocation", "negative loss", "unknown key":
+		raw, err := os.ReadFile(provenancePath)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var fields map[string]json.RawMessage
+		if err := json.Unmarshal(raw, &fields); err != nil {
+			t.Fatal(err)
+		}
+		switch mutation {
+		case "legacy":
+			fields["version"] = json.RawMessage(`1`)
+		case "null files":
+			fields["files"] = json.RawMessage(`null`)
+		case "bad invocation":
+			fields["invocationId"] = json.RawMessage(`"00000000000000000000000000000000"`)
+		case "negative loss":
+			fields["evalLoss"] = json.RawMessage(`-1`)
+		case "unknown key":
+			fields["extra"] = json.RawMessage(`true`)
+		}
+		updated, err := json.Marshal(fields)
+		if err != nil {
+			t.Fatal(err)
+		}
+		writeFixture(t, provenancePath, string(updated))
+	}
+	parent := filepath.Join(t.TempDir(), "private")
+	if err := os.Mkdir(parent, 0700); err != nil {
+		t.Fatal(err)
+	}
+	plan := filepath.Join(parent, "import.json")
+	err := PrepareImport(e.RecipeFile, plan, "peft")
+	if mutation != "none" {
+		if err == nil {
+			t.Fatal("accepted changed artifact identity")
+		}
+		if _, statErr := os.Stat(plan); !os.IsNotExist(statErr) {
+			t.Fatal("published rejected import", statErr)
+		}
+		return
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(plan)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(raw), `"status":"unqualified"`) || !strings.Contains(string(raw), `"servingQualified":false`) || strings.Contains(string(raw), e.Job.Token) {
+		t.Fatal("import plan made an unsupported or sensitive claim")
+	}
+	if PrepareImport(e.RecipeFile, plan, "peft") == nil {
+		t.Fatal("replaced existing plan")
 	}
 }
 

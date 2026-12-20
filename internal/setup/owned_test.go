@@ -345,6 +345,11 @@ func TestResumeOwnedUnitJournalAtApplyEntry(t *testing.T) {
 		}
 		return []byte("ok\n"), nil
 	}
+	checkJournalReplay(t, home, r, backend, &reloads)
+}
+
+func checkJournalReplay(t *testing.T, home string, r Request, backend Backend, reloads *int) {
+	t.Helper()
 	ctx := context.Background()
 	profile, raw := ownedFixtureProfile(t, home, "vision", 9100)
 	stale, staleRaw := ownedFixtureProfile(t, home, "stale", 9300)
@@ -371,12 +376,7 @@ func TestResumeOwnedUnitJournalAtApplyEntry(t *testing.T) {
 		if _, err := os.Lstat(filepath.Join(dir, stale.Unit)); !errors.Is(err, os.ErrNotExist) {
 			t.Fatal("stale delete not replayed")
 		}
-		if _, present, _ := readOwnedUnitJournal(root); present {
-			t.Fatal("journal not cleared")
-		}
-		if reloads == 0 {
-			t.Fatal("no daemon-reload after replayed delete")
-		}
+		checkDeleteReload(t, root, *reloads)
 	})
 
 	t.Run("re-added unit still finishes the committed delete", func(t *testing.T) {
@@ -395,12 +395,7 @@ func TestResumeOwnedUnitJournalAtApplyEntry(t *testing.T) {
 		if err := backend.resumeOwnedUnitJournal(ctx, home, req); err != nil {
 			t.Fatal(err)
 		}
-		if _, err := os.Lstat(filepath.Join(dir, profile.Unit)); !errors.Is(err, os.ErrNotExist) {
-			t.Fatal("committed delete not finished")
-		}
-		if _, present, _ := readOwnedUnitJournal(root); present {
-			t.Fatal("journal not retired after finishing the delete")
-		}
+		checkCommittedDelete(t, dir, profile, root)
 	})
 
 	t.Run("divergent digest rewrite refuses", func(t *testing.T) {
@@ -474,6 +469,26 @@ func TestResumeOwnedUnitJournalAtApplyEntry(t *testing.T) {
 			t.Fatal("tampered file not retained")
 		}
 	})
+}
+
+func checkDeleteReload(t *testing.T, root string, reloads int) {
+	t.Helper()
+	if _, present, _ := readOwnedUnitJournal(root); present {
+		t.Fatal("journal not cleared")
+	}
+	if reloads == 0 {
+		t.Fatal("no daemon-reload after replayed delete")
+	}
+}
+
+func checkCommittedDelete(t *testing.T, dir string, profile control.WorkloadProfile, root string) {
+	t.Helper()
+	if _, err := os.Lstat(filepath.Join(dir, profile.Unit)); !errors.Is(err, os.ErrNotExist) {
+		t.Fatal("committed delete not finished")
+	}
+	if _, present, _ := readOwnedUnitJournal(root); present {
+		t.Fatal("journal not retired after finishing the delete")
+	}
 }
 
 func TestApplyCarriedAdoptedProfilesVerbatim(t *testing.T) {

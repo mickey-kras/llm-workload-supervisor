@@ -330,10 +330,7 @@ func TestLimitedUnitStartsAfterAllChecks(t *testing.T) {
 // Each check before start fails closed with its error class and starts
 // nothing.
 func TestLimitedUnitDoesNotStartWhenACheckFails(t *testing.T) {
-	cases := map[string]struct {
-		edit func(*testing.T, *limitFixture)
-		want error
-	}{
+	cases := map[string]limitedStartCase{
 		"io not delegated": {func(t *testing.T, f *limitFixture) {
 			f.cgroup(t, limitManagerRoot, "cgroup.controllers", "cpu memory pids\n")
 		}, ErrLimitController},
@@ -568,35 +565,45 @@ func TestLimitedUnitDoesNotStartWhenACheckFails(t *testing.T) {
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
-			f := newLimitFixture(t, fixtureLimits(), fixtureLoaded)
-			c.edit(t, f)
-			err := f.start(t)
-			switch c.want {
-			case errLoadedShow:
-				if err == nil || !strings.Contains(err.Error(), "inspect "+f.p.Unit) || !f.r.called(f.limitShow()) {
-					t.Fatalf("start = %v", err)
-				}
-			case errNotInside:
-				if !errors.Is(err, ErrHostCap) || !strings.Contains(err.Error(), "is not inside") {
-					t.Fatalf("start = %v", err)
-				}
-			case errCommand:
-				if err == nil || DefiniteLimitFailure(err) || !strings.Contains(err.Error(), "inspect user") {
-					t.Fatalf("start = %v", err)
-				}
-			case errManagerShow:
-				if err == nil || !strings.Contains(err.Error(), "systemd manager cgroup anchor") {
-					t.Fatalf("start = %v", err)
-				}
-			default:
-				if !errors.Is(err, c.want) {
-					t.Fatalf("start = %v, want %v", err, c.want)
-				}
-			}
-			if f.started() {
-				t.Fatalf("unit started: %v", f.r.calls)
-			}
+			checkLimitedStart(t, c)
 		})
+	}
+}
+
+func checkLimitedStart(t *testing.T, c limitedStartCase) {
+	t.Helper()
+	f := newLimitFixture(t, fixtureLimits(), fixtureLoaded)
+	c.edit(t, f)
+	err := f.start(t)
+	checkLimitStartError(t, f, err, c.want)
+	if f.started() {
+		t.Fatalf("unit started: %v", f.r.calls)
+	}
+}
+
+func checkLimitStartError(t *testing.T, f *limitFixture, err, want error) {
+	t.Helper()
+	switch want {
+	case errLoadedShow:
+		if err == nil || !strings.Contains(err.Error(), "inspect "+f.p.Unit) || !f.r.called(f.limitShow()) {
+			t.Fatalf("start = %v", err)
+		}
+	case errNotInside:
+		if !errors.Is(err, ErrHostCap) || !strings.Contains(err.Error(), "is not inside") {
+			t.Fatalf("start = %v", err)
+		}
+	case errCommand:
+		if err == nil || DefiniteLimitFailure(err) || !strings.Contains(err.Error(), "inspect user") {
+			t.Fatalf("start = %v", err)
+		}
+	case errManagerShow:
+		if err == nil || !strings.Contains(err.Error(), "systemd manager cgroup anchor") {
+			t.Fatalf("start = %v", err)
+		}
+	default:
+		if !errors.Is(err, want) {
+			t.Fatalf("start = %v, want %v", err, want)
+		}
 	}
 }
 
@@ -658,10 +665,7 @@ func TestLimitedUnitWithoutIO(t *testing.T) {
 // After start, drift or a failed readback of a unit that still runs fails
 // the check. The probe changes nothing: the supervisor stops the unit.
 func TestLimitedUnitFailsReadbackAfterStart(t *testing.T) {
-	cases := map[string]struct {
-		edit func(*testing.T, *limitFixture)
-		want error
-	}{
+	cases := map[string]limitedStartCase{
 		"memory raised":     {func(t *testing.T, f *limitFixture) { f.cgroup(t, f.p.Cgroup, "memory.max", "max\n") }, ErrLimitDrift},
 		"swap allowed":      {func(t *testing.T, f *limitFixture) { f.cgroup(t, f.p.Cgroup, "memory.swap.max", "max\n") }, ErrLimitDrift},
 		"tasks raised":      {func(t *testing.T, f *limitFixture) { f.cgroup(t, f.p.Cgroup, "pids.max", "8192\n") }, ErrLimitDrift},
@@ -1564,4 +1568,9 @@ func TestHostUnitErrorsNameTheUnit(t *testing.T) {
 			}
 		})
 	}
+}
+
+type limitedStartCase struct {
+	edit func(*testing.T, *limitFixture)
+	want error
 }

@@ -345,6 +345,11 @@ func TestReconcileStopsRetainedLimitedUnitThatFailsChecks(t *testing.T) {
 			t.Fatalf("second reconcile after %v = %v", cause, err)
 		}
 	}
+	checkRetainedUnit(t)
+}
+
+func checkRetainedUnit(t *testing.T) {
+	t.Helper()
 	ctx := context.Background()
 	catalog := limitedCatalog()
 	catalog.Profiles[2].BootPolicy = "retain"

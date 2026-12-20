@@ -236,13 +236,7 @@ func TestAcceptanceControllerStalePreconditionsHaveZeroEffects(t *testing.T) {
 	}{
 		{"restored incarnation", func(e *Expected) { e.Incarnation = "old-restored-incarnation" }, StaleState},
 		{"stale version", func(e *Expected) { e.Version = strconv.FormatUint(before.Version+1, 10) }, StaleState},
-		{"wrong owner", func(e *Expected) {
-			if e.Owner == control.OwnerUser {
-				e.Owner = control.OwnerSupervisor
-			} else {
-				e.Owner = control.OwnerUser
-			}
-		}, WrongOwner},
+		{"wrong owner", func(e *Expected) { changeExpectedOwner(e) }, WrongOwner},
 		{"changed configuration", func(e *Expected) { e.ConfigurationRevision = "old-revision" }, StaleState},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -267,9 +261,7 @@ func TestAcceptanceControllerStalePreconditionsHaveZeroEffects(t *testing.T) {
 				t.Fatal("catalog changed")
 			}
 			pending, err := db.InProgressTransition(ctx)
-			if err != nil || pending != "" {
-				t.Fatalf("transition created: %q %v", pending, err)
-			}
+			checkNoTransition(t, err, pending)
 		})
 	}
 	// Idle is a session workload but never an activation target: the
@@ -277,10 +269,30 @@ func TestAcceptanceControllerStalePreconditionsHaveZeroEffects(t *testing.T) {
 	idle := expected
 	idle.Owner = control.OwnerSupervisor
 	r := svc.Handle(Request{ProtocolVersion: 1, RequestID: "r", Action: actionActivateWorkload, Target: control.WorkloadIdle, Expected: &idle})
-	if r.Code != InvalidRequest || r.Status != nil {
-		t.Fatalf("response %+v", r)
-	}
+	checkStaleResponse(t, r)
 	if after, err := db.State(ctx); err != nil || !reflect.DeepEqual(before, after) {
 		t.Fatalf("state changed: %+v %v", after, err)
+	}
+}
+
+func changeExpectedOwner(e *Expected) {
+	if e.Owner == control.OwnerUser {
+		e.Owner = control.OwnerSupervisor
+	} else {
+		e.Owner = control.OwnerUser
+	}
+}
+
+func checkNoTransition(t *testing.T, err error, pending string) {
+	t.Helper()
+	if err != nil || pending != "" {
+		t.Fatalf("transition created: %q %v", pending, err)
+	}
+}
+
+func checkStaleResponse(t *testing.T, r Response) {
+	t.Helper()
+	if r.Code != InvalidRequest || r.Status != nil {
+		t.Fatalf("response %+v", r)
 	}
 }

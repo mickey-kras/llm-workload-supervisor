@@ -20,7 +20,7 @@ import (
 func TestExecutionDoesNotReplayAfterLostResponse(t *testing.T) {
 	for _, mode := range []string{"trusted", "adapter", "native"} {
 		for _, owner := range []control.Owner{control.OwnerSupervisor, control.OwnerUser} {
-			for _, input := range []struct{ method, body, hint string }{
+			for _, input := range []lostResponseCase{
 				{"POST", "", "Idempotency-Key"},
 				{"POST", "", "X-Idempotency-Key"},
 				{"POST", "{}", "Idempotency-Key"},
@@ -30,103 +30,128 @@ func TestExecutionDoesNotReplayAfterLostResponse(t *testing.T) {
 					continue
 				}
 				t.Run(fmt.Sprintf("%s/%s/%s/%s/%s", mode, owner, input.method, input.body, input.hint), func(t *testing.T) {
-					path, monitor, body := "/execute", "/monitor", input.body
-					if mode == "native" {
-						path, monitor, body = "/v1/completions", "/v1/models", `{"model":"selected"}`
-					}
-					var calls atomic.Int32
-					var warmAddress string
-					upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-						got, err := io.ReadAll(r.Body)
-						if err != nil {
-							t.Error(err)
-						}
-						if r.URL.Path == monitor {
-							if warmAddress != "" && r.RemoteAddr != warmAddress {
-								t.Error("read-only connection was not reused")
-							}
-							warmAddress = r.RemoteAddr
-							w.WriteHeader(http.StatusNoContent)
-							return
-						}
-						if body == "" && (len(r.TransferEncoding) != 0 || r.ContentLength != 0) {
-							t.Errorf("empty execution framing: transfer encoding=%v content length=%d", r.TransferEncoding, r.ContentLength)
-						}
-						if string(got) != body {
-							t.Errorf("upstream body = %q, want %q", got, body)
-						}
-						if calls.Add(1) == 1 {
-							if r.RemoteAddr != warmAddress {
-								t.Error("execution did not use warmed connection")
-							}
-							c, _, err := w.(http.Hijacker).Hijack()
-							if err != nil {
-								t.Error(err)
-								return
-							}
-							_ = c.Close()
-							return
-						}
-						w.WriteHeader(http.StatusAccepted)
-					}))
-					defer upstream.Close()
-					target, _ := url.Parse(upstream.URL)
-					state := admittedState(owner)
-					baseStore := &fakeStore{state: state}
-					var stateStore StateStore = baseStore
-					config := Config{Upstream: target, Workload: control.WorkloadMedia, ExecutionRoutes: []Route{{Method: input.method, Path: path}}, ReadOnlyRoutes: []Route{{Method: "GET", Path: monitor}}}
-					switch mode {
-					case "adapter":
-						config.IngressMode, config.ExecutionCredential, config.CompletionCredential = IngressAdapter, executionCredential, completionCredential
-					case "native":
-						stateStore = &nativeStore{fakeStore: fakeStore{state: state}, catalog: control.CatalogSnapshot{Revision: "one", Catalog: control.Catalog{Version: 1, Profiles: []control.WorkloadProfile{{ID: "media", NativeModel: &control.NativeModel{Runtime: "vllm", Model: "selected", Endpoint: upstream.URL, EnvironmentFile: proxyKeyFile(t)}}}}}}
-						baseStore = &stateStore.(*nativeStore).fakeStore
-					}
-					h, err := NewWithContext(context.Background(), stateStore, config)
-					if err != nil {
-						t.Fatal(err)
-					}
-					t.Cleanup(func() { drainNative(t, h) })
-					for i := 0; i < 2; i++ {
-						r := httptest.NewRequest("GET", monitor, nil)
-						if config.IngressMode == IngressAdapter {
-							r.Header.Set(ExecutionCredentialHeader, executionCredential)
-						}
-						w := httptest.NewRecorder()
-						h.ServeHTTP(w, r)
-						if w.Code != http.StatusNoContent {
-							t.Fatalf("warm status=%d", w.Code)
-						}
-					}
-					// NewRequest supplies GetBody for in-process callers with a nonempty body.
-					r, err := http.NewRequest(input.method, "http://proxy.test"+path, strings.NewReader(body))
-					if err != nil {
-						t.Fatal(err)
-					}
-					addLeaseHeaders(r, state.LeaseFence)
-					if input.hint != "" {
-						r.Header.Set(input.hint, "retry-is-unsafe")
-					}
-					if config.IngressMode == IngressAdapter {
-						r.Header.Set(ExecutionCredentialHeader, executionCredential)
-					}
-					w := httptest.NewRecorder()
-					h.ServeHTTP(w, r)
-					if n := calls.Load(); n != 1 {
-						t.Errorf("upstream executions=%d, want 1", n)
-					}
-					if w.Code != http.StatusBadGateway {
-						t.Errorf("response status=%d, want 502", w.Code)
-					}
-					if owner == control.OwnerSupervisor && len(baseStore.admitted) != 1 {
-						t.Errorf("admissions=%v, want one", baseStore.admitted)
-					}
-					if len(baseStore.finished) != 0 {
-						t.Errorf("ambiguous execution completed: %v", baseStore.finished)
-					}
+					checkLostResponse(t, input, mode, owner)
 				})
 			}
 		}
+	}
+}
+
+func checkLostResponse(t *testing.T, input lostResponseCase, mode string, owner control.Owner) {
+	t.Helper()
+	path, monitor, body := "/execute", "/monitor", input.body
+	if mode == "native" {
+		path, monitor, body = "/v1/completions", "/v1/models", `{"model":"selected"}`
+	}
+	var calls atomic.Int32
+	var warmAddress string
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got, err := io.ReadAll(r.Body)
+		if err != nil {
+			t.Error(err)
+		}
+		if r.URL.Path == monitor {
+			checkWarmAddress(t, warmAddress, r)
+			warmAddress = r.RemoteAddr
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		checkExecutionBody(t, body, r, got)
+		if calls.Add(1) == 1 {
+			if r.RemoteAddr != warmAddress {
+				t.Error("execution did not use warmed connection")
+			}
+			c, _, err := w.(http.Hijacker).Hijack()
+			if err != nil {
+				t.Error(err)
+				return
+			}
+			_ = c.Close()
+			return
+		}
+		w.WriteHeader(http.StatusAccepted)
+	}))
+	defer upstream.Close()
+	target, _ := url.Parse(upstream.URL)
+	state := admittedState(owner)
+	baseStore := &fakeStore{state: state}
+	var stateStore StateStore = baseStore
+	config := Config{Upstream: target, Workload: control.WorkloadMedia, ExecutionRoutes: []Route{{Method: input.method, Path: path}}, ReadOnlyRoutes: []Route{{Method: "GET", Path: monitor}}}
+	switch mode {
+	case "adapter":
+		config.IngressMode, config.ExecutionCredential, config.CompletionCredential = IngressAdapter, executionCredential, completionCredential
+	case "native":
+		stateStore = &nativeStore{fakeStore: fakeStore{state: state}, catalog: control.CatalogSnapshot{Revision: "one", Catalog: control.Catalog{Version: 1, Profiles: []control.WorkloadProfile{{ID: "media", NativeModel: &control.NativeModel{Runtime: "vllm", Model: "selected", Endpoint: upstream.URL, EnvironmentFile: proxyKeyFile(t)}}}}}}
+		baseStore = &stateStore.(*nativeStore).fakeStore
+	}
+	h, err := NewWithContext(context.Background(), stateStore, config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { drainNative(t, h) })
+	warmExecutionConnection(t, monitor, config, h)
+	// NewRequest supplies GetBody for in-process callers with a nonempty body.
+	r, err := http.NewRequest(input.method, "http://proxy.test"+path, strings.NewReader(body))
+	if err != nil {
+		t.Fatal(err)
+	}
+	addLeaseHeaders(r, state.LeaseFence)
+	if input.hint != "" {
+		r.Header.Set(input.hint, "retry-is-unsafe")
+	}
+	if config.IngressMode == IngressAdapter {
+		r.Header.Set(ExecutionCredentialHeader, executionCredential)
+	}
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, r)
+	if n := calls.Load(); n != 1 {
+		t.Errorf("upstream executions=%d, want 1", n)
+	}
+	if w.Code != http.StatusBadGateway {
+		t.Errorf("response status=%d, want 502", w.Code)
+	}
+	checkExecutionOwner(t, owner, baseStore)
+}
+
+func checkWarmAddress(t *testing.T, warmAddress string, r *http.Request) {
+	t.Helper()
+	if warmAddress != "" && r.RemoteAddr != warmAddress {
+		t.Error("read-only connection was not reused")
+	}
+}
+
+func checkExecutionBody(t *testing.T, body string, r *http.Request, got []byte) {
+	t.Helper()
+	if body == "" && (len(r.TransferEncoding) != 0 || r.ContentLength != 0) {
+		t.Errorf("empty execution framing: transfer encoding=%v content length=%d", r.TransferEncoding, r.ContentLength)
+	}
+	if string(got) != body {
+		t.Errorf("upstream body = %q, want %q", got, body)
+	}
+}
+
+func warmExecutionConnection(t *testing.T, monitor string, config Config, h *Handler) {
+	t.Helper()
+	for i := 0; i < 2; i++ {
+		r := httptest.NewRequest("GET", monitor, nil)
+		if config.IngressMode == IngressAdapter {
+			r.Header.Set(ExecutionCredentialHeader, executionCredential)
+		}
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		if w.Code != http.StatusNoContent {
+			t.Fatalf("warm status=%d", w.Code)
+		}
+	}
+}
+
+func checkExecutionOwner(t *testing.T, owner control.Owner, baseStore *fakeStore) {
+	t.Helper()
+	if owner == control.OwnerSupervisor && len(baseStore.admitted) != 1 {
+		t.Errorf("admissions=%v, want one", baseStore.admitted)
+	}
+	if len(baseStore.finished) != 0 {
+		t.Errorf("ambiguous execution completed: %v", baseStore.finished)
 	}
 }
 
@@ -234,3 +259,5 @@ func TestEmptyExecutionOverHTTP2(t *testing.T) {
 		t.Fatalf("response status=%d", w.Code)
 	}
 }
+
+type lostResponseCase struct{ method, body, hint string }

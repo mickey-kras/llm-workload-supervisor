@@ -170,51 +170,56 @@ func (r *acceptanceObservationRuntime) Observe(ctx context.Context) (gpuruntime.
 func TestCatalogReconcileFailureAcceptance(t *testing.T) {
 	for _, kind := range []string{"owner", "latched", "observation", "multiple retained", "stop", "release", "health"} {
 		t.Run(kind, func(t *testing.T) {
-			ctx := context.Background()
-			c, s, r, _ := acceptanceController(t)
-			c.config.VerifyTimeout = 5 * time.Millisecond
-			c.config.CleanupTimeout = 5 * time.Millisecond
-			switch kind {
-			case "owner":
-				st, _ := s.State(ctx)
-				st.Owner = control.OwnerUser
-				if _, err := s.UpdateState(ctx, st.Version, st); err != nil {
-					t.Fatal(err)
-				}
-			case "latched":
-				st, _ := s.State(ctx)
-				st.Health = control.HealthError
-				st.Admission = control.AdmissionClosed
-				if _, err := s.UpdateState(ctx, st.Version, st); err != nil {
-					t.Fatal(err)
-				}
-			case "observation":
-				c.runtime = &acceptanceObservationRuntime{acceptanceRuntime: r, observationErr: errors.New("runtime unavailable")}
-			case "multiple retained":
-				cat := c.config.Catalog.Catalog.Clone()
-				cat.Profiles[0].BootPolicy = "retain"
-				cat.Profiles[2].BootPolicy = "retain"
-				snap, err := s.ReplaceCatalog(ctx, c.config.Catalog.Revision, cat)
-				if err != nil {
-					t.Fatal(err)
-				}
-				c.config.Catalog = &snap
-				c.runtime = &acceptanceObservationRuntime{acceptanceRuntime: r, bothActive: true}
-			case "stop":
-				r.stopErr = errors.New("cannot stop")
-			case "release":
-				r.blockRelease = true
-			case "health":
-				r.healthFailures = 10000
-			}
-			if _, err := c.Reconcile(ctx); err == nil {
-				t.Fatal("failure ignored")
-			}
-			st, _ := s.State(ctx)
-			if kind != "owner" && st.Admission != control.AdmissionClosed {
-				t.Fatalf("failure left admission open: %+v", st)
-			}
+			checkReconcileFailure(t, kind)
 		})
+	}
+}
+
+func checkReconcileFailure(t *testing.T, kind string) {
+	t.Helper()
+	ctx := context.Background()
+	c, s, r, _ := acceptanceController(t)
+	c.config.VerifyTimeout = 5 * time.Millisecond
+	c.config.CleanupTimeout = 5 * time.Millisecond
+	switch kind {
+	case "owner":
+		st, _ := s.State(ctx)
+		st.Owner = control.OwnerUser
+		if _, err := s.UpdateState(ctx, st.Version, st); err != nil {
+			t.Fatal(err)
+		}
+	case "latched":
+		st, _ := s.State(ctx)
+		st.Health = control.HealthError
+		st.Admission = control.AdmissionClosed
+		if _, err := s.UpdateState(ctx, st.Version, st); err != nil {
+			t.Fatal(err)
+		}
+	case "observation":
+		c.runtime = &acceptanceObservationRuntime{acceptanceRuntime: r, observationErr: errors.New("runtime unavailable")}
+	case "multiple retained":
+		cat := c.config.Catalog.Catalog.Clone()
+		cat.Profiles[0].BootPolicy = "retain"
+		cat.Profiles[2].BootPolicy = "retain"
+		snap, err := s.ReplaceCatalog(ctx, c.config.Catalog.Revision, cat)
+		if err != nil {
+			t.Fatal(err)
+		}
+		c.config.Catalog = &snap
+		c.runtime = &acceptanceObservationRuntime{acceptanceRuntime: r, bothActive: true}
+	case "stop":
+		r.stopErr = errors.New("cannot stop")
+	case "release":
+		r.blockRelease = true
+	case "health":
+		r.healthFailures = 10000
+	}
+	if _, err := c.Reconcile(ctx); err == nil {
+		t.Fatal("failure ignored")
+	}
+	st, _ := s.State(ctx)
+	if kind != "owner" && st.Admission != control.AdmissionClosed {
+		t.Fatalf("failure left admission open: %+v", st)
 	}
 }
 func TestCatalogFailedRollbackStaysClosedAcceptance(t *testing.T) {

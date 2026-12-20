@@ -41,57 +41,67 @@ func TestRecoveryObservedFailureRequiresSafeStopAndIndependentRelease(t *testing
 	for _, adapter := range []string{"systemd", control.AdapterMediaUnload} {
 		for _, scenario := range []string{"removed", "empty", "populated", "missing metadata", "reset failure", "still failed"} {
 			t.Run(adapter+"/"+scenario, func(t *testing.T) {
-				ctx := context.Background()
-				r := &failedStopRunner{fakeRunner: *stoppedRunner()}
-				r.outputs[textShowCommand] = []byte("LoadState=loaded\nActiveState=failed\nSubState=failed\nControlGroup=\n")
-				m := strictManager(t, r)
-				// Exercise Stop's media adapter branch on the actual failed unit.
-				m.config.Catalog.Profiles[0].Adapter = adapter
-				root := fixtureCgroups(t, m)
-				switch scenario {
-				case "empty":
-					writeEvents(t, root, "text.service", "populated 0\n")
-				case "populated":
-					writeEvents(t, root, "text.service", "populated 1\n")
-				case "missing metadata":
-					r.outputs[textShowCommand] = []byte("LoadState=loaded\nActiveState=failed\nSubState=failed\n")
-				case "reset failure":
-					r.resetError = errors.New("reset rejected")
-				case "still failed":
-					r.remainFailed = true
-				}
-				if err := m.Preflight(ctx); err != nil {
-					if scenario == "missing metadata" {
-						return
-					}
-					t.Fatal(err)
-				}
-				if scenario == "missing metadata" {
-					t.Fatal("preflight accepted missing metadata")
-				}
-				snap, err := m.ObserveForRecovery(ctx)
-				if err != nil || snap.AnyActive() {
-					t.Fatalf("recovery observation: %#v %v", snap, err)
-				}
-				if m.ReleasedFor(ctx, control.WorkloadIdle) == nil {
-					t.Fatal("observation bypassed release")
-				}
-				err = m.Stop(ctx, control.WorkloadText)
-				wantSuccess := scenario == "removed" || scenario == "empty"
-				if (err == nil) != wantSuccess {
-					t.Fatalf("failed unit cleanup: %v", err)
-				}
-				if (m.ReleasedFor(ctx, control.WorkloadIdle) == nil) != wantSuccess {
-					t.Fatal("release accepted unsafe cleanup or rejected safe cleanup")
-				}
-				if scenario == "populated" {
-					for _, call := range r.calls {
-						if call == "/usr/bin/true --user reset-failed -- text.service" {
-							t.Fatal("populated group reset")
-						}
-					}
-				}
+				checkRecoveryObservation(t, adapter, scenario)
 			})
+		}
+	}
+}
+
+func checkRecoveryObservation(t *testing.T, adapter string, scenario string) {
+	t.Helper()
+	ctx := context.Background()
+	r := &failedStopRunner{fakeRunner: *stoppedRunner()}
+	r.outputs[textShowCommand] = []byte("LoadState=loaded\nActiveState=failed\nSubState=failed\nControlGroup=\n")
+	m := strictManager(t, r)
+	// Exercise Stop's media adapter branch on the actual failed unit.
+	m.config.Catalog.Profiles[0].Adapter = adapter
+	root := fixtureCgroups(t, m)
+	switch scenario {
+	case "empty":
+		writeEvents(t, root, "text.service", "populated 0\n")
+	case "populated":
+		writeEvents(t, root, "text.service", "populated 1\n")
+	case "missing metadata":
+		r.outputs[textShowCommand] = []byte("LoadState=loaded\nActiveState=failed\nSubState=failed\n")
+	case "reset failure":
+		r.resetError = errors.New("reset rejected")
+	case "still failed":
+		r.remainFailed = true
+	}
+	if err := m.Preflight(ctx); err != nil {
+		if scenario == "missing metadata" {
+			return
+		}
+		t.Fatal(err)
+	}
+	if scenario == "missing metadata" {
+		t.Fatal("preflight accepted missing metadata")
+	}
+	snap, err := m.ObserveForRecovery(ctx)
+	if err != nil || snap.AnyActive() {
+		t.Fatalf("recovery observation: %#v %v", snap, err)
+	}
+	if m.ReleasedFor(ctx, control.WorkloadIdle) == nil {
+		t.Fatal("observation bypassed release")
+	}
+	err = m.Stop(ctx, control.WorkloadText)
+	wantSuccess := scenario == "removed" || scenario == "empty"
+	if (err == nil) != wantSuccess {
+		t.Fatalf("failed unit cleanup: %v", err)
+	}
+	if (m.ReleasedFor(ctx, control.WorkloadIdle) == nil) != wantSuccess {
+		t.Fatal("release accepted unsafe cleanup or rejected safe cleanup")
+	}
+	if scenario == "populated" {
+		checkPopulatedGroup(t, r)
+	}
+}
+
+func checkPopulatedGroup(t *testing.T, r *failedStopRunner) {
+	t.Helper()
+	for _, call := range r.calls {
+		if call == "/usr/bin/true --user reset-failed -- text.service" {
+			t.Fatal("populated group reset")
 		}
 	}
 }

@@ -667,32 +667,37 @@ func TestPublishPlanDirectorySyncFailureAllowsRetry(t *testing.T) {
 func TestPublishPlanRollbackPreservesOtherDestinations(t *testing.T) {
 	for _, existing := range []bool{true, false} {
 		t.Run(strconv.FormatBool(existing), func(t *testing.T) {
-			root := t.TempDir()
-			plan := filepath.Join(root, "plan.json")
-			if existing {
-				writeFixture(t, plan, "other publication")
-			}
-			called := false
-			err := publishPlanWithDirectorySync(plan, []byte("candidate"), func(directory string) error {
-				called = true
-				replacement := filepath.Join(directory, "replacement")
-				writeFixture(t, replacement, "other publication")
-				if err := os.Rename(replacement, plan); err != nil {
-					t.Fatal(err)
-				}
-				return errors.New("injected sync failure at " + directory)
-			})
-			if err == nil || called == existing || strings.Contains(err.Error(), root) {
-				t.Fatal("publication failure accepted or disclosed private path", err)
-			}
-			contents, readErr := os.ReadFile(plan)
-			if readErr != nil || string(contents) != "other publication" {
-				t.Fatal("publication failure removed another destination", readErr)
-			}
-			if entries, err := os.ReadDir(root); err != nil || len(entries) != 1 {
-				t.Fatal("publication failure left temporary plans", err)
-			}
+			checkPublicationRollback(t, existing)
 		})
+	}
+}
+
+func checkPublicationRollback(t *testing.T, existing bool) {
+	t.Helper()
+	root := t.TempDir()
+	plan := filepath.Join(root, "plan.json")
+	if existing {
+		writeFixture(t, plan, "other publication")
+	}
+	called := false
+	err := publishPlanWithDirectorySync(plan, []byte("candidate"), func(directory string) error {
+		called = true
+		replacement := filepath.Join(directory, "replacement")
+		writeFixture(t, replacement, "other publication")
+		if err := os.Rename(replacement, plan); err != nil {
+			t.Fatal(err)
+		}
+		return errors.New("injected sync failure at " + directory)
+	})
+	if err == nil || called == existing || strings.Contains(err.Error(), root) {
+		t.Fatal("publication failure accepted or disclosed private path", err)
+	}
+	contents, readErr := os.ReadFile(plan)
+	if readErr != nil || string(contents) != "other publication" {
+		t.Fatal("publication failure removed another destination", readErr)
+	}
+	if entries, err := os.ReadDir(root); err != nil || len(entries) != 1 {
+		t.Fatal("publication failure left temporary plans", err)
 	}
 }
 

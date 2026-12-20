@@ -26,8 +26,8 @@ func TestDraftResourceChecksPersistAndExplicitlyClear(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(reopened, saved) || *reopened.Drafts[0].RequiredMiB != 12345 || *reopened.Drafts[0].BootPolicy != "retain" {
 		t.Fatalf("resource choices lost after reopen: %+v %v", reopened, err)
 	}
-	clear := resourceDraft(t, `,"requiredMiB":0,"bootPolicy":""`)
-	cleared, err := SaveDrafts(home, DraftRequest{Version: 1, ExpectedRevision: reopened.Revision, Drafts: []Draft{clear}})
+	emptyResources := resourceDraft(t, `,"requiredMiB":0,"bootPolicy":""`)
+	cleared, err := SaveDrafts(home, DraftRequest{Version: 1, ExpectedRevision: reopened.Revision, Drafts: []Draft{emptyResources}})
 	if err != nil {
 		t.Fatal(err)
 	}

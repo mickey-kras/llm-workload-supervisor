@@ -50,33 +50,40 @@ func TestFullUUIDMappingRemainsConsistentAcrossRuntimeGates(t *testing.T) {
 			t.Fatalf("%s rejected matching full UUID: %v", name, err)
 		}
 	}
-	for _, evidence := range []struct {
-		name, output string
-		err          error
-	}{
+	for _, evidence := range []uuidMappingCase{
 		{name: "mismatch", output: "GPU-ffffffff-ffff-ffff-ffff-ffffffffffff\n"},
 		{name: "missing"},
 		{name: "ambiguous", output: testPhysicalUUID + "\n" + testPhysicalUUID + "\n"},
 		{name: "unavailable", err: errors.New("PRIVATE_QUERY_ERROR")},
 	} {
 		t.Run(evidence.name, func(t *testing.T) {
-			runner.outputs[query] = []byte(evidence.output)
-			runner.errs = map[string]error{query: evidence.err}
-			beforeHTTP := httpCalls
-			for name, action := range actions {
-				runner.calls = nil
-				if err := action(); !errors.Is(err, ErrLaunchUnsupported) || strings.Contains(err.Error(), "PRIVATE_QUERY_ERROR") {
-					t.Fatalf("%s accepted or disclosed failed identity proof: %v", name, err)
-				}
-				for _, call := range runner.calls {
-					if strings.Contains(call, " --user start ") {
-						t.Fatal("identity failure permitted startup")
-					}
-				}
-			}
-			if httpCalls != beforeHTTP {
-				t.Fatal("health endpoint substituted for physical GPU identity evidence")
-			}
+			checkUUIDMapping(t, runner, query, evidence, httpCalls, actions)
 		})
 	}
+}
+
+func checkUUIDMapping(t *testing.T, runner *fakeRunner, query string, evidence uuidMappingCase, httpCalls int, actions map[string]func() error) {
+	t.Helper()
+	runner.outputs[query] = []byte(evidence.output)
+	runner.errs = map[string]error{query: evidence.err}
+	beforeHTTP := httpCalls
+	for name, action := range actions {
+		runner.calls = nil
+		if err := action(); !errors.Is(err, ErrLaunchUnsupported) || strings.Contains(err.Error(), "PRIVATE_QUERY_ERROR") {
+			t.Fatalf("%s accepted or disclosed failed identity proof: %v", name, err)
+		}
+		for _, call := range runner.calls {
+			if strings.Contains(call, " --user start ") {
+				t.Fatal("identity failure permitted startup")
+			}
+		}
+	}
+	if httpCalls != beforeHTTP {
+		t.Fatal("health endpoint substituted for physical GPU identity evidence")
+	}
+}
+
+type uuidMappingCase struct {
+	name, output string
+	err          error
 }

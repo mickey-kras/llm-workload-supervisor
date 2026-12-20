@@ -17,36 +17,41 @@ func TestCommandErrorsRedactOutputAndKeepCause(t *testing.T) {
 	cause := fmt.Errorf("%s: %w", secret, context.DeadlineExceeded)
 	for _, action := range []string{"inspect", "stop", "capacity", "parse"} {
 		t.Run(action, func(t *testing.T) {
-			runner := &fakeRunner{outputs: map[string][]byte{textShowCommand: []byte(secret), "/usr/bin/true --user stop -- text.service": []byte(secret), gpuFreeCommand: []byte(secret)}, errs: map[string]error{}}
-			if action != "parse" {
-				for key := range runner.outputs {
-					runner.errs[key] = cause
-				}
-			}
-			config := testConfig()
-			config.Catalog.Profiles[0].RequiredMiB = 1
-			manager, err := newSystemdManager(config, runner, http.DefaultClient)
-			if err != nil {
-				t.Fatal(err)
-			}
-			switch action {
-			case "inspect":
-				_, err = manager.Observe(context.Background())
-			case "stop":
-				err = manager.Stop(context.Background(), control.WorkloadText)
-			default:
-				err = manager.capacity(context.Background(), control.WorkloadText)
-			}
-			if err == nil || strings.Contains(err.Error(), "sentinel") || strings.ContainsAny(err.Error(), "\x1b\n") {
-				t.Fatalf("unsafe error: %v", err)
-			}
-			if action != "parse" && !errors.Is(err, context.DeadlineExceeded) {
-				t.Fatalf("lost cause: %v", err)
-			}
-			if (action == "capacity" || action == "parse") && !errors.Is(err, ErrCapacity) {
-				t.Fatalf("lost category: %v", err)
-			}
+			checkCommandError(t, secret, action, cause)
 		})
+	}
+}
+
+func checkCommandError(t *testing.T, secret string, action string, cause error) {
+	t.Helper()
+	runner := &fakeRunner{outputs: map[string][]byte{textShowCommand: []byte(secret), "/usr/bin/true --user stop -- text.service": []byte(secret), gpuFreeCommand: []byte(secret)}, errs: map[string]error{}}
+	if action != "parse" {
+		for key := range runner.outputs {
+			runner.errs[key] = cause
+		}
+	}
+	config := testConfig()
+	config.Catalog.Profiles[0].RequiredMiB = 1
+	manager, err := newSystemdManager(config, runner, http.DefaultClient)
+	if err != nil {
+		t.Fatal(err)
+	}
+	switch action {
+	case "inspect":
+		_, err = manager.Observe(context.Background())
+	case "stop":
+		err = manager.Stop(context.Background(), control.WorkloadText)
+	default:
+		err = manager.capacity(context.Background(), control.WorkloadText)
+	}
+	if err == nil || strings.Contains(err.Error(), "sentinel") || strings.ContainsAny(err.Error(), "\x1b\n") {
+		t.Fatalf("unsafe error: %v", err)
+	}
+	if action != "parse" && !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatalf("lost cause: %v", err)
+	}
+	if (action == "capacity" || action == "parse") && !errors.Is(err, ErrCapacity) {
+		t.Fatalf("lost category: %v", err)
 	}
 }
 

@@ -50,34 +50,11 @@ func newSystemdFixture(t *testing.T) *systemdFixture {
 }
 
 func newSystemdFixtureWithBackstops(t *testing.T, backstops bool) *systemdFixture {
-	t.Helper()
-	anchor := systemdCommand(t, "show", "--property=ControlGroup", "--value", "--", "-.slice")
-	if !strings.HasPrefix(anchor, "/") || strings.ContainsAny(anchor, "\r\n") {
-		t.Fatalf("real user systemd prerequisite missing: invalid root cgroup %q", anchor)
-	}
+	requireUserSystemd(t)
 	f := &systemdFixture{t: t, path: filepath.Join(t.TempDir(), "state.db"), unitDir: t.TempDir()}
 	unitDir := f.unitDir
 	prefix := fmt.Sprintf("lws-qualification-%d-%d", os.Getpid(), time.Now().UnixNano())
-	t.Cleanup(func() {
-		for _, unit := range f.units {
-			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-			_ = exec.CommandContext(ctx, "systemctl", "--user", "kill", "--kill-whom=all", "--signal=KILL", unit).Run()
-			cancel()
-			for _, action := range []string{"stop", "disable"} {
-				ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
-				output, err := exec.CommandContext(ctx, "systemctl", "--user", action, unit).CombinedOutput()
-				cancel()
-				if err != nil {
-					t.Errorf("cleanup %s %s: %v: %s", action, unit, err, output)
-				}
-			}
-		}
-		ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
-		defer cancel()
-		if output, err := exec.CommandContext(ctx, "systemctl", "--user", "daemon-reload").CombinedOutput(); err != nil {
-			t.Errorf("cleanup reload: %v: %s", err, output)
-		}
-	})
+	t.Cleanup(func() { cleanupSystemdUnits(t, f) })
 	for _, kind := range []string{"text", "media"} {
 		unit := prefix + "-" + kind + ".service"
 		if backstops {
@@ -160,6 +137,36 @@ func newSystemdFixtureWithBackstops(t *testing.T, backstops bool) *systemdFixtur
 	return f
 }
 
+func requireUserSystemd(t *testing.T) {
+	t.Helper()
+	anchor := systemdCommand(t, "show", "--property=ControlGroup", "--value", "--", "-.slice")
+	if !strings.HasPrefix(anchor, "/") || strings.ContainsAny(anchor, "\r\n") {
+		t.Fatalf("real user systemd prerequisite missing: invalid root cgroup %q", anchor)
+	}
+}
+
+func cleanupSystemdUnits(t *testing.T, f *systemdFixture) {
+	t.Helper()
+	for _, unit := range f.units {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		_ = exec.CommandContext(ctx, "systemctl", "--user", "kill", "--kill-whom=all", "--signal=KILL", unit).Run()
+		cancel()
+		for _, action := range []string{"stop", "disable"} {
+			ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+			output, err := exec.CommandContext(ctx, "systemctl", "--user", action, unit).CombinedOutput()
+			cancel()
+			if err != nil {
+				t.Errorf("cleanup %s %s: %v: %s", action, unit, err, output)
+			}
+		}
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	if output, err := exec.CommandContext(ctx, "systemctl", "--user", "daemon-reload").CombinedOutput(); err != nil {
+		t.Errorf("cleanup reload: %v: %s", err, output)
+	}
+}
+
 func (f *systemdFixture) reopen(restored bool) {
 	f.t.Helper()
 	if f.store != nil {
@@ -215,9 +222,7 @@ func TestSystemdDirectedTransitionsAndOwnership(t *testing.T) {
 	f := newSystemdFixture(t)
 	ctx := context.Background()
 	initial, err := f.store.State(ctx)
-	if err != nil || initial.Admission != control.AdmissionClosed {
-		t.Fatalf("cold admission: %#v %v", initial, err)
-	}
+	checkColdAdmission(t, err, initial)
 	if _, err = f.controller.Reconcile(ctx); err != nil {
 		t.Fatal(err)
 	}
@@ -228,45 +233,7 @@ func TestSystemdDirectedTransitionsAndOwnership(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
-		change := f.controller.Switch
-		reject := f.controller.SwitchUser
-		wantError := ErrSupervisorOwned
-		if owner == control.OwnerUser {
-			change = f.controller.SwitchUser
-			reject = f.controller.Switch
-			wantError = ErrUserOwned
-		}
-		for _, source := range workloads {
-			for _, target := range workloads {
-				if source == target {
-					continue
-				}
-				t.Run(string(owner)+"/"+string(source)+"-to-"+string(target), func(t *testing.T) {
-					if _, err := change(ctx, source, "qualification"); err != nil {
-						t.Fatal(err)
-					}
-					before, err := f.store.State(ctx)
-					if err != nil {
-						t.Fatal(err)
-					}
-					if _, err := reject(ctx, target, "wrong-owner"); !errors.Is(err, wantError) {
-						t.Fatalf("wrong owner: %v", err)
-					}
-					afterReject, err := f.store.State(ctx)
-					if err != nil || afterReject != before {
-						t.Fatalf("rejection mutated state: %v", err)
-					}
-					state, err := change(ctx, target, "qualification")
-					if err != nil {
-						t.Fatal(err)
-					}
-					f.assertState(state, owner, target)
-					if _, err := f.store.AdmitWorkToken(ctx, "stale", "", control.WorkloadText, before.LeaseFence); !errors.Is(err, store.ErrStaleFence) {
-						t.Fatalf("stale fence accepted: %v", err)
-					}
-				})
-			}
-		}
+		checkDirectedTransitions(t, ctx, f, owner, workloads)
 	}
 	state, err := f.controller.TransferToSupervisor(ctx, control.WorkloadIdle, "qualification")
 	if err != nil {
@@ -275,6 +242,61 @@ func TestSystemdDirectedTransitionsAndOwnership(t *testing.T) {
 	f.assertState(state, control.OwnerSupervisor, control.WorkloadIdle)
 	if err := f.manager.ReleasedFor(ctx, control.WorkloadIdle); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func checkColdAdmission(t *testing.T, err error, initial control.State) {
+	t.Helper()
+	if err != nil || initial.Admission != control.AdmissionClosed {
+		t.Fatalf("cold admission: %#v %v", initial, err)
+	}
+}
+
+func checkDirectedTransitions(t *testing.T, ctx context.Context, f *systemdFixture, owner control.Owner, workloads []control.Workload) {
+	t.Helper()
+	change := f.controller.Switch
+	reject := f.controller.SwitchUser
+	wantError := ErrSupervisorOwned
+	if owner == control.OwnerUser {
+		change = f.controller.SwitchUser
+		reject = f.controller.Switch
+		wantError = ErrUserOwned
+	}
+	for _, source := range workloads {
+		for _, target := range workloads {
+			if source == target {
+				continue
+			}
+			t.Run(string(owner)+"/"+string(source)+"-to-"+string(target), func(t *testing.T) {
+				if _, err := change(ctx, source, "qualification"); err != nil {
+					t.Fatal(err)
+				}
+				before, err := f.store.State(ctx)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if _, err := reject(ctx, target, "wrong-owner"); !errors.Is(err, wantError) {
+					t.Fatalf("wrong owner: %v", err)
+				}
+				afterReject, err := f.store.State(ctx)
+				checkRejectedState(t, err, afterReject, before)
+				state, err := change(ctx, target, "qualification")
+				if err != nil {
+					t.Fatal(err)
+				}
+				f.assertState(state, owner, target)
+				if _, err := f.store.AdmitWorkToken(ctx, "stale", "", control.WorkloadText, before.LeaseFence); !errors.Is(err, store.ErrStaleFence) {
+					t.Fatalf("stale fence accepted: %v", err)
+				}
+			})
+		}
+	}
+}
+
+func checkRejectedState(t *testing.T, err error, afterReject control.State, before control.State) {
+	t.Helper()
+	if err != nil || afterReject != before {
+		t.Fatalf("rejection mutated state: %v", err)
 	}
 }
 
@@ -609,43 +631,48 @@ func (f *systemdFixture) events() string {
 func TestSystemdOwnedBackstopsOpposingStartOrdersStopAndPreservesDurableWork(t *testing.T) {
 	for source := 0; source < 2; source++ {
 		t.Run(fmt.Sprintf("direction-%d", source), func(t *testing.T) {
-			f := newSystemdFixtureWithBackstops(t, true)
-			ctx := context.Background()
-			if _, err := f.controller.Reconcile(ctx); err != nil {
-				t.Fatal(err)
-			}
-			workload := []control.Workload{control.WorkloadText, control.WorkloadMedia}[source]
-			before, err := f.controller.Switch(ctx, workload, "qualification")
-			if err != nil {
-				t.Fatal(err)
-			}
-			if _, err := f.store.AdmitWorkToken(ctx, "interrupted", "", workload, before.LeaseFence); err != nil {
-				t.Fatal(err)
-			}
-			f.clearEvents()
-			systemdCommand(t, "start", f.units[1-source])
-			want := fmt.Sprintf("stop %d\nstart %d\n", source, 1-source)
-			if got := f.events(); got != want {
-				t.Fatalf("opposing start did not wait for stop completion: %q want %q", got, want)
-			}
-			snapshot, err := f.manager.Observe(ctx)
-			if err != nil || snapshot.Workloads[workload].Active || !snapshot.Workloads[[]control.Workload{control.WorkloadMedia, control.WorkloadText}[source]].Active {
-				t.Fatalf("conflict left wrong units active: %#v %v", snapshot, err)
-			}
-			after, err := f.store.State(ctx)
-			if err != nil || after != before {
-				t.Fatalf("systemd start changed durable authorization: %#v %v", after, err)
-			}
-			// systemd cannot drain or resolve the interrupted admitted work.
-			unfinished, err := f.store.PendingWork(ctx)
-			if err != nil || unfinished != 1 {
-				t.Fatalf("manual start resolved durable work: %v %v", unfinished, err)
-			}
-			state, err := f.controller.Reconcile(ctx)
-			if err == nil || state.Admission != control.AdmissionClosed || state.Health != control.HealthError {
-				t.Fatalf("runtime drift bypassed admission latch: %#v %v", state, err)
-			}
+			checkOpposingStart(t, source)
 		})
+	}
+}
+
+func checkOpposingStart(t *testing.T, source int) {
+	t.Helper()
+	f := newSystemdFixtureWithBackstops(t, true)
+	ctx := context.Background()
+	if _, err := f.controller.Reconcile(ctx); err != nil {
+		t.Fatal(err)
+	}
+	workload := []control.Workload{control.WorkloadText, control.WorkloadMedia}[source]
+	before, err := f.controller.Switch(ctx, workload, "qualification")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.store.AdmitWorkToken(ctx, "interrupted", "", workload, before.LeaseFence); err != nil {
+		t.Fatal(err)
+	}
+	f.clearEvents()
+	systemdCommand(t, "start", f.units[1-source])
+	want := fmt.Sprintf("stop %d\nstart %d\n", source, 1-source)
+	if got := f.events(); got != want {
+		t.Fatalf("opposing start did not wait for stop completion: %q want %q", got, want)
+	}
+	snapshot, err := f.manager.Observe(ctx)
+	if err != nil || snapshot.Workloads[workload].Active || !snapshot.Workloads[[]control.Workload{control.WorkloadMedia, control.WorkloadText}[source]].Active {
+		t.Fatalf("conflict left wrong units active: %#v %v", snapshot, err)
+	}
+	after, err := f.store.State(ctx)
+	if err != nil || after != before {
+		t.Fatalf("systemd start changed durable authorization: %#v %v", after, err)
+	}
+	// systemd cannot drain or resolve the interrupted admitted work.
+	unfinished, err := f.store.PendingWork(ctx)
+	if err != nil || unfinished != 1 {
+		t.Fatalf("manual start resolved durable work: %v %v", unfinished, err)
+	}
+	state, err := f.controller.Reconcile(ctx)
+	if err == nil || state.Admission != control.AdmissionClosed || state.Health != control.HealthError {
+		t.Fatalf("runtime drift bypassed admission latch: %#v %v", state, err)
 	}
 }
 

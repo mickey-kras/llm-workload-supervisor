@@ -11,35 +11,40 @@ import (
 func TestDiscoveryClassifiesBeforeStrictBindingMetadata(t *testing.T) {
 	for _, app := range []string{"vllm", "comfyui"} {
 		t.Run(app, func(t *testing.T) {
-			b, d, metadata := automaticFixture(t, app)
-			arbitrary := "chosen-installation.service"
-			metadata[arbitrary] = metadata[d.Binding.Unit]
-			metadata[arbitrary]["Id"] = arbitrary
-			originalRun := b.runCommand
-			b.runCommand = func(ctx context.Context, name string, args ...string) ([]byte, error) {
-				unit := args[len(args)-1]
-				switch unit {
-				case "unrelated@.service":
-					return []byte("ExecStart=\nExecStartPre={ path=/bin/true ; argv[]=/bin/true ; ignore_errors=no ; start_time=[n/a] ; }\nExecStartPre=\n"), nil
-				case "llm-workload-supervisor-reconcile.service":
-					return []byte("ExecStart={ path=/usr/bin/llm-setup ; argv[]=/usr/bin/llm-setup reconcile ; }\nExecStartPre=garbled unsupported data\n"), nil
-				}
-				return originalRun(ctx, name, args...)
-			}
-			result := Discovery{}
-			for _, unit := range []string{"unrelated@.service", "llm-workload-supervisor-reconcile.service", arbitrary} {
-				b.discoverUnit(context.Background(), &result, unit)
-			}
-			if len(result.Errors) != 0 || len(result.Applications) != 1 || !result.Applications[0].Recognized || result.Applications[0].Unit != arbitrary || result.Applications[0].InstanceStatus != "not-running" {
-				t.Fatalf("unrelated units poisoned discovery: %+v", result)
-			}
-			metadata[arbitrary]["ExecStartPre"] = "unparseable preparation metadata"
-			failed := Discovery{}
-			b.discoverUnit(context.Background(), &failed, arbitrary)
-			if len(failed.Errors) != 0 || len(failed.Applications) != 1 || failed.Applications[0].ConfigurationStatus != "inspection-failed" || failed.Applications[0].Binding != nil || !strings.Contains(failed.Applications[0].NextStep, "ExecStartPre") {
-				t.Fatalf("supported failure was lost: %+v", failed)
-			}
+			checkUnitIsolation(t, app)
 		})
+	}
+}
+
+func checkUnitIsolation(t *testing.T, app string) {
+	t.Helper()
+	b, d, metadata := automaticFixture(t, app)
+	arbitrary := "chosen-installation.service"
+	metadata[arbitrary] = metadata[d.Binding.Unit]
+	metadata[arbitrary]["Id"] = arbitrary
+	originalRun := b.runCommand
+	b.runCommand = func(ctx context.Context, name string, args ...string) ([]byte, error) {
+		unit := args[len(args)-1]
+		switch unit {
+		case "unrelated@.service":
+			return []byte("ExecStart=\nExecStartPre={ path=/bin/true ; argv[]=/bin/true ; ignore_errors=no ; start_time=[n/a] ; }\nExecStartPre=\n"), nil
+		case "llm-workload-supervisor-reconcile.service":
+			return []byte("ExecStart={ path=/usr/bin/llm-setup ; argv[]=/usr/bin/llm-setup reconcile ; }\nExecStartPre=garbled unsupported data\n"), nil
+		}
+		return originalRun(ctx, name, args...)
+	}
+	result := Discovery{}
+	for _, unit := range []string{"unrelated@.service", "llm-workload-supervisor-reconcile.service", arbitrary} {
+		b.discoverUnit(context.Background(), &result, unit)
+	}
+	if len(result.Errors) != 0 || len(result.Applications) != 1 || !result.Applications[0].Recognized || result.Applications[0].Unit != arbitrary || result.Applications[0].InstanceStatus != "not-running" {
+		t.Fatalf("unrelated units poisoned discovery: %+v", result)
+	}
+	metadata[arbitrary]["ExecStartPre"] = "unparseable preparation metadata"
+	failed := Discovery{}
+	b.discoverUnit(context.Background(), &failed, arbitrary)
+	if len(failed.Errors) != 0 || len(failed.Applications) != 1 || failed.Applications[0].ConfigurationStatus != "inspection-failed" || failed.Applications[0].Binding != nil || !strings.Contains(failed.Applications[0].NextStep, "ExecStartPre") {
+		t.Fatalf("supported failure was lost: %+v", failed)
 	}
 }
 

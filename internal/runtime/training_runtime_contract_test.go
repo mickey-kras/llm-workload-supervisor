@@ -180,33 +180,38 @@ func TestTrainerContractCompletionAcceptsMaximumRequestIDs(t *testing.T) {
 		"UTF-8":   strings.Repeat("é", control.MaxRequestIDBytes/2),
 	} {
 		t.Run(name, func(t *testing.T) {
-			if err := control.ValidateRequestID(id); err != nil {
-				t.Fatal(err)
-			}
-			m, _, p, job, _ := trainerContractFixture(t)
-			job.ID = id
-			good := trainerContractEvidence(job)
-			raw, err := json.Marshal(good)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if len(raw) <= 4096 {
-				t.Fatalf("receipt does not exercise the former limit: %d bytes", len(raw))
-			}
-			if name == "escaped" && len(raw) <= 6*control.MaxRequestIDBytes {
-				t.Fatalf("receipt does not exercise six-byte escaping: %d bytes", len(raw))
-			}
-			for _, size := range []int{len(raw), 64 << 10} {
-				body := append([]byte(nil), raw...)
-				body = append(body, []byte(strings.Repeat(" ", size-len(raw)))...)
-				if err := os.WriteFile(p.Trainer.TerminalFile, body, 0600); err != nil {
-					t.Fatal(err)
-				}
-				if result, err := m.TrainingTerminal(context.Background(), p, job); err != nil || result != good {
-					t.Fatalf("valid %d-byte completion: %#v, %v", size, result, err)
-				}
-			}
+			checkLongReceipt(t, id, name)
 		})
+	}
+}
+
+func checkLongReceipt(t *testing.T, id string, name string) {
+	t.Helper()
+	if err := control.ValidateRequestID(id); err != nil {
+		t.Fatal(err)
+	}
+	m, _, p, job, _ := trainerContractFixture(t)
+	job.ID = id
+	good := trainerContractEvidence(job)
+	raw, err := json.Marshal(good)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(raw) <= 4096 {
+		t.Fatalf("receipt does not exercise the former limit: %d bytes", len(raw))
+	}
+	if name == "escaped" && len(raw) <= 6*control.MaxRequestIDBytes {
+		t.Fatalf("receipt does not exercise six-byte escaping: %d bytes", len(raw))
+	}
+	for _, size := range []int{len(raw), 64 << 10} {
+		body := append([]byte(nil), raw...)
+		body = append(body, []byte(strings.Repeat(" ", size-len(raw)))...)
+		if err := os.WriteFile(p.Trainer.TerminalFile, body, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if result, err := m.TrainingTerminal(context.Background(), p, job); err != nil || result != good {
+			t.Fatalf("valid %d-byte completion: %#v, %v", size, result, err)
+		}
 	}
 }
 func TestTrainerContractEnvelopeDoesNotFollowExistingSymlink(t *testing.T) {
@@ -353,67 +358,77 @@ func TestTrainerContractUnavailableBindingFailsClosed(t *testing.T) {
 func TestTrainerContractStartPreconditionsPreventLaunch(t *testing.T) {
 	for _, kind := range []string{"binding drift", "existing workload", "capacity", "trainer running", "unsafe job parent", "unsafe terminal parent", "job path directory"} {
 		t.Run(kind, func(t *testing.T) {
-			m, r, p, job, command := trainerContractFixture(t)
-			r.outputs[command] = []byte(strings.ReplaceAll(strings.ReplaceAll(string(r.outputs[command]), "ActiveState=active", "ActiveState=inactive"), "SubState=exited", "SubState=dead"))
-			r.outputs["/usr/bin/true --user show --property=LoadState --property=ActiveState --property=SubState --property=ControlGroup -- training.service"] = stoppedOutput()
-			switch kind {
-			case "binding drift":
-				p.Trainer.ExecutableSHA256 = strings.Repeat("0", 64)
-			case "existing workload":
-				r.outputs[textShowCommand] = []byte("LoadState=loaded\nActiveState=active\nSubState=running\nControlGroup=/workloads/text.service\n")
-			case "capacity":
-				for i := range m.config.Catalog.Profiles {
-					if m.config.Catalog.Profiles[i].ID == p.ID {
-						m.config.Catalog.Profiles[i].RequiredMiB = 1024
-					}
-				}
-				r.outputs[gpuFreeCommand] = []byte("0\n")
-			case "trainer running":
-				r.outputs[command] = []byte(strings.ReplaceAll(strings.ReplaceAll(string(r.outputs[command]), "ActiveState=inactive", "ActiveState=active"), "SubState=dead", "SubState=running"))
-			case "unsafe job parent":
-				unsafe := filepath.Join(filepath.Dir(p.Trainer.JobFile), "unsafe")
-				if err := os.Mkdir(unsafe, 0700); err != nil {
-					t.Fatal(err)
-				}
-				if err := os.Chmod(unsafe, 0777); err != nil {
-					t.Fatal(err)
-				}
-				old := p.Trainer.JobFile
-				p.Trainer.JobFile = filepath.Join(unsafe, "job.json")
-				raw := []byte(TrainerUnit(*p.Trainer))
-				p.Trainer.LaunchSHA256 = fmt.Sprintf("%x", sha256.Sum256(raw))
-				if err := os.WriteFile(p.Trainer.LaunchFile, raw, 0600); err != nil {
-					t.Fatal(err)
-				}
-				r.outputs[command] = []byte(strings.ReplaceAll(string(r.outputs[command]), old, p.Trainer.JobFile))
-			case "unsafe terminal parent":
-				unsafe := filepath.Join(filepath.Dir(p.Trainer.TerminalFile), "unsafe")
-				if err := os.Mkdir(unsafe, 0700); err != nil {
-					t.Fatal(err)
-				}
-				if err := os.Chmod(unsafe, 0777); err != nil {
-					t.Fatal(err)
-				}
-				p.Trainer.TerminalFile = filepath.Join(unsafe, "terminal.json")
-			case "job path directory":
-				if err := os.Mkdir(p.Trainer.JobFile, 0700); err != nil {
-					t.Fatal(err)
-				}
-			}
-			if id, err := m.StartTraining(context.Background(), p, job); err == nil || id != "" {
-				t.Fatalf("start precondition ignored: %q %v", id, err)
-			}
-			if kind == "unsafe terminal parent" {
-				if _, err := os.Lstat(p.Trainer.JobFile); !os.IsNotExist(err) {
-					t.Fatalf("unsafe terminal destination caused envelope effect: %v", err)
-				}
-			}
-			for _, call := range r.calls {
-				if strings.Contains(call, " --job-mode=fail start ") {
-					t.Fatalf("issued start despite %s", kind)
-				}
-			}
+			checkTrainerPrecondition(t, kind)
 		})
+	}
+}
+
+func checkTrainerPrecondition(t *testing.T, kind string) {
+	t.Helper()
+	m, r, p, job, command := trainerContractFixture(t)
+	r.outputs[command] = []byte(strings.ReplaceAll(strings.ReplaceAll(string(r.outputs[command]), "ActiveState=active", "ActiveState=inactive"), "SubState=exited", "SubState=dead"))
+	r.outputs["/usr/bin/true --user show --property=LoadState --property=ActiveState --property=SubState --property=ControlGroup -- training.service"] = stoppedOutput()
+	switch kind {
+	case "binding drift":
+		p.Trainer.ExecutableSHA256 = strings.Repeat("0", 64)
+	case "existing workload":
+		r.outputs[textShowCommand] = []byte("LoadState=loaded\nActiveState=active\nSubState=running\nControlGroup=/workloads/text.service\n")
+	case "capacity":
+		for i := range m.config.Catalog.Profiles {
+			if m.config.Catalog.Profiles[i].ID == p.ID {
+				m.config.Catalog.Profiles[i].RequiredMiB = 1024
+			}
+		}
+		r.outputs[gpuFreeCommand] = []byte("0\n")
+	case "trainer running":
+		r.outputs[command] = []byte(strings.ReplaceAll(strings.ReplaceAll(string(r.outputs[command]), "ActiveState=inactive", "ActiveState=active"), "SubState=dead", "SubState=running"))
+	case "unsafe job parent":
+		unsafe := filepath.Join(filepath.Dir(p.Trainer.JobFile), "unsafe")
+		if err := os.Mkdir(unsafe, 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chmod(unsafe, 0777); err != nil {
+			t.Fatal(err)
+		}
+		old := p.Trainer.JobFile
+		p.Trainer.JobFile = filepath.Join(unsafe, "job.json")
+		raw := []byte(TrainerUnit(*p.Trainer))
+		p.Trainer.LaunchSHA256 = fmt.Sprintf("%x", sha256.Sum256(raw))
+		if err := os.WriteFile(p.Trainer.LaunchFile, raw, 0600); err != nil {
+			t.Fatal(err)
+		}
+		r.outputs[command] = []byte(strings.ReplaceAll(string(r.outputs[command]), old, p.Trainer.JobFile))
+	case "unsafe terminal parent":
+		unsafe := filepath.Join(filepath.Dir(p.Trainer.TerminalFile), "unsafe")
+		if err := os.Mkdir(unsafe, 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chmod(unsafe, 0777); err != nil {
+			t.Fatal(err)
+		}
+		p.Trainer.TerminalFile = filepath.Join(unsafe, "terminal.json")
+	case "job path directory":
+		if err := os.Mkdir(p.Trainer.JobFile, 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if id, err := m.StartTraining(context.Background(), p, job); err == nil || id != "" {
+		t.Fatalf("start precondition ignored: %q %v", id, err)
+	}
+	if kind == "unsafe terminal parent" {
+		if _, err := os.Lstat(p.Trainer.JobFile); !os.IsNotExist(err) {
+			t.Fatalf("unsafe terminal destination caused envelope effect: %v", err)
+		}
+	}
+	checkNoTrainerStart(t, r, kind)
+}
+
+func checkNoTrainerStart(t *testing.T, r *fakeRunner, kind string) {
+	t.Helper()
+	for _, call := range r.calls {
+		if strings.Contains(call, " --job-mode=fail start ") {
+			t.Fatalf("issued start despite %s", kind)
+		}
 	}
 }
 
@@ -445,32 +460,37 @@ func (r *trainerObservationRunner) Run(ctx context.Context, name string, args ..
 func TestTrainerContractStartObservationFailureAndSuccess(t *testing.T) {
 	for _, failAt := range []int{0, 3, 4} {
 		t.Run(fmt.Sprintf("observation-%d", failAt), func(t *testing.T) {
-			m, r, p, job, command := trainerContractFixture(t)
-			r.outputs[command] = []byte(strings.ReplaceAll(strings.ReplaceAll(string(r.outputs[command]), "ActiveState=active", "ActiveState=inactive"), "SubState=exited", "SubState=dead"))
-			r.outputs["/usr/bin/true --user show --property=LoadState --property=ActiveState --property=SubState --property=ControlGroup -- training.service"] = stoppedOutput()
-			m.runner = &trainerObservationRunner{fakeRunner: r, command: command, failAt: failAt}
-			id, err := m.StartTraining(context.Background(), p, job)
-			if failAt == 0 {
-				if err != nil || id != strings.Repeat("b", 32) {
-					t.Fatalf("fresh invocation rejected: %q %v", id, err)
-				}
-			} else if err == nil || id != "" {
-				t.Fatalf("missing observation accepted: %q %v", id, err)
-			}
-			starts := 0
-			for _, call := range r.calls {
-				if strings.Contains(call, " --job-mode=fail start ") {
-					starts++
-				}
-			}
-			want := 1
-			if failAt == 3 {
-				want = 0
-			}
-			if starts != want {
-				t.Fatalf("start attempts=%d, want %d", starts, want)
-			}
+			checkTrainerInvocation(t, failAt)
 		})
+	}
+}
+
+func checkTrainerInvocation(t *testing.T, failAt int) {
+	t.Helper()
+	m, r, p, job, command := trainerContractFixture(t)
+	r.outputs[command] = []byte(strings.ReplaceAll(strings.ReplaceAll(string(r.outputs[command]), "ActiveState=active", "ActiveState=inactive"), "SubState=exited", "SubState=dead"))
+	r.outputs["/usr/bin/true --user show --property=LoadState --property=ActiveState --property=SubState --property=ControlGroup -- training.service"] = stoppedOutput()
+	m.runner = &trainerObservationRunner{fakeRunner: r, command: command, failAt: failAt}
+	id, err := m.StartTraining(context.Background(), p, job)
+	if failAt == 0 {
+		if err != nil || id != strings.Repeat("b", 32) {
+			t.Fatalf("fresh invocation rejected: %q %v", id, err)
+		}
+	} else if err == nil || id != "" {
+		t.Fatalf("missing observation accepted: %q %v", id, err)
+	}
+	starts := 0
+	for _, call := range r.calls {
+		if strings.Contains(call, " --job-mode=fail start ") {
+			starts++
+		}
+	}
+	want := 1
+	if failAt == 3 {
+		want = 0
+	}
+	if starts != want {
+		t.Fatalf("start attempts=%d, want %d", starts, want)
 	}
 }
 

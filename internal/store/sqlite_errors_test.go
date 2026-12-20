@@ -47,41 +47,46 @@ func TestUniqueConstraintClassification(t *testing.T) {
 func TestAdmissionsPreserveOtherConstraintErrors(t *testing.T) {
 	for _, comfy := range []bool{false, true} {
 		t.Run(fmt.Sprintf("comfy=%v", comfy), func(t *testing.T) {
-			s := testStore(t)
-			a := admittedComfyUIFixture(t, s)
-			admit := func() error {
-				if comfy {
-					_, err := s.AdmitComfyUIWork(context.Background(), a, "")
-					return err
-				}
-				_, err := s.AdmitWorkToken(context.Background(), a.RequestID, "", a.Workload, a.Fence)
-				return err
-			}
-			// Deliberately include the old text classifier's match in an unrelated
-			// trigger constraint to verify the actual driver code decides the result.
-			if _, err := s.db.Exec(`CREATE TRIGGER reject_registration BEFORE INSERT ON registered_work BEGIN SELECT RAISE(ABORT,'UNIQUE constraint fixture'); END`); err != nil {
-				t.Fatal(err)
-			}
-			err := admit()
-			var typed *sqlite.Error
-			if errors.Is(err, ErrRequestConflict) || !errors.As(err, &typed) || typed.Code() != sqlite3.SQLITE_CONSTRAINT_TRIGGER {
-				t.Fatalf("constraint not preserved: %v", err)
-			}
-			if count, err := s.PendingWork(context.Background()); err != nil || count != 0 {
-				t.Fatalf("failed admission persisted: %d %v", count, err)
-			}
-			if _, err := s.db.Exec(`DROP TRIGGER reject_registration`); err != nil {
-				t.Fatal(err)
-			}
-			if err := admit(); err != nil {
-				t.Fatal(err)
-			}
-			if err := admit(); !errors.Is(err, ErrRequestConflict) {
-				t.Fatalf("duplicate admission: %v", err)
-			}
-			if count, err := s.PendingWork(context.Background()); err != nil || count != 1 {
-				t.Fatalf("duplicate persisted: %d %v", count, err)
-			}
+			checkConstraintIdentity(t, comfy)
 		})
+	}
+}
+
+func checkConstraintIdentity(t *testing.T, comfy bool) {
+	t.Helper()
+	s := testStore(t)
+	a := admittedComfyUIFixture(t, s)
+	admit := func() error {
+		if comfy {
+			_, err := s.AdmitComfyUIWork(context.Background(), a, "")
+			return err
+		}
+		_, err := s.AdmitWorkToken(context.Background(), a.RequestID, "", a.Workload, a.Fence)
+		return err
+	}
+	// Deliberately include the old text classifier's match in an unrelated
+	// trigger constraint to verify the actual driver code decides the result.
+	if _, err := s.db.Exec(`CREATE TRIGGER reject_registration BEFORE INSERT ON registered_work BEGIN SELECT RAISE(ABORT,'UNIQUE constraint fixture'); END`); err != nil {
+		t.Fatal(err)
+	}
+	err := admit()
+	var typed *sqlite.Error
+	if errors.Is(err, ErrRequestConflict) || !errors.As(err, &typed) || typed.Code() != sqlite3.SQLITE_CONSTRAINT_TRIGGER {
+		t.Fatalf("constraint not preserved: %v", err)
+	}
+	if count, err := s.PendingWork(context.Background()); err != nil || count != 0 {
+		t.Fatalf("failed admission persisted: %d %v", count, err)
+	}
+	if _, err := s.db.Exec(`DROP TRIGGER reject_registration`); err != nil {
+		t.Fatal(err)
+	}
+	if err := admit(); err != nil {
+		t.Fatal(err)
+	}
+	if err := admit(); !errors.Is(err, ErrRequestConflict) {
+		t.Fatalf("duplicate admission: %v", err)
+	}
+	if count, err := s.PendingWork(context.Background()); err != nil || count != 1 {
+		t.Fatalf("duplicate persisted: %d %v", count, err)
 	}
 }

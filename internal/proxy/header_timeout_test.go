@@ -166,43 +166,48 @@ func TestResponseHeaderTimeoutAllowsSlowResponsesAndStreaming(t *testing.T) {
 			name = "body outlives header timeout"
 		}
 		t.Run(name, func(t *testing.T) {
-			f := newContractFixture(t)
-			const headerTimeout = 200 * time.Millisecond
-			upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				delay := headerTimeout / 4
-				if streaming {
-					w.Header().Set("Content-Type", "text/event-stream")
-					_, _ = io.WriteString(w, "data: started\n\n")
-					w.(http.Flusher).Flush()
-					delay = 2 * headerTimeout
-				}
-				select {
-				case <-time.After(delay):
-					_, _ = io.WriteString(w, "complete")
-				case <-r.Context().Done():
-				}
-			}))
-			t.Cleanup(upstream.Close)
-			server, done := headerTimeoutServer(t, f, upstream.URL, headerTimeout)
-			response, err := server.Client().Do(f.request(context.Background(), server.URL, "slow"))
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer response.Body.Close()
-			if streaming {
-				first := make([]byte, len("data: started\n\n"))
-				if _, err := io.ReadFull(response.Body, first); err != nil || string(first) != "data: started\n\n" {
-					t.Fatalf("first stream event = %q, error = %v", first, err)
-				}
-			}
-			body, err := io.ReadAll(response.Body)
-			if err != nil || response.StatusCode != http.StatusOK || string(body) != "complete" {
-				t.Fatalf("response = %d %q, error = %v", response.StatusCode, body, err)
-			}
-			waitHeaderRequest(t, done)
-			f.assertWork("slow", response.Header.Get(DefaultRegistrationTokenHeader), false)
+			checkStreamTimeout(t, streaming)
 		})
 	}
+}
+
+func checkStreamTimeout(t *testing.T, streaming bool) {
+	t.Helper()
+	f := newContractFixture(t)
+	const headerTimeout = 200 * time.Millisecond
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		delay := headerTimeout / 4
+		if streaming {
+			w.Header().Set("Content-Type", "text/event-stream")
+			_, _ = io.WriteString(w, "data: started\n\n")
+			w.(http.Flusher).Flush()
+			delay = 2 * headerTimeout
+		}
+		select {
+		case <-time.After(delay):
+			_, _ = io.WriteString(w, "complete")
+		case <-r.Context().Done():
+		}
+	}))
+	t.Cleanup(upstream.Close)
+	server, done := headerTimeoutServer(t, f, upstream.URL, headerTimeout)
+	response, err := server.Client().Do(f.request(context.Background(), server.URL, "slow"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer response.Body.Close()
+	if streaming {
+		first := make([]byte, len("data: started\n\n"))
+		if _, err := io.ReadFull(response.Body, first); err != nil || string(first) != "data: started\n\n" {
+			t.Fatalf("first stream event = %q, error = %v", first, err)
+		}
+	}
+	body, err := io.ReadAll(response.Body)
+	if err != nil || response.StatusCode != http.StatusOK || string(body) != "complete" {
+		t.Fatalf("response = %d %q, error = %v", response.StatusCode, body, err)
+	}
+	waitHeaderRequest(t, done)
+	f.assertWork("slow", response.Header.Get(DefaultRegistrationTokenHeader), false)
 }
 
 func TestNativeHeaderTimeoutDoesNotSupplyTerminalEvidence(t *testing.T) {

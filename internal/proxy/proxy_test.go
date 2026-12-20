@@ -546,44 +546,49 @@ func TestUnknownReadMethodsFailClosed(t *testing.T) {
 func TestExplicitReadRoutesRemainAvailableWhenAdmissionClosed(t *testing.T) {
 	for _, method := range []string{http.MethodGet, http.MethodHead, http.MethodOptions} {
 		t.Run(method, func(t *testing.T) {
-			upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				if r.Header.Get(DefaultRegistrationTokenHeader) != "" || r.Header.Get(DefaultRequestIDHeader) != "" {
-					t.Error("read-only request leaked control headers")
-				}
-				w.WriteHeader(http.StatusNoContent)
-			}))
-			defer upstream.Close()
-			target, err := url.Parse(upstream.URL)
-			if err != nil {
-				t.Fatal(err)
-			}
-			state := admittedState(control.OwnerSupervisor)
-			state.Admission = control.AdmissionClosed
-			handler, err := NewWithContext(context.Background(), &fakeStore{state: state}, Config{Upstream: target, Workload: control.WorkloadMedia, ExecutionRoutes: []Route{{Method: "GET", Path: "/execute"}}, ReadOnlyRoutes: []Route{{Method: method, Path: "/monitor"}}})
-			if err != nil {
-				t.Fatal(err)
-			}
-			request := httptest.NewRequest(method, "/monitor?view=summary", nil)
-			addLeaseHeaders(request, state.LeaseFence)
-			request.Header.Set(DefaultRegistrationTokenHeader, "forged")
-			response := httptest.NewRecorder()
-			handler.ServeHTTP(response, request)
-			if response.Code != http.StatusNoContent {
-				t.Fatalf("read-only status %d", response.Code)
-			}
-			response = httptest.NewRecorder()
-			handler.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/execute", nil))
-			if response.Code != http.StatusBadRequest {
-				t.Fatalf("GET execution bypassed registration: %d", response.Code)
-			}
-			if method == http.MethodGet {
-				response = httptest.NewRecorder()
-				handler.ServeHTTP(response, httptest.NewRequest(http.MethodHead, "/monitor", nil))
-				if response.Code != http.StatusMethodNotAllowed {
-					t.Fatalf("HEAD implicitly classified: %d", response.Code)
-				}
-			}
+			checkExplicitReadRoute(t, method)
 		})
+	}
+}
+
+func checkExplicitReadRoute(t *testing.T, method string) {
+	t.Helper()
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get(DefaultRegistrationTokenHeader) != "" || r.Header.Get(DefaultRequestIDHeader) != "" {
+			t.Error("read-only request leaked control headers")
+		}
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer upstream.Close()
+	target, err := url.Parse(upstream.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state := admittedState(control.OwnerSupervisor)
+	state.Admission = control.AdmissionClosed
+	handler, err := NewWithContext(context.Background(), &fakeStore{state: state}, Config{Upstream: target, Workload: control.WorkloadMedia, ExecutionRoutes: []Route{{Method: "GET", Path: "/execute"}}, ReadOnlyRoutes: []Route{{Method: method, Path: "/monitor"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	request := httptest.NewRequest(method, "/monitor?view=summary", nil)
+	addLeaseHeaders(request, state.LeaseFence)
+	request.Header.Set(DefaultRegistrationTokenHeader, "forged")
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	if response.Code != http.StatusNoContent {
+		t.Fatalf("read-only status %d", response.Code)
+	}
+	response = httptest.NewRecorder()
+	handler.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/execute", nil))
+	if response.Code != http.StatusBadRequest {
+		t.Fatalf("GET execution bypassed registration: %d", response.Code)
+	}
+	if method == http.MethodGet {
+		response = httptest.NewRecorder()
+		handler.ServeHTTP(response, httptest.NewRequest(http.MethodHead, "/monitor", nil))
+		if response.Code != http.StatusMethodNotAllowed {
+			t.Fatalf("HEAD implicitly classified: %d", response.Code)
+		}
 	}
 }
 

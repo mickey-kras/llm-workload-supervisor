@@ -63,10 +63,7 @@ func TestActivateWorkloadCommitsAndHandsOutRotatedFence(t *testing.T) {
 }
 
 func TestActivateWorkloadDeferredCarriesStatus(t *testing.T) {
-	for _, tc := range []struct {
-		err  error
-		code Code
-	}{
+	for _, tc := range []deferredActivationCase{
 		{store.ErrNotIdle, Deferred},
 		{store.ErrUnresolvedWork, Deferred},
 		{store.ErrTransitionRunning, Busy},
@@ -74,34 +71,39 @@ func TestActivateWorkloadDeferredCarriesStatus(t *testing.T) {
 		{store.ErrUnstableState, RecoveryRequired},
 		{store.ErrVersionConflict, StaleState},
 	} {
-		b := &backendFixture{state: stableFixtureState(), err: tc.err}
-		s := Service{StatePath: statePathT(t), Open: func(ctx context.Context) (Session, error) {
-			return Session{Backend: b, Revision: "rev", Workloads: []Workload{{"idle", "Idle"}, {"third", "Third"}}}, nil
-		}}
-		state := stableFixtureState()
-		r := s.Handle(Request{ProtocolVersion: 1, RequestID: "r", Action: actionActivateWorkload,
-			Expected: &Expected{state.LeaseFence.Incarnation, strconv.FormatUint(state.Version, 10), state.Owner, "rev"},
-			Target:   "third"})
-		if r.Code != tc.code {
-			t.Fatalf("%v -> %+v, want %s", tc.err, r, tc.code)
+		checkDeferredActivation(t, tc)
+	}
+}
+
+func checkDeferredActivation(t *testing.T, tc deferredActivationCase) {
+	t.Helper()
+	b := &backendFixture{state: stableFixtureState(), err: tc.err}
+	s := Service{StatePath: statePathT(t), Open: func(ctx context.Context) (Session, error) {
+		return Session{Backend: b, Revision: "rev", Workloads: []Workload{{"idle", "Idle"}, {"third", "Third"}}}, nil
+	}}
+	state := stableFixtureState()
+	r := s.Handle(Request{ProtocolVersion: 1, RequestID: "r", Action: actionActivateWorkload,
+		Expected: &Expected{state.LeaseFence.Incarnation, strconv.FormatUint(state.Version, 10), state.Owner, "rev"},
+		Target:   "third"})
+	if r.Code != tc.code {
+		t.Fatalf("%v -> %+v, want %s", tc.err, r, tc.code)
+	}
+	if tc.code == Deferred {
+		// Deferred carries the observed status AND the current committed
+		// fence, so a caller that lost a committed activation response can
+		// recover the committed generation on retry.
+		if r.Status == nil || r.LeaseFence == nil {
+			t.Fatalf("deferred response must carry status and fence: %+v", r)
 		}
-		if tc.code == Deferred {
-			// Deferred carries the observed status AND the current committed
-			// fence, so a caller that lost a committed activation response can
-			// recover the committed generation on retry.
-			if r.Status == nil || r.LeaseFence == nil {
-				t.Fatalf("deferred response must carry status and fence: %+v", r)
-			}
-			want := strconv.FormatUint(state.LeaseFence.Epoch, 10)
-			if r.LeaseFence.Incarnation != state.LeaseFence.Incarnation || r.LeaseFence.Epoch != want {
-				t.Fatalf("deferred fence %+v, want %s/%s", r.LeaseFence, state.LeaseFence.Incarnation, want)
-			}
-			if r.Status.Expected.Incarnation != r.LeaseFence.Incarnation {
-				t.Fatalf("fence not bound to status: %+v", r)
-			}
-		} else if r.Status != nil {
-			t.Fatalf("non-deferred error carries status: %+v", r)
+		want := strconv.FormatUint(state.LeaseFence.Epoch, 10)
+		if r.LeaseFence.Incarnation != state.LeaseFence.Incarnation || r.LeaseFence.Epoch != want {
+			t.Fatalf("deferred fence %+v, want %s/%s", r.LeaseFence, state.LeaseFence.Incarnation, want)
 		}
+		if r.Status.Expected.Incarnation != r.LeaseFence.Incarnation {
+			t.Fatalf("fence not bound to status: %+v", r)
+		}
+	} else if r.Status != nil {
+		t.Fatalf("non-deferred error carries status: %+v", r)
 	}
 }
 
@@ -117,4 +119,9 @@ func TestActivateWorkloadRejectsUnknownSessionTarget(t *testing.T) {
 	if r.Code != InvalidRequest || b.called {
 		t.Fatalf("response %+v", r)
 	}
+}
+
+type deferredActivationCase struct {
+	err  error
+	code Code
 }

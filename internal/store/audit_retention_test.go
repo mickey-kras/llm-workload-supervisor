@@ -227,87 +227,97 @@ func TestPruneAuditHistoryDeletesCompletedSessionWithTransition(t *testing.T) {
 func TestTemporarySessionAuditRetentionHonorsExistingGuards(t *testing.T) {
 	for _, mode := range []string{"starting", "running", "cleanup_required", "current fence", "in progress", "recent update", "unfinished work", "completed work"} {
 		t.Run(mode, func(t *testing.T) {
-			s := testStore(t)
-			ctx := context.Background()
-			state, err := s.State(ctx)
-			if err != nil {
-				t.Fatal(err)
-			}
-			tr := Transition{ID: "session", Fence: state.LeaseFence, Source: state, Target: state, Previous: state, Phase: control.PhaseDraining, Deadline: s.now()}
-			if err := s.BeginTransition(ctx, tr); err != nil {
-				t.Fatal(err)
-			}
-			if err := s.AppendTransitionEvent(ctx, TransitionEvent{TransitionID: tr.ID, Phase: control.PhaseDraining, Kind: "intent", Action: "temporary"}); err != nil {
-				t.Fatal(err)
-			}
-			if _, err := s.db.Exec(`UPDATE transitions SET status='failed',updated_at='2000-01-01T00:00:00Z',lease_epoch=99 WHERE transition_id=?`, tr.ID); err != nil {
-				t.Fatal(err)
-			}
-			status := "completed"
-			switch mode {
-			case "starting", "running", "cleanup_required":
-				status = mode
-			case "current fence":
-				if _, err := s.db.Exec(`UPDATE transitions SET lease_epoch=? WHERE transition_id=?`, state.LeaseFence.Epoch, tr.ID); err != nil {
-					t.Fatal(err)
-				}
-			case "in progress":
-				if _, err := s.db.Exec(`UPDATE transitions SET status='in_progress' WHERE transition_id=?`, tr.ID); err != nil {
-					t.Fatal(err)
-				}
-			case "recent update":
-				// An old created_at must not override recent completion evidence.
-				if _, err := s.db.Exec(`UPDATE transitions SET created_at='2000-01-01T00:00:00Z',updated_at=? WHERE transition_id=?`, formatTime(s.now()), tr.ID); err != nil {
-					t.Fatal(err)
-				}
-			case "unfinished work", "completed work":
-				if _, err := s.db.Exec(`INSERT INTO registered_work(request_id,lease_incarnation,lease_epoch,registered_at) VALUES('linked','old',1,'2000-01-01T00:00:00Z'); INSERT INTO transition_work VALUES('session','linked')`); err != nil {
-					t.Fatal(err)
-				}
-				if mode == "completed work" {
-					if _, err := s.db.Exec(`UPDATE registered_work SET completed_at='2000-01-02T00:00:00Z' WHERE request_id='linked'`); err != nil {
-						t.Fatal(err)
-					}
-				}
-			}
-			payload := legacySessionPayload(tr.ID, status)
-			if _, err := s.db.Exec(`INSERT INTO temporary_discovery_sessions(id,payload,status) VALUES(?,?,?)`, tr.ID, payload, status); err != nil {
-				t.Fatal(err)
-			}
-			want := int64(0)
-			if mode == "completed work" {
-				want = 1
-			}
-			if count, err := s.PruneAuditHistory(ctx, s.now().Add(-time.Hour), 1); err != nil || count != want {
-				t.Fatalf("prune %d, want %d: %v", count, want, err)
-			}
-			for _, table := range []string{"transitions", "transition_events", "temporary_discovery_sessions"} {
-				var remaining int64
-				if err := s.db.QueryRow(`SELECT count(*) FROM ` + table).Scan(&remaining); err != nil || remaining != 1-want {
-					t.Fatalf("%s retained %d: %v", table, remaining, err)
-				}
-			}
-			if mode == "unfinished work" || mode == "completed work" {
-				var work, links int64
-				if err := s.db.QueryRow(`SELECT count(*) FROM registered_work`).Scan(&work); err != nil || work != 1 {
-					t.Fatalf("linked work removed: %d %v", work, err)
-				}
-				if err := s.db.QueryRow(`SELECT count(*) FROM transition_work`).Scan(&links); err != nil || links != 1-want {
-					t.Fatalf("work links changed: %d %v", links, err)
-				}
-			}
-			rows, err := s.db.Query(`PRAGMA foreign_key_check`)
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer rows.Close()
-			if rows.Next() {
-				t.Fatal("prune broke foreign key relationships")
-			}
-			if err := rows.Err(); err != nil {
-				t.Fatal(err)
-			}
+			checkAuditRetention(t, mode)
 		})
+	}
+}
+
+func checkAuditRetention(t *testing.T, mode string) {
+	t.Helper()
+	s := testStore(t)
+	ctx := context.Background()
+	state, err := s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tr := Transition{ID: "session", Fence: state.LeaseFence, Source: state, Target: state, Previous: state, Phase: control.PhaseDraining, Deadline: s.now()}
+	if err := s.BeginTransition(ctx, tr); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.AppendTransitionEvent(ctx, TransitionEvent{TransitionID: tr.ID, Phase: control.PhaseDraining, Kind: "intent", Action: "temporary"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.db.Exec(`UPDATE transitions SET status='failed',updated_at='2000-01-01T00:00:00Z',lease_epoch=99 WHERE transition_id=?`, tr.ID); err != nil {
+		t.Fatal(err)
+	}
+	status := "completed"
+	switch mode {
+	case "starting", "running", "cleanup_required":
+		status = mode
+	case "current fence":
+		if _, err := s.db.Exec(`UPDATE transitions SET lease_epoch=? WHERE transition_id=?`, state.LeaseFence.Epoch, tr.ID); err != nil {
+			t.Fatal(err)
+		}
+	case "in progress":
+		if _, err := s.db.Exec(`UPDATE transitions SET status='in_progress' WHERE transition_id=?`, tr.ID); err != nil {
+			t.Fatal(err)
+		}
+	case "recent update":
+		// An old created_at must not override recent completion evidence.
+		if _, err := s.db.Exec(`UPDATE transitions SET created_at='2000-01-01T00:00:00Z',updated_at=? WHERE transition_id=?`, formatTime(s.now()), tr.ID); err != nil {
+			t.Fatal(err)
+		}
+	case "unfinished work", "completed work":
+		if _, err := s.db.Exec(`INSERT INTO registered_work(request_id,lease_incarnation,lease_epoch,registered_at) VALUES('linked','old',1,'2000-01-01T00:00:00Z'); INSERT INTO transition_work VALUES('session','linked')`); err != nil {
+			t.Fatal(err)
+		}
+		if mode == "completed work" {
+			if _, err := s.db.Exec(`UPDATE registered_work SET completed_at='2000-01-02T00:00:00Z' WHERE request_id='linked'`); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	payload := legacySessionPayload(tr.ID, status)
+	if _, err := s.db.Exec(`INSERT INTO temporary_discovery_sessions(id,payload,status) VALUES(?,?,?)`, tr.ID, payload, status); err != nil {
+		t.Fatal(err)
+	}
+	want := int64(0)
+	if mode == "completed work" {
+		want = 1
+	}
+	if count, err := s.PruneAuditHistory(ctx, s.now().Add(-time.Hour), 1); err != nil || count != want {
+		t.Fatalf("prune %d, want %d: %v", count, want, err)
+	}
+	checkRetainedRows(t, s, want, mode)
+	rows, err := s.db.Query(`PRAGMA foreign_key_check`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	if rows.Next() {
+		t.Fatal("prune broke foreign key relationships")
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func checkRetainedRows(t *testing.T, s *Store, want int64, mode string) {
+	t.Helper()
+	for _, table := range []string{"transitions", "transition_events", "temporary_discovery_sessions"} {
+		var remaining int64
+		if err := s.db.QueryRow(`SELECT count(*) FROM ` + table).Scan(&remaining); err != nil || remaining != 1-want {
+			t.Fatalf("%s retained %d: %v", table, remaining, err)
+		}
+	}
+	if mode == "unfinished work" || mode == "completed work" {
+		var work, links int64
+		if err := s.db.QueryRow(`SELECT count(*) FROM registered_work`).Scan(&work); err != nil || work != 1 {
+			t.Fatalf("linked work removed: %d %v", work, err)
+		}
+		if err := s.db.QueryRow(`SELECT count(*) FROM transition_work`).Scan(&links); err != nil || links != 1-want {
+			t.Fatalf("work links changed: %d %v", links, err)
+		}
 	}
 }
 

@@ -479,75 +479,85 @@ func TestTransitionFailureBeforeRuntimeEffectsKeepsWorkRunning(t *testing.T) {
 	for _, operation := range []string{"switch", "transfer to user"} {
 		for _, failure := range []string{"timeout", "cancellation", "pending query", "unloading phase write"} {
 			t.Run(operation+"/"+failure, func(t *testing.T) {
-				ctx := context.Background()
-				path := filepath.Join(t.TempDir(), "state.db")
-				stateStore := openStoreAt(t, path)
-				current := ownershipState(t, stateStore, control.OwnerSupervisor, control.WorkloadText)
-				runtime := &fakeRuntime{active: control.WorkloadText}
-				controller := testController(t, stateStore, runtime)
-				// A phase write failure follows a successful empty drain. All
-				// other cases retain real admitted work throughout the failure.
-				if failure != "unloading phase write" {
-					if _, err := stateStore.AdmitWorkToken(ctx, "inflight", "job", control.WorkloadText, current.LeaseFence); err != nil {
-						t.Fatal(err)
-					}
-				}
-				wantErr := errors.New("store unavailable")
-				switch failure {
-				case "timeout":
-					controller.config.DrainTimeout = time.Nanosecond
-					wantErr = ErrDrainTimeout
-				case "cancellation":
-					cancelCtx, cancel := context.WithCancel(ctx)
-					defer cancel()
-					ctx = cancelCtx
-					controller.store = cancelTransitionDrainStore{stateStore, cancel}
-					wantErr = context.Canceled
-				case "pending query":
-					controller.store = failingStore{storeGateway: stateStore, pendingErr: wantErr}
-				case "unloading phase write":
-					controller.store = failingStore{storeGateway: stateStore, phaseErr: wantErr}
-				}
-				change := controller.Switch
-				if operation == "transfer to user" {
-					change = controller.TransferToUser
-				}
-				state, err := change(ctx, control.WorkloadMedia, "test")
-				if !errors.Is(err, wantErr) || state.Health != control.HealthError ||
-					state.Admission != control.AdmissionClosed || state.Phase != control.PhaseReconciling ||
-					state.Owner != current.Owner || state.ActiveWorkload != current.ActiveWorkload {
-					t.Fatalf("unsafe failed transition = %#v, error = %v", state, err)
-				}
-				if len(runtime.calls) != 0 || runtime.active != control.WorkloadText {
-					t.Fatalf("failure interrupted admitted work: runtime = %q, calls = %v", runtime.active, runtime.calls)
-				}
-				// Read with a fresh context: caller cancellation must not prevent
-				// durable failed finalization or remove unfinished registrations.
-				persisted, err := stateStore.State(context.Background())
-				if err != nil || persisted != state {
-					t.Fatalf("persisted state = %#v, error = %v", persisted, err)
-				}
-				wantPending := 1
-				if failure == "unloading phase write" {
-					wantPending = 0
-				}
-				if pending, err := stateStore.PendingWork(context.Background()); err != nil || pending != wantPending {
-					t.Fatalf("pending work = %d, error = %v", pending, err)
-				}
-				if id, err := stateStore.InProgressTransition(context.Background()); err != nil || id != "" {
-					t.Fatalf("failed transition remained active: %q, %v", id, err)
-				}
-				db, err := sql.Open("sqlite", path)
-				if err != nil {
-					t.Fatal(err)
-				}
-				defer db.Close()
-				var status string
-				if err := db.QueryRow(`SELECT status FROM transitions`).Scan(&status); err != nil || status != "failed" {
-					t.Fatalf("transition status = %q, error = %v", status, err)
-				}
+				checkFailedTransition(t, failure, operation)
 			})
 		}
+	}
+}
+
+func checkFailedTransition(t *testing.T, failure string, operation string) {
+	t.Helper()
+	ctx := context.Background()
+	path := filepath.Join(t.TempDir(), "state.db")
+	stateStore := openStoreAt(t, path)
+	current := ownershipState(t, stateStore, control.OwnerSupervisor, control.WorkloadText)
+	runtime := &fakeRuntime{active: control.WorkloadText}
+	controller := testController(t, stateStore, runtime)
+	// A phase write failure follows a successful empty drain. All
+	// other cases retain real admitted work throughout the failure.
+	if failure != "unloading phase write" {
+		if _, err := stateStore.AdmitWorkToken(ctx, "inflight", "job", control.WorkloadText, current.LeaseFence); err != nil {
+			t.Fatal(err)
+		}
+	}
+	wantErr := errors.New("store unavailable")
+	switch failure {
+	case "timeout":
+		controller.config.DrainTimeout = time.Nanosecond
+		wantErr = ErrDrainTimeout
+	case "cancellation":
+		cancelCtx, cancel := context.WithCancel(ctx)
+		defer cancel()
+		ctx = cancelCtx
+		controller.store = cancelTransitionDrainStore{stateStore, cancel}
+		wantErr = context.Canceled
+	case "pending query":
+		controller.store = failingStore{storeGateway: stateStore, pendingErr: wantErr}
+	case "unloading phase write":
+		controller.store = failingStore{storeGateway: stateStore, phaseErr: wantErr}
+	}
+	change := controller.Switch
+	if operation == "transfer to user" {
+		change = controller.TransferToUser
+	}
+	state, err := change(ctx, control.WorkloadMedia, "test")
+	if !errors.Is(err, wantErr) || state.Health != control.HealthError ||
+		state.Admission != control.AdmissionClosed || state.Phase != control.PhaseReconciling ||
+		state.Owner != current.Owner || state.ActiveWorkload != current.ActiveWorkload {
+		t.Fatalf("unsafe failed transition = %#v, error = %v", state, err)
+	}
+	if len(runtime.calls) != 0 || runtime.active != control.WorkloadText {
+		t.Fatalf("failure interrupted admitted work: runtime = %q, calls = %v", runtime.active, runtime.calls)
+	}
+	// Read with a fresh context: caller cancellation must not prevent
+	// durable failed finalization or remove unfinished registrations.
+	persisted, err := stateStore.State(context.Background())
+	if err != nil || persisted != state {
+		t.Fatalf("persisted state = %#v, error = %v", persisted, err)
+	}
+	checkPendingCount(t, failure, stateStore)
+	db, err := sql.Open("sqlite", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	var status string
+	if err := db.QueryRow(`SELECT status FROM transitions`).Scan(&status); err != nil || status != "failed" {
+		t.Fatalf("transition status = %q, error = %v", status, err)
+	}
+}
+
+func checkPendingCount(t *testing.T, failure string, stateStore *store.Store) {
+	t.Helper()
+	wantPending := 1
+	if failure == "unloading phase write" {
+		wantPending = 0
+	}
+	if pending, err := stateStore.PendingWork(context.Background()); err != nil || pending != wantPending {
+		t.Fatalf("pending work = %d, error = %v", pending, err)
+	}
+	if id, err := stateStore.InProgressTransition(context.Background()); err != nil || id != "" {
+		t.Fatalf("failed transition remained active: %q, %v", id, err)
 	}
 }
 

@@ -42,46 +42,51 @@ func writeMaterializeInput(t *testing.T, path string, request MaterializeRequest
 func TestMaterializePublishesUsablePrivateRecipeWithoutExecutingRuntime(t *testing.T) {
 	for _, preset := range []string{"smoke-lora", "representative-qlora"} {
 		t.Run(preset, func(t *testing.T) {
-			request, input, output := materializeFixture(t)
-			request.Preset = preset
-			writeMaterializeInput(t, input, request)
-			if err := Materialize(input, output); err != nil {
-				t.Fatal(err)
-			}
-			raw, err := os.ReadFile(output)
-			if err != nil {
-				t.Fatal(err)
-			}
-			r, err := ReadRecipe(bytes.NewReader(raw))
-			if err != nil {
-				t.Fatal(err)
-			}
-			if r.Runtime.Entrypoint != "bin/python3" || len(r.Runtime.Inventory.Files) != 3 || r.Seed != 42 || r.LearningRate != 0.0002 || r.MicroBatchSize != 1 {
-				t.Fatal("materialized recipe lost fixed execution parameters")
-			}
-			if preset == "smoke-lora" && (r.Adapter != "lora" || r.Rank != 8 || r.Alpha != 16 || r.SequenceLength != 128 || r.GradientAccumulation != 1 || r.MaxSteps != 2) {
-				t.Fatal("wrong smoke parameters")
-			}
-			if preset == "representative-qlora" && (r.Adapter != "qlora" || r.Rank != 16 || r.Alpha != 32 || r.SequenceLength != 2048 || r.GradientAccumulation != 4 || r.MaxSteps != 100) {
-				t.Fatal("wrong representative parameters")
-			}
-			if r.Model.Revision != request.Model.Revision || r.Tokenizer.Revision != request.Tokenizer.Revision || !reflect.DeepEqual(r.Budget, request.Budget) || strings.Contains(string(raw), "training example") || strings.Contains(string(raw), "not a Python executable") {
-				t.Fatal("input identity changed or content leaked")
-			}
-			if info, err := os.Stat(output); err != nil || info.Mode().Perm() != 0600 {
-				t.Fatal("recipe is not private", err)
-			}
-			if err := Prepare(output, filepath.Join(filepath.Dir(output), "plan.json")); err != nil {
-				t.Fatal("materialized recipe cannot prepare", err)
-			}
-			if err := Materialize(input, output); err == nil {
-				t.Fatal("overwrote existing recipe")
-			}
-			writeFixture(t, request.Train, `{"text":"changed"}`)
-			if err := Prepare(output, filepath.Join(filepath.Dir(output), "changed-plan.json")); err == nil {
-				t.Fatal("materialized recipe did not bind dataset bytes")
-			}
+			checkPublishedRecipe(t, preset)
 		})
+	}
+}
+
+func checkPublishedRecipe(t *testing.T, preset string) {
+	t.Helper()
+	request, input, output := materializeFixture(t)
+	request.Preset = preset
+	writeMaterializeInput(t, input, request)
+	if err := Materialize(input, output); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(output)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, err := ReadRecipe(bytes.NewReader(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Runtime.Entrypoint != "bin/python3" || len(r.Runtime.Inventory.Files) != 3 || r.Seed != 42 || r.LearningRate != 0.0002 || r.MicroBatchSize != 1 {
+		t.Fatal("materialized recipe lost fixed execution parameters")
+	}
+	if preset == "smoke-lora" && (r.Adapter != "lora" || r.Rank != 8 || r.Alpha != 16 || r.SequenceLength != 128 || r.GradientAccumulation != 1 || r.MaxSteps != 2) {
+		t.Fatal("wrong smoke parameters")
+	}
+	if preset == "representative-qlora" && (r.Adapter != "qlora" || r.Rank != 16 || r.Alpha != 32 || r.SequenceLength != 2048 || r.GradientAccumulation != 4 || r.MaxSteps != 100) {
+		t.Fatal("wrong representative parameters")
+	}
+	if r.Model.Revision != request.Model.Revision || r.Tokenizer.Revision != request.Tokenizer.Revision || !reflect.DeepEqual(r.Budget, request.Budget) || strings.Contains(string(raw), "training example") || strings.Contains(string(raw), "not a Python executable") {
+		t.Fatal("input identity changed or content leaked")
+	}
+	if info, err := os.Stat(output); err != nil || info.Mode().Perm() != 0600 {
+		t.Fatal("recipe is not private", err)
+	}
+	if err := Prepare(output, filepath.Join(filepath.Dir(output), "plan.json")); err != nil {
+		t.Fatal("materialized recipe cannot prepare", err)
+	}
+	if err := Materialize(input, output); err == nil {
+		t.Fatal("overwrote existing recipe")
+	}
+	writeFixture(t, request.Train, `{"text":"changed"}`)
+	if err := Prepare(output, filepath.Join(filepath.Dir(output), "changed-plan.json")); err == nil {
+		t.Fatal("materialized recipe did not bind dataset bytes")
 	}
 }
 

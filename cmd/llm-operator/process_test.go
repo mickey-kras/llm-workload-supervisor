@@ -49,35 +49,40 @@ func TestOperatorDeliveredApplicationErrorExitsZero(t *testing.T) {
 func TestOperatorUndeliveredResponseExitsNonzero(t *testing.T) {
 	for _, mode := range []string{"broken pipe", "write timeout"} {
 		t.Run(mode, func(t *testing.T) {
-			r, w, err := os.Pipe()
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer r.Close()
-			defer w.Close()
-			if mode == "broken pipe" {
-				r.Close()
-			} else {
-				capacity, err := unix.FcntlInt(w.Fd(), unix.F_GETPIPE_SZ, 0)
-				if err != nil {
-					t.Fatal(err)
-				}
-				if n, err := w.Write(bytes.Repeat([]byte("x"), capacity)); err != nil || n != capacity {
-					t.Fatalf("fill stdout pipe: wrote %d of %d bytes, %v", n, capacity, err)
-				}
-			}
-			cmd := operatorProcess(t)
-			cmd.Stdout = w
-			start := time.Now()
-			err = cmd.Run()
-			var exit *exec.ExitError
-			if !errors.As(err, &exit) || exit.ExitCode() == 0 || cmd.ProcessState == nil {
-				t.Fatalf("undelivered response exit = %v", err)
-			}
-			if mode == "write timeout" && (exit.ExitCode() != 1 || time.Since(start) < 2*time.Second) {
-				t.Fatalf("write deadline did not produce exit 1: %v", err)
-			}
+			checkUndeliveredResponse(t, mode)
 		})
+	}
+}
+
+func checkUndeliveredResponse(t *testing.T, mode string) {
+	t.Helper()
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.Close()
+	defer w.Close()
+	if mode == "broken pipe" {
+		r.Close()
+	} else {
+		capacity, err := unix.FcntlInt(w.Fd(), unix.F_GETPIPE_SZ, 0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if n, err := w.Write(bytes.Repeat([]byte("x"), capacity)); err != nil || n != capacity {
+			t.Fatalf("fill stdout pipe: wrote %d of %d bytes, %v", n, capacity, err)
+		}
+	}
+	cmd := operatorProcess(t)
+	cmd.Stdout = w
+	start := time.Now()
+	err = cmd.Run()
+	var exit *exec.ExitError
+	if !errors.As(err, &exit) || exit.ExitCode() == 0 || cmd.ProcessState == nil {
+		t.Fatalf("undelivered response exit = %v", err)
+	}
+	if mode == "write timeout" && (exit.ExitCode() != 1 || time.Since(start) < 2*time.Second) {
+		t.Fatalf("write deadline did not produce exit 1: %v", err)
 	}
 }
 

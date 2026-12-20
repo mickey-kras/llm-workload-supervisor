@@ -125,6 +125,11 @@ func TestForwardingFailureNeedsVerifiedAuditedResolution(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	checkResolvedState(t, final)
+}
+
+func checkResolvedState(t *testing.T, final control.State) {
+	t.Helper()
 	if final.ActiveWorkload != control.WorkloadText || final.Admission != control.AdmissionOpen {
 		t.Fatalf("final state = %#v", final)
 	}
