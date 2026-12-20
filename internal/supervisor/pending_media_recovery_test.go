@@ -29,31 +29,7 @@ func checkPendingMedia(t *testing.T, tc pendingMediaCase) {
 	runtime := &fakeRuntime{active: control.WorkloadText, mediaReady: true}
 	controller := testController(t, stateStore, runtime)
 	controller.config.DrainTimeout = 10 * time.Millisecond
-	state, err := stateStore.State(ctx)
-	if err != nil {
-		t.Fatal(err)
-	}
-	state.ActiveWorkload = control.WorkloadMedia
-	state.DesiredWorkload = control.WorkloadMedia
-	state.Phase = control.PhaseStable
-	state.Health = control.HealthHealthy
-	state.Admission = control.AdmissionOpen
-	state, err = stateStore.UpdateState(ctx, state.Version, state)
-	if err != nil {
-		t.Fatal(err)
-	}
-	token, err := stateStore.AdmitWorkToken(ctx, "media-pending", "", control.WorkloadMedia, state.LeaseFence)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if tc.durableText {
-		updated := state
-		updated.ActiveWorkload = control.WorkloadText
-		updated.DesiredWorkload = control.WorkloadText
-		if _, err := stateStore.UpdateState(ctx, state.Version, updated); err != nil {
-			t.Fatal(err)
-		}
-	}
+	state, token := admitPendingMedia(t, ctx, stateStore, tc.durableText)
 	result, err := tc.run(controller, ctx)
 	if !errors.Is(err, ErrDrainTimeout) {
 		t.Fatalf("error = %v, state = %#v", err, result)
@@ -75,7 +51,12 @@ func checkPendingMedia(t *testing.T, tc pendingMediaCase) {
 	if err := stateStore.FinishWorkToken(ctx, "media-pending", control.WorkloadMedia, state.LeaseFence, token, store.WorkCompleted); err != nil {
 		t.Fatal(err)
 	}
-	result, err = controller.Recover(ctx)
+	checkTextAfterDrain(t, ctx, controller, runtime)
+}
+
+func checkTextAfterDrain(t *testing.T, ctx context.Context, controller *Controller, runtime *fakeRuntime) {
+	t.Helper()
+	result, err := controller.Recover(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -88,6 +69,36 @@ func checkPendingMedia(t *testing.T, tc pendingMediaCase) {
 			t.Fatalf("changed healthy text runtime: %#v", runtime.calls)
 		}
 	}
+}
+
+func admitPendingMedia(t *testing.T, ctx context.Context, stateStore *store.Store, durableText bool) (control.State, string) {
+	t.Helper()
+	state, err := stateStore.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state.ActiveWorkload = control.WorkloadMedia
+	state.DesiredWorkload = control.WorkloadMedia
+	state.Phase = control.PhaseStable
+	state.Health = control.HealthHealthy
+	state.Admission = control.AdmissionOpen
+	state, err = stateStore.UpdateState(ctx, state.Version, state)
+	if err != nil {
+		t.Fatal(err)
+	}
+	token, err := stateStore.AdmitWorkToken(ctx, "media-pending", "", control.WorkloadMedia, state.LeaseFence)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if durableText {
+		updated := state
+		updated.ActiveWorkload = control.WorkloadText
+		updated.DesiredWorkload = control.WorkloadText
+		if _, err := stateStore.UpdateState(ctx, state.Version, updated); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return state, token
 }
 
 func TestReconcileHealthyTextPreservesPendingTextWork(t *testing.T) {

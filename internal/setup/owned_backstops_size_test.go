@@ -48,19 +48,7 @@ func TestMaximumOwnedBackstopCatalogRoundTrips(t *testing.T) {
 	}
 	checkDerivedAllowance(t, raw, base)
 	checkMaximumPeers(t, normalized)
-	fromFile, err := control.DecodeCatalog(strings.NewReader(string(raw)))
-	if err != nil || !reflect.DeepEqual(fromFile, normalized.Catalog) {
-		t.Fatalf("file readback: %v", err)
-	}
-	fromBytes, err := control.DecodeCatalogBytes(raw)
-	if err != nil || !reflect.DeepEqual(fromBytes, normalized.Catalog) {
-		t.Fatalf("database decode: %v", err)
-	}
-	requestRaw, _ := json.Marshal(normalized)
-	fromRequest, err := Decode(strings.NewReader(string(requestRaw)))
-	if err != nil || !reflect.DeepEqual(fromRequest, normalized) {
-		t.Fatalf("setup decode: %v", err)
-	}
+	checkCatalogDecoders(t, normalized, raw)
 	if err := os.MkdirAll(filepath.Dir(request.Profile.StatePath), 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -77,10 +65,34 @@ func TestMaximumOwnedBackstopCatalogRoundTrips(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(accepted, snapshot) {
 		t.Fatalf("accepted setup readback: %v", err)
 	}
+	checkOversizedReplacement(t, request.Profile.StatePath, normalized.Catalog, snapshot)
+	checkForgedConflicts(t, normalized.Catalog)
+}
+
+func checkCatalogDecoders(t *testing.T, normalized Request, raw []byte) {
+	t.Helper()
+	fromFile, err := control.DecodeCatalog(strings.NewReader(string(raw)))
+	if err != nil || !reflect.DeepEqual(fromFile, normalized.Catalog) {
+		t.Fatalf("file readback: %v", err)
+	}
+	fromBytes, err := control.DecodeCatalogBytes(raw)
+	if err != nil || !reflect.DeepEqual(fromBytes, normalized.Catalog) {
+		t.Fatalf("database decode: %v", err)
+	}
+	requestRaw, _ := json.Marshal(normalized)
+	fromRequest, err := Decode(strings.NewReader(string(requestRaw)))
+	if err != nil || !reflect.DeepEqual(fromRequest, normalized) {
+		t.Fatalf("setup decode: %v", err)
+	}
+
+}
+
+func checkOversizedReplacement(t *testing.T, path string, catalog control.Catalog, snapshot control.CatalogSnapshot) {
+	t.Helper()
 	// An oversized struct must fail both storage and setup before any effects.
-	oversized := normalized.Catalog.Clone()
+	oversized := catalog.Clone()
 	oversized.Profiles[0].Cgroup = "/x" + strings.TrimPrefix(oversized.Profiles[0].Cgroup, "/")
-	s, err = store.Open(context.Background(), request.Profile.StatePath)
+	s, err := store.Open(context.Background(), path)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -92,9 +104,13 @@ func TestMaximumOwnedBackstopCatalogRoundTrips(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(unchanged, snapshot) {
 		t.Fatalf("size rejection changed accepted state: %v", err)
 	}
+}
+
+func checkForgedConflicts(t *testing.T, catalog control.Catalog) {
+	t.Helper()
 	// Only a valid catalog-derived graph may use the reserved allowance.
 	for _, peers := range []string{"lws-owned-foreign.service", "not a unit"} {
-		forged := normalized.Catalog.Clone()
+		forged := catalog.Clone()
 		forged.Profiles[0].NativeModel.Owned.Conflicts = peers
 		if err := forged.Validate(); err == nil {
 			t.Fatal("forged conflicts validated", peers)

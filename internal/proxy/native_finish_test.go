@@ -535,30 +535,40 @@ func checkNativeRetryRace(t *testing.T, race string) {
 	calls := 0
 	h := &Handler{workload: control.WorkloadText, store: nativeFinishStore{finish: func(attempt context.Context, id string, workload control.Workload, fence control.Fence, gotToken string, outcome store.WorkOutcome) error {
 		calls++
-		if calls == 1 {
-			if race == "uncertain commit" {
-				if err := durable.FinishWorkToken(attempt, id, workload, fence, gotToken, outcome); err != nil {
-					t.Error(err)
-				}
-			}
-			return errors.New("lost write acknowledgment")
+		if calls != 1 {
+			return durable.FinishWorkToken(attempt, id, workload, fence, gotToken, outcome)
 		}
-		return durable.FinishWorkToken(attempt, id, workload, fence, gotToken, outcome)
+		if race == "uncertain commit" {
+			if err := durable.FinishWorkToken(attempt, id, workload, fence, gotToken, outcome); err != nil {
+				t.Error(err)
+			}
+		}
+		return errors.New("lost write acknowledgment")
 	}}}
 	var reports []NativeCompletionFailure
 	h.finishObserved(ctx, "request", state.LeaseFence, token, func(f NativeCompletionFailure) {
 		reports = append(reports, f)
-		if f.Reason != "retrying" || race == "uncertain commit" {
-			return
-		}
-		if err := durable.FinishWorkToken(ctx, "request", control.WorkloadText, state.LeaseFence, token, store.WorkAbandoned); err != nil {
-			t.Fatal(err)
-		}
-		checkPrunedOutcome(t, race, durable, ctx, state, token)
+		competeWithRetry(t, ctx, durable, state, token, race, f)
 	})
 	if calls != 2 {
 		t.Fatalf("calls=%d", calls)
 	}
+	checkDurableRetryOutcome(t, path, race, reports)
+}
+
+func competeWithRetry(t *testing.T, ctx context.Context, durable *store.Store, state control.State, token, race string, f NativeCompletionFailure) {
+	t.Helper()
+	if f.Reason != "retrying" || race == "uncertain commit" {
+		return
+	}
+	if err := durable.FinishWorkToken(ctx, "request", control.WorkloadText, state.LeaseFence, token, store.WorkAbandoned); err != nil {
+		t.Fatal(err)
+	}
+	checkPrunedOutcome(t, race, durable, ctx, state, token)
+}
+
+func checkDurableRetryOutcome(t *testing.T, path, race string, reports []NativeCompletionFailure) {
+	t.Helper()
 	reader, err := sql.Open("sqlite", path)
 	if err != nil {
 		t.Fatal(err)

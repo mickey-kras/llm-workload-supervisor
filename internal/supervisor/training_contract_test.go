@@ -442,20 +442,7 @@ func checkTrainingIntent(t *testing.T, failure string) {
 		c = testController(t, &trainingRecordFailureStore{s, sentinel}, r)
 	}
 	r.startHook = func(job control.TrainingJob) {
-		persisted, err := s.TrainingJob(ctx, job.ID)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if persisted.Status != "launching" || persisted.Token != job.Token || persisted.Fence != job.Fence {
-			t.Fatalf("effect precedes committed intent: %+v", persisted)
-		}
-		state, err := s.State(ctx)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if state.Admission != control.AdmissionClosed || state.ActiveWorkload != "trainer" {
-			t.Fatalf("launch not exclusively reserved: %+v", state)
-		}
+		checkCommittedIntent(t, ctx, s, job)
 	}
 	_, err := c.StartTraining(ctx, "job-b", "trainer")
 	if (err == nil) != (failure == "none") {
@@ -484,6 +471,24 @@ func checkTrainingIntent(t *testing.T, failure string) {
 		t.Fatalf("replay after restart: %v", err)
 	}
 	assertCalls(t, r.trainingCalls, "launch")
+}
+
+func checkCommittedIntent(t *testing.T, ctx context.Context, s *store.Store, job control.TrainingJob) {
+	t.Helper()
+	persisted, err := s.TrainingJob(ctx, job.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if persisted.Status != "launching" || persisted.Token != job.Token || persisted.Fence != job.Fence {
+		t.Fatalf("effect precedes committed intent: %+v", persisted)
+	}
+	state, err := s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if state.Admission != control.AdmissionClosed || state.ActiveWorkload != "trainer" {
+		t.Fatalf("launch not exclusively reserved: %+v", state)
+	}
 }
 
 func TestTrainingContractMaximumRequestIDsReconcileDurably(t *testing.T) {
@@ -900,21 +905,7 @@ func checkIdentityCollision(t *testing.T, kind string) {
 		t.Fatal(err)
 	}
 	id := "existing-request"
-	if kind == "registered" {
-		if _, err := s.AdmitWorkToken(ctx, id, "", control.WorkloadText, state.LeaseFence); err != nil {
-			t.Fatal(err)
-		}
-	} else {
-		d := store.Demand{RequestID: id, Requester: "test", Workflow: "inference", BodySHA256: strings.Repeat("d", 64), Workload: control.WorkloadText}
-		if err := s.QueueDemand(ctx, d); err != nil {
-			t.Fatal(err)
-		}
-		if kind == "reserved" {
-			if _, err := s.ReserveDemand(ctx, d); err != nil {
-				t.Fatal(err)
-			}
-		}
-	}
+	seedIdentityCollision(t, ctx, s, kind, id, state)
 	before, err := s.State(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -930,6 +921,25 @@ func checkIdentityCollision(t *testing.T, kind string) {
 	}
 	if len(r.calls) != 0 || len(r.trainingCalls) != 0 {
 		t.Fatalf("rejected request reached runtime: %v %v", r.calls, r.trainingCalls)
+	}
+}
+
+func seedIdentityCollision(t *testing.T, ctx context.Context, s *store.Store, kind, id string, state control.State) {
+	t.Helper()
+	if kind == "registered" {
+		if _, err := s.AdmitWorkToken(ctx, id, "", control.WorkloadText, state.LeaseFence); err != nil {
+			t.Fatal(err)
+		}
+	} else {
+		d := store.Demand{RequestID: id, Requester: "test", Workflow: "inference", BodySHA256: strings.Repeat("d", 64), Workload: control.WorkloadText}
+		if err := s.QueueDemand(ctx, d); err != nil {
+			t.Fatal(err)
+		}
+		if kind == "reserved" {
+			if _, err := s.ReserveDemand(ctx, d); err != nil {
+				t.Fatal(err)
+			}
+		}
 	}
 }
 

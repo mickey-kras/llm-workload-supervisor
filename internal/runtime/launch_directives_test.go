@@ -82,11 +82,11 @@ func checkOperationalDirective(t *testing.T, good []byte, directive string, n co
 		if _, err := inspectQualifiedNativeLaunch(path, binding, validate); !errors.Is(err, ErrLaunchUnsupported) {
 			t.Errorf("binding inspection accepted directive (drop-in=%v): %v", inDropIn, err)
 		}
-		checkOperationalDropIn(t, binding, path, primary)
+		checkAdoptedFilesUnchanged(t, binding, path, primary)
 	}
 }
 
-func checkOperationalDropIn(t *testing.T, binding control.NativeModel, path string, primary []byte) {
+func checkAdoptedFilesUnchanged(t *testing.T, binding control.NativeModel, path string, primary []byte) {
 	t.Helper()
 	for _, source := range binding.DropIns {
 		after, err := os.ReadFile(source.Path)
@@ -170,21 +170,7 @@ func checkUnboundUnitEffect(t *testing.T, key string, good []byte, n control.Nat
 		if _, err := inspectQualifiedNativeLaunch(path, binding, validate); !errors.Is(err, ErrLaunchUnsupported) {
 			t.Errorf("binding inspection accepted unit effect (drop-in=%v): %v", inDropIn, err)
 		}
-		checkUnitEffectDropIn(t, binding, path, primary)
-	}
-}
-
-func checkUnitEffectDropIn(t *testing.T, binding control.NativeModel, path string, primary []byte) {
-	t.Helper()
-	for _, source := range binding.DropIns {
-		after, err := os.ReadFile(source.Path)
-		if err != nil || fmt.Sprintf("%x", sha256.Sum256(after)) != source.SHA256 {
-			t.Fatal("inspection modified the adopted drop-in", err)
-		}
-	}
-	after, err := os.ReadFile(path)
-	if err != nil || !bytes.Equal(after, primary) {
-		t.Fatal("inspection modified the adopted unit", err)
+		checkAdoptedFilesUnchanged(t, binding, path, primary)
 	}
 }
 
