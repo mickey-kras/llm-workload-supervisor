@@ -1,6 +1,7 @@
 package setup
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -49,6 +50,11 @@ type Preview struct {
 	Profile Profile         `json:"profile"`
 	Catalog control.Catalog `json:"catalog"`
 	Changes []string        `json:"changes"`
+	// Unchanged marks a request that would write exactly the active setup:
+	// the accepted catalog, the operator profile of this release, and no
+	// managed unit write or removal. The setup client then does not apply it
+	// again.
+	Unchanged bool `json:"unchanged,omitempty"`
 	// HostCap is the host cap step. Without a unit with limits, its
 	// status is notNeeded.
 	HostCap *gpuruntime.HostCapStep `json:"hostCap,omitempty"`
@@ -155,7 +161,51 @@ func (b Backend) Plan(home string, request Request) (Preview, error) {
 		changes = append(changes, ownedChanges...)
 		changes = append(changes, "Retain verified binary/configuration/state backups")
 	}
-	return Preview{Release: deployment.Release, Profile: profile, Catalog: request.Catalog, Changes: changes, HostCap: hostCap}, nil
+	unchanged, err := activeSetupMatches(home, profile, request.Catalog, len(ownedChanges) == 0)
+	if err != nil {
+		return Preview{}, err
+	}
+	return Preview{Release: deployment.Release, Profile: profile, Catalog: request.Catalog, Changes: changes, HostCap: hostCap, Unchanged: unchanged}, nil
+}
+
+// activeSetupMatches reports whether an apply of profile and catalog would
+// write the active setup again: operator.json holds the same profile of this
+// release, the accepted catalog is equal, no managed unit changes, and no
+// activation is interrupted. A missing operator profile or state database
+// means a first activation.
+func activeSetupMatches(home string, profile Profile, catalog control.Catalog, unitsUnchanged bool) (bool, error) {
+	if !unitsUnchanged {
+		return false, nil
+	}
+	data, err := privateRead(filepath.Join(home, ".config/llm-workload-supervisor/operator.json"))
+	if errors.Is(err, os.ErrNotExist) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	want, err := json.Marshal(profile)
+	if err != nil || !bytes.Equal(data, want) {
+		return false, err
+	}
+	if _, err := os.Stat(profile.StatePath); errors.Is(err, os.ErrNotExist) {
+		return false, nil
+	}
+	// An interrupted activation must run again to clear its fence.
+	marker, err := deployment.Read(profile.StatePath)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return false, err
+	}
+	if marker.Maintenance {
+		return false, nil
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	snapshot, err := ReadCatalog(ctx, profile.StatePath)
+	if err != nil {
+		return false, err
+	}
+	return snapshot.Revision != "" && reflect.DeepEqual(snapshot.Catalog, catalog), nil
 }
 
 // Backend holds the host interactions setup performs. Tests inject fakes

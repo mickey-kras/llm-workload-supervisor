@@ -175,8 +175,7 @@ test('pinning the defaults on a managed draft reaches validate at catalog v6', a
     assert.equal(request.catalog.version, 6);
     assert.deepEqual(request.catalog.profiles[0].nativeModel.owned.serving, {version: 1});
     await ui.click('Finish setup');
-    assert.equal(ui.calls.at(-1).argv[1], 'apply');
-    const applied = JSON.parse(ui.calls.at(-1).input);
+    const applied = JSON.parse(ui.calls.findLast(call => call.argv[1] === 'apply').input);
     assert.deepEqual(applied.catalog.profiles[0].nativeModel.owned.serving, {version: 1});
 });
 
