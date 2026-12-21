@@ -140,7 +140,9 @@ A managed launch can have a `serving` object in its owned launch. Without the ob
 | `--max-num-batched-tokens` | Not set | `maxNumBatchedTokens`: 256 to 65536. This is the chunked prefill budget |
 | `--tokenizer-mode` | Not set | `tokenizerMode`: `hf` only. Rendered after the other options |
 
-vLLM picks a tokenizer mode for some model architectures. For Qwen4, vLLM picks `qwen4`. This mode needs Python code from the checkpoint and refuses a Jinja chat template. Thus the chat endpoint answers 400. With `tokenizerMode: "hf"`, vLLM uses the tokenizer files and the pinned chat template that the model checks accept. Setup refuses every other mode, because we tested only `hf` with the pinned chat template. The help check proves that the installed vLLM lists `hf` as a choice.
+vLLM picks a tokenizer mode for some model architectures. For Qwen4, vLLM picks `qwen4`. This mode needs Python code from the checkpoint and refuses a Jinja chat template. Thus the chat endpoint answers 400.
+
+With `tokenizerMode: "hf"`, vLLM uses the tokenizer files and the pinned chat template that the model checks accept. Setup refuses every other mode, because we tested only `hf` with the pinned chat template. The help check proves that the installed vLLM lists `hf` as a choice.
 
 `--max-model-len` (`maxModelLen`) stays the main control of the KV cache size. The `fp8` KV cache needs a qualification run for the model and the GPU ([#453](https://github.com/mickey-kras/llm-workload-supervisor/issues/453)). Until that run exists, the supervisor refuses `fp8`. The supervisor does not support CPU offload of the KV cache, disaggregated prefill or `--calculate-kv-scales`.
 
