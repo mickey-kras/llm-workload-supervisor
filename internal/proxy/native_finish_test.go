@@ -50,11 +50,7 @@ func (s nativeFinishStore) FinishWorkToken(ctx context.Context, id string, workl
 
 func TestNativeFinishRetriesImmutableProof(t *testing.T) {
 	transient := errors.New("sensitive database path/token/request-id must not escape")
-	cases := []struct {
-		name    string
-		errors  []error
-		reasons []string
-	}{
+	cases := []finishRetryCase{
 		{"success", []error{nil}, nil},
 		{"transient recovery", []error{transient, nil}, []string{"retrying"}},
 		{"uncertain commit", []error{transient, store.ErrWorkAlreadyCompleted}, []string{"retrying"}},
@@ -66,91 +62,106 @@ func TestNativeFinishRetriesImmutableProof(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			calls := 0
-			fence := admittedState(control.OwnerSupervisor).LeaseFence
-			start := time.Now()
-			h := &Handler{workload: "media", store: nativeFinishStore{finish: func(ctx context.Context, id string, workload control.Workload, gotFence control.Fence, token string, outcome store.WorkOutcome) error {
-				if id != "immutable-id" || workload != "media" || gotFence != fence || token != "immutable-token" || outcome != store.WorkCompleted {
-					t.Error("retry changed the verified completion tuple")
-				}
-				deadline, ok := ctx.Deadline()
-				if !ok || time.Until(deadline) > observedFinishAttemptTimeout || deadline.After(start.Add(observedFinishTimeout)) {
-					t.Error("attempt escaped its bounded lifetime")
-				}
-				calls++
-				if calls > len(tc.errors) {
-					t.Fatal("unexpected retry")
-				}
-				return tc.errors[calls-1]
-			}}}
-			var reasons []string
-			h.finishObserved(context.Background(), "immutable-id", fence, "immutable-token", func(f NativeCompletionFailure) {
-				reasons = append(reasons, f.Reason)
-				if f.Attempts != len(reasons) {
-					t.Error("incorrect sanitized attempt count")
-				}
-			})
-			if calls != len(tc.errors) || !reflect.DeepEqual(reasons, tc.reasons) {
-				t.Fatalf("calls=%d reasons=%v, want %v", calls, reasons, tc.reasons)
-			}
+			checkFinishRetry(t, tc)
 		})
+	}
+}
+
+func checkFinishRetry(t *testing.T, tc finishRetryCase) {
+	t.Helper()
+	calls := 0
+	fence := admittedState(control.OwnerSupervisor).LeaseFence
+	start := time.Now()
+	h := &Handler{workload: "media", store: nativeFinishStore{finish: func(ctx context.Context, id string, workload control.Workload, gotFence control.Fence, token string, outcome store.WorkOutcome) error {
+		if id != "immutable-id" || workload != "media" || gotFence != fence || token != "immutable-token" || outcome != store.WorkCompleted {
+			t.Error("retry changed the verified completion tuple")
+		}
+		deadline, ok := ctx.Deadline()
+		if !ok || time.Until(deadline) > observedFinishAttemptTimeout || deadline.After(start.Add(observedFinishTimeout)) {
+			t.Error("attempt escaped its bounded lifetime")
+		}
+		calls++
+		if calls > len(tc.errors) {
+			t.Fatal("unexpected retry")
+		}
+		return tc.errors[calls-1]
+	}}}
+	var reasons []string
+	h.finishObserved(context.Background(), "immutable-id", fence, "immutable-token", func(f NativeCompletionFailure) {
+		reasons = append(reasons, f.Reason)
+		if f.Attempts != len(reasons) {
+			t.Error("incorrect sanitized attempt count")
+		}
+	})
+	if calls != len(tc.errors) || !reflect.DeepEqual(reasons, tc.reasons) {
+		t.Fatalf("calls=%d reasons=%v, want %v", calls, reasons, tc.reasons)
 	}
 }
 
 func TestNativeFinishCancellationAndAttemptTimeout(t *testing.T) {
 	for _, phase := range []string{"before attempt", "in write", "backoff", "committed during cancellation", "attempt timeout"} {
 		t.Run(phase, func(t *testing.T) {
-			ctx, cancel := context.WithCancel(context.Background())
-			defer cancel()
-			if phase == "before attempt" {
-				cancel()
-			}
-			calls := 0
-			var failures []NativeCompletionFailure
-			h := &Handler{store: nativeFinishStore{finish: func(attempt context.Context, _ string, _ control.Workload, _ control.Fence, _ string, _ store.WorkOutcome) error {
-				calls++
-				switch phase {
-				case "in write":
-					cancel()
-					return attempt.Err()
-				case "committed during cancellation":
-					cancel()
-					return nil
-				case "attempt timeout":
-					if calls == 1 {
-						<-attempt.Done()
-						return attempt.Err()
-					}
-					return nil
-				default:
-					return errors.New("temporary")
-				}
-			}}}
-			h.finishObserved(ctx, "id", control.Fence{}, "token", func(f NativeCompletionFailure) {
-				failures = append(failures, f)
-				if phase == "backoff" {
-					cancel()
-				}
-			})
-			switch phase {
-			case "before attempt":
-				if calls != 0 || len(failures) != 1 || failures[0] != (NativeCompletionFailure{"canceled", 0}) {
-					t.Fatalf("calls=%d failures=%v", calls, failures)
-				}
-			case "committed during cancellation":
-				if calls != 1 || len(failures) != 0 {
-					t.Fatalf("successful commit reported unresolved: %v", failures)
-				}
-			case "attempt timeout":
-				if calls != 2 || len(failures) != 1 || failures[0].Reason != "retrying" {
-					t.Fatalf("per-attempt timeout prevented recovery: %d %v", calls, failures)
-				}
-			default:
-				if calls != 1 || failures[len(failures)-1].Reason != "canceled" {
-					t.Fatalf("canceled write retried: %d %v", calls, failures)
-				}
-			}
+			checkFinishCancellation(t, phase)
 		})
+	}
+}
+
+func checkFinishCancellation(t *testing.T, phase string) {
+	t.Helper()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	if phase == "before attempt" {
+		cancel()
+	}
+	calls := 0
+	var failures []NativeCompletionFailure
+	h := &Handler{store: nativeFinishStore{finish: func(attempt context.Context, _ string, _ control.Workload, _ control.Fence, _ string, _ store.WorkOutcome) error {
+		calls++
+		switch phase {
+		case "in write":
+			cancel()
+			return attempt.Err()
+		case "committed during cancellation":
+			cancel()
+			return nil
+		case "attempt timeout":
+			if calls == 1 {
+				<-attempt.Done()
+				return attempt.Err()
+			}
+			return nil
+		default:
+			return errors.New("temporary")
+		}
+	}}}
+	h.finishObserved(ctx, "id", control.Fence{}, "token", func(f NativeCompletionFailure) {
+		failures = append(failures, f)
+		if phase == "backoff" {
+			cancel()
+		}
+	})
+	checkFinishFailures(t, phase, calls, failures)
+}
+
+func checkFinishFailures(t *testing.T, phase string, calls int, failures []NativeCompletionFailure) {
+	t.Helper()
+	switch phase {
+	case "before attempt":
+		if calls != 0 || len(failures) != 1 || failures[0] != (NativeCompletionFailure{"canceled", 0}) {
+			t.Fatalf("calls=%d failures=%v", calls, failures)
+		}
+	case "committed during cancellation":
+		if calls != 1 || len(failures) != 0 {
+			t.Fatalf("successful commit reported unresolved: %v", failures)
+		}
+	case "attempt timeout":
+		if calls != 2 || len(failures) != 1 || failures[0].Reason != "retrying" {
+			t.Fatalf("per-attempt timeout prevented recovery: %d %v", calls, failures)
+		}
+	default:
+		if calls != 1 || failures[len(failures)-1].Reason != "canceled" {
+			t.Fatalf("canceled write retried: %d %v", calls, failures)
+		}
 	}
 }
 
@@ -294,33 +305,38 @@ func (b *terminalErrorBody) Close() error { b.once.Do(func() { close(b.closed) }
 func TestNativeProofBytesSurviveConcurrentCloseAndReadError(t *testing.T) {
 	for _, body := range []string{"data: [DONE]\n", "data: {}\n", "data: [DONE]"} {
 		t.Run(body, func(t *testing.T) {
-			f := newTerminalFixture(t, "vllm", "/v1/completions", "application/json", "")
-			r := f.handler.nativeFinishes.reserve()
-			response := &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"text/event-stream"}}, Body: &terminalErrorBody{closed: make(chan struct{}), data: body}}
-			f.handler.observeNativeTerminal(response, "/v1/completions", "request-1", f.store.state.LeaseFence, "test-registration-token", r)
-			done := make(chan struct{})
-			go func() {
-				defer close(done)
-				buffer := make([]byte, 100)
-				for range 2 {
-					if n, err := response.Body.Read(buffer); n != len(body) || err != io.ErrUnexpectedEOF {
-						t.Error("observer changed upstream read result")
-					}
-				}
-			}()
-			_ = response.Body.Close()
-			_ = response.Body.Close()
-			awaitNative(t, done)
-			r.release()
-			drainNative(t, f.handler)
-			want := 0
-			if body == "data: [DONE]\n" {
-				want = 1
-			}
-			if len(f.store.finished) != want {
-				t.Fatalf("finished=%d want=%d", len(f.store.finished), want)
-			}
+			checkProofBytes(t, body)
 		})
+	}
+}
+
+func checkProofBytes(t *testing.T, body string) {
+	t.Helper()
+	f := newTerminalFixture(t, "vllm", "/v1/completions", "application/json", "")
+	r := f.handler.nativeFinishes.reserve()
+	response := &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"text/event-stream"}}, Body: &terminalErrorBody{closed: make(chan struct{}), data: body}}
+	f.handler.observeNativeTerminal(response, "/v1/completions", "request-1", f.store.state.LeaseFence, "test-registration-token", r)
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		buffer := make([]byte, 100)
+		for range 2 {
+			if n, err := response.Body.Read(buffer); n != len(body) || err != io.ErrUnexpectedEOF {
+				t.Error("observer changed upstream read result")
+			}
+		}
+	}()
+	_ = response.Body.Close()
+	_ = response.Body.Close()
+	awaitNative(t, done)
+	r.release()
+	drainNative(t, f.handler)
+	want := 0
+	if body == "data: [DONE]\n" {
+		want = 1
+	}
+	if len(f.store.finished) != want {
+		t.Fatalf("finished=%d want=%d", len(f.store.finished), want)
 	}
 }
 
@@ -503,70 +519,101 @@ func nativeDurableFixture(t *testing.T) (*store.Store, control.State, string) {
 func TestNativeRetryPreservesCompetingDurableOutcomes(t *testing.T) {
 	for _, race := range []string{"callback abandoned", "uncertain commit", "request ID reused"} {
 		t.Run(race, func(t *testing.T) {
-			ctx := context.Background()
-			durable, state, path := nativeDurableFixture(t)
-			token, err := durable.AdmitWorkToken(ctx, "request", "", control.WorkloadText, state.LeaseFence)
-			if err != nil {
-				t.Fatal(err)
-			}
-			calls := 0
-			h := &Handler{workload: control.WorkloadText, store: nativeFinishStore{finish: func(attempt context.Context, id string, workload control.Workload, fence control.Fence, gotToken string, outcome store.WorkOutcome) error {
-				calls++
-				if calls == 1 {
-					if race == "uncertain commit" {
-						if err := durable.FinishWorkToken(attempt, id, workload, fence, gotToken, outcome); err != nil {
-							t.Error(err)
-						}
-					}
-					return errors.New("lost write acknowledgment")
-				}
-				return durable.FinishWorkToken(attempt, id, workload, fence, gotToken, outcome)
-			}}}
-			var reports []NativeCompletionFailure
-			h.finishObserved(ctx, "request", state.LeaseFence, token, func(f NativeCompletionFailure) {
-				reports = append(reports, f)
-				if f.Reason != "retrying" || race == "uncertain commit" {
-					return
-				}
-				if err := durable.FinishWorkToken(ctx, "request", control.WorkloadText, state.LeaseFence, token, store.WorkAbandoned); err != nil {
-					t.Fatal(err)
-				}
-				if race == "request ID reused" {
-					if count, err := durable.PruneCompletedWork(ctx, time.Now().Add(time.Hour), 1); err != nil || count != 1 {
-						t.Fatalf("prune: %d %v", count, err)
-					}
-					newToken, err := durable.AdmitWorkToken(ctx, "request", "", control.WorkloadText, state.LeaseFence)
-					if err != nil || newToken == token {
-						t.Fatalf("re-registration: %v", err)
-					}
-				}
-			})
-			if calls != 2 {
-				t.Fatalf("calls=%d", calls)
-			}
-			reader, err := sql.Open("sqlite", path)
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer reader.Close()
-			var outcome sql.NullString
-			if err := reader.QueryRow("SELECT completion_outcome FROM registered_work WHERE request_id = 'request'").Scan(&outcome); err != nil {
-				t.Fatal(err)
-			}
-			switch race {
-			case "callback abandoned":
-				if outcome.String != string(store.WorkAbandoned) || len(reports) != 1 {
-					t.Fatalf("callback overwritten: %v %v", outcome, reports)
-				}
-			case "uncertain commit":
-				if outcome.String != string(store.WorkCompleted) || len(reports) != 1 {
-					t.Fatalf("uncertain commit not idempotent: %v %v", outcome, reports)
-				}
-			case "request ID reused":
-				if outcome.Valid || len(reports) != 2 || reports[1].Reason != "rejected" {
-					t.Fatalf("old proof finished new registration: %v %v", outcome, reports)
-				}
-			}
+			checkNativeRetryRace(t, race)
 		})
 	}
+}
+
+func checkNativeRetryRace(t *testing.T, race string) {
+	t.Helper()
+	ctx := context.Background()
+	durable, state, path := nativeDurableFixture(t)
+	token, err := durable.AdmitWorkToken(ctx, "request", "", control.WorkloadText, state.LeaseFence)
+	if err != nil {
+		t.Fatal(err)
+	}
+	calls := 0
+	h := &Handler{workload: control.WorkloadText, store: nativeFinishStore{finish: func(attempt context.Context, id string, workload control.Workload, fence control.Fence, gotToken string, outcome store.WorkOutcome) error {
+		calls++
+		if calls != 1 {
+			return durable.FinishWorkToken(attempt, id, workload, fence, gotToken, outcome)
+		}
+		if race == "uncertain commit" {
+			if err := durable.FinishWorkToken(attempt, id, workload, fence, gotToken, outcome); err != nil {
+				t.Error(err)
+			}
+		}
+		return errors.New("lost write acknowledgment")
+	}}}
+	var reports []NativeCompletionFailure
+	h.finishObserved(ctx, "request", state.LeaseFence, token, func(f NativeCompletionFailure) {
+		reports = append(reports, f)
+		competeWithRetry(t, ctx, durable, state, token, race, f)
+	})
+	if calls != 2 {
+		t.Fatalf("calls=%d", calls)
+	}
+	checkDurableRetryOutcome(t, path, race, reports)
+}
+
+func competeWithRetry(t *testing.T, ctx context.Context, durable *store.Store, state control.State, token, race string, f NativeCompletionFailure) {
+	t.Helper()
+	if f.Reason != "retrying" || race == "uncertain commit" {
+		return
+	}
+	if err := durable.FinishWorkToken(ctx, "request", control.WorkloadText, state.LeaseFence, token, store.WorkAbandoned); err != nil {
+		t.Fatal(err)
+	}
+	checkPrunedOutcome(t, race, durable, ctx, state, token)
+}
+
+func checkDurableRetryOutcome(t *testing.T, path, race string, reports []NativeCompletionFailure) {
+	t.Helper()
+	reader, err := sql.Open("sqlite", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reader.Close()
+	var outcome sql.NullString
+	if err := reader.QueryRow("SELECT completion_outcome FROM registered_work WHERE request_id = 'request'").Scan(&outcome); err != nil {
+		t.Fatal(err)
+	}
+	checkCallbackOutcome(t, race, outcome, reports)
+}
+
+func checkPrunedOutcome(t *testing.T, race string, durable *store.Store, ctx context.Context, state control.State, token string) {
+	t.Helper()
+	if race == "request ID reused" {
+		if count, err := durable.PruneCompletedWork(ctx, time.Now().Add(time.Hour), 1); err != nil || count != 1 {
+			t.Fatalf("prune: %d %v", count, err)
+		}
+		newToken, err := durable.AdmitWorkToken(ctx, "request", "", control.WorkloadText, state.LeaseFence)
+		if err != nil || newToken == token {
+			t.Fatalf("re-registration: %v", err)
+		}
+	}
+}
+
+func checkCallbackOutcome(t *testing.T, race string, outcome sql.NullString, reports []NativeCompletionFailure) {
+	t.Helper()
+	switch race {
+	case "callback abandoned":
+		if outcome.String != string(store.WorkAbandoned) || len(reports) != 1 {
+			t.Fatalf("callback overwritten: %v %v", outcome, reports)
+		}
+	case "uncertain commit":
+		if outcome.String != string(store.WorkCompleted) || len(reports) != 1 {
+			t.Fatalf("uncertain commit not idempotent: %v %v", outcome, reports)
+		}
+	case "request ID reused":
+		if outcome.Valid || len(reports) != 2 || reports[1].Reason != "rejected" {
+			t.Fatalf("old proof finished new registration: %v %v", outcome, reports)
+		}
+	}
+}
+
+type finishRetryCase struct {
+	name    string
+	errors  []error
+	reasons []string
 }

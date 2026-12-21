@@ -147,47 +147,57 @@ func TestSwitchStopsTextBeforeStartingMedia(t *testing.T) {
 func TestSwitchRequiresReconciliationBeforeAnyTarget(t *testing.T) {
 	for _, target := range []control.Workload{control.WorkloadText, control.WorkloadMedia, control.WorkloadIdle} {
 		t.Run(string(target), func(t *testing.T) {
-			stateStore := openStore(t)
-			runtime := &fakeRuntime{mediaReady: true}
-			controller := testController(t, stateStore, runtime)
-			before, err := stateStore.State(context.Background())
-			if err != nil {
-				t.Fatal(err)
-			}
-			if before.Phase != control.PhaseReconciling || before.Health != control.HealthHealthy {
-				t.Fatalf("unexpected initial state = %#v", before)
-			}
-			state, err := controller.Switch(context.Background(), target, "test")
-			if !errors.Is(err, ErrReconcileRequired) || state != before {
-				t.Fatalf("unreconciled switch = %#v, error = %v", state, err)
-			}
-			after, err := stateStore.State(context.Background())
-			if err != nil || after != before {
-				t.Fatalf("unreconciled switch mutated state = %#v, error = %v", after, err)
-			}
-			if running, err := stateStore.InProgressTransition(context.Background()); err != nil || running != "" {
-				t.Fatalf("unreconciled switch created transition = %q, error = %v", running, err)
-			}
-			if len(runtime.calls) != 0 {
-				t.Fatalf("unreconciled switch changed runtime: %#v", runtime.calls)
-			}
-
-			reconciled, err := controller.Reconcile(context.Background())
-			if err != nil || reconciled.Phase != control.PhaseStable {
-				t.Fatalf("reconcile = %#v, error = %v", reconciled, err)
-			}
-			switched, err := controller.Switch(context.Background(), target, "test")
-			if err != nil {
-				t.Fatal(err)
-			}
-			admission := control.AdmissionOpen
-			if target == control.WorkloadIdle {
-				admission = control.AdmissionClosed
-			}
-			if switched.ActiveWorkload != target || switched.Phase != control.PhaseStable || switched.Admission != admission {
-				t.Fatalf("reconciled switch = %#v", switched)
-			}
+			checkUnreconciledSwitch(t, target)
 		})
+	}
+}
+
+func checkUnreconciledSwitch(t *testing.T, target control.Workload) {
+	t.Helper()
+	stateStore := openStore(t)
+	runtime := &fakeRuntime{mediaReady: true}
+	controller := testController(t, stateStore, runtime)
+	before, err := stateStore.State(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if before.Phase != control.PhaseReconciling || before.Health != control.HealthHealthy {
+		t.Fatalf("unexpected initial state = %#v", before)
+	}
+	state, err := controller.Switch(context.Background(), target, "test")
+	if !errors.Is(err, ErrReconcileRequired) || state != before {
+		t.Fatalf("unreconciled switch = %#v, error = %v", state, err)
+	}
+	after, err := stateStore.State(context.Background())
+	if err != nil || after != before {
+		t.Fatalf("unreconciled switch mutated state = %#v, error = %v", after, err)
+	}
+	if running, err := stateStore.InProgressTransition(context.Background()); err != nil || running != "" {
+		t.Fatalf("unreconciled switch created transition = %q, error = %v", running, err)
+	}
+	if len(runtime.calls) != 0 {
+		t.Fatalf("unreconciled switch changed runtime: %#v", runtime.calls)
+	}
+
+	reconciled, err := controller.Reconcile(context.Background())
+	if err != nil || reconciled.Phase != control.PhaseStable {
+		t.Fatalf("reconcile = %#v, error = %v", reconciled, err)
+	}
+	switched, err := controller.Switch(context.Background(), target, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkReconciledSwitch(t, target, switched)
+}
+
+func checkReconciledSwitch(t *testing.T, target control.Workload, switched control.State) {
+	t.Helper()
+	admission := control.AdmissionOpen
+	if target == control.WorkloadIdle {
+		admission = control.AdmissionClosed
+	}
+	if switched.ActiveWorkload != target || switched.Phase != control.PhaseStable || switched.Admission != admission {
+		t.Fatalf("reconciled switch = %#v", switched)
 	}
 }
 
@@ -210,58 +220,58 @@ func TestSwitchFailureRollsBackAndLatchesError(t *testing.T) {
 }
 
 func TestFailedMediaStartRollsBackToIdleOnlyAfterRelease(t *testing.T) {
-	for _, tc := range []struct {
-		name         string
-		blockRelease bool
-		stopErr      error
-		wantActive   control.Workload
-	}{
+	for _, tc := range []mediaRollbackCase{
 		{"released", false, nil, control.WorkloadIdle},
 		{"release failed", true, nil, control.WorkloadUnknown},
 		{"media stop failed", false, errors.New("release endpoint failed"), control.WorkloadUnknown},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			stateStore := openStore(t)
-			runtime := &fakeRuntime{}
-			controller := testController(t, stateStore, runtime)
-			if _, err := controller.Reconcile(context.Background()); err != nil {
-				t.Fatal(err)
-			}
-			runtime.calls = nil
-			runtime.releaseCalls = 0
-			runtime.startErr = errors.New("partially started media")
-			runtime.partialStart = true
-			runtime.blockReleaseAfterStart = tc.blockRelease
-			runtime.stopErr = tc.stopErr
-			runtime.stopTarget = control.WorkloadMedia
-			// Rollback includes real SQLite journal writes, so keep the normal cleanup
-			// budget. Only the deliberately blocked release probe needs a short timeout.
-			if tc.blockRelease {
-				controller.config.ActionTimeout = time.Millisecond
-			}
-			state, err := controller.Switch(context.Background(), control.WorkloadMedia, "test")
-			if !errors.Is(err, runtime.startErr) || state.ActiveWorkload != tc.wantActive ||
-				state.Health != control.HealthError || state.Admission != control.AdmissionClosed {
-				t.Fatalf("failed media start state = %#v, error = %v", state, err)
-			}
-			assertCalls(t, runtime.calls, "stop text", "start media", "stop text", "stop media")
-			if tc.stopErr != nil && !errors.Is(err, tc.stopErr) {
-				t.Fatalf("missing failed media stop: %v", err)
-			}
-			if tc.blockRelease && !errors.Is(err, context.DeadlineExceeded) {
-				t.Fatalf("missing release probe timeout: %v", err)
-			}
-			if tc.stopErr == nil && runtime.releaseCalls == 0 {
-				t.Fatal("rollback did not verify GPU release")
-			}
-			persisted, err := stateStore.State(context.Background())
-			if err != nil || persisted != state {
-				t.Fatalf("failed state was not persisted: %#v, error = %v", persisted, err)
-			}
-			if running, err := stateStore.InProgressTransition(context.Background()); err != nil || running != "" {
-				t.Fatalf("failed transition remains in progress: %q, error = %v", running, err)
-			}
+			checkMediaRollback(t, tc)
 		})
+	}
+}
+
+func checkMediaRollback(t *testing.T, tc mediaRollbackCase) {
+	t.Helper()
+	stateStore := openStore(t)
+	runtime := &fakeRuntime{}
+	controller := testController(t, stateStore, runtime)
+	if _, err := controller.Reconcile(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	runtime.calls = nil
+	runtime.releaseCalls = 0
+	runtime.startErr = errors.New("partially started media")
+	runtime.partialStart = true
+	runtime.blockReleaseAfterStart = tc.blockRelease
+	runtime.stopErr = tc.stopErr
+	runtime.stopTarget = control.WorkloadMedia
+	// Rollback includes real SQLite journal writes, so keep the normal cleanup
+	// budget. Only the deliberately blocked release probe needs a short timeout.
+	if tc.blockRelease {
+		controller.config.ActionTimeout = time.Millisecond
+	}
+	state, err := controller.Switch(context.Background(), control.WorkloadMedia, "test")
+	if !errors.Is(err, runtime.startErr) || state.ActiveWorkload != tc.wantActive ||
+		state.Health != control.HealthError || state.Admission != control.AdmissionClosed {
+		t.Fatalf("failed media start state = %#v, error = %v", state, err)
+	}
+	assertCalls(t, runtime.calls, "stop text", "start media", "stop text", "stop media")
+	if tc.stopErr != nil && !errors.Is(err, tc.stopErr) {
+		t.Fatalf("missing failed media stop: %v", err)
+	}
+	if tc.blockRelease && !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatalf("missing release probe timeout: %v", err)
+	}
+	if tc.stopErr == nil && runtime.releaseCalls == 0 {
+		t.Fatal("rollback did not verify GPU release")
+	}
+	persisted, err := stateStore.State(context.Background())
+	if err != nil || persisted != state {
+		t.Fatalf("failed state was not persisted: %#v, error = %v", persisted, err)
+	}
+	if running, err := stateStore.InProgressTransition(context.Background()); err != nil || running != "" {
+		t.Fatalf("failed transition remains in progress: %q, error = %v", running, err)
 	}
 }
 
@@ -608,44 +618,58 @@ func TestStatusDoesNotMutateUserOwnedState(t *testing.T) {
 }
 
 func TestSwitchIsIdempotent(t *testing.T) {
-	tests := []struct {
-		name      string
-		workload  control.Workload
-		admission control.Admission
-	}{
+	tests := []idempotentSwitchCase{
 		{name: "text", workload: control.WorkloadText, admission: control.AdmissionOpen},
 		{name: "media", workload: control.WorkloadMedia, admission: control.AdmissionOpen},
 		{name: "idle", workload: control.WorkloadIdle, admission: control.AdmissionClosed},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			stateStore := openStore(t)
-			runtime := &fakeRuntime{active: test.workload, mediaReady: true}
-			controller := testController(t, stateStore, runtime)
-			state, err := stateStore.State(context.Background())
-			if err != nil {
-				t.Fatal(err)
-			}
-			state.DesiredWorkload = test.workload
-			state.ActiveWorkload = test.workload
-			state.Phase = control.PhaseStable
-			state.Health = control.HealthHealthy
-			state.Admission = test.admission
-			if _, err := stateStore.UpdateState(context.Background(), state.Version, state); err != nil {
-				t.Fatal(err)
-			}
-			result, err := controller.Switch(context.Background(), test.workload, "test")
-			if err != nil {
-				t.Fatal(err)
-			}
-			if result.ActiveWorkload != test.workload || result.Health != control.HealthHealthy || result.Admission != test.admission {
-				t.Fatalf("state = %#v", result)
-			}
-			for _, call := range runtime.calls {
-				if call == "stop "+string(test.workload) || call == "start "+string(test.workload) {
-					t.Fatalf("idempotent switch restarted %s: %#v", test.workload, runtime.calls)
-				}
-			}
+			checkIdempotentSwitch(t, test)
 		})
 	}
+}
+
+func checkIdempotentSwitch(t *testing.T, test idempotentSwitchCase) {
+	t.Helper()
+	stateStore := openStore(t)
+	runtime := &fakeRuntime{active: test.workload, mediaReady: true}
+	controller := testController(t, stateStore, runtime)
+	state, err := stateStore.State(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	state.DesiredWorkload = test.workload
+	state.ActiveWorkload = test.workload
+	state.Phase = control.PhaseStable
+	state.Health = control.HealthHealthy
+	state.Admission = test.admission
+	if _, err := stateStore.UpdateState(context.Background(), state.Version, state); err != nil {
+		t.Fatal(err)
+	}
+	result, err := controller.Switch(context.Background(), test.workload, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result.ActiveWorkload != test.workload || result.Health != control.HealthHealthy || result.Admission != test.admission {
+		t.Fatalf("state = %#v", result)
+	}
+	for _, call := range runtime.calls {
+		if call == "stop "+string(test.workload) || call == "start "+string(test.workload) {
+			t.Fatalf("idempotent switch restarted %s: %#v", test.workload, runtime.calls)
+		}
+	}
+}
+
+type idempotentSwitchCase struct {
+	name      string
+	workload  control.Workload
+	admission control.Admission
+}
+
+type mediaRollbackCase struct {
+	name         string
+	blockRelease bool
+	stopErr      error
+	wantActive   control.Workload
 }

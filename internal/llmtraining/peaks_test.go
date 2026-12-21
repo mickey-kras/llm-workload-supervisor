@@ -203,24 +203,29 @@ func TestRunJobRecordsPeaksOnFailure(t *testing.T) {
 		"no progress":      "#!/bin/sh\nexit 1\n",
 	} {
 		t.Run(name, func(t *testing.T) {
-			_, e, jobPath := executionFixture(t, script)
-			if err := RunJob(context.Background(), jobPath, executionInvocation, executionGPU); err == nil {
-				t.Fatal("failed worker completed the job")
-			}
-			if _, err := os.Lstat(e.TerminalFile); !os.IsNotExist(err) {
-				t.Fatal("failed execution published terminal completion", err)
-			}
-			peaks := readPeaks(t, jobPath)
-			if peaks.Outcome != "failed" || peaks.Phase != "train" || peaks.RAMPeakBytes == nil || peaks.StoragePeakBytes == nil {
-				t.Fatalf("peaks = %+v", peaks)
-			}
-			if name == "worker failure" && (peaks.VRAMPeakBytes == nil || *peaks.VRAMPeakBytes != 4096) {
-				t.Fatalf("VRAM peak = %v", peaks.VRAMPeakBytes)
-			}
-			if name != "worker failure" && peaks.VRAMPeakBytes != nil {
-				t.Fatalf("VRAM peak from invalid progress = %v", *peaks.VRAMPeakBytes)
-			}
+			checkFailedWorker(t, script, name)
 		})
+	}
+}
+
+func checkFailedWorker(t *testing.T, script string, name string) {
+	t.Helper()
+	_, e, jobPath := executionFixture(t, script)
+	if err := RunJob(context.Background(), jobPath, executionInvocation, executionGPU); err == nil {
+		t.Fatal("failed worker completed the job")
+	}
+	if _, err := os.Lstat(e.TerminalFile); !os.IsNotExist(err) {
+		t.Fatal("failed execution published terminal completion", err)
+	}
+	peaks := readPeaks(t, jobPath)
+	if peaks.Outcome != "failed" || peaks.Phase != "train" || peaks.RAMPeakBytes == nil || peaks.StoragePeakBytes == nil {
+		t.Fatalf("peaks = %+v", peaks)
+	}
+	if name == "worker failure" && (peaks.VRAMPeakBytes == nil || *peaks.VRAMPeakBytes != 4096) {
+		t.Fatalf("VRAM peak = %v", peaks.VRAMPeakBytes)
+	}
+	if name != "worker failure" && peaks.VRAMPeakBytes != nil {
+		t.Fatalf("VRAM peak from invalid progress = %v", *peaks.VRAMPeakBytes)
 	}
 }
 
@@ -308,34 +313,7 @@ func TestAllocatedBytesIsBoundedAndNeverFollowsLinks(t *testing.T) {
 	testWalk := func(root string, remaining int, limit walkLimit) (uint64, int, bool) {
 		return hooks.allocatedBytes(root, remaining, limit)
 	}
-	total, remaining, complete := testWalk(root, 100, farDeadline)
-	if total < 64<<10 || total >= 1<<20 || remaining != 96 || !complete {
-		t.Fatalf("total=%d remaining=%d complete=%v", total, remaining, complete)
-	}
-	// The limit stops the walk, and a truncated walk is not complete.
-	for _, limit := range []int{1, 2, 3} {
-		if _, _, complete := testWalk(root, limit, farDeadline); complete {
-			t.Fatalf("limit %d gave a complete walk", limit)
-		}
-	}
-	if _, _, complete := testWalk(root, 0, farDeadline); complete {
-		t.Fatal("a walk with no entry budget was complete")
-	}
-	// A root that is a link is not followed.
-	if _, _, complete := testWalk(filepath.Join(root, "link"), 100, farDeadline); complete {
-		t.Fatal("followed a linked root")
-	}
-	if total, remaining, complete := testWalk(filepath.Join(root, "missing"), 5, farDeadline); total != 0 || remaining != 5 || !complete {
-		t.Fatalf("missing root total=%d remaining=%d complete=%v", total, remaining, complete)
-	}
-	if _, _, complete := testWalk(root, 100, walkLimit{deadline: time.Now().Add(-time.Second)}); complete {
-		t.Fatal("a walk past its deadline gave a complete result")
-	}
-	stopped := make(chan struct{})
-	close(stopped)
-	if _, _, complete := testWalk(root, 100, walkLimit{deadline: time.Now().Add(time.Hour), done: stopped}); complete {
-		t.Fatal("a walk after shutdown gave a complete result")
-	}
+	checkAllocatedBytes(t, testWalk, root)
 	previousStat, previousList := hooks.stat, hooks.list
 	hooks.stat = func(dirfd int, name string, stat *unix.Stat_t) error {
 		if name == "weights" {
@@ -353,9 +331,7 @@ func TestAllocatedBytesIsBoundedAndNeverFollowsLinks(t *testing.T) {
 		}
 		return previousStat(dirfd, name, stat)
 	}
-	if total, _, complete := testWalk(root, 100, farDeadline); !complete || total >= 64<<10 {
-		t.Fatalf("removed entry: total=%d complete=%v", total, complete)
-	}
+	checkRemovedEntryAccounting(t, testWalk, root)
 	// Another device under the root is not part of the total.
 	hooks.stat = func(dirfd int, name string, stat *unix.Stat_t) error {
 		err := previousStat(dirfd, name, stat)
@@ -364,9 +340,7 @@ func TestAllocatedBytesIsBoundedAndNeverFollowsLinks(t *testing.T) {
 		}
 		return err
 	}
-	if total, _, complete := testWalk(root, 100, farDeadline); !complete || total >= 64<<10 {
-		t.Fatalf("crossed a mount: total=%d complete=%v", total, complete)
-	}
+	checkMountAccounting(t, testWalk, root)
 	hooks.stat = previousStat
 	// Injected errors make the directory cases independent of the test uid.
 	lists := 0
@@ -399,6 +373,57 @@ func TestAllocatedBytesIsBoundedAndNeverFollowsLinks(t *testing.T) {
 	if err := os.Symlink(outside, filepath.Join(root, "checkpoint")); err != nil {
 		t.Fatal(err)
 	}
+	checkSymlinkAccounting(t, testWalk, root)
+}
+
+func checkAllocatedBytes(t *testing.T, testWalk func(root string, remaining int, limit walkLimit) (uint64, int, bool), root string) {
+	t.Helper()
+	total, remaining, complete := testWalk(root, 100, farDeadline)
+	if total < 64<<10 || total >= 1<<20 || remaining != 96 || !complete {
+		t.Fatalf("total=%d remaining=%d complete=%v", total, remaining, complete)
+	}
+	// The limit stops the walk, and a truncated walk is not complete.
+	for _, limit := range []int{1, 2, 3} {
+		if _, _, complete := testWalk(root, limit, farDeadline); complete {
+			t.Fatalf("limit %d gave a complete walk", limit)
+		}
+	}
+	if _, _, complete := testWalk(root, 0, farDeadline); complete {
+		t.Fatal("a walk with no entry budget was complete")
+	}
+	// A root that is a link is not followed.
+	if _, _, complete := testWalk(filepath.Join(root, "link"), 100, farDeadline); complete {
+		t.Fatal("followed a linked root")
+	}
+	if total, remaining, complete := testWalk(filepath.Join(root, "missing"), 5, farDeadline); total != 0 || remaining != 5 || !complete {
+		t.Fatalf("missing root total=%d remaining=%d complete=%v", total, remaining, complete)
+	}
+	if _, _, complete := testWalk(root, 100, walkLimit{deadline: time.Now().Add(-time.Second)}); complete {
+		t.Fatal("a walk past its deadline gave a complete result")
+	}
+	stopped := make(chan struct{})
+	close(stopped)
+	if _, _, complete := testWalk(root, 100, walkLimit{deadline: time.Now().Add(time.Hour), done: stopped}); complete {
+		t.Fatal("a walk after shutdown gave a complete result")
+	}
+}
+
+func checkRemovedEntryAccounting(t *testing.T, testWalk func(root string, remaining int, limit walkLimit) (uint64, int, bool), root string) {
+	t.Helper()
+	if total, _, complete := testWalk(root, 100, farDeadline); !complete || total >= 64<<10 {
+		t.Fatalf("removed entry: total=%d complete=%v", total, complete)
+	}
+}
+
+func checkMountAccounting(t *testing.T, testWalk func(root string, remaining int, limit walkLimit) (uint64, int, bool), root string) {
+	t.Helper()
+	if total, _, complete := testWalk(root, 100, farDeadline); !complete || total >= 64<<10 {
+		t.Fatalf("crossed a mount: total=%d complete=%v", total, complete)
+	}
+}
+
+func checkSymlinkAccounting(t *testing.T, testWalk func(root string, remaining int, limit walkLimit) (uint64, int, bool), root string) {
+	t.Helper()
 	if total, _, complete := testWalk(root, 100, farDeadline); !complete || total >= 1<<20 {
 		t.Fatalf("followed a link: total=%d complete=%v", total, complete)
 	}

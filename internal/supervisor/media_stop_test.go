@@ -71,19 +71,19 @@ func TestExclusiveMediaTransitionsAndOwnership(t *testing.T) {
 }
 
 func TestExclusiveReconciliationAndRecoveryStopUnexpectedMedia(t *testing.T) {
-	for _, recover := range []bool{false, true} {
+	for _, useRecovery := range []bool{false, true} {
 		stateStore := openStore(t)
 		runtime := &exclusiveRuntime{fakeRuntime: fakeRuntime{mediaReady: true}}
 		controller := testController(t, stateStore, runtime)
 		var state control.State
 		var err error
-		if recover {
+		if useRecovery {
 			state, err = controller.Recover(context.Background())
 		} else {
 			state, err = controller.Reconcile(context.Background())
 		}
 		if err != nil || runtime.mediaReady || state.ActiveWorkload != control.WorkloadIdle || state.Admission != control.AdmissionClosed {
-			t.Fatalf("recover=%v state=%#v err=%v", recover, state, err)
+			t.Fatalf("recover=%v state=%#v err=%v", useRecovery, state, err)
 		}
 	}
 }

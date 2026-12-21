@@ -46,47 +46,57 @@ func TestLaunchInspectionRejectsUninspectedOperationalDirectives(t *testing.T) {
 	}
 	for _, directive := range directives {
 		t.Run(strings.SplitN(directive, "=", 2)[0]+"/"+strings.SplitN(directive, "=", 2)[1], func(t *testing.T) {
-			raw := append(append([]byte(nil), good...), []byte(directive+"\n")...)
-			if _, err := inspectAutomaticLaunch(raw, n.Runtime, validate); !errors.Is(err, ErrLaunchUnsupported) {
-				t.Errorf("strict inspection accepted operational directive: %v", err)
-			}
-			for _, inDropIn := range []bool{false, true} {
-				dir := t.TempDir()
-				path := filepath.Join(dir, "worker.service")
-				primary := raw
-				var dropPaths []string
-				binding := n
-				if inDropIn {
-					primary = good
-					drop := filepath.Join(dir, "10-operational.conf")
-					content := []byte("[Service]\n" + directive + "\n")
-					if err := os.WriteFile(drop, content, 0600); err != nil {
-						t.Fatal(err)
-					}
-					dropPaths = []string{drop}
-					binding.DropIns = []control.LaunchSource{{Path: drop, SHA256: fmt.Sprintf("%x", sha256.Sum256(content))}}
-				}
-				if err := os.WriteFile(path, primary, 0600); err != nil {
-					t.Fatal(err)
-				}
-				if _, err := inspectAutomaticLaunchSourcesWithValidator(path, n.Runtime, dropPaths, validate); !errors.Is(err, ErrLaunchUnsupported) {
-					t.Errorf("automatic inspection accepted directive (drop-in=%v): %v", inDropIn, err)
-				}
-				if _, err := inspectQualifiedNativeLaunch(path, binding, validate); !errors.Is(err, ErrLaunchUnsupported) {
-					t.Errorf("binding inspection accepted directive (drop-in=%v): %v", inDropIn, err)
-				}
-				for _, source := range binding.DropIns {
-					after, err := os.ReadFile(source.Path)
-					if err != nil || fmt.Sprintf("%x", sha256.Sum256(after)) != source.SHA256 {
-						t.Fatal("inspection modified the adopted drop-in", err)
-					}
-				}
-				after, err := os.ReadFile(path)
-				if err != nil || !bytes.Equal(after, primary) {
-					t.Fatal("inspection modified the adopted unit", err)
-				}
-			}
+			checkOperationalDirective(t, good, directive, n, validate)
 		})
+	}
+}
+
+func checkOperationalDirective(t *testing.T, good []byte, directive string, n control.NativeModel, validate func(string) error) {
+	t.Helper()
+	raw := append(append([]byte(nil), good...), []byte(directive+"\n")...)
+	if _, err := inspectAutomaticLaunch(raw, n.Runtime, validate); !errors.Is(err, ErrLaunchUnsupported) {
+		t.Errorf("strict inspection accepted operational directive: %v", err)
+	}
+	for _, inDropIn := range []bool{false, true} {
+		dir := t.TempDir()
+		path := filepath.Join(dir, "worker.service")
+		primary := raw
+		var dropPaths []string
+		binding := n
+		if inDropIn {
+			primary = good
+			drop := filepath.Join(dir, "10-operational.conf")
+			content := []byte("[Service]\n" + directive + "\n")
+			if err := os.WriteFile(drop, content, 0600); err != nil {
+				t.Fatal(err)
+			}
+			dropPaths = []string{drop}
+			binding.DropIns = []control.LaunchSource{{Path: drop, SHA256: fmt.Sprintf("%x", sha256.Sum256(content))}}
+		}
+		if err := os.WriteFile(path, primary, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := inspectAutomaticLaunchSourcesWithValidator(path, n.Runtime, dropPaths, validate); !errors.Is(err, ErrLaunchUnsupported) {
+			t.Errorf("automatic inspection accepted directive (drop-in=%v): %v", inDropIn, err)
+		}
+		if _, err := inspectQualifiedNativeLaunch(path, binding, validate); !errors.Is(err, ErrLaunchUnsupported) {
+			t.Errorf("binding inspection accepted directive (drop-in=%v): %v", inDropIn, err)
+		}
+		checkAdoptedFilesUnchanged(t, binding, path, primary)
+	}
+}
+
+func checkAdoptedFilesUnchanged(t *testing.T, binding control.NativeModel, path string, primary []byte) {
+	t.Helper()
+	for _, source := range binding.DropIns {
+		after, err := os.ReadFile(source.Path)
+		if err != nil || fmt.Sprintf("%x", sha256.Sum256(after)) != source.SHA256 {
+			t.Fatal("inspection modified the adopted drop-in", err)
+		}
+	}
+	after, err := os.ReadFile(path)
+	if err != nil || !bytes.Equal(after, primary) {
+		t.Fatal("inspection modified the adopted unit", err)
 	}
 }
 
@@ -117,54 +127,50 @@ func TestLaunchInspectionRejectsUnboundUnitEffects(t *testing.T) {
 		"FailureAction", "SuccessAction", "StartLimitAction", "JobTimeoutAction",
 	} {
 		t.Run(key, func(t *testing.T) {
-			value := "unbound-gpu.service"
-			if strings.HasSuffix(key, "Action") {
-				value = "exit-force"
-			}
-			if strings.HasSuffix(key, "MountsFor") {
-				value = "/srv/unbound-models"
-			}
-			dependency := []byte("[Unit]\n" + key + "=" + value + "\n")
-			raw := append(append([]byte(nil), dependency...), good...)
-			if _, err := inspectAutomaticLaunch(raw, n.Runtime, validate); !errors.Is(err, ErrLaunchUnsupported) {
-				t.Errorf("strict inspection accepted unit effect: %v", err)
-			}
-			for _, inDropIn := range []bool{false, true} {
-				dir := t.TempDir()
-				path := filepath.Join(dir, "worker.service")
-				primary := raw
-				var dropPaths []string
-				binding := n
-				if inDropIn {
-					primary = good
-					drop := filepath.Join(dir, "10-dependency.conf")
-					if err := os.WriteFile(drop, dependency, 0600); err != nil {
-						t.Fatal(err)
-					}
-					dropPaths = []string{drop}
-					binding.DropIns = []control.LaunchSource{{Path: drop, SHA256: fmt.Sprintf("%x", sha256.Sum256(dependency))}}
-				}
-				if err := os.WriteFile(path, primary, 0600); err != nil {
-					t.Fatal(err)
-				}
-				if _, err := inspectAutomaticLaunchSourcesWithValidator(path, n.Runtime, dropPaths, validate); !errors.Is(err, ErrLaunchUnsupported) {
-					t.Errorf("automatic inspection accepted unit effect (drop-in=%v): %v", inDropIn, err)
-				}
-				if _, err := inspectQualifiedNativeLaunch(path, binding, validate); !errors.Is(err, ErrLaunchUnsupported) {
-					t.Errorf("binding inspection accepted unit effect (drop-in=%v): %v", inDropIn, err)
-				}
-				for _, source := range binding.DropIns {
-					after, err := os.ReadFile(source.Path)
-					if err != nil || fmt.Sprintf("%x", sha256.Sum256(after)) != source.SHA256 {
-						t.Fatal("inspection modified the adopted drop-in", err)
-					}
-				}
-				after, err := os.ReadFile(path)
-				if err != nil || !bytes.Equal(after, primary) {
-					t.Fatal("inspection modified the adopted unit", err)
-				}
-			}
+			checkUnboundUnitEffect(t, key, good, n, validate)
 		})
+	}
+}
+
+func checkUnboundUnitEffect(t *testing.T, key string, good []byte, n control.NativeModel, validate func(string) error) {
+	t.Helper()
+	value := "unbound-gpu.service"
+	if strings.HasSuffix(key, "Action") {
+		value = "exit-force"
+	}
+	if strings.HasSuffix(key, "MountsFor") {
+		value = "/srv/unbound-models"
+	}
+	dependency := []byte("[Unit]\n" + key + "=" + value + "\n")
+	raw := append(append([]byte(nil), dependency...), good...)
+	if _, err := inspectAutomaticLaunch(raw, n.Runtime, validate); !errors.Is(err, ErrLaunchUnsupported) {
+		t.Errorf("strict inspection accepted unit effect: %v", err)
+	}
+	for _, inDropIn := range []bool{false, true} {
+		dir := t.TempDir()
+		path := filepath.Join(dir, "worker.service")
+		primary := raw
+		var dropPaths []string
+		binding := n
+		if inDropIn {
+			primary = good
+			drop := filepath.Join(dir, "10-dependency.conf")
+			if err := os.WriteFile(drop, dependency, 0600); err != nil {
+				t.Fatal(err)
+			}
+			dropPaths = []string{drop}
+			binding.DropIns = []control.LaunchSource{{Path: drop, SHA256: fmt.Sprintf("%x", sha256.Sum256(dependency))}}
+		}
+		if err := os.WriteFile(path, primary, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := inspectAutomaticLaunchSourcesWithValidator(path, n.Runtime, dropPaths, validate); !errors.Is(err, ErrLaunchUnsupported) {
+			t.Errorf("automatic inspection accepted unit effect (drop-in=%v): %v", inDropIn, err)
+		}
+		if _, err := inspectQualifiedNativeLaunch(path, binding, validate); !errors.Is(err, ErrLaunchUnsupported) {
+			t.Errorf("binding inspection accepted unit effect (drop-in=%v): %v", inDropIn, err)
+		}
+		checkAdoptedFilesUnchanged(t, binding, path, primary)
 	}
 }
 

@@ -52,7 +52,7 @@ async function prepareEditors(editors) {
     return settled.map((outcome, index) => ({editor: editors[index], result: outcome.value}));
 }
 
-export function createSetupWindow(options) { const ui = new SetupWindow(options); ui.start(); return ui; }
+export function createSetupWindow(options) { const ui = new SetupWindow(options); void ui.start(); return ui; }
 
 class SetupWindow {
     constructor({app, command}) {
@@ -284,10 +284,14 @@ class SetupWindow {
             const candidate = this.reviewed.begin(this.serialize(items));
             if (!this.pending) {
                 const snapshot = JSON.parse(candidate.request);
-                for (const profile of snapshot.catalog.profiles) {
-                    if (!profile.nativeModel || profile.nativeModel.owned) continue;
-                    const result = JSON.parse(await this.command(['/usr/bin/llm-setup', 'fingerprint'], JSON.stringify({binding: profile.nativeModel})));
-                    recordFingerprint(profile.nativeModel, result);
+                // Keep probes sequential so a failed fingerprint stops the review immediately.
+                const external = snapshot.catalog.profiles.filter(p => p.nativeModel && !p.nativeModel.owned);
+                if (external.length) {
+                    await external.reduce(async (previous, profile) => {
+                        await previous;
+                        const result = JSON.parse(await this.command(['/usr/bin/llm-setup', 'fingerprint'], JSON.stringify({binding: profile.nativeModel})));
+                        recordFingerprint(profile.nativeModel, result);
+                    }, Promise.resolve());
                 }
                 candidate.request = JSON.stringify(snapshot);
             }
@@ -596,7 +600,7 @@ class SetupWindow {
             for (const profile of this.request.catalog.profiles ?? []) this.addProfile(profile);
             for (const editor of this.draftEditors) editor.replacing ??= this.profiles.find(profile => profile.id === editor.id) ?? null;
             this.add.sensitive = !this.pending; this.rows.sensitive = !this.pending; this.draftRows.sensitive = !this.pending; this.settings.sensitive = !this.pending;
-            this.updateApplicationCards(); loadModelStatus(this);
+            this.updateApplicationCards(); void loadModelStatus(this);
             this.review.sensitive = true;
             if (draftWarning) this.reportError('Remove unsupported saved selections, then save. Other selections are kept.', new Error(draftWarning));
             if (this.discoveryErrors.length) this.reportError('Some installations could not be checked. Choose an application location or reopen setup to retry discovery.', new Error(this.discoveryErrors.join('\n')));

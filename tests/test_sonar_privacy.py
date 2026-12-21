@@ -88,8 +88,9 @@ class SonarPrivacyTests(unittest.TestCase):
         request = urllib.request.Request(
             "https://configured.example", headers={"Authorization": "Bearer test-token"}
         )
+        handler = masking.RejectRedirects()
         with self.assertRaisesRegex(ValueError, "redirects are not permitted"):
-            masking.RejectRedirects().redirect_request(
+            handler.redirect_request(
                 request, None, 302, "Found", {}, "http://advertised.example"
             )
         self.assertEqual(request.get_header("Authorization"), "Bearer test-token")

@@ -97,65 +97,75 @@ func captureTrainingCommand(t *testing.T, call func() error) ([]byte, error) {
 func TestCLITrainingLifecycleRedactsTokens(t *testing.T) {
 	for _, finish := range []string{"training-reconcile", "training-recover"} {
 		t.Run(finish, func(t *testing.T) {
-			c, s, r := cliTrainingFixture(t)
-			ctx := context.Background()
-			options := modeExecution{trainingJob: "job-a", target: "trainer"}
-			for _, command := range []string{"training-start", "training-status"} {
-				raw, err := captureTrainingCommand(t, func() error { return executeRuntimeCommand(ctx, c, command, options) })
-				if err != nil {
-					t.Fatal(err)
-				}
-				stored, err := s.TrainingJob(ctx, "job-a")
-				if err != nil {
-					t.Fatal(err)
-				}
-				if stored.Token == "" {
-					t.Fatal("store lost completion token")
-				}
-				if strings.Contains(string(raw), stored.Token) {
-					t.Fatal("CLI leaked completion token")
-				}
-				var displayed control.TrainingJob
-				if err = json.Unmarshal(raw, &displayed); err != nil {
-					t.Fatal(err)
-				}
-				if displayed.ID != "job-a" || displayed.Status != "running" || displayed.Token != "" {
-					t.Fatalf("incorrect public job: %+v", displayed)
-				}
-				if strings.Contains(string(raw), "memoryPeakBytes") {
-					t.Fatal("status showed a peak that was not measured")
-				}
-			}
-			raw, err := captureTrainingCommand(t, func() error { return executeRuntimeCommand(ctx, c, finish, options) })
-			if err != nil {
-				t.Fatal(err)
-			}
-			var final control.State
-			if err = json.Unmarshal(raw, &final); err != nil {
-				t.Fatal(err)
-			}
-			if final.ActiveWorkload != control.WorkloadIdle || final.Admission != control.AdmissionClosed {
-				t.Fatalf("unsafe finish: %+v", final)
-			}
-			stored, err := s.TrainingJob(ctx, "job-a")
-			if err != nil {
-				t.Fatal(err)
-			}
-			want := "completed"
-			if finish == "training-recover" {
-				want = "interrupted"
-			}
-			if stored.Status != want {
-				t.Fatalf("status=%s want=%s", stored.Status, want)
-			}
-			if r.starts != 1 {
-				t.Fatalf("launch count=%d", r.starts)
-			}
-			raw, err = captureTrainingCommand(t, func() error { return executeRuntimeCommand(ctx, c, "training-status", options) })
-			if err != nil || !strings.Contains(string(raw), `"memoryPeakBytes":1073741824`) {
-				t.Fatalf("status does not show the recorded peak: %s %v", raw, err)
-			}
+			checkTrainingLifecycle(t, finish)
 		})
+	}
+}
+
+func checkTrainingLifecycle(t *testing.T, finish string) {
+	t.Helper()
+	c, s, r := cliTrainingFixture(t)
+	ctx := context.Background()
+	options := modeExecution{trainingJob: "job-a", target: "trainer"}
+	checkStoredCompletionToken(t, ctx, c, options, s)
+	raw, err := captureTrainingCommand(t, func() error { return executeRuntimeCommand(ctx, c, finish, options) })
+	if err != nil {
+		t.Fatal(err)
+	}
+	var final control.State
+	if err = json.Unmarshal(raw, &final); err != nil {
+		t.Fatal(err)
+	}
+	if final.ActiveWorkload != control.WorkloadIdle || final.Admission != control.AdmissionClosed {
+		t.Fatalf("unsafe finish: %+v", final)
+	}
+	stored, err := s.TrainingJob(ctx, "job-a")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "completed"
+	if finish == "training-recover" {
+		want = "interrupted"
+	}
+	if stored.Status != want {
+		t.Fatalf("status=%s want=%s", stored.Status, want)
+	}
+	if r.starts != 1 {
+		t.Fatalf("launch count=%d", r.starts)
+	}
+	raw, err = captureTrainingCommand(t, func() error { return executeRuntimeCommand(ctx, c, "training-status", options) })
+	if err != nil || !strings.Contains(string(raw), `"memoryPeakBytes":1073741824`) {
+		t.Fatalf("status does not show the recorded peak: %s %v", raw, err)
+	}
+}
+
+func checkStoredCompletionToken(t *testing.T, ctx context.Context, c *supervisor.Controller, options modeExecution, s *store.Store) {
+	t.Helper()
+	for _, command := range []string{"training-start", "training-status"} {
+		raw, err := captureTrainingCommand(t, func() error { return executeRuntimeCommand(ctx, c, command, options) })
+		if err != nil {
+			t.Fatal(err)
+		}
+		stored, err := s.TrainingJob(ctx, "job-a")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if stored.Token == "" {
+			t.Fatal("store lost completion token")
+		}
+		if strings.Contains(string(raw), stored.Token) {
+			t.Fatal("CLI leaked completion token")
+		}
+		var displayed control.TrainingJob
+		if err = json.Unmarshal(raw, &displayed); err != nil {
+			t.Fatal(err)
+		}
+		if displayed.ID != "job-a" || displayed.Status != "running" || displayed.Token != "" {
+			t.Fatalf("incorrect public job: %+v", displayed)
+		}
+		if strings.Contains(string(raw), "memoryPeakBytes") {
+			t.Fatal("status showed a peak that was not measured")
+		}
 	}
 }
 

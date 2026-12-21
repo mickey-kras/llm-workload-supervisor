@@ -100,27 +100,7 @@ func TestComfyBaseDirectoryRequiresTrustedPath(t *testing.T) {
 	base := t.TempDir()
 	for _, option := range []string{"--base-directory " + base, "--base-directory=" + base} {
 		t.Run(option, func(t *testing.T) {
-			path := filepath.Join(t.TempDir(), "external.service")
-			command := "/usr/bin/python3 " + script + " " + option
-			raw := []byte("[Service]\nExecStart=" + command + "\n")
-			if err := os.WriteFile(path, raw, 0600); err != nil {
-				t.Fatal(err)
-			}
-			launch, err := inspectAutomaticLaunchSourcesWithValidator(path, "comfyui", nil, func(string) error { return nil })
-			if err != nil || launch.Command != command || launch.Endpoint != "http://127.0.0.1:8188" {
-				t.Fatalf("trusted base directory rejected or rewritten: %+v, %v", launch, err)
-			}
-			if err := os.Chmod(base, 0777); err != nil {
-				t.Fatal(err)
-			}
-			t.Cleanup(func() { os.Chmod(base, 0700) })
-			launch, err = inspectAutomaticLaunchSourcesWithValidator(path, "comfyui", nil, func(string) error { return nil })
-			if !errors.Is(err, ErrLaunchUnsupported) || !strings.Contains(err.Error(), "--base-directory") || !strings.Contains(err.Error(), base) || launch.Command != "" || launch.Endpoint != "" {
-				t.Fatalf("unsafe base directory escaped qualification: %+v, %v", launch, err)
-			}
-			if after, err := os.ReadFile(path); err != nil || !bytes.Equal(after, raw) {
-				t.Fatalf("inspection changed external source: %v", err)
-			}
+			checkComfyBaseDirectory(t, script, option, base)
 		})
 	}
 	for _, flags := range [][]string{
@@ -133,5 +113,30 @@ func TestComfyBaseDirectoryRequiresTrustedPath(t *testing.T) {
 		if endpoint, err := comfyLaunchEndpoint(append([]string{"/usr/bin/python3", script}, flags...)); !errors.Is(err, ErrLaunchUnsupported) {
 			t.Fatalf("unqualified base-directory form yielded %q: %v, %v", endpoint, flags, err)
 		}
+	}
+}
+
+func checkComfyBaseDirectory(t *testing.T, script string, option string, base string) {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), "external.service")
+	command := "/usr/bin/python3 " + script + " " + option
+	raw := []byte("[Service]\nExecStart=" + command + "\n")
+	if err := os.WriteFile(path, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	launch, err := inspectAutomaticLaunchSourcesWithValidator(path, "comfyui", nil, func(string) error { return nil })
+	if err != nil || launch.Command != command || launch.Endpoint != "http://127.0.0.1:8188" {
+		t.Fatalf("trusted base directory rejected or rewritten: %+v, %v", launch, err)
+	}
+	if err := os.Chmod(base, 0777); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { os.Chmod(base, 0700) })
+	launch, err = inspectAutomaticLaunchSourcesWithValidator(path, "comfyui", nil, func(string) error { return nil })
+	if !errors.Is(err, ErrLaunchUnsupported) || !strings.Contains(err.Error(), "--base-directory") || !strings.Contains(err.Error(), base) || launch.Command != "" || launch.Endpoint != "" {
+		t.Fatalf("unsafe base directory escaped qualification: %+v, %v", launch, err)
+	}
+	if after, err := os.ReadFile(path); err != nil || !bytes.Equal(after, raw) {
+		t.Fatalf("inspection changed external source: %v", err)
 	}
 }

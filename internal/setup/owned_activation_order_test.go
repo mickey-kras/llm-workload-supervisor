@@ -103,59 +103,64 @@ func uuidOwnedFixture(t *testing.T, home, id string, port uint16) control.Worklo
 func TestApplyVerifiesAcceptedUUIDBindingsBeforeOwnedReplacement(t *testing.T) {
 	for _, change := range []string{"same-name edit", "peer addition", "peer removal"} {
 		t.Run(change, func(t *testing.T) {
-			backend, home, request := fixture(t)
-			backend.runCommand = fakeOwnedCommandFor(home)
-			a := uuidOwnedFixture(t, home, "a", 9100)
-			z := uuidOwnedFixture(t, home, "z", 9200)
-			request.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{a}}
-			if change == "peer removal" {
-				request.Catalog.Profiles = append(request.Catalog.Profiles, z)
-			}
-			var releases []control.Catalog
-			backend.makeRuntime = func(got Request) (supervisor.Runtime, error) {
-				return bindingReleaseRuntime{catalog: got.Catalog, releases: &releases}, nil
-			}
-			if err := backend.Apply(t.Context(), home, request); err != nil {
-				t.Fatal(err)
-			}
-			accepted, err := ReadCatalog(t.Context(), request.Profile.StatePath)
-			if err != nil {
-				t.Fatal(err)
-			}
-			request.ExpectedRevision = accepted.Revision
-			switch change {
-			case "same-name edit":
-				request.Catalog.Profiles = []control.WorkloadProfile{uuidOwnedFixture(t, home, "a", 9101)}
-			case "peer addition":
-				request.Catalog.Profiles = []control.WorkloadProfile{a, z}
-			case "peer removal":
-				request.Catalog.Profiles = []control.WorkloadProfile{a}
-			}
-			releases = nil
-			if err := backend.Apply(t.Context(), home, request); err != nil {
-				t.Fatalf("UUID-bound %s failed: %v", change, err)
-			}
-			updated, err := ReadCatalog(t.Context(), request.Profile.StatePath)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if len(releases) < 3 || !reflect.DeepEqual(releases[0], accepted.Catalog) {
-				t.Fatalf("accepted release not proved before candidate checks: %+v", releases)
-			}
-			for _, checked := range releases[1:] {
-				if !reflect.DeepEqual(checked, updated.Catalog) {
-					t.Fatal("post-write release used stale accepted fingerprints")
-				}
-			}
-			if accepted.Catalog.Profiles[0].NativeModel.LaunchSHA256 == updated.Catalog.Profiles[0].NativeModel.LaunchSHA256 {
-				t.Fatal("test did not replace same-name unit content")
-			}
-			if change == "peer removal" {
-				if _, err := os.Stat(z.NativeModel.LaunchFile); !errors.Is(err, os.ErrNotExist) {
-					t.Fatalf("removed peer unit survived: %v", err)
-				}
-			}
+			checkUUIDActivation(t, change)
 		})
+	}
+}
+
+func checkUUIDActivation(t *testing.T, change string) {
+	t.Helper()
+	backend, home, request := fixture(t)
+	backend.runCommand = fakeOwnedCommandFor(home)
+	a := uuidOwnedFixture(t, home, "a", 9100)
+	z := uuidOwnedFixture(t, home, "z", 9200)
+	request.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{a}}
+	if change == "peer removal" {
+		request.Catalog.Profiles = append(request.Catalog.Profiles, z)
+	}
+	var releases []control.Catalog
+	backend.makeRuntime = func(got Request) (supervisor.Runtime, error) {
+		return bindingReleaseRuntime{catalog: got.Catalog, releases: &releases}, nil
+	}
+	if err := backend.Apply(t.Context(), home, request); err != nil {
+		t.Fatal(err)
+	}
+	accepted, err := ReadCatalog(t.Context(), request.Profile.StatePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.ExpectedRevision = accepted.Revision
+	switch change {
+	case "same-name edit":
+		request.Catalog.Profiles = []control.WorkloadProfile{uuidOwnedFixture(t, home, "a", 9101)}
+	case "peer addition":
+		request.Catalog.Profiles = []control.WorkloadProfile{a, z}
+	case "peer removal":
+		request.Catalog.Profiles = []control.WorkloadProfile{a}
+	}
+	releases = nil
+	if err := backend.Apply(t.Context(), home, request); err != nil {
+		t.Fatalf("UUID-bound %s failed: %v", change, err)
+	}
+	updated, err := ReadCatalog(t.Context(), request.Profile.StatePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(releases) < 3 || !reflect.DeepEqual(releases[0], accepted.Catalog) {
+		t.Fatalf("accepted release not proved before candidate checks: %+v", releases)
+	}
+	for _, checked := range releases[1:] {
+		if !reflect.DeepEqual(checked, updated.Catalog) {
+			t.Fatal("post-write release used stale accepted fingerprints")
+		}
+	}
+	if accepted.Catalog.Profiles[0].NativeModel.LaunchSHA256 == updated.Catalog.Profiles[0].NativeModel.LaunchSHA256 {
+		t.Fatal("test did not replace same-name unit content")
+	}
+	if change == "peer removal" {
+		if _, err := os.Stat(z.NativeModel.LaunchFile); !errors.Is(err, os.ErrNotExist) {
+			t.Fatalf("removed peer unit survived: %v", err)
+		}
 	}
 }
 
@@ -243,49 +248,59 @@ func checkUnsafeAcceptedRuntimeLeftNoTrace(t *testing.T, home string, request Re
 func TestApplyRechecksRemovedWorkloadReleaseAfterOwnedWrites(t *testing.T) {
 	for _, stage := range []string{"daemon reload", "transaction quiescence"} {
 		t.Run(stage, func(t *testing.T) {
-			backend, home, request := fixture(t)
-			delegate := fakeOwnedCommandFor(home)
-			backend.runCommand = delegate
-			removed := request.Catalog.Profiles[0]
-			original := uuidOwnedFixture(t, home, "a", 9100)
-			request.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{original, removed}}
-			if err := backend.Apply(t.Context(), home, request); err != nil {
-				t.Fatal(err)
-			}
-			request.ExpectedRevision = currentRevision(t, request)
-			request.Catalog.Profiles = []control.WorkloadProfile{uuidOwnedFixture(t, home, "a", 9101)}
-			busy := control.Workload("")
-			backend.runCommand = func(ctx context.Context, name string, args ...string) ([]byte, error) {
-				if stage == "daemon reload" {
-					for _, arg := range args {
-						if arg == "daemon-reload" {
-							busy = removed.ID
-						}
-					}
-				}
-				return delegate(ctx, name, args...)
-			}
-			backend.makeRuntime = func(got Request) (supervisor.Runtime, error) {
-				return bindingReleaseRuntime{catalog: got.Catalog, busyRead: func() control.Workload { return busy }, preflight: func() {
-					marker, err := deployment.Read(request.Profile.StatePath)
-					if stage == "transaction quiescence" && err == nil && marker.Maintenance {
-						busy = removed.ID
-					}
-				}}, nil
-			}
-			if err := backend.Apply(t.Context(), home, request); err == nil {
-				t.Fatal("removed workload became busy but activation committed")
-			}
-			if busy != removed.ID {
-				t.Fatal("test did not reach the requested race window")
-			}
-			if currentRevision(t, request) != request.ExpectedRevision {
-				t.Fatal("late busy workload changed committed catalog")
-			}
-			marker, err := deployment.Read(request.Profile.StatePath)
-			if err != nil || marker.Maintenance != (stage == "transaction quiescence") {
-				t.Fatalf("unexpected maintenance fence after late rejection: %+v %v", marker, err)
-			}
+			checkLateBusyWorkload(t, stage)
 		})
+	}
+}
+
+func checkLateBusyWorkload(t *testing.T, stage string) {
+	t.Helper()
+	backend, home, request := fixture(t)
+	delegate := fakeOwnedCommandFor(home)
+	backend.runCommand = delegate
+	removed := request.Catalog.Profiles[0]
+	original := uuidOwnedFixture(t, home, "a", 9100)
+	request.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{original, removed}}
+	if err := backend.Apply(t.Context(), home, request); err != nil {
+		t.Fatal(err)
+	}
+	request.ExpectedRevision = currentRevision(t, request)
+	request.Catalog.Profiles = []control.WorkloadProfile{uuidOwnedFixture(t, home, "a", 9101)}
+	busy := control.Workload("")
+	backend.runCommand = func(ctx context.Context, name string, args ...string) ([]byte, error) {
+		if stage == "daemon reload" {
+			for _, arg := range args {
+				if arg == "daemon-reload" {
+					busy = removed.ID
+				}
+			}
+		}
+		return delegate(ctx, name, args...)
+	}
+	backend.makeRuntime = func(got Request) (supervisor.Runtime, error) {
+		return bindingReleaseRuntime{catalog: got.Catalog, busyRead: func() control.Workload { return busy }, preflight: func() {
+			marker, err := deployment.Read(request.Profile.StatePath)
+			if stage == "transaction quiescence" && err == nil && marker.Maintenance {
+				busy = removed.ID
+			}
+		}}, nil
+	}
+	if err := backend.Apply(t.Context(), home, request); err == nil {
+		t.Fatal("removed workload became busy but activation committed")
+	}
+	if busy != removed.ID {
+		t.Fatal("test did not reach the requested race window")
+	}
+	checkBusyCatalog(t, request, stage)
+}
+
+func checkBusyCatalog(t *testing.T, request Request, stage string) {
+	t.Helper()
+	if currentRevision(t, request) != request.ExpectedRevision {
+		t.Fatal("late busy workload changed committed catalog")
+	}
+	marker, err := deployment.Read(request.Profile.StatePath)
+	if err != nil || marker.Maintenance != (stage == "transaction quiescence") {
+		t.Fatalf("unexpected maintenance fence after late rejection: %+v %v", marker, err)
 	}
 }

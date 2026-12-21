@@ -41,7 +41,7 @@ test('candidate helpers cannot weaken source identity, digest or scanner validat
 });
 
 test('coverage and scanner helper behavior rejects missing, mismatched and unreadable evidence', () => {
-  execFileSync('python3', ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_ci_reuse.py'], { stdio: 'pipe' });
+  assert.doesNotThrow(() => execFileSync('python3', ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_ci_reuse.py'], { stdio: 'pipe' }));
 });
 
 

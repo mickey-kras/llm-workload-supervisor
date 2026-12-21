@@ -42,6 +42,28 @@ func TestTransitionSnapshotsOutstandingWorkAndCommits(t *testing.T) {
 		started.LeaseFence.Epoch != state.LeaseFence.Epoch+1 || started.DesiredWorkload != control.WorkloadMedia {
 		t.Fatalf("transition did not fence admission: %#v", started)
 	}
+	checkTransitionSnapshot(t, s, ctx, tr, state)
+	phase, err := s.SetTransitionPhase(ctx, tr.ID, started.Version, control.PhaseUnloading)
+	if err != nil || phase.Phase != control.PhaseUnloading {
+		t.Fatalf("phase update = %#v, %v", phase, err)
+	}
+	final := phase
+	final.Phase = control.PhaseStable
+	final.ActiveWorkload = control.WorkloadMedia
+	committed, err := s.FinishTransition(ctx, tr.ID, "committed", phase.Version, final)
+	if err != nil || committed.Version != phase.Version+1 {
+		t.Fatalf("commit = %#v, %v", committed, err)
+	}
+	if id, err := s.InProgressTransition(ctx); err != nil || id != "" {
+		t.Fatalf("committed transition remains active = %q, %v", id, err)
+	}
+	if _, err := s.SetTransitionPhase(ctx, tr.ID, committed.Version, control.PhaseLoading); !errors.Is(err, ErrTransitionNotRunning) {
+		t.Fatalf("closed transition accepted phase update: %v", err)
+	}
+}
+
+func checkTransitionSnapshot(t *testing.T, s *Store, ctx context.Context, tr Transition, state control.State) {
+	t.Helper()
 	if id, err := s.InProgressTransition(ctx); err != nil || id != tr.ID {
 		t.Fatalf("in-progress transition = %q, %v", id, err)
 	}
@@ -59,23 +81,6 @@ func TestTransitionSnapshotsOutstandingWorkAndCommits(t *testing.T) {
 	}
 	if count, err := s.PendingTransitionWork(ctx, tr.ID); err != nil || count != 0 {
 		t.Fatalf("completed work still pending = %d, %v", count, err)
-	}
-	phase, err := s.SetTransitionPhase(ctx, tr.ID, started.Version, control.PhaseUnloading)
-	if err != nil || phase.Phase != control.PhaseUnloading {
-		t.Fatalf("phase update = %#v, %v", phase, err)
-	}
-	final := phase
-	final.Phase = control.PhaseStable
-	final.ActiveWorkload = control.WorkloadMedia
-	committed, err := s.FinishTransition(ctx, tr.ID, "committed", phase.Version, final)
-	if err != nil || committed.Version != phase.Version+1 {
-		t.Fatalf("commit = %#v, %v", committed, err)
-	}
-	if id, err := s.InProgressTransition(ctx); err != nil || id != "" {
-		t.Fatalf("committed transition remains active = %q, %v", id, err)
-	}
-	if _, err := s.SetTransitionPhase(ctx, tr.ID, committed.Version, control.PhaseLoading); !errors.Is(err, ErrTransitionNotRunning) {
-		t.Fatalf("closed transition accepted phase update: %v", err)
 	}
 }
 

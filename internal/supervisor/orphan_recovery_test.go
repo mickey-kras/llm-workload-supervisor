@@ -42,29 +42,7 @@ func TestForwardingFailureNeedsVerifiedAuditedResolution(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	upstream, err := url.Parse("http://127.0.0.1:1")
-	if err != nil {
-		t.Fatal(err)
-	}
-	handler, err := proxy.NewWithContext(context.Background(), stateStore, proxy.Config{
-		Upstream: upstream, Workload: control.WorkloadMedia,
-		ExecutionRoutes: []proxy.Route{{Method: http.MethodPost, Path: "/execute"}},
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	request := httptest.NewRequest(http.MethodPost, "/execute", nil)
-	request.Header.Set(proxy.DefaultRequestIDHeader, "failed-forward")
-	request.Header.Set(proxy.DefaultFenceIDHeader, state.LeaseFence.Incarnation)
-	request.Header.Set(proxy.DefaultFenceEpochHeader, strconv.FormatUint(state.LeaseFence.Epoch, 10))
-	response := httptest.NewRecorder()
-	handler.ServeHTTP(response, request)
-	if response.Code != http.StatusBadGateway {
-		t.Fatalf("forwarding status = %d", response.Code)
-	}
-	if response.Header().Get(proxy.DefaultRegistrationTokenHeader) != "" {
-		t.Fatal("failed forwarding leaked a registration token to caller")
-	}
+	failMediaForward(t, stateStore, state)
 	drainTimeout := controller.config.DrainTimeout
 	controller.config.DrainTimeout = 5 * time.Millisecond
 	if _, err := controller.Switch(ctx, control.WorkloadText, "test"); !errors.Is(err, ErrDrainTimeout) {
@@ -102,6 +80,19 @@ func TestForwardingFailureNeedsVerifiedAuditedResolution(t *testing.T) {
 		t.Fatalf("resolution count=%d state=%#v", count, closed)
 	}
 
+	checkResolutionAudit(t, ctx, dbPath)
+	if _, err := controller.Recover(ctx); err != nil {
+		t.Fatal(err)
+	}
+	final, err := controller.Switch(ctx, control.WorkloadText, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkResolvedState(t, final)
+}
+
+func checkResolutionAudit(t *testing.T, ctx context.Context, dbPath string) {
+	t.Helper()
 	auditDB, err := sql.Open("sqlite", dbPath)
 	if err != nil {
 		t.Fatal(err)
@@ -118,13 +109,37 @@ func TestForwardingFailureNeedsVerifiedAuditedResolution(t *testing.T) {
 	if outcome != "abandoned" || reason != "incident: upstream submission unknown" || auditedCount != 1 {
 		t.Fatalf("outcome=%q audit reason=%q count=%d", outcome, reason, auditedCount)
 	}
-	if _, err := controller.Recover(ctx); err != nil {
-		t.Fatal(err)
-	}
-	final, err := controller.Switch(ctx, control.WorkloadText, "test")
+}
+
+func failMediaForward(t *testing.T, stateStore *store.Store, state control.State) {
+	t.Helper()
+	upstream, err := url.Parse("http://127.0.0.1:1")
 	if err != nil {
 		t.Fatal(err)
 	}
+	handler, err := proxy.NewWithContext(context.Background(), stateStore, proxy.Config{
+		Upstream: upstream, Workload: control.WorkloadMedia,
+		ExecutionRoutes: []proxy.Route{{Method: http.MethodPost, Path: "/execute"}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	request := httptest.NewRequest(http.MethodPost, "/execute", nil)
+	request.Header.Set(proxy.DefaultRequestIDHeader, "failed-forward")
+	request.Header.Set(proxy.DefaultFenceIDHeader, state.LeaseFence.Incarnation)
+	request.Header.Set(proxy.DefaultFenceEpochHeader, strconv.FormatUint(state.LeaseFence.Epoch, 10))
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	if response.Code != http.StatusBadGateway {
+		t.Fatalf("forwarding status = %d", response.Code)
+	}
+	if response.Header().Get(proxy.DefaultRegistrationTokenHeader) != "" {
+		t.Fatal("failed forwarding leaked a registration token to caller")
+	}
+}
+
+func checkResolvedState(t *testing.T, final control.State) {
+	t.Helper()
 	if final.ActiveWorkload != control.WorkloadText || final.Admission != control.AdmissionOpen {
 		t.Fatalf("final state = %#v", final)
 	}

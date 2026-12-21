@@ -39,38 +39,16 @@ func TestMaximumOwnedBackstopCatalogRoundTrips(t *testing.T) {
 	}
 	p.Cgroup = "/" + strings.Repeat("x", control.MaxCatalogInputBytes-len(base)) + strings.TrimPrefix(p.Cgroup, "/")
 	base, err = json.Marshal(inputCatalog(request.Catalog))
-	if err != nil || len(base) != control.MaxCatalogInputBytes {
-		t.Fatalf("maximum input fixture size=%d: %v", len(base), err)
-	}
+	checkMaximumInput(t, err, base)
 	normalized, err := prepareOwnedBackstops(request)
-	if err != nil || Validate(normalized) != nil {
-		t.Fatalf("maximum peer graph invalid: %v", err)
-	}
+	checkMaximumGraph(t, err, normalized)
 	raw, err := json.Marshal(normalized.Catalog)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(raw) <= control.MaxCatalogInputBytes || len(raw)-len(base) > control.MaxOwnedConflictBytes {
-		t.Fatal("fixture does not exercise the derived allowance", len(raw))
-	}
-	for _, p := range normalized.Catalog.Profiles {
-		if len(p.Unit) != 82 || len(strings.Fields(p.NativeModel.Owned.Conflicts)) != 31 {
-			t.Fatal("fixture does not have the maximum peer count and unit name length")
-		}
-	}
-	fromFile, err := control.DecodeCatalog(strings.NewReader(string(raw)))
-	if err != nil || !reflect.DeepEqual(fromFile, normalized.Catalog) {
-		t.Fatalf("file readback: %v", err)
-	}
-	fromBytes, err := control.DecodeCatalogBytes(raw)
-	if err != nil || !reflect.DeepEqual(fromBytes, normalized.Catalog) {
-		t.Fatalf("database decode: %v", err)
-	}
-	requestRaw, _ := json.Marshal(normalized)
-	fromRequest, err := Decode(strings.NewReader(string(requestRaw)))
-	if err != nil || !reflect.DeepEqual(fromRequest, normalized) {
-		t.Fatalf("setup decode: %v", err)
-	}
+	checkDerivedAllowance(t, raw, base)
+	checkMaximumPeers(t, normalized)
+	checkCatalogDecoders(t, normalized, raw)
 	if err := os.MkdirAll(filepath.Dir(request.Profile.StatePath), 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -87,10 +65,34 @@ func TestMaximumOwnedBackstopCatalogRoundTrips(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(accepted, snapshot) {
 		t.Fatalf("accepted setup readback: %v", err)
 	}
+	checkOversizedReplacement(t, request.Profile.StatePath, normalized.Catalog, snapshot)
+	checkForgedConflicts(t, normalized.Catalog)
+}
+
+func checkCatalogDecoders(t *testing.T, normalized Request, raw []byte) {
+	t.Helper()
+	fromFile, err := control.DecodeCatalog(strings.NewReader(string(raw)))
+	if err != nil || !reflect.DeepEqual(fromFile, normalized.Catalog) {
+		t.Fatalf("file readback: %v", err)
+	}
+	fromBytes, err := control.DecodeCatalogBytes(raw)
+	if err != nil || !reflect.DeepEqual(fromBytes, normalized.Catalog) {
+		t.Fatalf("database decode: %v", err)
+	}
+	requestRaw, _ := json.Marshal(normalized)
+	fromRequest, err := Decode(strings.NewReader(string(requestRaw)))
+	if err != nil || !reflect.DeepEqual(fromRequest, normalized) {
+		t.Fatalf("setup decode: %v", err)
+	}
+
+}
+
+func checkOversizedReplacement(t *testing.T, path string, catalog control.Catalog, snapshot control.CatalogSnapshot) {
+	t.Helper()
 	// An oversized struct must fail both storage and setup before any effects.
-	oversized := normalized.Catalog.Clone()
+	oversized := catalog.Clone()
 	oversized.Profiles[0].Cgroup = "/x" + strings.TrimPrefix(oversized.Profiles[0].Cgroup, "/")
-	s, err = store.Open(context.Background(), request.Profile.StatePath)
+	s, err := store.Open(context.Background(), path)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -102,9 +104,13 @@ func TestMaximumOwnedBackstopCatalogRoundTrips(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(unchanged, snapshot) {
 		t.Fatalf("size rejection changed accepted state: %v", err)
 	}
+}
+
+func checkForgedConflicts(t *testing.T, catalog control.Catalog) {
+	t.Helper()
 	// Only a valid catalog-derived graph may use the reserved allowance.
 	for _, peers := range []string{"lws-owned-foreign.service", "not a unit"} {
-		forged := normalized.Catalog.Clone()
+		forged := catalog.Clone()
 		forged.Profiles[0].NativeModel.Owned.Conflicts = peers
 		if err := forged.Validate(); err == nil {
 			t.Fatal("forged conflicts validated", peers)
@@ -115,6 +121,36 @@ func TestMaximumOwnedBackstopCatalogRoundTrips(t *testing.T) {
 		}
 		if _, err := control.DecodeCatalogBytes(encoded); err == nil {
 			t.Fatal("forged conflicts decoded", peers)
+		}
+	}
+}
+
+func checkMaximumInput(t *testing.T, err error, base []byte) {
+	t.Helper()
+	if err != nil || len(base) != control.MaxCatalogInputBytes {
+		t.Fatalf("maximum input fixture size=%d: %v", len(base), err)
+	}
+}
+
+func checkMaximumGraph(t *testing.T, err error, normalized Request) {
+	t.Helper()
+	if err != nil || Validate(normalized) != nil {
+		t.Fatalf("maximum peer graph invalid: %v", err)
+	}
+}
+
+func checkDerivedAllowance(t *testing.T, raw []byte, base []byte) {
+	t.Helper()
+	if len(raw) <= control.MaxCatalogInputBytes || len(raw)-len(base) > control.MaxOwnedConflictBytes {
+		t.Fatal("fixture does not exercise the derived allowance", len(raw))
+	}
+}
+
+func checkMaximumPeers(t *testing.T, normalized Request) {
+	t.Helper()
+	for _, p := range normalized.Catalog.Profiles {
+		if len(p.Unit) != 82 || len(strings.Fields(p.NativeModel.Owned.Conflicts)) != 31 {
+			t.Fatal("fixture does not have the maximum peer count and unit name length")
 		}
 	}
 }
@@ -181,13 +217,9 @@ func TestNearLimitLegacyOwnedCatalogUpgradesOnlyOnApply(t *testing.T) {
 	s.Close()
 	request.ExpectedRevision = prior.Revision
 	original, err = json.Marshal(request)
-	if err != nil || len(original) >= control.MaxCatalogInputBytes {
-		t.Fatalf("legacy request no longer fits old wire cap: size=%d %v", len(original), err)
-	}
+	checkLegacyWireSize(t, err, original)
 	decoded, err := Decode(strings.NewReader(string(original)))
-	if err != nil || !reflect.DeepEqual(decoded, request) {
-		t.Fatalf("legacy decode changed the original request: %v", err)
-	}
+	checkLegacyDecode(t, err, decoded, request)
 	root := filepath.Join(home, ".config/llm-workload-supervisor")
 	for _, dir := range []string{root, ownedUnitDirectory(home)} {
 		if err := os.MkdirAll(dir, 0700); err != nil {
@@ -216,23 +248,14 @@ func TestNearLimitLegacyOwnedCatalogUpgradesOnlyOnApply(t *testing.T) {
 		t.Fatalf("near-limit legacy preview: %v", err)
 	}
 	derived, err := json.Marshal(preview.Catalog)
-	if err != nil || len(derived) <= control.MaxCatalogInputBytes || len(derived) > control.MaxCatalogBytes {
-		t.Fatalf("legacy fixture does not cross the old cap after derivation: size=%d %v", len(derived), err)
-	}
+	checkLegacySize(t, err, derived)
 	unchanged, err := ReadCatalog(ctx, request.Profile.StatePath)
-	if err != nil || !reflect.DeepEqual(unchanged, prior) {
-		t.Fatalf("preview changed accepted database catalog: %v", err)
-	}
+	checkPreviewDatabase(t, err, unchanged, prior)
 	afterPreview, err := os.ReadFile(filepath.Join(root, "catalog.json"))
 	if err != nil || string(afterPreview) != string(legacyFile) {
 		t.Fatalf("preview changed accepted catalog file: %v", err)
 	}
-	for unit, want := range legacyUnits {
-		raw, err := os.ReadFile(filepath.Join(ownedUnitDirectory(home), unit))
-		if err != nil || string(raw) != string(want) {
-			t.Fatalf("preview rewrote legacy unit %s: %v", unit, err)
-		}
-	}
+	checkLegacyPreviewUnits(t, legacyUnits, home)
 	if err := backend.Apply(ctx, home, decoded); err != nil {
 		t.Fatalf("near-limit legacy apply: %v", err)
 	}
@@ -249,13 +272,7 @@ func TestNearLimitLegacyOwnedCatalogUpgradesOnlyOnApply(t *testing.T) {
 		t.Fatalf("derived catalog file readback: %v", err)
 	}
 	s = openStoreAt(t, request.Profile.StatePath)
-	for revision, want := range map[string]control.CatalogSnapshot{prior.Revision: prior, accepted.Revision: accepted} {
-		historical, err := s.CatalogAtRevision(ctx, revision)
-		if err != nil || !reflect.DeepEqual(historical, want) {
-			t.Fatalf("catalog history readback at %s: %v", revision, err)
-		}
-	}
-	s.Close()
+	checkCatalogHistory(t, prior, accepted, s, ctx)
 	if err := backend.Reconcile(ctx, home); err != nil {
 		t.Fatal(err)
 	}
@@ -267,6 +284,60 @@ func TestNearLimitLegacyOwnedCatalogUpgradesOnlyOnApply(t *testing.T) {
 	if err != nil || string(afterReconcile) != string(file) {
 		t.Fatalf("reconciliation rewrote catalog file: %v", err)
 	}
+	checkReconciledUnits(t, accepted, home)
+}
+
+func checkLegacyWireSize(t *testing.T, err error, original []byte) {
+	t.Helper()
+	if err != nil || len(original) >= control.MaxCatalogInputBytes {
+		t.Fatalf("legacy request no longer fits old wire cap: size=%d %v", len(original), err)
+	}
+}
+
+func checkLegacyDecode(t *testing.T, err error, decoded Request, request Request) {
+	t.Helper()
+	if err != nil || !reflect.DeepEqual(decoded, request) {
+		t.Fatalf("legacy decode changed the original request: %v", err)
+	}
+}
+
+func checkLegacySize(t *testing.T, err error, derived []byte) {
+	t.Helper()
+	if err != nil || len(derived) <= control.MaxCatalogInputBytes || len(derived) > control.MaxCatalogBytes {
+		t.Fatalf("legacy fixture does not cross the old cap after derivation: size=%d %v", len(derived), err)
+	}
+}
+
+func checkPreviewDatabase(t *testing.T, err error, unchanged control.CatalogSnapshot, prior control.CatalogSnapshot) {
+	t.Helper()
+	if err != nil || !reflect.DeepEqual(unchanged, prior) {
+		t.Fatalf("preview changed accepted database catalog: %v", err)
+	}
+}
+
+func checkLegacyPreviewUnits(t *testing.T, legacyUnits map[string][]byte, home string) {
+	t.Helper()
+	for unit, want := range legacyUnits {
+		raw, err := os.ReadFile(filepath.Join(ownedUnitDirectory(home), unit))
+		if err != nil || string(raw) != string(want) {
+			t.Fatalf("preview rewrote legacy unit %s: %v", unit, err)
+		}
+	}
+}
+
+func checkCatalogHistory(t *testing.T, prior control.CatalogSnapshot, accepted control.CatalogSnapshot, s *store.Store, ctx context.Context) {
+	t.Helper()
+	for revision, want := range map[string]control.CatalogSnapshot{prior.Revision: prior, accepted.Revision: accepted} {
+		historical, err := s.CatalogAtRevision(ctx, revision)
+		if err != nil || !reflect.DeepEqual(historical, want) {
+			t.Fatalf("catalog history readback at %s: %v", revision, err)
+		}
+	}
+	s.Close()
+}
+
+func checkReconciledUnits(t *testing.T, accepted control.CatalogSnapshot, home string) {
+	t.Helper()
 	for _, p := range accepted.Catalog.Profiles[1:] {
 		want, err := gpuruntime.RenderOwnedUnit(p)
 		if err != nil {
@@ -282,43 +353,48 @@ func TestNearLimitLegacyOwnedCatalogUpgradesOnlyOnApply(t *testing.T) {
 func TestCatalogInputBudgetAndMalformedConflictsFailBeforeEffects(t *testing.T) {
 	for _, scenario := range []string{"input-budget", "malformed-conflicts"} {
 		t.Run(scenario, func(t *testing.T) {
-			backend, home, request := fixture(t)
-			wantErr := control.ErrCatalogTooLarge
-			if scenario == "input-budget" {
-				raw, err := json.Marshal(request.Catalog)
-				if err != nil {
-					t.Fatal(err)
-				}
-				request.Catalog.Profiles[0].Cgroup += strings.Repeat("x", control.MaxCatalogInputBytes-len(raw)+1)
-			} else {
-				wantErr = gpuruntime.ErrOwnedRender
-				p, _ := ownedFixtureProfile(t, home, "a", 9100)
-				p.NativeModel.Owned.Conflicts = "not a unit"
-				request.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{p}}
-			}
-			encoded, err := json.Marshal(request)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if _, err := Decode(strings.NewReader(string(encoded))); !errors.Is(err, wantErr) {
-				t.Fatalf("invalid input decode: %v", err)
-			}
-			calls := 0
-			backend.makeRuntime = func(Request) (supervisor.Runtime, error) { calls++; return idleRuntime{}, nil }
-			backend.runCommand = func(context.Context, string, ...string) ([]byte, error) { calls++; return nil, nil }
-			if _, err := backend.Plan(home, request); !errors.Is(err, wantErr) {
-				t.Fatalf("invalid preview: %v", err)
-			}
-			if err := backend.Apply(context.Background(), home, request); !errors.Is(err, wantErr) {
-				t.Fatalf("invalid apply: %v", err)
-			}
-			if calls != 0 {
-				t.Fatal("invalid input reached host effects", calls)
-			}
-			if _, err := os.Stat(filepath.Join(home, ".config/llm-workload-supervisor")); !errors.Is(err, os.ErrNotExist) {
-				t.Fatal("invalid input wrote activation files", err)
-			}
+			checkInputBudget(t, scenario)
 		})
+	}
+}
+
+func checkInputBudget(t *testing.T, scenario string) {
+	t.Helper()
+	backend, home, request := fixture(t)
+	wantErr := control.ErrCatalogTooLarge
+	if scenario == "input-budget" {
+		raw, err := json.Marshal(request.Catalog)
+		if err != nil {
+			t.Fatal(err)
+		}
+		request.Catalog.Profiles[0].Cgroup += strings.Repeat("x", control.MaxCatalogInputBytes-len(raw)+1)
+	} else {
+		wantErr = gpuruntime.ErrOwnedRender
+		p, _ := ownedFixtureProfile(t, home, "a", 9100)
+		p.NativeModel.Owned.Conflicts = "not a unit"
+		request.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{p}}
+	}
+	encoded, err := json.Marshal(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Decode(strings.NewReader(string(encoded))); !errors.Is(err, wantErr) {
+		t.Fatalf("invalid input decode: %v", err)
+	}
+	calls := 0
+	backend.makeRuntime = func(Request) (supervisor.Runtime, error) { calls++; return idleRuntime{}, nil }
+	backend.runCommand = func(context.Context, string, ...string) ([]byte, error) { calls++; return nil, nil }
+	if _, err := backend.Plan(home, request); !errors.Is(err, wantErr) {
+		t.Fatalf("invalid preview: %v", err)
+	}
+	if err := backend.Apply(context.Background(), home, request); !errors.Is(err, wantErr) {
+		t.Fatalf("invalid apply: %v", err)
+	}
+	if calls != 0 {
+		t.Fatal("invalid input reached host effects", calls)
+	}
+	if _, err := os.Stat(filepath.Join(home, ".config/llm-workload-supervisor")); !errors.Is(err, os.ErrNotExist) {
+		t.Fatal("invalid input wrote activation files", err)
 	}
 }
 

@@ -150,9 +150,7 @@ func TestRestoreStateRequiresStoppedProxiesBeforeOpeningDatabase(t *testing.T) {
 	t.Cleanup(func() { os.Args, os.Stdout = previousArgs, previousStdout })
 	os.Args = []string{"llm-mode", "-state", path, "restore-state"}
 	os.Stdout = output
-	if err := run(); err == nil || !strings.Contains(err.Error(), "stop all workload proxies and wait for shutdown before restore-state") {
-		t.Fatalf("active proxy error = %v", err)
-	}
+	checkActiveProxyRestore(t)
 	after, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
@@ -179,5 +177,12 @@ func TestRestoreStateRequiresStoppedProxiesBeforeOpeningDatabase(t *testing.T) {
 	}
 	if restored.LeaseFence.Incarnation == before.LeaseFence.Incarnation || restored.Admission != control.AdmissionClosed {
 		t.Fatalf("restore after proxy shutdown did not rotate and close admission: %#v", restored)
+	}
+}
+
+func checkActiveProxyRestore(t *testing.T) {
+	t.Helper()
+	if err := run(); err == nil || !strings.Contains(err.Error(), "stop all workload proxies and wait for shutdown before restore-state") {
+		t.Fatalf("active proxy error = %v", err)
 	}
 }

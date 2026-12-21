@@ -89,22 +89,7 @@ type untouchedStore struct{ StateStore }
 func TestAdapterAuthorizesBeforeStateAndBody(t *testing.T) {
 	handler := adapterHandler(t, untouchedStore{}, "http://127.0.0.1:1")
 	for _, route := range []Route{{"POST", "/execute"}, {"GET", "/monitor"}, {"PATCH", "/edit"}, {"POST", DefaultCompletionPath}, {"GET", DefaultCompletionPath}, {"GET", "/unknown"}, {"POST", "/a/../execute"}} {
-		for _, credentials := range [][]string{nil, {"forged"}, {executionCredential}, {completionCredential}, {executionCredential, executionCredential}} {
-			request := httptest.NewRequest(route.Method, route.Path, unreadableBody{t})
-			// Deliberately send the wrong role to each endpoint.
-			header := CompletionCredentialHeader
-			if route.Method == "POST" && route.Path == DefaultCompletionPath {
-				header = ExecutionCredentialHeader
-			}
-			for _, credential := range credentials {
-				request.Header.Add(header, credential)
-			}
-			response := httptest.NewRecorder()
-			handler.ServeHTTP(response, request)
-			if response.Code != http.StatusUnauthorized {
-				t.Fatalf("%s %s: %d", route.Method, route.Path, response.Code)
-			}
-		}
+		checkAdapterAuthorization(t, route, handler)
 	}
 	for _, values := range [][]string{{executionCredential, executionCredential}, {executionCredential + ", " + executionCredential}, {" " + executionCredential}, {executionCredential + " "}, {"forged"}} {
 		request := httptest.NewRequest("POST", "/execute", unreadableBody{t})
@@ -125,65 +110,95 @@ func TestAdapterAuthorizesBeforeStateAndBody(t *testing.T) {
 	}
 }
 
+func checkAdapterAuthorization(t *testing.T, route Route, handler *Handler) {
+	t.Helper()
+	for _, credentials := range [][]string{nil, {"forged"}, {executionCredential}, {completionCredential}, {executionCredential, executionCredential}} {
+		request := httptest.NewRequest(route.Method, route.Path, unreadableBody{t})
+		// Deliberately send the wrong role to each endpoint.
+		header := CompletionCredentialHeader
+		if route.Method == "POST" && route.Path == DefaultCompletionPath {
+			header = ExecutionCredentialHeader
+		}
+		for _, credential := range credentials {
+			request.Header.Add(header, credential)
+		}
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, request)
+		if response.Code != http.StatusUnauthorized {
+			t.Fatalf("%s %s: %d", route.Method, route.Path, response.Code)
+		}
+	}
+}
+
 func TestAdapterSuppressesUpstreamAndClientMetadata(t *testing.T) {
 	for _, route := range []Route{{"POST", "/execute"}, {"GET", "/monitor"}, {"PATCH", "/edit"}} {
 		t.Run(route.Method, func(t *testing.T) {
-			upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				for _, name := range []string{ExecutionCredentialHeader, CompletionCredentialHeader, "Authorization", "Proxy-Authorization"} {
-					if r.Header.Get(name) != "" {
-						t.Errorf("upstream received %s", name)
-					}
-					w.Header().Set(name, "must-not-leak")
-					w.Header().Add("Trailer", name)
-				}
-				if route.Path == "/execute" && r.Header.Get(DefaultRegistrationTokenHeader) != "test-registration-token" {
-					t.Error("upstream lost registered tuple")
-				}
-				w.Header().Set(DefaultRegistrationTokenHeader, "must-not-leak")
-				w.Header().Add("Trailer", DefaultRegistrationTokenHeader)
-				w.Header().Add("Trailer", "X-Result")
-				w.WriteHeader(http.StatusAccepted)
-				_, _ = io.WriteString(w, "accepted")
-				for _, name := range []string{ExecutionCredentialHeader, CompletionCredentialHeader, "Authorization", "Proxy-Authorization", DefaultRegistrationTokenHeader} {
-					w.Header().Set(name, "late-must-not-leak")
-				}
-				w.Header().Set("X-Result", "safe-trailer")
-			}))
-			defer upstream.Close()
-			stateStore := &fakeStore{state: admittedState(control.OwnerSupervisor)}
-			proxy := httptest.NewServer(adapterHandler(t, stateStore, upstream.URL))
-			defer proxy.Close()
-			request, _ := http.NewRequest(route.Method, proxy.URL+route.Path, nil)
-			addLeaseHeaders(request, stateStore.state.LeaseFence)
-			request.Header.Set(ExecutionCredentialHeader, executionCredential)
-			request.Header.Set("Authorization", "client-secret")
-			request.Header.Set("Proxy-Authorization", "client-proxy-secret")
-			request.Header.Set("Connection", ExecutionCredentialHeader+", "+DefaultRegistrationTokenHeader+", "+DefaultRequestIDHeader)
-			response, err := http.DefaultClient.Do(request)
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer response.Body.Close()
-			body, err := io.ReadAll(response.Body)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if response.StatusCode != http.StatusAccepted || string(body) != "accepted" {
-				t.Fatalf("response %d %q", response.StatusCode, body)
-			}
-			for _, name := range []string{ExecutionCredentialHeader, CompletionCredentialHeader, "Authorization", "Proxy-Authorization", DefaultRegistrationTokenHeader} {
-				if response.Header.Get(name) != "" || response.Trailer.Get(name) != "" {
-					t.Errorf("client received sensitive %s", name)
-				}
-			}
-			if response.Trailer.Get("X-Result") != "safe-trailer" {
-				t.Fatal("safe trailer lost")
-			}
-			if len(stateStore.finished) != 0 {
-				t.Fatal("HTTP acceptance self-completed work")
-			}
+			checkAdapterMetadata(t, route)
 		})
 	}
+}
+
+func checkAdapterMetadata(t *testing.T, route Route) {
+	t.Helper()
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		checkForwardedHeaders(t, r, w, route)
+	}))
+	defer upstream.Close()
+	stateStore := &fakeStore{state: admittedState(control.OwnerSupervisor)}
+	proxy := httptest.NewServer(adapterHandler(t, stateStore, upstream.URL))
+	defer proxy.Close()
+	request, _ := http.NewRequest(route.Method, proxy.URL+route.Path, nil)
+	addLeaseHeaders(request, stateStore.state.LeaseFence)
+	request.Header.Set(ExecutionCredentialHeader, executionCredential)
+	request.Header.Set("Authorization", "client-secret")
+	request.Header.Set("Proxy-Authorization", "client-proxy-secret")
+	request.Header.Set("Connection", ExecutionCredentialHeader+", "+DefaultRegistrationTokenHeader+", "+DefaultRequestIDHeader)
+	response, err := http.DefaultClient.Do(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer response.Body.Close()
+	body, err := io.ReadAll(response.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response.StatusCode != http.StatusAccepted || string(body) != "accepted" {
+		t.Fatalf("response %d %q", response.StatusCode, body)
+	}
+	for _, name := range []string{ExecutionCredentialHeader, CompletionCredentialHeader, "Authorization", "Proxy-Authorization", DefaultRegistrationTokenHeader} {
+		if response.Header.Get(name) != "" || response.Trailer.Get(name) != "" {
+			t.Errorf("client received sensitive %s", name)
+		}
+	}
+	if response.Trailer.Get("X-Result") != "safe-trailer" {
+		t.Fatal("safe trailer lost")
+	}
+	if len(stateStore.finished) != 0 {
+		t.Fatal("HTTP acceptance self-completed work")
+	}
+}
+
+func checkForwardedHeaders(t *testing.T, r *http.Request, w http.ResponseWriter, route Route) {
+	t.Helper()
+	for _, name := range []string{ExecutionCredentialHeader, CompletionCredentialHeader, "Authorization", "Proxy-Authorization"} {
+		if r.Header.Get(name) != "" {
+			t.Errorf("upstream received %s", name)
+		}
+		w.Header().Set(name, "must-not-leak")
+		w.Header().Add("Trailer", name)
+	}
+	if route.Path == "/execute" && r.Header.Get(DefaultRegistrationTokenHeader) != "test-registration-token" {
+		t.Error("upstream lost registered tuple")
+	}
+	w.Header().Set(DefaultRegistrationTokenHeader, "must-not-leak")
+	w.Header().Add("Trailer", DefaultRegistrationTokenHeader)
+	w.Header().Add("Trailer", "X-Result")
+	w.WriteHeader(http.StatusAccepted)
+	_, _ = io.WriteString(w, "accepted")
+	for _, name := range []string{ExecutionCredentialHeader, CompletionCredentialHeader, "Authorization", "Proxy-Authorization", DefaultRegistrationTokenHeader} {
+		w.Header().Set(name, "late-must-not-leak")
+	}
+	w.Header().Set("X-Result", "safe-trailer")
 }
 
 func adapterCompletionMediaState(ctx context.Context, t *testing.T, stateStore *store.Store) control.State {
@@ -295,24 +310,7 @@ func TestAdapterCompletionSeparatesAuthorityAndPreservesRaces(t *testing.T) {
 func TestAdapterFiltersInformationalResponsesAndRequestTrailers(t *testing.T) {
 	sensitive := []string{ExecutionCredentialHeader, CompletionCredentialHeader, "Authorization", "Proxy-Authorization", DefaultRegistrationTokenHeader}
 	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if _, err := io.ReadAll(r.Body); err != nil {
-			t.Error(err)
-		}
-		for _, name := range sensitive {
-			if r.Trailer.Get(name) != "" {
-				t.Errorf("upstream received sensitive trailer %s", name)
-			}
-			w.Header().Set(name, "informational-secret")
-		}
-		if r.Trailer.Get("X-Result") != "safe-input" {
-			t.Error("safe request trailer lost")
-		}
-		w.Header().Set("Link", "</safe>; rel=preload")
-		w.WriteHeader(http.StatusEarlyHints)
-		for _, name := range sensitive {
-			w.Header().Del(name)
-		}
-		w.WriteHeader(http.StatusAccepted)
+		filterAdapterRequest(t, r, sensitive, w)
 	}))
 	defer upstream.Close()
 	proxy := httptest.NewServer(adapterHandler(t, &fakeStore{state: admittedState(control.OwnerSupervisor)}, upstream.URL))
@@ -350,42 +348,69 @@ func TestAdapterFiltersInformationalResponsesAndRequestTrailers(t *testing.T) {
 	}
 }
 
+func filterAdapterRequest(t *testing.T, r *http.Request, sensitive []string, w http.ResponseWriter) {
+	t.Helper()
+	if _, err := io.ReadAll(r.Body); err != nil {
+		t.Error(err)
+	}
+	for _, name := range sensitive {
+		if r.Trailer.Get(name) != "" {
+			t.Errorf("upstream received sensitive trailer %s", name)
+		}
+		w.Header().Set(name, "informational-secret")
+	}
+	if r.Trailer.Get("X-Result") != "safe-input" {
+		t.Error("safe request trailer lost")
+	}
+	w.Header().Set("Link", "</safe>; rel=preload")
+	w.WriteHeader(http.StatusEarlyHints)
+	for _, name := range sensitive {
+		w.Header().Del(name)
+	}
+	w.WriteHeader(http.StatusAccepted)
+}
+
 func TestAdapterNativeCompletionAndUserForwarding(t *testing.T) {
 	for _, owner := range []control.Owner{control.OwnerSupervisor, control.OwnerUser} {
-		for _, terminal := range []bool{false, true} {
-			body := `{"choices":[{"finish_reason":null}]}`
-			if terminal {
-				body = `{"choices":[{"finish_reason":"stop"}]}`
-			}
-			fixture := newTerminalFixture(t, "vllm", "/v1/completions", "application/json", body)
-			fixture.store.state.Owner = owner
-			target, _ := url.Parse(fixture.upstream.URL)
-			config := adapterConfig(target)
-			config.ExecutionRoutes = []Route{{"POST", "/v1/completions"}}
-			config.ReadOnlyRoutes, config.PassthroughRoutes = nil, nil
-			handler, err := NewWithContext(context.Background(), fixture.store, config)
-			if err != nil {
-				t.Fatal(err)
-			}
-			request := httptest.NewRequest("POST", "/v1/completions", strings.NewReader(`{"model":"selected"}`))
-			addLeaseHeaders(request, fixture.store.state.LeaseFence)
-			request.Header.Set(ExecutionCredentialHeader, executionCredential)
-			response := httptest.NewRecorder()
-			handler.ServeHTTP(response, request)
-			drainNative(t, handler)
-			if response.Code != http.StatusOK || response.Header().Get(DefaultRegistrationTokenHeader) != "" {
-				t.Fatalf("native execution: %d", response.Code)
-			}
-			wantFinished := terminal && owner == control.OwnerSupervisor
-			if (len(fixture.store.finished) == 1) != wantFinished {
-				t.Fatal("adapter mode changed native completion semantics")
-			}
-			callback := httptest.NewRequest("POST", DefaultCompletionPath, unreadableBody{t})
-			response = httptest.NewRecorder()
-			handler.ServeHTTP(response, callback)
-			if response.Code != http.StatusUnauthorized {
-				t.Fatal("native callback bypassed authentication")
-			}
+		checkNativeExecution(t, owner)
+	}
+}
+
+func checkNativeExecution(t *testing.T, owner control.Owner) {
+	t.Helper()
+	for _, terminal := range []bool{false, true} {
+		body := `{"choices":[{"finish_reason":null}]}`
+		if terminal {
+			body = `{"choices":[{"finish_reason":"stop"}]}`
+		}
+		fixture := newTerminalFixture(t, "vllm", "/v1/completions", "application/json", body)
+		fixture.store.state.Owner = owner
+		target, _ := url.Parse(fixture.upstream.URL)
+		config := adapterConfig(target)
+		config.ExecutionRoutes = []Route{{"POST", "/v1/completions"}}
+		config.ReadOnlyRoutes, config.PassthroughRoutes = nil, nil
+		handler, err := NewWithContext(context.Background(), fixture.store, config)
+		if err != nil {
+			t.Fatal(err)
+		}
+		request := httptest.NewRequest("POST", "/v1/completions", strings.NewReader(`{"model":"selected"}`))
+		addLeaseHeaders(request, fixture.store.state.LeaseFence)
+		request.Header.Set(ExecutionCredentialHeader, executionCredential)
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, request)
+		drainNative(t, handler)
+		if response.Code != http.StatusOK || response.Header().Get(DefaultRegistrationTokenHeader) != "" {
+			t.Fatalf("native execution: %d", response.Code)
+		}
+		wantFinished := terminal && owner == control.OwnerSupervisor
+		if (len(fixture.store.finished) == 1) != wantFinished {
+			t.Fatal("adapter mode changed native completion semantics")
+		}
+		callback := httptest.NewRequest("POST", DefaultCompletionPath, unreadableBody{t})
+		response = httptest.NewRecorder()
+		handler.ServeHTTP(response, callback)
+		if response.Code != http.StatusUnauthorized {
+			t.Fatal("native callback bypassed authentication")
 		}
 	}
 }

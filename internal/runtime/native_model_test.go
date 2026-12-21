@@ -184,40 +184,45 @@ func TestNativeLaunchBindingVerification(t *testing.T) {
 func TestNativeStartVerifiesSelectedModelWithoutRequests(t *testing.T) {
 	for _, family := range []string{"vllm"} {
 		t.Run(family, func(t *testing.T) {
-			posts := 0
-			identity := true
-			server := httptest.NewServer(servingAPI(func(w http.ResponseWriter, r *http.Request) {
-				if r.Method != http.MethodGet {
-					posts++
-					return
-				}
-				if r.URL.Path == "/v1/models" {
-					if !identity {
-						w.WriteHeader(503)
-						return
-					}
-					fmt.Fprint(w, `{"data":[{"id":"selected"}],"models":[{"name":"selected:latest","model":"selected:latest"}]}`)
-				}
-			}))
-			defer server.Close()
-			m, _, p, _ := nativeFixture(t, family, server.URL)
-			if err := m.Preflight(context.Background()); err != nil {
-				t.Fatal(err)
-			}
-			if err := m.Start(context.Background(), p.ID); err != nil {
-				t.Fatal(err)
-			}
-			if err := m.Healthy(context.Background(), p.ID); err != nil {
-				t.Fatal(err)
-			}
-			if posts != 0 {
-				t.Fatalf("start sent %d model requests", posts)
-			}
-			identity = false
-			if m.Healthy(context.Background(), p.ID) == nil {
-				t.Fatal("identity failure accepted")
-			}
+			checkNativeStart(t, family)
 		})
+	}
+}
+
+func checkNativeStart(t *testing.T, family string) {
+	t.Helper()
+	posts := 0
+	identity := true
+	server := httptest.NewServer(servingAPI(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet {
+			posts++
+			return
+		}
+		if r.URL.Path == "/v1/models" {
+			if !identity {
+				w.WriteHeader(503)
+				return
+			}
+			fmt.Fprint(w, `{"data":[{"id":"selected"}],"models":[{"name":"selected:latest","model":"selected:latest"}]}`)
+		}
+	}))
+	defer server.Close()
+	m, _, p, _ := nativeFixture(t, family, server.URL)
+	if err := m.Preflight(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if err := m.Start(context.Background(), p.ID); err != nil {
+		t.Fatal(err)
+	}
+	if err := m.Healthy(context.Background(), p.ID); err != nil {
+		t.Fatal(err)
+	}
+	if posts != 0 {
+		t.Fatalf("start sent %d model requests", posts)
+	}
+	identity = false
+	if m.Healthy(context.Background(), p.ID) == nil {
+		t.Fatal("identity failure accepted")
 	}
 }
 func TestNativeReadinessMalformedAndCanceled(t *testing.T) {

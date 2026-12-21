@@ -16,72 +16,77 @@ func acceptanceCatalog() control.Catalog {
 func TestReferencedCatalogAcceptance(t *testing.T) {
 	for _, ref := range []string{"active", "desired", "work", "source", "target", "previous"} {
 		t.Run(ref, func(t *testing.T) {
-			ctx := context.Background()
-			s := testStore(t)
-			c := acceptanceCatalog()
-			snap, err := s.ReplaceCatalog(ctx, "", c)
-			if err != nil {
-				t.Fatal(err)
-			}
-			state, _ := s.State(ctx)
-			switch ref {
-			case "active":
-				state.ActiveWorkload = "speech"
-			case "desired":
-				state.DesiredWorkload = "speech"
-			case "work":
-				state.ActiveWorkload = "speech"
-				state.DesiredWorkload = "speech"
-				state.Phase = control.PhaseStable
-				state.Health = control.HealthHealthy
-				state.Admission = control.AdmissionOpen
-			}
-			state, err = s.UpdateState(ctx, state.Version, state)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if ref == "work" {
-				if _, err = s.AdmitWorkToken(ctx, "speech-work", "", "speech", state.LeaseFence); err != nil {
-					t.Fatal(err)
-				}
-				state.ActiveWorkload = control.WorkloadIdle
-				state.DesiredWorkload = control.WorkloadIdle
-				state.Admission = control.AdmissionClosed
-				state, err = s.UpdateState(ctx, state.Version, state)
-				if err != nil {
-					t.Fatal(err)
-				}
-			}
-			if ref == "source" || ref == "target" || ref == "previous" {
-				tr := Transition{ID: "pending", Fence: state.LeaseFence, Source: state, Target: state, Previous: state, Phase: state.Phase, Deadline: time.Now().Add(time.Minute)}
-				switch ref {
-				case "source":
-					tr.Source.ActiveWorkload = "speech"
-				case "target":
-					tr.Target.DesiredWorkload = "speech"
-				case "previous":
-					tr.Previous.ActiveWorkload = "speech"
-				}
-				if err = s.BeginTransition(ctx, tr); err != nil {
-					t.Fatal(err)
-				}
-			}
-			before, _ := s.State(ctx)
-			c.Profiles[0].Unit = "replacement.service"
-			if _, err = s.ReplaceCatalog(ctx, snap.Revision, c); !errors.Is(err, ErrCatalogReferenced) {
-				t.Fatalf("edit of %s: %v", ref, err)
-			}
-			after, _ := s.State(ctx)
-			got, _ := s.Catalog(ctx)
-			if !reflect.DeepEqual(got, snap) || before != after {
-				t.Fatal("rejected update changed durable state")
-			}
-			c = acceptanceCatalog()
-			c.Profiles[0].ID = "vision"
-			if _, err = s.ReplaceCatalog(ctx, snap.Revision, c); !errors.Is(err, ErrCatalogReferenced) {
-				t.Fatalf("removal of %s: %v", ref, err)
-			}
+			checkReferencedCatalog(t, ref)
 		})
+	}
+}
+
+func checkReferencedCatalog(t *testing.T, ref string) {
+	t.Helper()
+	ctx := context.Background()
+	s := testStore(t)
+	c := acceptanceCatalog()
+	snap, err := s.ReplaceCatalog(ctx, "", c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state, _ := s.State(ctx)
+	switch ref {
+	case "active":
+		state.ActiveWorkload = "speech"
+	case "desired":
+		state.DesiredWorkload = "speech"
+	case "work":
+		state.ActiveWorkload = "speech"
+		state.DesiredWorkload = "speech"
+		state.Phase = control.PhaseStable
+		state.Health = control.HealthHealthy
+		state.Admission = control.AdmissionOpen
+	}
+	state, err = s.UpdateState(ctx, state.Version, state)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ref == "work" {
+		if _, err = s.AdmitWorkToken(ctx, "speech-work", "", "speech", state.LeaseFence); err != nil {
+			t.Fatal(err)
+		}
+		state.ActiveWorkload = control.WorkloadIdle
+		state.DesiredWorkload = control.WorkloadIdle
+		state.Admission = control.AdmissionClosed
+		state, err = s.UpdateState(ctx, state.Version, state)
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	if ref == "source" || ref == "target" || ref == "previous" {
+		tr := Transition{ID: "pending", Fence: state.LeaseFence, Source: state, Target: state, Previous: state, Phase: state.Phase, Deadline: time.Now().Add(time.Minute)}
+		switch ref {
+		case "source":
+			tr.Source.ActiveWorkload = "speech"
+		case "target":
+			tr.Target.DesiredWorkload = "speech"
+		case "previous":
+			tr.Previous.ActiveWorkload = "speech"
+		}
+		if err = s.BeginTransition(ctx, tr); err != nil {
+			t.Fatal(err)
+		}
+	}
+	before, _ := s.State(ctx)
+	c.Profiles[0].Unit = "replacement.service"
+	if _, err = s.ReplaceCatalog(ctx, snap.Revision, c); !errors.Is(err, ErrCatalogReferenced) {
+		t.Fatalf("edit of %s: %v", ref, err)
+	}
+	after, _ := s.State(ctx)
+	got, _ := s.Catalog(ctx)
+	if !reflect.DeepEqual(got, snap) || before != after {
+		t.Fatal("rejected update changed durable state")
+	}
+	c = acceptanceCatalog()
+	c.Profiles[0].ID = "vision"
+	if _, err = s.ReplaceCatalog(ctx, snap.Revision, c); !errors.Is(err, ErrCatalogReferenced) {
+		t.Fatalf("removal of %s: %v", ref, err)
 	}
 }
 func TestCatalogSnapshotIsolationAcceptance(t *testing.T) {

@@ -10,26 +10,7 @@ import (
 func TestApplicationDiscoveryFiltersServicesByExecutable(t *testing.T) {
 	backend, home, _ := fixture(t)
 	backend.runCommand = func(ctx context.Context, exe string, args ...string) ([]byte, error) {
-		joined := strings.Join(args, " ")
-		if exe != "/usr/bin/systemctl" {
-			t.Fatalf("unexpected executable %s", exe)
-		}
-		if strings.Contains(joined, "list-unit-files") {
-			return []byte("vllm.service disabled\nllama.service disabled\nollama.service disabled\nvllm-fake.service enabled\nssh.service enabled\ncustom.service enabled\n"), nil
-		}
-		if strings.HasSuffix(joined, "-- vllm.service") {
-			return []byte("ExecStart={ path=/usr/bin/vllm ; argv[]=/usr/bin/vllm serve --port 8000 ; ignore_errors=no ; }\nControlGroup=/user.slice/vllm.service\nActiveState=inactive\nSubState=dead\n"), nil
-		}
-		if strings.HasSuffix(joined, "-- llama.service") {
-			return []byte("ExecStart={ path=/usr/bin/llama-server ; argv[]=/usr/bin/llama-server --port 8080 ; ignore_errors=no ; }\nControlGroup=/user.slice/llama.service\nActiveState=inactive\nSubState=dead\n"), nil
-		}
-		if strings.HasSuffix(joined, "-- ollama.service") {
-			return []byte("ExecStart={ path=/usr/bin/ollama ; argv[]=/usr/bin/ollama serve ; ignore_errors=no ; }\nControlGroup=/user.slice/ollama.service\nActiveState=inactive\nSubState=dead\n"), nil
-		}
-		if strings.HasSuffix(joined, "-- vllm-fake.service") {
-			return []byte("ExecStart={ path=/usr/bin/other ; argv[]=/usr/bin/other ; }\nActiveState=active\n"), nil
-		}
-		return []byte("ExecStart={ path=/usr/bin/other ; argv[]=/usr/bin/other ; }"), nil
+		return discoveryCommand(t, args, exe)
 	}
 	backend.probeApplication = func(ctx context.Context, r ProbeRequest) (ApplicationCandidate, error) { return candidate(r), nil }
 	got, err := backend.Discover(context.Background(), home)
@@ -53,6 +34,30 @@ func TestApplicationDiscoveryFiltersServicesByExecutable(t *testing.T) {
 	if !strings.Contains(string(data), `"models":[]`) {
 		t.Fatalf("unit candidate must report an empty model list, not null: %s", data)
 	}
+}
+
+func discoveryCommand(t *testing.T, args []string, exe string) ([]byte, error) {
+	t.Helper()
+	joined := strings.Join(args, " ")
+	if exe != "/usr/bin/systemctl" {
+		t.Fatalf("unexpected executable %s", exe)
+	}
+	if strings.Contains(joined, "list-unit-files") {
+		return []byte("vllm.service disabled\nllama.service disabled\nollama.service disabled\nvllm-fake.service enabled\nssh.service enabled\ncustom.service enabled\n"), nil
+	}
+	if strings.HasSuffix(joined, "-- vllm.service") {
+		return []byte("ExecStart={ path=/usr/bin/vllm ; argv[]=/usr/bin/vllm serve --port 8000 ; ignore_errors=no ; }\nControlGroup=/user.slice/vllm.service\nActiveState=inactive\nSubState=dead\n"), nil
+	}
+	if strings.HasSuffix(joined, "-- llama.service") {
+		return []byte("ExecStart={ path=/usr/bin/llama-server ; argv[]=/usr/bin/llama-server --port 8080 ; ignore_errors=no ; }\nControlGroup=/user.slice/llama.service\nActiveState=inactive\nSubState=dead\n"), nil
+	}
+	if strings.HasSuffix(joined, "-- ollama.service") {
+		return []byte("ExecStart={ path=/usr/bin/ollama ; argv[]=/usr/bin/ollama serve ; ignore_errors=no ; }\nControlGroup=/user.slice/ollama.service\nActiveState=inactive\nSubState=dead\n"), nil
+	}
+	if strings.HasSuffix(joined, "-- vllm-fake.service") {
+		return []byte("ExecStart={ path=/usr/bin/other ; argv[]=/usr/bin/other ; }\nActiveState=active\n"), nil
+	}
+	return []byte("ExecStart={ path=/usr/bin/other ; argv[]=/usr/bin/other ; }"), nil
 }
 func TestServiceIdentityDoesNotExecuteConfiguration(t *testing.T) {
 	for _, input := range []string{"ExecStart={ path=/usr/bin/ollama ; argv[]=/usr/bin/ollama serve ; }", "ExecStart={ path=/bin/bash ; argv[]=/bin/bash -c ollama serve ; }", "ExecStart={ path=/usr/bin/python ; argv[]=/usr/bin/python /tmp/main.py ; }", "ExecStart={ path=/usr/bin/not-ollama ; argv[]=/usr/bin/not-ollama ; }", "ExecStart={ path=llama-server ; argv[]=llama-server -m /a ; }", "ExecStart={ path=/usr/bin/llama-server ; argv[]=/usr/bin/other -m /a ; }", "ExecStart={ path=/usr/bin/llama-server ; argv[]=/usr/bin/llama-server -m /a ; } { path=/usr/bin/other ; argv[]=/usr/bin/other x ; }", "ExecStart={ path=/usr/bin/llama-server ; argv[]=/usr/bin/llama-server -m /a.gguf ; }", "ExecStart={ path=/usr/bin/vllm ; argv[]=/usr/bin/vllm serve /a ; } { path=/usr/bin/other ; argv[]=/usr/bin/other x ; }"} {

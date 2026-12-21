@@ -47,24 +47,29 @@ func TestCheckMatchesJSONNestingLimit(t *testing.T) {
 		"mixed":   {`[{"a":`, "}]"},
 	} {
 		t.Run(name, func(t *testing.T) {
-			for _, depth := range []int{10000, 10001} {
-				count := depth
-				if name == "mixed" {
-					count = depth / 2
-				}
-				body := strings.Repeat(delimiters[0], count) + "0" + strings.Repeat(delimiters[1], count)
-				if name == "mixed" && depth%2 != 0 {
-					body = "[" + body + "]"
-				}
-				want := depth == 10000
-				if json.Valid([]byte(body)) != want {
-					t.Fatalf("encoding/json nesting limit changed at depth %d", depth)
-				}
-				if err := Check(json.NewDecoder(strings.NewReader(body))); (err == nil) != want {
-					t.Fatalf("depth %d: %v, want valid=%v", depth, err, want)
-				}
-			}
+			checkNestingLimit(t, name, delimiters)
 		})
+	}
+}
+
+func checkNestingLimit(t *testing.T, name string, delimiters [2]string) {
+	t.Helper()
+	for _, depth := range []int{10000, 10001} {
+		count := depth
+		if name == "mixed" {
+			count = depth / 2
+		}
+		body := strings.Repeat(delimiters[0], count) + "0" + strings.Repeat(delimiters[1], count)
+		if name == "mixed" && depth%2 != 0 {
+			body = "[" + body + "]"
+		}
+		want := depth == 10000
+		if json.Valid([]byte(body)) != want {
+			t.Fatalf("encoding/json nesting limit changed at depth %d", depth)
+		}
+		if err := Check(json.NewDecoder(strings.NewReader(body))); (err == nil) != want {
+			t.Fatalf("depth %d: %v, want valid=%v", depth, err, want)
+		}
 	}
 }
 

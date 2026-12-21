@@ -45,32 +45,7 @@ func TestTrainingMemoryPeakReadsRecursiveHighWaterMark(t *testing.T) {
 	m.runner = r
 	// The live cgroup is the only source when systemd has no measured value:
 	// systemd 255 prints [not set], and systemd 252 has no MemoryPeak line.
-	for _, property := range []string{"MemoryPeak=[not set]\n", ""} {
-		r.outputs[trainerPeakCommand] = []byte("InvocationID=" + peakInvocation + "\nControlGroup=/workloads/trainer.service\n" + property)
-		if peak, err := m.TrainingMemoryPeak(context.Background(), p, job); err != nil || peak != 8589934592 {
-			t.Fatalf("cgroup only (%q): peak = %d, %v", property, peak, err)
-		}
-	}
-	if _, err := m.TrainingMemoryPeak(context.Background(), control.WorkloadProfile{Unit: p.Unit, Cgroup: p.Cgroup}, job); !errors.Is(err, ErrLaunchUnsupported) {
-		t.Fatal("read a peak for a profile without a trainer", err)
-	}
-	if _, err := m.TrainingMemoryPeak(context.Background(), p, control.TrainingJob{}); !errors.Is(err, ErrLaunchUnsupported) {
-		t.Fatal("read a peak for a job without an invocation", err)
-	}
-	// An unreadable memory.peak in the reported group falls back to systemd.
-	for _, value := range []string{"", "max\n"} {
-		if value == "" {
-			if err := os.Remove(filepath.Join(group, "memory.peak")); err != nil {
-				t.Fatal(err)
-			}
-		} else if err := os.WriteFile(filepath.Join(group, "memory.peak"), []byte(value), 0o600); err != nil {
-			t.Fatal(err)
-		}
-		r.outputs[trainerPeakCommand] = []byte("InvocationID=" + peakInvocation + "\nControlGroup=/workloads/trainer.service\nMemoryPeak=123\n")
-		if peak, err := m.TrainingMemoryPeak(context.Background(), p, job); err != nil || peak != 123 {
-			t.Fatalf("memory.peak %q: peak = %d, %v", value, peak, err)
-		}
-	}
+	checkCgroupPeak(t, r, m, p, job, group)
 	// A group that changes invocation during the read is not evidence. The first
 	// snapshot was verified for this invocation, so its MemoryPeak counts.
 	if err := os.WriteFile(filepath.Join(group, "memory.peak"), []byte("8589934592\n"), 0o600); err != nil {
@@ -97,6 +72,50 @@ func TestTrainingMemoryPeakReadsRecursiveHighWaterMark(t *testing.T) {
 		t.Fatal("accepted a peak read across an invocation change")
 	}
 	// A unit that exits during the read gives the final systemd value.
+	checkPeakAfterExit(t, confirmed, live, inv, group)
+	if _, err := confirmed(live+"MemoryPeak=[not set]\n", "", errors.New("systemctl failed")); err == nil {
+		t.Fatal("accepted a peak with no reading, no confirming query and no systemd value")
+	}
+	m.runner = r
+	// Another invocation of the unit is not evidence for this job.
+	r.outputs[trainerPeakCommand] = []byte("InvocationID=ffffffffffffffffffffffffffffffff\nControlGroup=/workloads/trainer.service\nMemoryPeak=1\n")
+	if _, err := m.TrainingMemoryPeak(context.Background(), p, job); !errors.Is(err, ErrLaunchChanged) {
+		t.Fatal("accepted the peak of another invocation", err)
+	}
+}
+
+func checkCgroupPeak(t *testing.T, r *fakeRunner, m *SystemdManager, p control.WorkloadProfile, job control.TrainingJob, group string) {
+	t.Helper()
+	for _, property := range []string{"MemoryPeak=[not set]\n", ""} {
+		r.outputs[trainerPeakCommand] = []byte("InvocationID=" + peakInvocation + "\nControlGroup=/workloads/trainer.service\n" + property)
+		if peak, err := m.TrainingMemoryPeak(context.Background(), p, job); err != nil || peak != 8589934592 {
+			t.Fatalf("cgroup only (%q): peak = %d, %v", property, peak, err)
+		}
+	}
+	if _, err := m.TrainingMemoryPeak(context.Background(), control.WorkloadProfile{Unit: p.Unit, Cgroup: p.Cgroup}, job); !errors.Is(err, ErrLaunchUnsupported) {
+		t.Fatal("read a peak for a profile without a trainer", err)
+	}
+	if _, err := m.TrainingMemoryPeak(context.Background(), p, control.TrainingJob{}); !errors.Is(err, ErrLaunchUnsupported) {
+		t.Fatal("read a peak for a job without an invocation", err)
+	}
+	// An unreadable memory.peak in the reported group falls back to systemd.
+	for _, value := range []string{"", "max\n"} {
+		if value == "" {
+			if err := os.Remove(filepath.Join(group, "memory.peak")); err != nil {
+				t.Fatal(err)
+			}
+		} else if err := os.WriteFile(filepath.Join(group, "memory.peak"), []byte(value), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		r.outputs[trainerPeakCommand] = []byte("InvocationID=" + peakInvocation + "\nControlGroup=/workloads/trainer.service\nMemoryPeak=123\n")
+		if peak, err := m.TrainingMemoryPeak(context.Background(), p, job); err != nil || peak != 123 {
+			t.Fatalf("memory.peak %q: peak = %d, %v", value, peak, err)
+		}
+	}
+}
+
+func checkPeakAfterExit(t *testing.T, confirmed func(first string, after string, afterErr error) (uint64, error), live string, inv string, group string) {
+	t.Helper()
 	if peak, err := confirmed(live+"MemoryPeak=123\n", inv+"ControlGroup=\nMemoryPeak=9663676416\n", nil); err != nil || peak != 9663676416 {
 		t.Fatalf("peak after exit during the read = %d, %v", peak, err)
 	}
@@ -118,15 +137,6 @@ func TestTrainingMemoryPeakReadsRecursiveHighWaterMark(t *testing.T) {
 	}
 	if peak, err := confirmed(live+"MemoryPeak=1\n", "", errors.New("systemctl failed")); err != nil || peak != 1 {
 		t.Fatalf("peak with no reading and no confirming query = %d, %v", peak, err)
-	}
-	if _, err := confirmed(live+"MemoryPeak=[not set]\n", "", errors.New("systemctl failed")); err == nil {
-		t.Fatal("accepted a peak with no reading, no confirming query and no systemd value")
-	}
-	m.runner = r
-	// Another invocation of the unit is not evidence for this job.
-	r.outputs[trainerPeakCommand] = []byte("InvocationID=ffffffffffffffffffffffffffffffff\nControlGroup=/workloads/trainer.service\nMemoryPeak=1\n")
-	if _, err := m.TrainingMemoryPeak(context.Background(), p, job); !errors.Is(err, ErrLaunchChanged) {
-		t.Fatal("accepted the peak of another invocation", err)
 	}
 }
 

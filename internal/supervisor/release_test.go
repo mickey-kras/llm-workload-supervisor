@@ -53,21 +53,26 @@ func TestTextStopWaitsForReleaseInBothPolicies(t *testing.T) {
 				controller := testController(t, stateStore, runtime)
 				controller.config.VerifyTimeout = 20 * time.Millisecond
 				controller.config.CleanupTimeout = 20 * time.Millisecond
-				state, err := controller.Switch(context.Background(), target, "test")
-				if delayed {
-					if err != nil || state.ActiveWorkload != target || runtime.releaseCalls < 3 {
-						t.Fatalf("exclusive=%v target=%s: %#v %v", exclusive, target, state, err)
-					}
-				} else {
-					if !errors.Is(err, ErrVerifyTimeout) || state.Health != control.HealthError || state.Admission != control.AdmissionClosed {
-						t.Fatalf("unverified release: %#v %v", state, err)
-					}
-					for _, call := range runtime.calls {
-						if call == "start media" {
-							t.Fatal("started target before release")
-						}
-					}
-				}
+				checkTextRelease(t, controller, target, delayed, runtime, exclusive)
+			}
+		}
+	}
+}
+
+func checkTextRelease(t *testing.T, controller *Controller, target control.Workload, delayed bool, runtime *releaseOrderedRuntime, exclusive bool) {
+	t.Helper()
+	state, err := controller.Switch(context.Background(), target, "test")
+	if delayed {
+		if err != nil || state.ActiveWorkload != target || runtime.releaseCalls < 3 {
+			t.Fatalf("exclusive=%v target=%s: %#v %v", exclusive, target, state, err)
+		}
+	} else {
+		if !errors.Is(err, ErrVerifyTimeout) || state.Health != control.HealthError || state.Admission != control.AdmissionClosed {
+			t.Fatalf("unverified release: %#v %v", state, err)
+		}
+		for _, call := range runtime.calls {
+			if call == "start media" {
+				t.Fatal("started target before release")
 			}
 		}
 	}
@@ -91,27 +96,32 @@ func TestFailedUserReleaseAndCapacityPreserveOwnerAndNeverRestart(t *testing.T) 
 			if transfer {
 				change = controller.TransferToSupervisor
 			}
-			state, err := change(context.Background(), control.WorkloadMedia, "test")
-			if err == nil || state.Owner != control.OwnerUser || state.Health != control.HealthError || state.Admission != control.AdmissionClosed || state.LeaseFence == before.LeaseFence {
-				t.Fatalf("state=%#v err=%v", state, err)
-			}
-			if capacity && (!errors.Is(err, gpuruntime.ErrCapacity) || failureCode(err) != "capacity") {
-				t.Fatalf("capacity mislabeled: %v", err)
-			}
-			for _, call := range runtime.calls {
-				if call == "start text" || (!capacity && call == "start media") {
-					t.Fatalf("unsafe start: %v", runtime.calls)
-				}
-			}
-			if _, err := change(context.Background(), control.WorkloadIdle, "test"); !errors.Is(err, ErrRecoveryRequired) {
-				t.Fatalf("failure not latched: %v", err)
-			}
-			runtime.releaseFailures = 0
-			state, err = controller.RecoverUser(context.Background(), control.WorkloadIdle, "test")
-			if err != nil || state.Owner != control.OwnerUser || state.ActiveWorkload != control.WorkloadIdle || state.Admission != control.AdmissionClosed {
-				t.Fatalf("explicit idle recovery: %#v %v", state, err)
-			}
+			checkUserRelease(t, change, before, capacity, runtime, controller)
 		}
+	}
+}
+
+func checkUserRelease(t *testing.T, change func(ctx context.Context, target control.Workload, initiator string) (control.State, error), before control.State, capacity bool, runtime *fakeRuntime, controller *Controller) {
+	t.Helper()
+	state, err := change(context.Background(), control.WorkloadMedia, "test")
+	if err == nil || state.Owner != control.OwnerUser || state.Health != control.HealthError || state.Admission != control.AdmissionClosed || state.LeaseFence == before.LeaseFence {
+		t.Fatalf("state=%#v err=%v", state, err)
+	}
+	if capacity && (!errors.Is(err, gpuruntime.ErrCapacity) || failureCode(err) != "capacity") {
+		t.Fatalf("capacity mislabeled: %v", err)
+	}
+	for _, call := range runtime.calls {
+		if call == "start text" || (!capacity && call == "start media") {
+			t.Fatalf("unsafe start: %v", runtime.calls)
+		}
+	}
+	if _, err := change(context.Background(), control.WorkloadIdle, "test"); !errors.Is(err, ErrRecoveryRequired) {
+		t.Fatalf("failure not latched: %v", err)
+	}
+	runtime.releaseFailures = 0
+	state, err = controller.RecoverUser(context.Background(), control.WorkloadIdle, "test")
+	if err != nil || state.Owner != control.OwnerUser || state.ActiveWorkload != control.WorkloadIdle || state.Admission != control.AdmissionClosed {
+		t.Fatalf("explicit idle recovery: %#v %v", state, err)
 	}
 }
 
@@ -180,9 +190,8 @@ func TestUnsupportedUnloadDoesNotRetry(t *testing.T) {
 	}
 }
 
-func (r *unsupportedReleaseRuntime) Healthy(context.Context, control.Workload) error {
-	r.probes++
-	return gpuruntime.ErrUnloadUnverified
+func (r *unsupportedReleaseRuntime) Healthy(ctx context.Context, workload control.Workload) error {
+	return r.ReleasedFor(ctx, workload)
 }
 func TestUnsupportedUnloadReadinessDoesNotRetry(t *testing.T) {
 	r := &unsupportedReleaseRuntime{fakeRuntime: fakeRuntime{active: control.WorkloadText}}

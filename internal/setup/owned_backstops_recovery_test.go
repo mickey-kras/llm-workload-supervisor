@@ -283,9 +283,7 @@ func TestLegacyOwnedPrefenceIncrementalEditReplaysProvenUnits(t *testing.T) {
 	backend.runCommand = func(ctx context.Context, name string, args ...string) ([]byte, error) {
 		if len(args) > 1 && args[1] == "daemon-reload" && !restored {
 			raw, err := os.ReadFile(filepath.Join(ownedUnitDirectory(home), oldZ.Unit))
-			if err != nil || string(raw) != string(oldRawZ) {
-				t.Fatalf("accepted prior not restored before replay: %v", err)
-			}
+			checkRestoredPrior(t, err, raw, oldRawZ)
 			restored = true
 		}
 		return delegate(ctx, name, args...)
@@ -301,103 +299,135 @@ func TestLegacyOwnedPrefenceIncrementalEditReplaysProvenUnits(t *testing.T) {
 		t.Fatalf("incremental retry changed legacy spec: %v", err)
 	}
 	for unit, want := range map[string][]byte{a.Unit: rawA, newZ.Unit: newRawZ} {
-		raw, err := os.ReadFile(filepath.Join(ownedUnitDirectory(home), unit))
-		if err != nil || string(raw) != string(want) {
-			t.Fatalf("incremental retry unit %s: %v", unit, err)
-		}
+		checkIncrementalUnit(t, home, unit, want)
+	}
+}
+
+func checkRestoredPrior(t *testing.T, err error, raw []byte, oldRawZ []byte) {
+	t.Helper()
+	if err != nil || string(raw) != string(oldRawZ) {
+		t.Fatalf("accepted prior not restored before replay: %v", err)
+	}
+}
+
+func checkIncrementalUnit(t *testing.T, home string, unit string, want []byte) {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join(ownedUnitDirectory(home), unit))
+	if err != nil || string(raw) != string(want) {
+		t.Fatalf("incremental retry unit %s: %v", unit, err)
 	}
 }
 
 func TestLegacyOwnedPrefenceJournalProofGuards(t *testing.T) {
 	for _, scenario := range []string{"matching-writes", "missing-unit", "extra-unit", "changed-digest", "foreign-state", "foreign-file", "fenced-different-request"} {
 		t.Run(scenario, func(t *testing.T) {
-			backend, home, request := fixture(t)
-			backend.runCommand = fakeOwnedCommandFor(home)
-			a, rawA := preSandboxOwnedFixtureProfile(t, home, "a", 9100)
-			z, rawZ := preSandboxOwnedFixtureProfile(t, home, "z", 9200)
-			z.NativeModel.Instance = "z"
-			request.Catalog = control.Catalog{Version: 2, Profiles: []control.WorkloadProfile{a, z}}
-			root := filepath.Join(home, ".config/llm-workload-supervisor")
-			for _, dir := range []string{root, filepath.Dir(request.Profile.StatePath), ownedUnitDirectory(home)} {
-				if err := os.MkdirAll(dir, 0700); err != nil {
-					t.Fatal(err)
-				}
-			}
-			journal := unitJournal{Version: 1, StatePath: request.Profile.StatePath, Writes: map[string]string{a.Unit: digest(rawA), z.Unit: digest(rawZ)}, Deletes: map[string]string{}, Phase: ownedJournalPending}
-			switch scenario {
-			case "missing-unit":
-				delete(journal.Writes, z.Unit)
-			case "extra-unit":
-				journal.Writes["lws-owned-extra.service"] = strings.Repeat("a", 64)
-			case "changed-digest":
-				journal.Writes[a.Unit] = strings.Repeat("a", 64)
-			case "foreign-state":
-				journal.StatePath = filepath.Join(home, "other.db")
-			case "fenced-different-request":
-				if err := writeJSON(filepath.Join(root, "activation.json"), activation{Request: request, Fresh: true}); err != nil {
-					t.Fatal(err)
-				}
-				if err := deployment.Write(request.Profile.StatePath, deployment.Marker{Version: 1, Release: deployment.Release, Maintenance: true}); err != nil {
-					t.Fatal(err)
-				}
-				request.Catalog = request.Catalog.Clone()
-				request.Catalog.Profiles[0].Label = "Different request, same unit writes"
-			}
-			if err := writeOwnedUnitJournal(root, journal); err != nil {
-				t.Fatal(err)
-			}
-			if scenario == "fenced-different-request" {
-				if _, err := backend.Plan(home, request); err == nil || !strings.Contains(err.Error(), "original request") {
-					t.Fatalf("unit proofs bypassed activation equality: %v", err)
-				}
-				if err := backend.Apply(context.Background(), home, request); err == nil || !strings.Contains(err.Error(), "original request") {
-					t.Fatalf("unit proofs bypassed apply equality: %v", err)
-				}
-				return
-			}
-			if scenario == "foreign-file" {
-				foreign := []byte("foreign content")
-				path := filepath.Join(ownedUnitDirectory(home), a.Unit)
-				if err := os.WriteFile(path, foreign, 0600); err != nil {
-					t.Fatal(err)
-				}
-				if err := os.WriteFile(filepath.Join(ownedUnitDirectory(home), z.Unit), rawZ, 0600); err != nil {
-					t.Fatal(err)
-				}
-				if _, err := backend.Plan(home, request); !errors.Is(err, ErrOwnedUnitCollision) {
-					t.Fatalf("foreign file preview: %v", err)
-				}
-				if err := backend.Apply(context.Background(), home, request); !errors.Is(err, ErrOwnedUnitModified) {
-					t.Fatalf("foreign file recovery: %v", err)
-				}
-				after, err := os.ReadFile(path)
-				if err != nil || string(after) != string(foreign) {
-					t.Fatalf("foreign file changed: %v", err)
-				}
-				if _, present, err := readOwnedUnitJournal(root); err != nil || !present {
-					t.Fatalf("foreign proof failure consumed journal: %v", err)
-				}
-				return
-			}
-			prepared, err := prepareOwnedBackstopsForActivation(home, request)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if scenario == "matching-writes" || scenario == "missing-unit" {
-				if !reflect.DeepEqual(prepared, request) {
-					t.Fatal("matching legacy writes derived dependencies")
-				}
-			} else {
-				if prepared.Catalog.Profiles[0].NativeModel.Owned.Conflicts != z.Unit {
-					t.Fatal("unproven retry suppressed normal derivation")
-				}
-			}
-			if scenario == "foreign-state" {
-				if err := backend.Apply(context.Background(), home, request); !errors.Is(err, ErrOwnedJournalStateMismatch) {
-					t.Fatalf("foreign journal consumed: %v", err)
-				}
-			}
+			checkLegacyProof(t, scenario)
 		})
+	}
+}
+
+func checkLegacyProof(t *testing.T, scenario string) {
+	t.Helper()
+	backend, home, request := fixture(t)
+	backend.runCommand = fakeOwnedCommandFor(home)
+	a, rawA := preSandboxOwnedFixtureProfile(t, home, "a", 9100)
+	z, rawZ := preSandboxOwnedFixtureProfile(t, home, "z", 9200)
+	z.NativeModel.Instance = "z"
+	request.Catalog = control.Catalog{Version: 2, Profiles: []control.WorkloadProfile{a, z}}
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
+	for _, dir := range []string{root, filepath.Dir(request.Profile.StatePath), ownedUnitDirectory(home)} {
+		if err := os.MkdirAll(dir, 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	journal := unitJournal{Version: 1, StatePath: request.Profile.StatePath, Writes: map[string]string{a.Unit: digest(rawA), z.Unit: digest(rawZ)}, Deletes: map[string]string{}, Phase: ownedJournalPending}
+	switch scenario {
+	case "missing-unit":
+		delete(journal.Writes, z.Unit)
+	case "extra-unit":
+		journal.Writes["lws-owned-extra.service"] = strings.Repeat("a", 64)
+	case "changed-digest":
+		journal.Writes[a.Unit] = strings.Repeat("a", 64)
+	case "foreign-state":
+		journal.StatePath = filepath.Join(home, "other.db")
+	case "fenced-different-request":
+		if err := writeJSON(filepath.Join(root, "activation.json"), activation{Request: request, Fresh: true}); err != nil {
+			t.Fatal(err)
+		}
+		if err := deployment.Write(request.Profile.StatePath, deployment.Marker{Version: 1, Release: deployment.Release, Maintenance: true}); err != nil {
+			t.Fatal(err)
+		}
+		request.Catalog = request.Catalog.Clone()
+		request.Catalog.Profiles[0].Label = "Different request, same unit writes"
+	}
+	if err := writeOwnedUnitJournal(root, journal); err != nil {
+		t.Fatal(err)
+	}
+	if scenario == "fenced-different-request" {
+		checkActivationEquality(t, backend, home, request)
+		return
+	}
+	if scenario == "foreign-file" {
+		foreign := []byte("foreign content")
+		path := filepath.Join(ownedUnitDirectory(home), a.Unit)
+		if err := os.WriteFile(path, foreign, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(ownedUnitDirectory(home), z.Unit), rawZ, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := backend.Plan(home, request); !errors.Is(err, ErrOwnedUnitCollision) {
+			t.Fatalf("foreign file preview: %v", err)
+		}
+		if err := backend.Apply(context.Background(), home, request); !errors.Is(err, ErrOwnedUnitModified) {
+			t.Fatalf("foreign file recovery: %v", err)
+		}
+		after, err := os.ReadFile(path)
+		if err != nil || string(after) != string(foreign) {
+			t.Fatalf("foreign file changed: %v", err)
+		}
+		checkForeignJournal(t, root)
+		return
+	}
+	checkLegacyDependencies(t, home, request, scenario, z, backend)
+}
+
+func checkActivationEquality(t *testing.T, backend Backend, home string, request Request) {
+	t.Helper()
+	if _, err := backend.Plan(home, request); err == nil || !strings.Contains(err.Error(), "original request") {
+		t.Fatalf("unit proofs bypassed activation equality: %v", err)
+	}
+	if err := backend.Apply(context.Background(), home, request); err == nil || !strings.Contains(err.Error(), "original request") {
+		t.Fatalf("unit proofs bypassed apply equality: %v", err)
+	}
+}
+
+func checkForeignJournal(t *testing.T, root string) {
+	t.Helper()
+	if _, present, err := readOwnedUnitJournal(root); err != nil || !present {
+		t.Fatalf("foreign proof failure consumed journal: %v", err)
+	}
+}
+
+func checkLegacyDependencies(t *testing.T, home string, request Request, scenario string, z control.WorkloadProfile, backend Backend) {
+	t.Helper()
+	prepared, err := prepareOwnedBackstopsForActivation(home, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if scenario == "matching-writes" || scenario == "missing-unit" {
+		if !reflect.DeepEqual(prepared, request) {
+			t.Fatal("matching legacy writes derived dependencies")
+		}
+	} else {
+		if prepared.Catalog.Profiles[0].NativeModel.Owned.Conflicts != z.Unit {
+			t.Fatal("unproven retry suppressed normal derivation")
+		}
+	}
+	if scenario == "foreign-state" {
+		if err := backend.Apply(context.Background(), home, request); !errors.Is(err, ErrOwnedJournalStateMismatch) {
+			t.Fatalf("foreign journal consumed: %v", err)
+		}
 	}
 }
 

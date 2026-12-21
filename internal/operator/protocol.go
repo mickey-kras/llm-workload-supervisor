@@ -146,8 +146,8 @@ type FenceResponse struct {
 	Epoch       string `json:"epoch"`
 }
 
-func token(s string, max int) bool {
-	if len(s) == 0 || len(s) > max {
+func token(s string, maxLength int) bool {
+	if len(s) == 0 || len(s) > maxLength {
 		return false
 	}
 	for _, c := range []byte(s) {

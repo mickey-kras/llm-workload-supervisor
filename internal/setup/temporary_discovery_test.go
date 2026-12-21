@@ -42,50 +42,14 @@ func TestUpgradeTemporarySessionBlocksSetupUntilVerifiedCleanup(t *testing.T) {
 	if err := b.Apply(ctx, home, r); err != nil {
 		t.Fatal(err)
 	}
-	s := openStoreAt(t, r.Profile.StatePath)
-	snapshot, err := s.Catalog(ctx)
-	if err != nil {
-		t.Fatal(err)
-	}
-	current, err := s.State(ctx)
-	if err != nil {
-		t.Fatal(err)
-	}
-	id := "legacy-temporary"
-	next, err := s.StartTransition(ctx, current.Version, store.Transition{ID: id, Source: current, Target: current, Previous: current, Initiator: "temporary-native-discovery", Deadline: time.Now().Add(time.Minute), ConfigurationRevision: snapshot.Revision})
-	if err != nil {
-		t.Fatal(err)
-	}
-	s.Close()
-	record := control.TemporaryDiscoverySession{ID: id, Token: "private-token", ConfigurationRevision: snapshot.Revision, Fence: next.LeaseFence, Version: next.Version, PriorStopped: true, Status: "running", InvocationID: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", LaunchEvidence: control.TemporaryDiscoveryLaunchEvidence{InvocationID: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", JobID: "123", ActivationTimestamp: "456"}, Candidate: control.TemporaryDiscoveryCandidate{Unit: "ollama.service"}}
-	raw, err := json.Marshal(record)
-	if err != nil {
-		t.Fatal(err)
-	}
-	db, err := sql.Open("sqlite", r.Profile.StatePath)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, err = db.Exec(`INSERT INTO temporary_discovery_sessions(id,payload,status) VALUES(?,?,?)`, id, raw, record.Status); err != nil {
-		t.Fatal(err)
-	}
-	legacy := snapshot.Catalog.Clone()
-	legacy.Profiles[0].NativeModel = &control.NativeModel{Runtime: "ollama", Instance: "old", Model: "legacy", Endpoint: "http://127.0.0.1:11434", LaunchFile: "/home/test/ollama.service", LaunchSHA256: strings.Repeat("a", 64)}
-	catalogRaw, err := json.Marshal(legacy)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, err := db.Exec(`UPDATE workload_catalog SET catalog=?`, catalogRaw); err != nil {
-		t.Fatal(err)
-	}
-	db.Close()
+	record := seedLegacySession(t, r.Profile.StatePath)
 	deployment.Release = "0.1.9"
-	r.ExpectedRevision = snapshot.Revision
+	r.ExpectedRevision = record.ConfigurationRevision
 	if err := b.Apply(ctx, home, r); !errors.Is(err, store.ErrTemporaryCleanupRequired) {
 		t.Fatal("setup bypassed unfinished session", err)
 	}
 	status, err := TemporaryStatus(ctx, home)
-	if err != nil || status.ID != id {
+	if err != nil || status.ID != record.ID {
 		t.Fatal(status, err)
 	}
 	runtime := &cleanupRuntime{fail: true}
@@ -95,18 +59,8 @@ func TestUpgradeTemporarySessionBlocksSetupUntilVerifiedCleanup(t *testing.T) {
 		}
 		return runtime, nil
 	}
-	cleanup := TemporaryCleanupRequest{ID: id, Token: record.Token, ExternalControlPaused: true}
-	for _, suffix := range []string{".lock", ".proxy.lock"} {
-		held, err := lock.TryAcquire(r.Profile.StatePath + suffix)
-		if err != nil {
-			t.Fatal(err)
-		}
-		cleanupErr := b.TemporaryCleanup(ctx, home, cleanup)
-		held.Close()
-		if cleanupErr == nil || runtime.stops != 0 {
-			t.Fatal("cleanup bypassed lifetime gate", suffix, cleanupErr)
-		}
-	}
+	cleanup := TemporaryCleanupRequest{ID: record.ID, Token: record.Token, ExternalControlPaused: true}
+	checkCleanupLocks(t, b, home, r.Profile.StatePath, cleanup, runtime)
 	if err := b.TemporaryCleanup(ctx, home, cleanup); err == nil {
 		t.Fatal("unreleased session completed")
 	}
@@ -130,5 +84,68 @@ func TestUpgradeTemporarySessionBlocksSetupUntilVerifiedCleanup(t *testing.T) {
 	}
 	if err := b.Apply(ctx, home, r); err != nil {
 		t.Fatal("cleanup did not restore setup", err)
+	}
+}
+
+func checkCleanupLocks(t *testing.T, b Backend, home, path string, cleanup TemporaryCleanupRequest, runtime *cleanupRuntime) {
+	t.Helper()
+	for _, suffix := range []string{".lock", ".proxy.lock"} {
+		held, err := lock.TryAcquire(path + suffix)
+		if err != nil {
+			t.Fatal(err)
+		}
+		cleanupErr := b.TemporaryCleanup(t.Context(), home, cleanup)
+		held.Close()
+		checkCleanupGate(t, cleanupErr, runtime, suffix)
+	}
+}
+
+func seedLegacySession(t *testing.T, path string) control.TemporaryDiscoverySession {
+	t.Helper()
+	ctx := t.Context()
+	s := openStoreAt(t, path)
+	snapshot, err := s.Catalog(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	current, err := s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := "legacy-temporary"
+	next, err := s.StartTransition(ctx, current.Version, store.Transition{ID: id, Source: current, Target: current, Previous: current, Initiator: "temporary-native-discovery", Deadline: time.Now().Add(time.Minute), ConfigurationRevision: snapshot.Revision})
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.Close()
+	record := control.TemporaryDiscoverySession{ID: id, Token: "private-token", ConfigurationRevision: snapshot.Revision, Fence: next.LeaseFence, Version: next.Version, PriorStopped: true, Status: "running", InvocationID: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", LaunchEvidence: control.TemporaryDiscoveryLaunchEvidence{InvocationID: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", JobID: "123", ActivationTimestamp: "456"}, Candidate: control.TemporaryDiscoveryCandidate{Unit: "ollama.service"}}
+	raw, err := json.Marshal(record)
+	if err != nil {
+		t.Fatal(err)
+	}
+	db, err := sql.Open("sqlite", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = db.Exec(`INSERT INTO temporary_discovery_sessions(id,payload,status) VALUES(?,?,?)`, id, raw, record.Status); err != nil {
+		t.Fatal(err)
+	}
+	legacy := snapshot.Catalog.Clone()
+	legacy.Profiles[0].NativeModel = &control.NativeModel{Runtime: "ollama", Instance: "old", Model: "legacy", Endpoint: "http://127.0.0.1:11434", LaunchFile: "/home/test/ollama.service", LaunchSHA256: strings.Repeat("a", 64)}
+	catalogRaw, err := json.Marshal(legacy)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`UPDATE workload_catalog SET catalog=?`, catalogRaw); err != nil {
+		t.Fatal(err)
+	}
+	db.Close()
+	return record
+}
+
+func checkCleanupGate(t *testing.T, cleanupErr error, runtime *cleanupRuntime, suffix string) {
+	t.Helper()
+	if cleanupErr == nil || runtime.stops != 0 {
+		t.Fatal("cleanup bypassed lifetime gate", suffix, cleanupErr)
 	}
 }

@@ -65,12 +65,7 @@ func TestModelCheckGate(t *testing.T) {
 	failed := gateRecord()
 	failed.Status, failed.Coverage, failed.ChatTemplateSHA256, failed.TemplateFile = modelcheck.StatusFindings, modelcheck.CoveragePartial, "", ""
 	failed.Checks[1] = modelcheck.Check{Name: modelcheck.CheckTemplate, Outcome: modelcheck.OutcomeFailed, Reason: modelcheck.ReasonTemplateConflict}
-	for name, tc := range map[string]struct {
-		record   *modelcheck.Record
-		template string
-		files    error
-		refused  string
-	}{
+	for name, tc := range map[string]modelGateCase{
 		"adopted launch refuses":       {nil, gatePin, nil, "adopted vLLM service"},
 		"passing result launches":      {&passing, gatePin, nil, ""},
 		"failed result refuses":        {&failed, gatePin, nil, modelcheck.ReasonTemplateConflict},
@@ -79,34 +74,39 @@ func TestModelCheckGate(t *testing.T) {
 		"changed model files refuse":   {&passing, gatePin, fmt.Errorf("%w: files changed", modelcheck.ErrLaunchRefused), "files changed"},
 	} {
 		t.Run(name, func(t *testing.T) {
-			ctx := context.Background()
-			c, s, r := gateController(t, tc.template)
-			c.modelFilesUnchanged = func(modelcheck.Record, bool) error { return tc.files }
-			if tc.record != nil {
-				if err := s.PutModelCheck(ctx, *tc.record); err != nil {
-					t.Fatal(err)
-				}
-			}
-			r.calls = nil
-			before, err := s.State(ctx)
-			if err != nil {
-				t.Fatal(err)
-			}
-			state, err := c.Switch(ctx, "speech", "test")
-			if tc.refused == "" {
-				if err != nil || state.ActiveWorkload != "speech" {
-					t.Fatalf("switch = %+v, %v; want a launch", state, err)
-				}
-				return
-			}
-			if !errors.Is(err, modelcheck.ErrLaunchRefused) || !strings.Contains(err.Error(), tc.refused) || !strings.HasPrefix(err.Error(), "speech (speech.service): ") {
-				t.Fatalf("switch error = %v; want a refusal that names %q", err, tc.refused)
-			}
-			after, err := s.State(ctx)
-			if err != nil || after != before || slices.Contains(r.calls, "start speech") {
-				t.Fatalf("a refused launch changed state or started the unit: %+v %v %v", after, err, r.calls)
-			}
+			checkModelGate(t, tc)
 		})
+	}
+}
+
+func checkModelGate(t *testing.T, tc modelGateCase) {
+	t.Helper()
+	ctx := context.Background()
+	c, s, r := gateController(t, tc.template)
+	c.modelFilesUnchanged = func(modelcheck.Record, bool) error { return tc.files }
+	if tc.record != nil {
+		if err := s.PutModelCheck(ctx, *tc.record); err != nil {
+			t.Fatal(err)
+		}
+	}
+	r.calls = nil
+	before, err := s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state, err := c.Switch(ctx, "speech", "test")
+	if tc.refused == "" {
+		if err != nil || state.ActiveWorkload != "speech" {
+			t.Fatalf("switch = %+v, %v; want a launch", state, err)
+		}
+		return
+	}
+	if !errors.Is(err, modelcheck.ErrLaunchRefused) || !strings.Contains(err.Error(), tc.refused) || !strings.HasPrefix(err.Error(), "speech (speech.service): ") {
+		t.Fatalf("switch error = %v; want a refusal that names %q", err, tc.refused)
+	}
+	after, err := s.State(ctx)
+	if err != nil || after != before || slices.Contains(r.calls, "start speech") {
+		t.Fatalf("a refused launch changed state or started the unit: %+v %v %v", after, err, r.calls)
 	}
 }
 
@@ -241,4 +241,11 @@ func TestModelCheckGateRefusesManagedLaunchWithoutResult(t *testing.T) {
 	if !errors.Is(err, modelcheck.ErrLaunchRefused) || !strings.Contains(err.Error(), "run the model checks in setup") || slices.Contains(r.calls, "start vision") {
 		t.Fatalf("managed launch without a result = %v, calls %v", err, r.calls)
 	}
+}
+
+type modelGateCase struct {
+	record   *modelcheck.Record
+	template string
+	files    error
+	refused  string
 }

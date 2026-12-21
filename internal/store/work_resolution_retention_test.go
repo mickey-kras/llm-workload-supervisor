@@ -32,23 +32,7 @@ func TestVerifiedResolutionReleasesWorkAndAuditRetentionPins(t *testing.T) {
 	}
 	now = now.Add(48 * time.Hour)
 	cutoff := now.Add(-time.Hour)
-	if n, err := s.PruneCompletedWork(ctx, cutoff, 100); err != nil || n != 0 {
-		t.Fatalf("unresolved work pruned: count=%d error=%v", n, err)
-	}
-	if n, err := s.PruneAuditHistory(ctx, cutoff, 100); err != nil || n != 0 {
-		t.Fatalf("unresolved audit pruned: count=%d error=%v", n, err)
-	}
-	if !retentionWorkExists(t, s, "orphan") {
-		t.Fatal("unresolved registration disappeared")
-	}
-	if n, err := s.ResolveUnfinishedWork(ctx, rotated.Version, "verified operator recovery"); err != nil || n != 1 {
-		t.Fatalf("resolve: count=%d error=%v", n, err)
-	}
-	// Audit evidence becomes eligible immediately once the work is terminal,
-	// without deleting the work row or waiting for another fence rotation.
-	if n, err := s.PruneAuditHistory(ctx, cutoff, 100); err != nil || n != 1 {
-		t.Fatalf("resolved audit still pinned: count=%d error=%v", n, err)
-	}
+	checkUnresolvedRetention(t, s, ctx, cutoff, rotated)
 	var transitions int
 	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM transitions WHERE transition_id=?`, tr.ID).Scan(&transitions); err != nil || transitions != 0 {
 		t.Fatalf("resolved transition retained: count=%d error=%v", transitions, err)
@@ -66,5 +50,26 @@ func TestVerifiedResolutionReleasesWorkAndAuditRetentionPins(t *testing.T) {
 	var reason string
 	if err := s.db.QueryRowContext(ctx, `SELECT reason FROM work_resolutions`).Scan(&reason); err != nil || reason != "verified operator recovery" {
 		t.Fatalf("latest resolution evidence lost: reason=%q error=%v", reason, err)
+	}
+}
+
+func checkUnresolvedRetention(t *testing.T, s *Store, ctx context.Context, cutoff time.Time, rotated control.State) {
+	t.Helper()
+	if n, err := s.PruneCompletedWork(ctx, cutoff, 100); err != nil || n != 0 {
+		t.Fatalf("unresolved work pruned: count=%d error=%v", n, err)
+	}
+	if n, err := s.PruneAuditHistory(ctx, cutoff, 100); err != nil || n != 0 {
+		t.Fatalf("unresolved audit pruned: count=%d error=%v", n, err)
+	}
+	if !retentionWorkExists(t, s, "orphan") {
+		t.Fatal("unresolved registration disappeared")
+	}
+	if n, err := s.ResolveUnfinishedWork(ctx, rotated.Version, "verified operator recovery"); err != nil || n != 1 {
+		t.Fatalf("resolve: count=%d error=%v", n, err)
+	}
+	// Audit evidence becomes eligible immediately once the work is terminal,
+	// without deleting the work row or waiting for another fence rotation.
+	if n, err := s.PruneAuditHistory(ctx, cutoff, 100); err != nil || n != 1 {
+		t.Fatalf("resolved audit still pinned: count=%d error=%v", n, err)
 	}
 }

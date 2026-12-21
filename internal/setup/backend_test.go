@@ -212,6 +212,11 @@ func TestDecodePlanDiscoverAndValidation(t *testing.T) {
 	if err := backend.Reconcile(context.Background(), home); err != nil {
 		t.Fatal(err)
 	}
+	checkPlanDiscovery(t)
+}
+
+func checkPlanDiscovery(t *testing.T) {
+	t.Helper()
 	for _, pair := range [][2]string{{"1.1.0", "1.0.9"}, {"v2.0.0", "1.9.9"}} {
 		if !newer(pair[0], pair[1]) {
 			t.Fatal(pair)

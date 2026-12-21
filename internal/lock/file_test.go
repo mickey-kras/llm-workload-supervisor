@@ -21,23 +21,7 @@ func TestLockHelper(t *testing.T) {
 	}
 	path := os.Args[len(os.Args)-1]
 	if os.Getenv("GPU_LOCK_ROLE") == "contender" {
-		unexpected, err := TryAcquire(path)
-		if unexpected != nil {
-			unexpected.Close()
-		}
-		if !errors.Is(err, unix.EWOULDBLOCK) && !errors.Is(err, unix.EAGAIN) {
-			t.Fatalf("expected contention with holder: %v", err)
-		}
-		// An exclusive holder must exclude shared acquisitions too. Checking only
-		// TryAcquire would also accept a holder that accidentally took LOCK_SH.
-		unexpected, err = acquire(path, unix.LOCK_SH|unix.LOCK_NB)
-		if unexpected != nil {
-			unexpected.Close()
-		}
-		if !errors.Is(err, unix.EWOULDBLOCK) && !errors.Is(err, unix.EAGAIN) {
-			t.Fatalf("expected shared acquisition to contend with exclusive holder: %v", err)
-		}
-		fmt.Fprintln(os.Stdout, "contended")
+		checkLockContention(t, path)
 	}
 	lock, err := acquire(path, unix.LOCK_EX)
 	if err != nil {
@@ -55,6 +39,27 @@ func TestLockHelper(t *testing.T) {
 		}
 		fmt.Fprintln(os.Stdout, "released")
 	}
+}
+
+func checkLockContention(t *testing.T, path string) {
+	t.Helper()
+	unexpected, err := TryAcquire(path)
+	if unexpected != nil {
+		unexpected.Close()
+	}
+	if !errors.Is(err, unix.EWOULDBLOCK) && !errors.Is(err, unix.EAGAIN) {
+		t.Fatalf("expected contention with holder: %v", err)
+	}
+	// An exclusive holder must exclude shared acquisitions too. Checking only
+	// TryAcquire would also accept a holder that accidentally took LOCK_SH.
+	unexpected, err = acquire(path, unix.LOCK_SH|unix.LOCK_NB)
+	if unexpected != nil {
+		unexpected.Close()
+	}
+	if !errors.Is(err, unix.EWOULDBLOCK) && !errors.Is(err, unix.EAGAIN) {
+		t.Fatalf("expected shared acquisition to contend with exclusive holder: %v", err)
+	}
+	fmt.Fprintln(os.Stdout, "contended")
 }
 
 func TestAcquireSerializesProcesses(t *testing.T) {
