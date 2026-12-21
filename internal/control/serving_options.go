@@ -32,6 +32,9 @@ const (
 	FlagEnableChunkedPrefill = "--enable-chunked-prefill"
 	FlagMaxNumSeqs           = "--max-num-seqs"
 	FlagMaxNumBatchedTokens  = "--max-num-batched-tokens"
+	// FlagTokenizerMode selects the vLLM tokenizer and chat renderer. It is
+	// verified against vLLM 0.36.0rc1.
+	FlagTokenizerMode = "--tokenizer-mode"
 )
 
 // Bounds and defaults of the serving options. GPU memory utilization is a
@@ -56,6 +59,12 @@ const (
 	// PrefixCachingHashSHA256 is the cryptographic prefix hash. It prevents
 	// hash collisions between prefixes.
 	PrefixCachingHashSHA256 = "sha256"
+	// TokenizerModeHF is the Hugging Face tokenizer with the pinned Jinja
+	// chat template. vLLM selects a model's own chat encoder under "auto"
+	// for some architectures, such as Qwen4MoeForConditionalGeneration, and
+	// that encoder is Python code from the checkpoint. "hf" keeps the code-free
+	// tokenizer files and the pinned template.
+	TokenizerModeHF = "hf"
 )
 
 // ServingOptions are the bounded vLLM KV cache and batching settings of one
@@ -77,6 +86,10 @@ type ServingOptions struct {
 	// DisablePrefixCaching renders --no-enable-prefix-caching. It is for
 	// diagnosis only.
 	DisablePrefixCaching bool `json:"disablePrefixCaching,omitempty"`
+	// TokenizerMode is empty, which renders nothing and leaves the vLLM
+	// choice, or "hf", which renders --tokenizer-mode hf. Other modes load
+	// tokenizer or chat encoder code of the checkpoint, so they are refused.
+	TokenizerMode string `json:"tokenizerMode,omitempty"`
 }
 
 // UnmarshalJSON decodes the serving options strictly in every decoder and
@@ -117,6 +130,9 @@ func (s ServingOptions) Validate() error {
 	}
 	if s.MaxNumBatchedTokens != 0 && (s.MaxNumBatchedTokens < MinBatchedTokens || s.MaxNumBatchedTokens > MaxBatchedTokens) {
 		return fmt.Errorf("maximum batched tokens must be %d to %d", MinBatchedTokens, MaxBatchedTokens)
+	}
+	if s.TokenizerMode != "" && s.TokenizerMode != TokenizerModeHF {
+		return errors.New("tokenizer mode must be hf or unset")
 	}
 	return nil
 }
@@ -175,6 +191,11 @@ func (s ServingOptions) Args() []string {
 	}
 	if s.MaxNumBatchedTokens != 0 {
 		args = append(args, FlagMaxNumBatchedTokens, strconv.FormatUint(uint64(s.MaxNumBatchedTokens), 10))
+	}
+	// The tokenizer mode renders last, so options without it keep their
+	// exact earlier bytes and fingerprint.
+	if s.TokenizerMode != "" {
+		args = append(args, FlagTokenizerMode, s.TokenizerMode)
 	}
 	return args
 }

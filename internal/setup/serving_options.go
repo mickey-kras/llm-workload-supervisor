@@ -109,7 +109,11 @@ func parseServingHelp(output []byte) servingHelp {
 		}
 		// Two spaces separate the option column from its description.
 		options, _, _ := strings.Cut(trimmed, "  ")
-		for option := range strings.SplitSeq(options, ", ") {
+		// Aliases follow ", --"; a Python list choice holds ", " itself.
+		for i, option := range strings.Split(options, ", --") {
+			if i > 0 {
+				option = "--" + option
+			}
 			name, rest, _ := strings.Cut(option, " ")
 			if !strings.HasPrefix(name, "--") {
 				continue
@@ -120,12 +124,18 @@ func parseServingHelp(output []byte) servingHelp {
 	return help
 }
 
-// helpChoices reads an argparse choice list such as {auto,fp8}.
+// helpChoices reads a choice list: the argparse form {auto,fp8}, or the
+// Python list form ['auto', 'hf'] that vLLM prints for options with a
+// literal type, such as --tokenizer-mode and --kv-cache-dtype. A list in
+// another form gives nil, which accepts any value.
 func helpChoices(text string) []string {
-	if !strings.HasPrefix(text, "{") || !strings.HasSuffix(text, "}") {
+	if strings.HasPrefix(text, "{") && strings.HasSuffix(text, "}") {
+		return strings.Split(strings.TrimSuffix(strings.TrimPrefix(text, "{"), "}"), ",")
+	}
+	if !strings.HasPrefix(text, "['") || !strings.HasSuffix(text, "']") {
 		return nil
 	}
-	return strings.Split(strings.TrimSuffix(strings.TrimPrefix(text, "{"), "}"), ",")
+	return strings.Split(strings.TrimSuffix(strings.TrimPrefix(text, "['"), "']"), "', '")
 }
 
 // check refuses an option that the help does not list, and a value that is
