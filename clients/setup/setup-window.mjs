@@ -559,9 +559,8 @@ class SetupWindow {
         finally { this.progress.spinning = false; this.progress.visible = false; this.invalidate(); }
     }
 
-    // markUnchanged notes a review that matches the active setup. Finish
-    // setup then applies nothing; it only runs the checks that workloads need
-    // before they can start.
+    // markUnchanged notes a review that matches the active setup, so Finish
+    // setup applies nothing.
     markUnchanged() {
         this.unchanged = true;
         const blocked = blockedWorkloads(this).length;
@@ -570,9 +569,8 @@ class SetupWindow {
             'Nothing changed since the last Finish setup. Supervisor keeps the active configuration.';
     }
 
-    // showDone replaces the review with the next steps and a Close button, so
-    // a finished setup never looks stuck. It then runs the model checks of
-    // each workload that cannot start without one.
+    // showDone replaces the review with the next steps and a Close button,
+    // then checks each model that blocks its workload.
     showDone(applied = true) {
         this.done = true;
         this.reportError.clear();

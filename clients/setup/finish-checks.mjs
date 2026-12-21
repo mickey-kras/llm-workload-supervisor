@@ -19,8 +19,10 @@ export function blockedWorkloads(ui) {
     return ui.modelStatus?.state === 'loaded' ? [...ui.modelStatus.entries.values()].filter(needsCheck) : [];
 }
 
-const runningText = (label, index, count) =>
-    `Checking the model of ${label}${count > 1 ? ` (${index} of ${count})` : ''}… Setup reads every model file, which can take several minutes for a large model.`;
+function runningText(label, index, count) {
+    const turn = count > 1 ? ` (${index} of ${count})` : '';
+    return `Checking the model of ${label}${turn}… Setup reads every model file, which can take several minutes for a large model.`;
+}
 
 // resultText describes the stored result of one finished check.
 function resultText(label, entry) {
