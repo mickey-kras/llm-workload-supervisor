@@ -178,3 +178,13 @@ test('a change after an unchanged review brings back Finish setup and needs a ne
     assert.equal(ui.by('Finish setup').label, 'Finish setup');
     assert.equal(ui.by('Finish setup').sensitive, false, 'the edit needs a new review');
 });
+
+test('a failed status read after Finish says that no check ran and names the fix', async () => {
+    const ui = await launch(withResponses({}, {fail: 'model-status'}));
+    await reachFinish(ui);
+    await ui.by('Finish setup').emit('clicked'); await settle();
+    assert.equal(heading(ui).label, 'Setup is complete');
+    assert.equal(checkCalls(ui).length, 0);
+    assert.ok(shown(ui, 'Model checks'));
+    assert.ok(shown(ui, 'Setup could not read the model check results, so it ran no checks. If a workload does not start, open Manage workloads and run the checks on its Model scan card.'));
+});

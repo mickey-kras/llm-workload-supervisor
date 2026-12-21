@@ -71,8 +71,14 @@ export class FinishChecks {
     async run() {
         const {ui} = this;
         await loadModelStatus(ui);
+        if (ui.closed) return;
+        if (ui.modelStatus.state !== 'loaded') {
+            this.root.visible = true;
+            this.lines.append(line('dialog-warning-symbolic', 'Setup could not read the model check results, so it ran no checks. If a workload does not start, open Manage workloads and run the checks on its Model scan card.').row);
+            return;
+        }
         const pending = blockedWorkloads(ui);
-        if (ui.closed || !pending.length) return;
+        if (!pending.length) return;
         this.root.visible = true;
         const lines = pending.map(entry => {
             const item = line('content-loading-symbolic', `${entry.label} waits for its check.`);

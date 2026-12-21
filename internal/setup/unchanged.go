@@ -16,14 +16,16 @@ import (
 
 // activeSetupMatches reports whether an apply of profile and catalog would
 // write the active setup again: operator.json holds the same profile of this
-// release, the accepted catalog is equal, no managed unit changes, and no
-// activation is interrupted. A missing operator profile or state database
-// means a first activation.
+// release, the deployment marker activates this release outside maintenance,
+// the accepted catalog is equal, and no managed unit changes. Any record of
+// an unfinished apply (activation, transaction or owned-unit journal) needs
+// apply to run for its recovery. A first activation is never unchanged.
 func activeSetupMatches(home string, profile Profile, catalog control.Catalog, unitsUnchanged bool) (bool, error) {
 	if !unitsUnchanged {
 		return false, nil
 	}
-	data, err := privateRead(filepath.Join(home, ".config/llm-workload-supervisor/operator.json"))
+	root := filepath.Join(home, ".config/llm-workload-supervisor")
+	data, err := privateRead(filepath.Join(root, "operator.json"))
 	if errors.Is(err, os.ErrNotExist) {
 		return false, nil
 	}
@@ -34,15 +36,12 @@ func activeSetupMatches(home string, profile Profile, catalog control.Catalog, u
 	if err != nil || !bytes.Equal(data, want) {
 		return false, err
 	}
-	if _, err := os.Stat(profile.StatePath); errors.Is(err, os.ErrNotExist) {
-		return false, nil
+	for _, name := range []string{"activation.json", journalName, ownedUnitJournalName} {
+		if _, err := os.Lstat(filepath.Join(root, name)); !errors.Is(err, os.ErrNotExist) {
+			return false, nil
+		}
 	}
-	// An interrupted activation must run again to clear its fence.
-	marker, err := deployment.Read(profile.StatePath)
-	if err != nil && !errors.Is(err, os.ErrNotExist) {
-		return false, err
-	}
-	if marker.Maintenance {
+	if deployment.Check(profile.StatePath, profile.ActivatedRelease) != nil {
 		return false, nil
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
