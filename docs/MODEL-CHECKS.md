@@ -433,11 +433,22 @@ service can write only its runtime directory, and systemd removes that
 directory when the service stops. So nothing that the service writes stays
 after a stop.
 
+Some kernel libraries write to a fixed folder in the home directory. A
+variable can move that folder. vLLM uses the Humming library for some NVFP4
+models. Humming compiles its kernels into `~/.humming`. When the home
+directory is read-only, the load fails, because Humming cannot write there.
+
+Thus setup also sets two Humming variables for a unit with a model view.
+`HUMMING_CACHE_DIR` and `HUMMING_TMP_DIR` then point to the directories of
+the unit. The launch records this choice as `kernelCacheDirs`. Setup sets
+this field, and you do not set it. A unit from an earlier release gets the
+variables at its next apply.
+
 ### Keep caches between runs
 
 In the launch options, the check box to keep the caches of vLLM between runs
 is off by default. When you turn it on, the unit also gets its own cache directory in
-`~/.cache/lws-…`. The vLLM, Triton, CUDA and FlashInfer caches go there, so
+`~/.cache/lws-…`. The vLLM, Triton, CUDA, FlashInfer and Humming caches go there, so
 the next start can reuse the compiled kernels. The service can write no
 other place.
 

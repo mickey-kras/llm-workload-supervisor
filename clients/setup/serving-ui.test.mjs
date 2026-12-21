@@ -115,6 +115,8 @@ test('checkServing mirrors the backend bounds', () => {
     assert.match(servingUI.checkServing({version: 1, maxNumSeqs: 65}), /1 to 64/);
     assert.match(servingUI.checkServing({version: 1, maxNumBatchedTokens: 255}), /256 to 65536/);
     assert.match(servingUI.checkServing({version: 1, maxNumBatchedTokens: 65537}), /256 to 65536/);
+    assert.equal(servingUI.checkServing({version: 1, tokenizerMode: 'hf'}), null);
+    assert.match(servingUI.checkServing({version: 1, tokenizerMode: 'qwen4'}), /hf or unset/);
 });
 
 test('servingSummary describes the pin, or is null without one', () => {
@@ -125,6 +127,23 @@ test('servingSummary describes the pin, or is null without one', () => {
         'KV cache auto · GPU memory 0.90 · chunked prefill · prefix caching (sha256)');
     assert.equal(servingUI.servingSummary({nativeModel: {owned: {serving: {version: 1, gpuMemoryPercent: 85, maxNumSeqs: 16, maxNumBatchedTokens: 4096, disablePrefixCaching: true}}}}),
         'KV cache auto · GPU memory 0.85 · chunked prefill · prefix caching off (diagnosis) · up to 16 sequences · 4096 batched tokens');
+    assert.equal(servingUI.servingSummary({nativeModel: {owned: {serving: {version: 1, maxNumSeqs: 64, tokenizerMode: 'hf'}}}}),
+        'KV cache auto · GPU memory 0.90 · chunked prefill · prefix caching (sha256) · up to 64 sequences · tokenizer hf');
+});
+
+test('the tokenizer mode check box sets hf and clearing it removes the field', () => {
+    const {form} = formFixture(undefined);
+    form.sync({version: 1, maxNumSeqs: 64, tokenizerMode: 'hf'});
+    assert.equal(form.tokenizerMode.active, true);
+    assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1, maxNumSeqs: 64, tokenizerMode: 'hf'}));
+    const snapshot = form.capture();
+    form.tokenizerMode.active = false;
+    assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1, maxNumSeqs: 64}));
+    form.restore(snapshot);
+    assert.equal(form.tokenizerMode.active, true);
+    form.sync({version: 1});
+    assert.equal(form.tokenizerMode.active, false);
+    assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1}));
 });
 
 test('withFormServing pins the value into the draft input and cancels a pending render', () => {

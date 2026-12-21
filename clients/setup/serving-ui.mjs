@@ -56,6 +56,8 @@ export function checkServing(serving) {
         return 'Maximum concurrent sequences must be 1 to 64.';
     if (serving.maxNumBatchedTokens !== undefined && (serving.maxNumBatchedTokens < 256 || serving.maxNumBatchedTokens > 65536))
         return 'Chunked prefill budget must be 256 to 65536 tokens.';
+    if (serving.tokenizerMode !== undefined && serving.tokenizerMode !== 'hf')
+        return 'Tokenizer mode must be hf or unset.';
     return null;
 }
 
@@ -85,12 +87,18 @@ export class ServingOptionsForm {
         this.dtypeNote.add_css_class('dim-label');
         this.prefixCaching = wrappedCheckButton(Gtk, 'Disable prefix caching (diagnosis only)', {active: Boolean(initial?.disablePrefixCaching)});
         this.prefixCaching.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
+        // vLLM chooses the model's own chat encoder for some models, and that
+        // encoder is Python code of the checkpoint. hf keeps the code-free
+        // tokenizer files and the pinned chat template.
+        this.tokenizerMode = wrappedCheckButton(Gtk, 'Use the Hugging Face tokenizer and the pinned chat template (--tokenizer-mode hf)', {active: initial?.tokenizerMode === 'hf'});
+        this.tokenizerMode.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
         this.header.add(this.enable);
         this.fields = new Adw.PreferencesGroup({description: 'With prefix caching on, the launch renders --enable-prefix-caching --prefix-caching-hash-algo sha256. Disabling it for diagnosis renders --no-enable-prefix-caching instead; the two never appear together.'});
         for (const field of servingFields) this.fields.add(this.rows.get(field.key));
         this.fields.add(this.dtype);
         this.fields.add(this.dtypeNote);
         this.fields.add(this.prefixCaching);
+        this.fields.add(this.tokenizerMode);
         for (const widget of [this.header, this.fields, this.error]) page.append(widget);
         this.enable.connect('toggled', () => { if (!this.syncing) this.toggled(); });
         this.toggled(false);
@@ -116,6 +124,7 @@ export class ServingOptionsForm {
         for (const row of this.rows.values()) row.sensitive = active;
         this.dtype.sensitive = active;
         this.prefixCaching.sensitive = active;
+        this.tokenizerMode.sensitive = active;
         if (notify) this.changed?.();
     }
     // capture and restore keep the form of a cancelled settings session.
@@ -124,6 +133,7 @@ export class ServingOptionsForm {
     // installation.
     capture() {
         return {active: this.enable.active, rows: [...this.rows.values()].map(row => [row, row.text, row.edited]), prefixCaching: this.prefixCaching.active,
+            tokenizerMode: this.tokenizerMode.active,
             stored: {...this.stored}, initial: this.initial ? {...this.initial} : null};
     }
     restore(snapshot) {
@@ -134,6 +144,7 @@ export class ServingOptionsForm {
         for (const [row, text, edited] of snapshot.rows) { row.text = text; row.edited = edited; }
         this.dtype.text = this.stored.kvCacheDType || 'auto';
         this.prefixCaching.active = snapshot.prefixCaching;
+        this.tokenizerMode.active = snapshot.tokenizerMode;
         this.syncing = false;
         this.toggled(false);
     }
@@ -156,6 +167,7 @@ export class ServingOptionsForm {
             row.edited = false;
         }
         this.prefixCaching.active = Boolean(value?.disablePrefixCaching);
+        this.tokenizerMode.active = value?.tokenizerMode === 'hf';
         this.syncing = false;
         this.toggled(false);
         this.state = formState(this.value(true));
@@ -169,6 +181,7 @@ export class ServingOptionsForm {
         const invalid = this.readFields(serving);
         if (invalid) return quiet ? invalid : this.fail(invalid.error);
         if (this.prefixCaching.active) serving.disablePrefixCaching = true; else delete serving.disablePrefixCaching;
+        if (this.tokenizerMode.active) serving.tokenizerMode = 'hf'; else delete serving.tokenizerMode;
         const problem = checkServing(serving);
         if (!problem) return serving;
         return quiet ? {error: problem} : this.fail(problem);
@@ -237,6 +250,7 @@ export function servingSummary(profile) {
     parts.push(serving.disablePrefixCaching ? 'prefix caching off (diagnosis)' : 'prefix caching (sha256)');
     if (serving.maxNumSeqs) parts.push(`up to ${serving.maxNumSeqs} sequences`);
     if (serving.maxNumBatchedTokens) parts.push(`${serving.maxNumBatchedTokens} batched tokens`);
+    if (serving.tokenizerMode) parts.push(`tokenizer ${serving.tokenizerMode}`);
     return parts.join(' · ');
 }
 

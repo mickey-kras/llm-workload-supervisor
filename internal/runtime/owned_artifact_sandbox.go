@@ -22,6 +22,22 @@ var sandboxEnvironment = [...]string{
 	"HF_HOME", "VLLM_CACHE_ROOT", "CUDA_CACHE_PATH", "TRITON_CACHE_DIR",
 }
 
+// kernelCacheEnvironment names the cache and temporary directories of the
+// kernel libraries that a launch with kernelCacheDirs points at the unit.
+// Humming has no XDG fallback: it writes under the home directory.
+var kernelCacheEnvironment = [...]string{"HUMMING_CACHE_DIR", "HUMMING_TMP_DIR"}
+
+// sandboxEnvironmentNames returns the generated sandbox variables of a
+// launch in their rendered order. The kernel library variables follow the
+// earlier ones, so a launch without them keeps its exact earlier bytes.
+func sandboxEnvironmentNames(kernelCacheDirs bool) []string {
+	names := sandboxEnvironment[:]
+	if kernelCacheDirs {
+		names = append(names[:len(names):len(names)], kernelCacheEnvironment[:]...)
+	}
+	return names
+}
+
 func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 	model := n.Owned.ModelPath
 	if !n.Hardened() || !validSandboxPath(model) || filepath.Dir(n.ChatTemplate) != model {
@@ -33,7 +49,7 @@ func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 	}
 	dir := sandboxDirectory(unit)
 	if view := n.Owned.ViewFiles(); view != nil {
-		return modelViewSandbox(model, dir, view, n.Owned.KeepCache), nil
+		return modelViewSandbox(model, dir, view, n.Owned.KeepCache, n.Owned.KernelCacheDirs), nil
 	}
 	var b strings.Builder
 	// Keep later host mounts from replacing parts of the read-only model tree.
@@ -42,7 +58,7 @@ func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 	// A bind to a different destination makes systemd fail unit execution
 	// when mount namespacing is unavailable instead of ignoring the sandbox.
 	b.WriteString("BindReadOnlyPaths=" + sandboxModelBind(model, "%t/"+dir) + "\n")
-	writeSandboxEnvironment(&b, dir, false)
+	writeSandboxEnvironment(&b, dir, false, false)
 	return b.String(), nil
 }
 
@@ -55,8 +71,9 @@ func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 // The home directory is read-only, so the runtime directory is the only
 // place that the service can write. With keepCache, the service can also
 // write its own cache directory, which keeps the compiled kernels of the
-// vLLM, Triton, CUDA and FlashInfer caches after the service stops.
-func modelViewSandbox(model, dir string, view []string, keepCache bool) string {
+// vLLM, Triton, CUDA and FlashInfer caches after the service stops. With
+// kernelCacheDirs, the Humming kernel library uses these directories too.
+func modelViewSandbox(model, dir string, view []string, keepCache, kernelCacheDirs bool) string {
 	var b strings.Builder
 	b.WriteString("PrivateUsers=yes\nProtectSystem=strict\nProtectHome=read-only\nMountFlags=private\nInaccessiblePaths=" + model + "\n")
 	b.WriteString("ReadWritePaths=%t/" + dir + "\nRuntimeDirectory=" + dir + "\nRuntimeDirectoryMode=" + sandboxDirectoryMode + "\n")
@@ -67,7 +84,7 @@ func modelViewSandbox(model, dir string, view []string, keepCache bool) string {
 	for _, name := range view {
 		b.WriteString("BindReadOnlyPaths=" + model + "/" + name + ":%t/" + dir + "/" + modelViewName + "/" + name + "\n")
 	}
-	writeSandboxEnvironment(&b, dir, keepCache)
+	writeSandboxEnvironment(&b, dir, keepCache, kernelCacheDirs)
 	return b.String()
 }
 
@@ -75,8 +92,8 @@ func modelViewSandbox(model, dir string, view []string, keepCache bool) string {
 // directory of the unit.
 const modelViewName = "model"
 
-func writeSandboxEnvironment(b *strings.Builder, dir string, keepCache bool) {
-	for _, name := range sandboxEnvironment {
+func writeSandboxEnvironment(b *strings.Builder, dir string, keepCache, kernelCacheDirs bool) {
+	for _, name := range sandboxEnvironmentNames(kernelCacheDirs) {
 		root := "%t/"
 		if keepCache && cacheEnvironment(name) {
 			root = "%C/"
@@ -90,7 +107,7 @@ func writeSandboxEnvironment(b *strings.Builder, dir string, keepCache bool) {
 // other variables keep the runtime directory.
 func cacheEnvironment(name string) bool {
 	switch name {
-	case "XDG_CACHE_HOME", "VLLM_CACHE_ROOT", "CUDA_CACHE_PATH", "TRITON_CACHE_DIR", "FLASHINFER_WORKSPACE_BASE":
+	case "XDG_CACHE_HOME", "VLLM_CACHE_ROOT", "CUDA_CACHE_PATH", "TRITON_CACHE_DIR", "FLASHINFER_WORKSPACE_BASE", "HUMMING_CACHE_DIR":
 		return true
 	}
 	return false
@@ -190,7 +207,7 @@ func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) err
 		u.loadedProperties[key] = value
 	}
 	u.modelView = view
-	return u.recordSandboxEnvironment(writable, cache)
+	return u.recordSandboxEnvironment(writable, cache, n.Owned.KernelCacheDirs)
 }
 
 // trustedSandboxModel resolves the model directory of n and requires the
@@ -231,11 +248,11 @@ func sandboxWritablePaths(n control.NativeModel) (dir, writable, cache string, e
 
 // recordSandboxEnvironment records the generated sandbox variables. The
 // cache variables name the cache directory when there is one.
-func (u *parsedLaunchUnit) recordSandboxEnvironment(writable, cache string) error {
+func (u *parsedLaunchUnit) recordSandboxEnvironment(writable, cache string, kernelCacheDirs bool) error {
 	if u.environmentValues == nil {
 		u.environmentValues = map[string]string{}
 	}
-	for _, name := range sandboxEnvironment {
+	for _, name := range sandboxEnvironmentNames(kernelCacheDirs) {
 		if _, found := u.environmentValues[name]; found {
 			return environmentError(name, "overrides the generated artifact sandbox")
 		}

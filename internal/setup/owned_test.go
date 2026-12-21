@@ -714,6 +714,10 @@ func TestOwnedProfileDerivesTheModelView(t *testing.T) {
 	if !strings.Contains(string(raw), "\nProtectHome=read-only\n") || strings.Contains(string(raw), "CacheDirectory=") {
 		t.Fatalf("view unit without keepCache:\n%s", raw)
 	}
+	// The read-only home of the view needs the kernel library directories.
+	if !profile.NativeModel.Owned.KernelCacheDirs || !strings.Contains(string(raw), "\nEnvironment=HUMMING_CACHE_DIR=%t/") {
+		t.Fatalf("view unit without the kernel cache directories:\n%s", raw)
+	}
 	draft.Binding.Owned.KeepCache = true
 	profile, raw, err = OwnedProfile(draft, "/user.slice/user-1000.slice/user@1000.service", home)
 	if err != nil || !profile.NativeModel.Owned.KeepCache || !strings.Contains(string(raw), "\nCacheDirectory=") {
@@ -723,7 +727,7 @@ func TestOwnedProfileDerivesTheModelView(t *testing.T) {
 		t.Fatal(err)
 	}
 	profile, _, err = OwnedProfile(draft, "/user.slice/user-1000.slice/user@1000.service", home)
-	if err != nil || profile.NativeModel.Owned.ModelFiles != "" || profile.NativeModel.Owned.KeepCache {
+	if err != nil || profile.NativeModel.Owned.ModelFiles != "" || profile.NativeModel.Owned.KeepCache || profile.NativeModel.Owned.KernelCacheDirs {
 		t.Fatalf("a folder without weights gets the whole-folder sandbox without a cache: %+v %v", profile.NativeModel.Owned, err)
 	}
 }

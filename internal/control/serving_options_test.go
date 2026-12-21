@@ -42,6 +42,26 @@ func TestServingOptionsRenderDefaultsExplicitly(t *testing.T) {
 	}
 }
 
+// The tokenizer mode renders after every earlier option, so options without
+// it keep their exact earlier arguments.
+func TestServingOptionsRenderTokenizerModeLast(t *testing.T) {
+	s := ServingOptions{Version: 1, MaxNumSeqs: 64}
+	before := s.Args()
+	s.TokenizerMode = TokenizerModeHF
+	got := s.Args()
+	want := append(slices.Clone(before), "--tokenizer-mode", "hf")
+	if !slices.Equal(got, want) {
+		t.Fatalf("with tokenizer mode = %q, want %q", got, want)
+	}
+	if slices.Contains(before, "--tokenizer-mode") {
+		t.Fatalf("options without a tokenizer mode render it: %q", before)
+	}
+	var decoded ServingOptions
+	if err := json.Unmarshal([]byte(`{"version":1,"tokenizerMode":"hf"}`), &decoded); err != nil || decoded.TokenizerMode != TokenizerModeHF {
+		t.Fatalf("decode = %+v, %v", decoded, err)
+	}
+}
+
 func TestServingOptionsBounds(t *testing.T) {
 	for _, tc := range []struct {
 		name string
@@ -64,6 +84,10 @@ func TestServingOptionsBounds(t *testing.T) {
 		{"dtype auto", ServingOptions{Version: 1, KVCacheDType: "auto"}, true},
 		{"dtype fp8 unqualified", ServingOptions{Version: 1, KVCacheDType: "fp8"}, false},
 		{"dtype other", ServingOptions{Version: 1, KVCacheDType: "bfloat16"}, false},
+		{"tokenizer mode hf", ServingOptions{Version: 1, TokenizerMode: TokenizerModeHF}, true},
+		{"tokenizer mode auto", ServingOptions{Version: 1, TokenizerMode: "auto"}, false},
+		{"tokenizer mode model code", ServingOptions{Version: 1, TokenizerMode: "qwen4"}, false},
+		{"tokenizer mode custom", ServingOptions{Version: 1, TokenizerMode: "custom"}, false},
 	} {
 		err := tc.s.Validate()
 		if (err == nil) != tc.ok {

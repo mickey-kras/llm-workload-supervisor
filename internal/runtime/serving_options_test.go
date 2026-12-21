@@ -58,6 +58,7 @@ func TestRenderOwnedUnitServingRoundTripQualifies(t *testing.T) {
 		{Version: 1},
 		{Version: 1, GPUMemoryPercent: 50, MaxNumSeqs: 1, MaxNumBatchedTokens: 256},
 		{Version: 1, GPUMemoryPercent: 95, KVCacheDType: "auto", MaxNumSeqs: 64, MaxNumBatchedTokens: 65536, DisablePrefixCaching: true},
+		{Version: 1, MaxNumSeqs: 64, TokenizerMode: control.TokenizerModeHF},
 	} {
 		p := ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ModelPath: modelDir, Port: 9100, Alias: "selected", Serving: serving})
 		bound := newHardenedFixture(t).bind(*p.NativeModel)
@@ -88,6 +89,7 @@ func TestServingOptionsBindFingerprint(t *testing.T) {
 		{Version: 1, MaxNumSeqs: 4},
 		{Version: 1, MaxNumBatchedTokens: 4096},
 		{Version: 1, DisablePrefixCaching: true},
+		{Version: 1, TokenizerMode: control.TokenizerModeHF},
 	} {
 		skewed := p
 		owned := *p.NativeModel.Owned
@@ -117,6 +119,7 @@ func TestServingFlagBounds(t *testing.T) {
 		"--max-num-seqs 64",
 		"--max-num-batched-tokens 256",
 		"--max-num-batched-tokens 65536",
+		"--tokenizer-mode hf",
 		"--gpu-memory-utilization 0.90 --kv-cache-dtype auto --enable-chunked-prefill --enable-prefix-caching --prefix-caching-hash-algo sha256 --max-num-seqs 8 --max-num-batched-tokens 4096",
 	} {
 		if err := qualifyFixtureLaunch([]byte(good+" "+options+"\n"), n); err != nil {
@@ -140,6 +143,11 @@ func TestServingFlagBounds(t *testing.T) {
 		"--max-num-batched-tokens 255",
 		"--max-num-batched-tokens 65537",
 		"--max-num-batched-tokens 4k",
+		"--tokenizer-mode auto",
+		"--tokenizer-mode qwen4",
+		"--tokenizer-mode HF",
+		"--tokenizer-mode hf --tokenizer-mode hf",
+		"--tokenizer-mode",
 		"--enable-prefix-caching --no-enable-prefix-caching",
 		"--enable-chunked-prefill --enable-chunked-prefill",
 		"--max-num-seqs 4 --max-num-seqs 4",

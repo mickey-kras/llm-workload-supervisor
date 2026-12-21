@@ -88,6 +88,56 @@ func TestParseServingHelp(t *testing.T) {
 	}
 }
 
+// servingHelpListFixture is an excerpt of `vllm serve --help=all` of vLLM
+// 0.36.0rc1, which prints the choices of a literal-type option as a Python
+// list.
+const servingHelpListFixture = `ModelConfig:
+  --tokenizer-mode ['alpamayo2_super', 'auto', 'cohere', 'hf', 'kimi_k3', 'mistral']
+                        Tokenizer mode.
+CacheConfig:
+  --gpu-memory-utilization GPU_MEMORY_UTILIZATION, --device-memory-utilization GPU_MEMORY_UTILIZATION
+                        The fraction of GPU memory to be used.
+  --kv-cache-dtype ['auto', 'bfloat16', 'fp8', 'nvfp4']
+                        Data type for kv cache storage.
+  --enable-prefix-caching, --disable-prefix-caching
+                        Whether to enable prefix caching.
+  --prefix-caching-hash-algo {sha256,sha256_cbor,xxhash,xxhash_cbor}
+                        Set the hash algorithm for prefix caching.
+SchedulerConfig:
+  --enable-chunked-prefill, --disable-chunked-prefill
+                        If True, prefill requests can be chunked.
+  --max-num-seqs MAX_NUM_SEQS
+                        Maximum number of sequences.
+`
+
+// The Python list form lists the choices too, so the help proves the
+// tokenizer mode and the KV cache dtype values.
+func TestParseServingHelpListChoices(t *testing.T) {
+	help := parseServingHelp([]byte(servingHelpListFixture))
+	if !slices.Equal(help["--tokenizer-mode"], []string{"alpamayo2_super", "auto", "cohere", "hf", "kimi_k3", "mistral"}) {
+		t.Fatalf("tokenizer mode choices = %q", help["--tokenizer-mode"])
+	}
+	if !slices.Equal(help["--kv-cache-dtype"], []string{"auto", "bfloat16", "fp8", "nvfp4"}) {
+		t.Fatalf("KV cache dtype choices = %q", help["--kv-cache-dtype"])
+	}
+	if err := help.check(control.ServingOptions{Version: 1, MaxNumSeqs: 64, TokenizerMode: control.TokenizerModeHF}.Args()); err != nil {
+		t.Fatalf("supported options refused: %v", err)
+	}
+	noHF := strings.Replace(servingHelpListFixture, "'cohere', 'hf', ", "'cohere', ", 1)
+	if err := parseServingHelp([]byte(noHF)).check([]string{"--tokenizer-mode", "hf"}); err == nil || !strings.Contains(err.Error(), "does not accept hf") {
+		t.Fatalf("missing tokenizer mode choice = %v", err)
+	}
+	noMode := strings.Replace(servingHelpListFixture, "  --tokenizer-mode ['alpamayo2_super', 'auto', 'cohere', 'hf', 'kimi_k3', 'mistral']\n", "", 1)
+	if err := parseServingHelp([]byte(noMode)).check([]string{"--tokenizer-mode", "hf"}); err == nil || !strings.Contains(err.Error(), "--tokenizer-mode") {
+		t.Fatalf("missing tokenizer mode option = %v", err)
+	}
+	for _, text := range []string{"['auto'", "[auto, hf]", "['auto', 'hf'] extra"} {
+		if got := helpChoices(text); got != nil {
+			t.Fatalf("helpChoices(%q) = %q, want nil", text, got)
+		}
+	}
+}
+
 func TestServingHelpRefusesMissingOptionsAndValues(t *testing.T) {
 	without := strings.Replace(servingHelpFixture, "  --prefix-caching-hash-algo {sha256,sha256_cbor,xxhash,xxhash_cbor}\n", "", 1)
 	if err := parseServingHelp([]byte(without)).check(control.ServingOptions{Version: 1}.Args()); err == nil || !strings.Contains(err.Error(), "--prefix-caching-hash-algo") {
