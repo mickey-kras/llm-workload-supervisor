@@ -240,7 +240,7 @@ test('app-first draft is separate from catalog and deferral never applies', asyn
     const saved = ui.calls.find(call => call.argv[1] === 'save-drafts');
     assert.equal(JSON.parse(saved.input).drafts[0].app, 'comfyui');
     assert.equal(ui.calls.filter(call => call.argv[1] === 'apply').length, 0);
-    await ui.by('Cancel').emit('clicked'); await ui.by('Set up later').emit('clicked');
+    await ui.by('Back').emit('clicked'); await ui.by('Set up later').emit('clicked');
     assert.ok(ui.widgets.some(widget => widget.closed));
 });
 

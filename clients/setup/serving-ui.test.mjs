@@ -68,17 +68,10 @@ test('sync adopts the seeded defaults of a selected managed candidate', () => {
     assert.equal(form.value(true), undefined);
 });
 
-test('capture and restore keep the stored options across a mid-session sync', () => {
-    const {form, byTitle} = formFixture({version: 1, gpuMemoryPercent: 85, maxNumSeqs: 16});
-    const snapshot = form.capture();
-    // Selecting another managed installation adopts its seeded defaults.
+test('a mid-session sync adopts the seeded defaults of another installation', () => {
+    const {form} = formFixture({version: 1, gpuMemoryPercent: 85, maxNumSeqs: 16});
     form.sync({version: 1});
     assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1}));
-    // Cancel restores the stored draft state, not only the visible rows.
-    form.restore(snapshot);
-    assert.equal(byTitle('GPU memory utilization').text, '0.85');
-    assert.equal(byTitle('Maximum concurrent sequences').text, '16');
-    assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1, gpuMemoryPercent: 85, maxNumSeqs: 16}));
 });
 
 test('sync adopts stored option values and the diagnosis flag', () => {
@@ -136,10 +129,9 @@ test('the tokenizer mode check box sets hf and clearing it removes the field', (
     form.sync({version: 1, maxNumSeqs: 64, tokenizerMode: 'hf'});
     assert.equal(form.tokenizerMode.active, true);
     assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1, maxNumSeqs: 64, tokenizerMode: 'hf'}));
-    const snapshot = form.capture();
     form.tokenizerMode.active = false;
     assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1, maxNumSeqs: 64}));
-    form.restore(snapshot);
+    form.sync({version: 1, tokenizerMode: 'hf'});
     assert.equal(form.tokenizerMode.active, true);
     form.sync({version: 1});
     assert.equal(form.tokenizerMode.active, false);
@@ -240,15 +232,15 @@ test('a non-numeric value is refused before any render', async () => {
     assert.ok(visibleText(ui).includes('enter a number'));
 });
 
-test('Cancel restores the serving form of the session', async () => {
+test('Back keeps the serving form of the session', async () => {
     const ui = await start();
     await openLaunchDetails(ui);
     ui.by('Pin the KV cache and batching defaults').active = true;
     ui.edit(ui.by('GPU memory utilization'), 'text', '0.85');
-    await ui.click('Cancel');
+    await ui.leaveSettings();
     await openLaunchDetails(ui);
-    assert.equal(ui.by('Pin the KV cache and batching defaults').active, false);
-    assert.equal(ui.by('GPU memory utilization').text, '0.90');
+    assert.equal(ui.by('Pin the KV cache and batching defaults').active, true);
+    assert.equal(ui.by('GPU memory utilization').text, '0.85');
 });
 
 test('turning the pin off after editing restores the legacy byte form', async () => {

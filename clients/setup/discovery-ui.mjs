@@ -135,10 +135,6 @@ class DraftEditor {
         const previous = this.detected.find(candidate => candidate.app === this.initial.app && candidate.unit === unit);
         this.detected = discovery.applications ?? [];
         this.discoveryErrors = discovery.errors ?? [];
-        if (this.session?.candidate?.unit) {
-            const original = this.detected.find(candidate => candidate.app === this.initial.app && candidate.unit === this.session.candidate.unit);
-            if (JSON.stringify(original) !== JSON.stringify(this.session.discoveryCandidate)) this.session.discoveryChanged = true;
-        }
         this.rebuildInstanceChoices(this.detected);
         const current = this.detected.find(candidate => candidate.app === this.initial.app && candidate.unit === unit);
         if (unit && (!current || JSON.stringify(previous) !== JSON.stringify(current))) {
@@ -379,7 +375,7 @@ class DraftEditor {
                 this.retain.active = (this.overrides.bootPolicy ?? profile?.bootPolicy) === 'retain'; this.syncing = false;
                 this.health.editable = !this.draft.snapshot().binding?.owned;
                 if (!this.health.editable && profile?.healthURL) { this.syncing = true; this.health.text = profile.healthURL; this.syncing = false; }
-                this.session = this.capture(); this.group.visible = true; this.settings.history = []; this.settings.show(); this.settings.change.grab_focus();
+                this.group.visible = true; this.settings.history = []; this.settings.show(); this.settings.change.grab_focus();
             },
             settingsAction: () => {
                 if (this.settings.page === 'configuration') return this.refresh.emit('clicked');
@@ -387,7 +383,6 @@ class DraftEditor {
                 return this.finish.emit('clicked');
             },
             settingsBack: () => this.settings.back(),
-            cancelSettings: () => { this.draft.cancel(); this.restore(this.session); },
             settingsOverrides: () => this.overrides,
             setHostUsage: usage => this.limits.setUsage(usage), checkLimits: () => { checkFormLimits(this.limits, this.draft.snapshot()); checkFormServing(this.serving, this.draft.snapshot()); },
             showProblem: this.reportError,
@@ -404,31 +399,6 @@ class DraftEditor {
         this.ownedFields.selectLaunch();
         this.reference.label = path;
         this.status.label = 'Executable selected. Choose an existing model, then Continue to validate and preview a Supervisor-managed launch. Nothing starts during preview.';
-    }
-    capture() {
-        const fields = [this.name, this.endpoint, this.health, ...Object.values(this.bindingFields), ...Object.values(this.ownedFields)].filter(field => typeof field !== 'function');
-        const input = this.draft.snapshot();
-        return {input, candidate: this.lastCandidate, discoveryCandidate: this.detected.find(candidate => candidate.app === this.initial.app && candidate.unit === this.lastCandidate?.unit), evidence: this.installationEvidence, ready: this.settings.ready && !this.settings.busy, bindingEdits: [...this.bindingEdits], endpointEdited: this.endpointEdited, selection: this.instances[this.instance.selected - 1], fields: fields.map(field => [field, field.text]), capacity: this.capacity.text, retain: this.retain.active, overrides: {...this.overrides}, limits: this.limits.capture(), serving: this.serving.capture()};
-    }
-    restore(snapshot) {
-        if (!snapshot) return;
-        this.syncing = true;
-        for (const [field, text] of snapshot.fields) field.text = text;
-        this.capacity.text = snapshot.capacity; this.retain.active = snapshot.retain;
-        this.syncing = false;
-        this.limits.restore(snapshot.limits);
-        this.serving.restore(snapshot.serving);
-        this.syncing = true; this.instance.selected = this.instanceIndex(snapshot.selection); this.syncing = false; this.draft.input = snapshot.input; this.draft.cancel(); this.installationEvidence = snapshot.evidence; this.bindingEdits = new Set(snapshot.bindingEdits); this.endpointEdited = snapshot.endpointEdited; this.overrides = snapshot.overrides;
-        this.changed(this.draft.snapshot());
-        const current = snapshot.candidate?.unit ? this.detected.find(candidate => candidate.app === this.initial.app && candidate.unit === snapshot.candidate.unit) : snapshot.candidate;
-        // A checked model inventory enriches the candidate without changing
-        // discovery evidence. Any intervening installation change invalidates it,
-        // even if a later check reports the original discovery evidence again.
-        const unchanged = JSON.stringify(current) === JSON.stringify(snapshot.discoveryCandidate);
-        const selected = current && !snapshot.discoveryChanged && unchanged ? snapshot.candidate : current;
-        if (selected) this.show(selected);
-        else this.settings.problem('Installation not detected', new Error('The selected service was not found during the latest check.'));
-        if (!selected || (snapshot.discoveryChanged && unchanged) || (selected === snapshot.candidate && !snapshot.ready)) this.settings.invalidate();
     }
     modelInput(input, selectedModel) {
         const value = {...input, model: selectedModel, binding: input.binding && !input.binding.owned ? {...input.binding, model: selectedModel} : input.binding};

@@ -243,7 +243,7 @@ test('closing setup stops a running check', async () => {
         const checking = ui.click('Check files again');
         const call = ui.calls.at(-1);
         if (later) {
-            await ui.click('Cancel');
+            await ui.click('Back');
             ui.by('Cancel check').grab_focus();
         }
         await close(ui); await checking;

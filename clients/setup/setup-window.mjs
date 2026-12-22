@@ -163,7 +163,7 @@ class SetupWindow {
         this.introduction.visible = false;
         this.applicationGroup.visible = false; this.findApplication.visible = false; this.settings.visible = false;
         this.setupSettings.visible = false; this.back.visible = false;
-        this.saveDrafts.visible = false; this.later.visible = true; this.later.label = 'Cancel';
+        this.saveDrafts.visible = false; this.later.visible = false;
         for (const draftEditor of this.draftEditors) draftEditor.group.visible = draftEditor === editor;
         editor.showSettings(editor.replacing); showModelStatus(this, editor); this.settingsBack.grab_focus();
     }
@@ -172,7 +172,7 @@ class SetupWindow {
         const saved = this.applicationSettings;
         if (!saved) return;
         this.applicationSettings = null;
-        this.saveDrafts.visible = false; this.introduction.visible = true; this.heading.visible = true; this.settingsBack.visible = false; this.settingsTitle.visible = false; this.headerBar.set_title_widget(null); this.later.label = 'Set up later';
+        this.saveDrafts.visible = false; this.introduction.visible = true; this.heading.visible = true; this.settingsBack.visible = false; this.settingsTitle.visible = false; this.headerBar.set_title_widget(null);
         for (const editor of this.draftEditors) editor.group.visible = false;
         this.applicationGroup.visible = true; this.findApplication.visible = true;
         this.setStep(saved.step);
@@ -254,7 +254,7 @@ class SetupWindow {
                 if (this.drafts.find(item => item.id === initial.id)?.label !== value.label) this.editedLabels.delete(editor?.replacing ?? replacing);
                 this.invalidate(); this.drafts = this.drafts.map(item => item.id === initial.id ? value : item); this.draftGeneration++; this.saveDrafts.sensitive = !this.pending;
             },
-            removed: (finished = false) => { if (!finished) { this.invalidate(); } editor.group.visible = false; editor.modelGroup.visible = false; this.drafts = this.drafts.filter(item => item.id !== initial.id); this.draftEditors = this.draftEditors.filter(item => item !== editor); dropModelStatus(this, editor); this.draftGeneration++; this.saveDrafts.sensitive = !this.pending; },
+            removed: (finished = false) => { if (!finished) { this.invalidate(); if (this.applicationSettings?.editor === editor) this.closeApplicationSettings(); } editor.group.visible = false; editor.modelGroup.visible = false; this.drafts = this.drafts.filter(item => item.id !== initial.id); this.draftEditors = this.draftEditors.filter(item => item !== editor); dropModelStatus(this, editor); this.draftGeneration++; this.saveDrafts.sensitive = !this.pending; },
             taken: () => this.profiles.map(profile => profile.id)});
         editor.group.visible = reveal; editor.replacing = replacing; this.draftEditors.push(editor);
         editor.setHostUsage(this.hostProtection.usage);
@@ -478,10 +478,6 @@ class SetupWindow {
     }
 
     postponeSetup() {
-        if (this.applicationSettings?.editor) {
-            this.applicationSettings.editor.cancelSettings(); this.closeApplicationSettings();
-            return;
-        }
         this.cancelEditors(); cancelModelChecks(this); this.closed = true; this.releasePresentation(); this.window.close();
     }
 

@@ -140,17 +140,6 @@ export class UnitLimitsForm {
         }
         this.syncing = false;
     }
-    // capture and restore keep the form of a cancelled settings session.
-    capture() {
-        return {active: this.enable.active, rows: [...this.rows.values()].map(row => [row, row.text, row.edited])};
-    }
-    restore(snapshot) {
-        this.syncing = true;
-        this.enable.active = snapshot.active;
-        for (const [row, text, edited] of snapshot.rows) { row.text = text; row.edited = edited; }
-        this.syncing = false;
-        this.toggled(false);
-    }
     // setUsage shows the memory use of the slice beside the fields.
     setUsage(usage) {
         this.usage.visible = Boolean(usage);

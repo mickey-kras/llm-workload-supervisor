@@ -150,7 +150,7 @@ test('deselecting an existing application reviews only Supervisor removal and pr
     const profile = prepared({draft: {id: 'comfyui', label: 'ComfyUI', app: 'comfyui', binding: {unit: 'comfyui.service'}}}).profile;
     const ui = await launch({...options([installation()]), profiles: [profile], responses: {discover: {request: {...request, catalog: {version: 1, profiles: [profile]}}, units: [], applications: [installation()]}}});
     ui.by('Settings for ComfyUI').emit('clicked');
-    if (ui.by('Cancel')) await ui.by('Cancel').emit('clicked'); ui.edit(ui.by('Use ComfyUI'), 'active', false);
+    await ui.by('Back').emit('clicked'); ui.edit(ui.by('Use ComfyUI'), 'active', false);
     await (ui.by('Continue') ?? ui.by('Use installation')).emit('clicked');
     assert.deepEqual(JSON.parse(ui.calls.find(call => call.argv[1] === 'validate').input).catalog.profiles, []);
     assert.ok(ui.widgets.some(widget => widget.label?.includes('Their applications and files are preserved')));
