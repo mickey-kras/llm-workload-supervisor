@@ -17,8 +17,8 @@ function start(deferAction, {owned = false, fail, deferOccurrence = null} = {}) 
         prepare: prepared(owned), fingerprint: {sha256: 'fresh'}, 'sandbox-check': {status: 'ready', profileInstalled: true}}});
 }
 const settle = async () => { for (let turn = 0; turn < 5; turn++) await new Promise(resolve => setImmediate(resolve)); };
-// The footer spinner sits next to the Continue button.
-const spinner = ui => ui.widgets.find(widget => widget.widgetType === 'Spinner' && ui.widgets.some(parent => parent.children.includes(widget) && parent.children.includes(ui.by('Continue'))));
+// The footer spinner sits next to the Set up later button.
+const spinner = ui => ui.widgets.find(widget => widget.widgetType === 'Spinner' && ui.widgets.some(parent => parent.children.includes(widget) && parent.children.includes(ui.by('Set up later'))));
 async function chooseModel(ui) {
     ui.edit(ui.by('Use vLLM'), 'active', true);
     await ui.by('Continue').emit('clicked');
@@ -72,4 +72,20 @@ test('a failed step stops the spinner and leaves no step text behind', async () 
     assert.equal(spinner(ui).visible, false);
     assert.equal(ui.visible(ui.by('Checking the configuration…')), false);
     assert.ok(ui.visible(ui.by('Continue')), 'the user can correct and continue again');
+});
+
+test('Use installation in the settings of ComfyUI stops the spinner after its review', async () => {
+    const comfyui = {app: 'comfyui', label: 'ComfyUI', unit: 'comfyui.service', endpoint: 'http://127.0.0.1:8188', location: '/services/comfyui.service', recognized: true,
+        instanceStatus: 'not-running', configurationStatus: 'ready', binding: {unit: 'comfyui.service', cgroup: '/comfyui', healthURL: 'http://127.0.0.1:8188/system_stats'}};
+    const profile = {id: 'images', label: 'ComfyUI', adapter: 'systemd', unit: comfyui.unit, cgroup: '/comfyui', healthURL: comfyui.binding.healthURL,
+        bootPolicy: 'stop-to-idle', launchBinding: {runtime: 'comfyui', launchFile: '/services/comfyui.service'}};
+    const ui = await launch({deferAction: 'validate', responses: {discover: {request: structuredClone(request), units: [], applications: [comfyui]}, prepare: {profile}}});
+    await ui.click('Settings for ComfyUI');
+    const using = ui.by('Use installation').emit('clicked'); await settle();
+    assertWorking(ui, 'Checking the configuration…');
+    ui.finish(); await using; await settle();
+    assert.ok(ui.visible(ui.by('Finish setup')), 'the review reached Ready to finish');
+    assert.equal(ui.calls.some(call => call.argv[1] === 'sandbox-check'), false, 'ComfyUI needs no sandbox check');
+    assert.equal(spinner(ui).visible, false, 'the spinner stops without a sandbox check');
+    assert.equal(spinner(ui).spinning, false);
 });

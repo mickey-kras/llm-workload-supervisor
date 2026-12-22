@@ -323,7 +323,7 @@ class SetupWindow {
             this.reportError(limitSummary(error) ?? 'Review failed. Correct the fields above or reopen Manage workloads to refresh, then review again.', error);
             this.invalidate(); return false;
         }
-        finally { this.review.sensitive = true; }
+        finally { this.work.done(); this.review.sensitive = true; }
     }
 
     preparedStillCurrent({editor, result}) {
