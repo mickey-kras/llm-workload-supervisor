@@ -475,7 +475,7 @@ app.connect('activate', () => {
         await tabTo(ui, settingsGear);
         const settingsScroll = ui.scroll.get_vadjustment().value;
         await activate(ui, settingsGear, 'vLLM');
-        assert(ui.review.label === 'Use installation' && ui.later.label === 'Cancel', 'main settings uses fixed confirmation and cancel actions');
+        assert(ui.review.label === 'Use installation' && !ui.later.get_visible(), 'main settings uses a fixed confirmation action and no Cancel');
         assert(!ui.applicationGroup.get_mapped(), 'settings hides unrelated application cards');
         const selectedBeforeCancel = JSON.stringify(ui.drafts);
         await activate(ui, named(ui, 'Change installation…'), 'Change installation');
@@ -493,12 +493,12 @@ app.connect('activate', () => {
         await tabTo(ui, ui.review); run(['xdotool', 'key', 'space']); await delay(100);
         assert(ui.heading.label === 'vLLM' && ownsFocus(ui, named(ui, 'Change installation…')), 'Done restores main settings and originating navigation focus');
         await capture(ui, 'application-settings');
-        await tabTo(ui, ui.later); run(['xdotool', 'key', 'space']); await delay(150);
-        assert(ui.heading.label === 'Choose your applications', 'Cancel restores the originating screen');
-        assert(ownsFocus(ui, settingsGear), 'Cancel restores the originating gear focus');
-        assert(Math.abs(ui.scroll.get_vadjustment().value - settingsScroll) < 1, 'Cancel restores originating scroll position');
-        assert(ui.applicationCards.get('vllm').select.active, 'Cancel retains the selected application');
-        assert(JSON.stringify(ui.drafts) === selectedBeforeCancel, 'Cancel retains selected service and model');
+        await tabTo(ui, ui.settingsBack); run(['xdotool', 'key', 'space']); await delay(150);
+        assert(ui.heading.label === 'Choose your applications', 'Back restores the originating screen');
+        assert(ownsFocus(ui, settingsGear), 'Back restores the originating gear focus');
+        assert(Math.abs(ui.scroll.get_vadjustment().value - settingsScroll) < 1, 'Back restores originating scroll position');
+        assert(ui.applicationCards.get('vllm').select.active, 'Back retains the selected application');
+        assert(JSON.stringify(ui.drafts) === selectedBeforeCancel, 'Back retains selected service and model');
         await capture(ui, 'application-settings-return');
         ui.applicationCards.get('comfyui').select.active = true;
         ui.applicationCards.get('vllm').select.active = true;
@@ -582,15 +582,15 @@ app.connect('activate', () => {
             const noticeIcon = widgets(notice[0]).find(widget => widget instanceof Gtk.Image);
             assert(noticeIcon?.icon_name === (ready ? 'emblem-ok-symbolic' : 'dialog-warning-symbolic'), 'configuration notice uses native success/warning symbol');
             if (!ready) assert(widgets(notice[0]).includes(named(ui, 'View details')), 'View details belongs to the warning card');
-            await settingsTree(ui, `settings-${state}`, 'Back', [{name: identity}, button('Use installation', ready), button('Cancel')],
-                ['Display name', 'Health endpoint', 'Measured VRAM requirement (MiB; optional)', 'Copy details'],
+            await settingsTree(ui, `settings-${state}`, 'Back', [{name: identity}, button('Use installation', ready)],
+                ['Display name', 'Health endpoint', 'Measured VRAM requirement (MiB; optional)', 'Copy details', 'Cancel'],
                 ready ? ['Ready for setup', 'Checks passed. The workload runs on the GPU when you first start it.'] : state === 'unsupported-home' ? ['HOME uses an unsupported format.'] : state === 'gpu-unresolved' ? ['Needs setup', 'GPU identity needs setup. Review'] : ['Needs setup']);
             await capture(ui, `settings-${state}`);
             if (state === 'ready') {
                 await capture(ui, 'settings-stopped');
                 await activate(ui, named(ui, 'Change installation…'), 'Change installation');
                 const choice = `ComfyUI · ${longIdentity} · stopped`;
-                await settingsTree(ui, 'installation-long-identity', 'Back', [button(choice), button('Done'), button('Cancel')]);
+                await settingsTree(ui, 'installation-long-identity', 'Back', [button(choice), button('Done')], ['Cancel']);
                 wrapping(ui, choice);
                 await capture(ui, 'settings-installation-long-identity');
                 await tabTo(ui, named(ui, choice)); run(['xdotool', 'key', 'space']); await delay(80);
@@ -598,8 +598,8 @@ app.connect('activate', () => {
             }
             if (!ready) {
                 await activate(ui, named(ui, 'View details'), 'Configuration details');
-                await settingsTree(ui, `configuration-${state}`, 'Back', [button('Copy details'), button('Check again'), button('Cancel')],
-                    ['Display name', 'Measured VRAM requirement (MiB; optional)'], state === 'unsupported-trust' ? ['Untrusted path:', diagnosticEvidence] : [state === 'unreachable' ? 'Address unreachable.' : diagnosticEvidence]);
+                await settingsTree(ui, `configuration-${state}`, 'Back', [button('Copy details'), button('Check again')],
+                    ['Display name', 'Measured VRAM requirement (MiB; optional)', 'Cancel'], state === 'unsupported-trust' ? ['Untrusted path:', diagnosticEvidence] : [state === 'unreachable' ? 'Address unreachable.' : diagnosticEvidence]);
                 const detail = widgets(ui.window).find(widget => widget instanceof Gtk.Label && widget.get_mapped() && widget.has_css_class('monospace'));
                 assert(detail, 'configuration diagnostics use actual selectable GTK text');
                 wrapping(ui, detail.label);
@@ -655,12 +655,12 @@ app.connect('activate', () => {
         }
         const unresolvedGear = ui.applicationCards.get('vllm').gear;
         await activate(ui, unresolvedGear, 'vLLM');
-        await settingsTree(ui, 'included-unresolved-settings', 'Back', [button('Use installation', false), button('View details'), button('Cancel')], [], ['Needs setup']);
+        await settingsTree(ui, 'included-unresolved-settings', 'Back', [button('Use installation', false), button('View details')], ['Cancel'], ['Needs setup']);
         await capture(ui, 'included-unresolved-settings');
         await activate(ui, named(ui, 'View details'), 'Configuration details');
-        await settingsTree(ui, 'included-unresolved-details', 'Back', [button('Copy details'), button('Check again'), button('Cancel')]);
-        await tabTo(ui, ui.later); run(['xdotool', 'key', 'space']); await delay(80);
-        assert(ui.applicationCards.get('vllm').select.active && ownsFocus(ui, unresolvedGear), 'Cancel preserves include intent and returns keyboard focus');
+        await settingsTree(ui, 'included-unresolved-details', 'Back', [button('Copy details'), button('Check again')], ['Cancel']);
+        for (let step = 0; step < 2; step++) { await tabTo(ui, ui.settingsBack); run(['xdotool', 'key', 'space']); await delay(80); }
+        assert(ui.applicationCards.get('vllm').select.active && ownsFocus(ui, unresolvedGear), 'Back preserves include intent and returns keyboard focus');
         await activate(ui, ui.applicationCards.get('comfyui').gear, 'ComfyUI');
         await activate(ui, ui.review, 'Choose models');
         await tabTo(ui, ui.review); run(['xdotool', 'key', 'space']); await delay(100);
@@ -680,7 +680,7 @@ app.connect('activate', () => {
         const settingsEditor = ui.applicationSettings.editor;
         const beforeOverrides = JSON.stringify(settingsEditor.settingsOverrides());
         await activate(ui, named(ui, 'Advanced settings'), 'Advanced settings');
-        await settingsTree(ui, 'settings-advanced', 'Back', [button('Resource checks'), button('Launch details'), button('Review changes'), button('Cancel')], ['Copy details']);
+        await settingsTree(ui, 'settings-advanced', 'Back', [button('Resource checks'), button('Launch details'), button('Review changes')], ['Copy details', 'Cancel']);
         const displayName = widgets(ui.window).find(widget => widget instanceof Adw.EntryRow && widget.title === 'Display name' && widget.get_mapped());
         assert(displayName, 'display name is editable on Advanced settings');
         await tabTo(ui, displayName); run(['xdotool', 'key', 'ctrl+a']); run(['xdotool', 'type', '--clearmodifiers', 'Draft ComfyUI name']); await delay(80);
@@ -689,7 +689,7 @@ app.connect('activate', () => {
         for (const [navigation, heading, screenshot] of [['Resource checks', 'Resource checks', 'settings-resource-checks'], ['Launch details', 'Launch details', 'settings-launch-details']]) {
             const origin = named(ui, navigation);
             await activate(ui, origin, heading);
-            await settingsTree(ui, screenshot, 'Back', [button('Done'), button('Cancel')], ['Copy details']);
+            await settingsTree(ui, screenshot, 'Back', [button('Done')], ['Copy details', 'Cancel']);
             if (heading === 'Resource checks') {
                 const capacity = widgets(ui.window).find(widget => widget instanceof Adw.EntryRow && widget.title === 'Measured VRAM requirement (MiB; optional)' && widget.get_mapped());
                 assert(capacity, 'resource requirement is a native optional entry');
@@ -707,9 +707,9 @@ app.connect('activate', () => {
             await tabTo(ui, ui.review); run(['xdotool', 'key', 'space']); await delay(100);
             assert(ui.heading.label === 'Advanced settings' && ownsFocus(ui, origin), `${heading} Done restores originating navigation focus`);
         }
-        await tabTo(ui, ui.later); run(['xdotool', 'key', 'space']); await delay(120);
-        assert(ui.heading.label === 'Choose your applications' && JSON.stringify(ui.drafts) === beforeDraft && JSON.stringify(settingsEditor.settingsOverrides()) === beforeOverrides, 'Cancel discards native advanced draft and resource edits');
-        await capture(ui, 'settings-draft-cancelled');
+        for (let step = 0; step < 2; step++) { await tabTo(ui, ui.settingsBack); run(['xdotool', 'key', 'space']); await delay(120); }
+        assert(ui.heading.label === 'Choose your applications' && JSON.stringify(ui.drafts) !== beforeDraft && JSON.stringify(settingsEditor.settingsOverrides()) !== beforeOverrides && settingsEditor.settingsOverrides().requiredMiB === 512, 'Back keeps native advanced draft and resource edits');
+        await capture(ui, 'settings-draft-kept');
         await tabTo(ui, ui.setupSettings); run(['xdotool', 'key', 'space']); await delay(80);
         await tabTo(ui, named(ui, 'Host protection')); run(['xdotool', 'key', 'space']);
         await waitFor(() => ui.hostPage && ui.hostProtection.page.get_mapped(), 'Host protection page opens');
