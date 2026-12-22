@@ -118,6 +118,8 @@ nfpms:
         dst: /usr/share/llm-workload-supervisor/model-check-run.mjs
       - src: clients/setup/finish-checks.mjs
         dst: /usr/share/llm-workload-supervisor/finish-checks.mjs
+      - src: clients/setup/progress.mjs
+        dst: /usr/share/llm-workload-supervisor/progress.mjs
       - src: clients/setup/model-reasons.mjs
         dst: /usr/share/llm-workload-supervisor/model-reasons.mjs
       - src: clients/setup/model-report.mjs

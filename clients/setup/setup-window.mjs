@@ -17,6 +17,7 @@ import {servingSummary, servingSummaries} from './serving-ui.mjs';
 import {hostRequest} from './host-protection.mjs';
 import {createHostProtection} from './host-page.mjs';
 import {FinishChecks, blockedWorkloads} from './finish-checks.mjs';
+import {Progress, joinLabels} from './progress.mjs';
 import {cancelModelChecks, clearSummaryStatus, dropModelStatus, loadModelStatus, modelStatusLine, refreshModelStatus, showModelStatus} from './model-status.mjs';
 
 // The caller supplies transport; fixture callers never invoke the production subprocess.
@@ -83,6 +84,7 @@ class SetupWindow {
             this[name] = this[name].bind(this);
         createShell(this); createSettings(this); createApplicationCards(this); createFooter(this); createHostProtection(this);
         this.finishChecks = new FinishChecks(this); this.donePage.append(this.finishChecks.root);
+        this.work = new Progress(this);
         this.unchanged = false;
         this.review.connect('clicked', () => {
             if (this.hostPage) return this.closeHostProtection();
@@ -292,15 +294,20 @@ class SetupWindow {
                 if (external.length) {
                     await external.reduce(async (previous, profile) => {
                         await previous;
+                        this.work.show(`Reading the launch file of ${profile.label || profile.id}…`);
                         const result = JSON.parse(await this.command(['/usr/bin/llm-setup', 'fingerprint'], JSON.stringify({binding: profile.nativeModel})));
                         recordFingerprint(profile.nativeModel, result);
                     }, Promise.resolve());
                 }
                 candidate.request = JSON.stringify(snapshot);
             }
+            this.work.show('Checking the configuration…');
             const preview = JSON.parse(await this.command(['/usr/bin/llm-setup', 'validate'], candidate.request));
             this.hostProtection.setStep(preview.hostCap);
-            if (!this.pending) await this.command(['/usr/bin/llm-setup', 'verify-bindings'], candidate.request);
+            if (!this.pending) {
+                this.work.show('Checking that each workload matches its service…');
+                await this.command(['/usr/bin/llm-setup', 'verify-bindings'], candidate.request);
+            }
             if (!current() || !this.reviewed.accept(candidate)) {
                 this.status.label = 'Configuration changed during review. Review the updated configuration.';
                 return;
@@ -316,7 +323,7 @@ class SetupWindow {
             this.reportError(limitSummary(error) ?? 'Review failed. Correct the fields above or reopen Manage workloads to refresh, then review again.', error);
             this.invalidate(); return false;
         }
-        finally { this.review.sensitive = true; }
+        finally { this.work.done(); this.review.sensitive = true; }
     }
 
     preparedStillCurrent({editor, result}) {
@@ -354,6 +361,7 @@ class SetupWindow {
         const generation = this.draftGeneration;
         try {
             // With nothing to check, review starts in this turn, as it did before.
+            if (editors.length) this.work.show(`Checking ${joinLabels(editors.map(editor => applications.find(app => app.id === editor.app).label))} without starting anything…`);
             const prepared = editors.length ? await prepareEditors(editors) : [];
             const current = () => !this.closed && generation === this.draftGeneration && prepared.every(this.preparedStillCurrent);
             if (!current()) { this.status.label = 'The selected application changed while checking it. Reopen setup to refresh.'; this.status.visible = true; return; }
@@ -376,7 +384,7 @@ class SetupWindow {
             };
             if (await this.reviewConfiguration({items, current, commit})) await this.showFinish(items);
         } catch (error) { this.reportContinueError(error); this.invalidate(); }
-        finally { this.review.sensitive = true; }
+        finally { this.work.done(); this.review.sensitive = true; }
     }
 
     // reportContinueError names the application and the fix when an editor
@@ -506,7 +514,9 @@ class SetupWindow {
         const card = this.sandboxCard;
         if (!usesSandbox(this.sandboxItems ?? [])) { card.root.visible = card.action.visible = false; this.apply.sensitive = this.ready; return; }
         let check;
+        this.work.show('Checking the vLLM sandbox…');
         try { check = JSON.parse(await this.command(['/usr/bin/llm-setup', 'sandbox-check'])); } catch (error) { check = {status: 'unknown', detail: error.message}; }
+        finally { this.work.done(); }
         if (this.closed || this.step !== 2) return;
         this.sandbox = check;
         const message = sandboxMessages[check.status] ?? sandboxMessages.unknown;
@@ -587,6 +597,7 @@ class SetupWindow {
     }
 
     async initialize() {
+        this.work.show('Checking your desktop and available services…');
         try {
             const version = await this.command(['/usr/bin/gnome-shell', '--version']);
             if (!/\b50(?:\.|\s|$)/.test(version) || !GLib.getenv('XDG_CURRENT_DESKTOP')?.includes('GNOME'))
@@ -618,6 +629,7 @@ class SetupWindow {
             if (draftWarning) this.reportError('Remove unsupported saved selections, then save. Other selections are kept.', new Error(draftWarning));
             if (this.discoveryErrors.length) this.reportError('Some installations could not be checked. Choose an application location or reopen setup to retry discovery.', new Error(this.discoveryErrors.join('\n')));
         } catch (error) { this.status.label = error.message; this.status.visible = true; this.review.sensitive = false; }
+        finally { this.work.done(); }
     }
 }
 
