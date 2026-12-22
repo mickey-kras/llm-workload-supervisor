@@ -137,6 +137,24 @@ test('disable stops a running check', async () => {
     assert.equal(procs[0].killed, true);
 });
 
+test('a switch to another workload stops the check of the refused one', async () => {
+    const { e, procs, texts } = await refused([{ lines: [line(reading), entry(false)], hold: true }]);
+    e.checkModel();
+    const withChat = (target) => {
+        const s = status('user', target);
+        return { ...s, workloads: [...s.workloads, { id: 'chat', label: 'Chat' }] };
+    };
+    e._transport.call = async (request) => ({ code: 'ok', status: withChat(request.target ?? 'idle') });
+    await e._call('status');
+    assert.equal(procs[0].killed, false, 'a status alone keeps the check');
+    e._workloadItems.find((w) => w.id === 'chat').item.action(); await settle();
+    assert.equal(procs[0].killed, true, 'no check runs without Stop check');
+    assert.deepEqual(texts(), []);
+    procs[0].release(); await settle();
+    assert.deepEqual(texts(), [], 'a late line changes nothing');
+    e.disable();
+});
+
 test('progress lines are checked before they are shown', () => {
     assert.deepEqual(progressOf(line(reading)), reading);
     for (const bad of ['{"other":1}', '{"progress": not json', line(null), line({ ...reading, file: 'a\u202eb' }), line({ ...reading, file: '' }),

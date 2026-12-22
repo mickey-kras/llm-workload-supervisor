@@ -321,10 +321,15 @@ export default class GPUControl extends Extension {
         this._gpuActions.push({ pid: null, item: retry });
     }
     // The model check section shows why the target did not start, and
-    // the check of its model. A finished run stays until Retry.
+    // the check of its model. A finished run stays until Retry. A run
+    // whose target is no longer the refused one stops, so that no check
+    // runs without its Stop check action.
     _renderCheck(m, needsCheck) {
         const run = this._checkRun?.target === needsCheck?.target ? this._checkRun : null;
-        if (!run && this._checkRun?.state !== 'running') this._checkRun = null;
+        if (!run && this._checkRun) {
+            if (this._checkRun.state === 'running') this._checkRun.check.stop();
+            this._checkRun = null;
+        }
         const allowed = Main.sessionMode.allowSettings;
         const key = JSON.stringify([needsCheck, run?.state ?? null, allowed]);
         if (key !== this._checkKey) {
