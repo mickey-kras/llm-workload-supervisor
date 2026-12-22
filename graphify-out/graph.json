@@ -24321,7 +24321,7 @@
       "relation": "calls",
       "source": "internal_setup_application_probe_probeexecutabledirectory",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L322",
+      "source_location": "L328",
       "target": "internal_setup_application_probe_candidate",
       "weight": 1.0
     },
@@ -25485,7 +25485,7 @@
       "relation": "calls",
       "source": "internal_setup_discovery_discoverownedunits",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L187",
+      "source_location": "L188",
       "target": "internal_setup_discovery_discoveredownedunitstatus",
       "weight": 1.0
     },
@@ -25497,7 +25497,7 @@
       "relation": "calls",
       "source": "internal_setup_discovery_inspectgpuinventory",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L268",
+      "source_location": "L269",
       "target": "internal_setup_discovery_physicalgpuinventory",
       "weight": 1.0
     },
@@ -26759,6 +26759,210 @@
       "source_file": "internal/setup/model_check.go",
       "source_location": "L158",
       "target": "internal_setup_model_check_loadwritetarget",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_addlibrarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L137",
+      "target": "internal_setup_model_library_libraryroots",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_addlibrarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L141",
+      "target": "internal_setup_model_library_librarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_addlibrarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L148",
+      "target": "internal_setup_model_library_mergemodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_librarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L58",
+      "target": "internal_setup_model_library_libraryfolder",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_librarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L67",
+      "target": "internal_setup_model_library_librarycandidates",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_libraryroots",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L28",
+      "target": "internal_setup_model_library_libraryroot",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_offerlibrarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L129",
+      "target": "internal_setup_model_library_addlibrarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testchosenmodelfolderoffersthefoldersbesideit",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L141",
+      "target": "internal_setup_model_library_test_librarymodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testchosenmodelfolderoffersthefoldersbesideit",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L147",
+      "target": "internal_setup_model_library_test_modelids",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testdiscoveryofferslibrarymodelstonewownedlaunches",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L111",
+      "target": "internal_setup_model_library_test_librarymodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testdiscoveryofferslibrarymodelstonewownedlaunches",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L117",
+      "target": "internal_setup_model_library_test_ownedprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testdiscoveryofferslibrarymodelstonewownedlaunches",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L121",
+      "target": "internal_setup_model_library_test_modelids",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testlibrarylistsonlymodelfolders",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L51",
+      "target": "internal_setup_model_library_test_librarymodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testlibrarynamesthefolderofmodelswiththesamename",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L82",
+      "target": "internal_setup_model_library_test_librarymodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testlibraryrootsaretheparentsofconfiguredmodels",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L40",
+      "target": "internal_setup_model_library_test_ownedprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testlibrarystopswhencancelled",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L102",
+      "target": "internal_setup_model_library_test_ownedprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testlibrarystopswhencancelled",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L95",
+      "target": "internal_setup_model_library_test_librarymodel",
       "weight": 1.0
     },
     {
@@ -39417,7 +39621,7 @@
       "relation": "calls",
       "source": "setup_backend_discover",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L88",
+      "source_location": "L89",
       "target": "internal_setup_discovery_discoverownedunits",
       "weight": 1.0
     },
@@ -39429,7 +39633,7 @@
       "relation": "calls",
       "source": "setup_backend_discoverescaperoutes",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L125",
+      "source_location": "L126",
       "target": "internal_setup_discovery_trustfailure",
       "weight": 1.0
     },
@@ -39441,7 +39645,7 @@
       "relation": "calls",
       "source": "setup_backend_discovergpuinventory",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L257",
+      "source_location": "L258",
       "target": "internal_setup_discovery_inspectgpuinventory",
       "weight": 1.0
     },
@@ -49893,7 +50097,7 @@
       "relation": "references",
       "source": "setup_applicationhttp",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L272",
+      "source_location": "L278",
       "target": "go_type_net_http_client",
       "weight": 1.0
     },
@@ -90286,6 +90490,174 @@
       "confidence_score": 1.0,
       "context": "import",
       "relation": "imports_from",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L10",
+      "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L12",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L4",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L5",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L6",
+      "target": "go_pkg_io",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L7",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L8",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L9",
+      "target": "go_pkg_sort",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L10",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L4",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L5",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L7",
+      "target": "go_pkg_reflect",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_testing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
       "source": "internal_setup_model_status",
       "source_file": "internal/setup/model_status.go",
       "source_location": "L10",
@@ -127608,7 +127980,7 @@
       "relation": "references",
       "source": "internal_setup_application_probe_probeexecutabledirectory",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L308",
+      "source_location": "L314",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -127620,7 +127992,7 @@
       "relation": "references",
       "source": "internal_setup_application_probe_probeexecutabledirectory",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L308",
+      "source_location": "L314",
       "target": "internal_setup_application_probe_go_setup_proberequest",
       "weight": 1.0
     },
@@ -127730,6 +128102,18 @@
       "source_file": "internal/setup/application_probe.go",
       "source_location": "L233",
       "target": "internal_setup_application_probe_go_setup_proberequest",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_application_probe_referencedcandidate",
+      "source_file": "internal/setup/application_probe.go",
+      "source_location": "L263",
+      "target": "go_type_context_context",
       "weight": 1.0
     },
     {
@@ -129480,7 +129864,7 @@
       "relation": "references",
       "source": "internal_setup_discovery_discovercurrent",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L193",
+      "source_location": "L194",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -129492,7 +129876,7 @@
       "relation": "references",
       "source": "internal_setup_discovery_discovercurrent",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L193",
+      "source_location": "L194",
       "target": "internal_setup_discovery_go_setup_discovery",
       "weight": 1.0
     },
@@ -129504,7 +129888,7 @@
       "relation": "references",
       "source": "internal_setup_discovery_discoverownedunits",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L150",
+      "source_location": "L151",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_catalog",
       "weight": 1.0
     },
@@ -129516,7 +129900,7 @@
       "relation": "references",
       "source": "internal_setup_discovery_inspectgpuinventory",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L260",
+      "source_location": "L261",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -131510,6 +131894,210 @@
       "source_file": "internal/setup/model_fixture_test.go",
       "source_location": "L13",
       "target": "go_type_testing_m",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_addlibrarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L136",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_addlibrarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L136",
+      "target": "internal_setup_discovery_go_setup_discovery",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_libraryfolder",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L70",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_librarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L55",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_libraryroots",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L21",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_mergemodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L154",
+      "target": "setup_modelcandidate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_offerlibrarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L128",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_offerlibrarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L128",
+      "target": "internal_setup_discovery_go_setup_discovery",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_test_librarymodel",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L14",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_test_modelids",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L30",
+      "target": "setup_modelcandidate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_test_testchosenmodelfolderoffersthefoldersbesideit",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L139",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_test_testdiscoveryofferslibrarymodelstonewownedlaunches",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L109",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_test_testdiscoverywithoutconfiguredmodelsscansnothing",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L132",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_test_testlibrarylistsonlymodelfolders",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L49",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_test_testlibrarynamesthefolderofmodelswiththesamename",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L80",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_test_testlibraryrootsaretheparentsofconfiguredmodels",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L38",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_test_testlibrarystopswhencancelled",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L93",
+      "target": "go_type_testing_t",
       "weight": 1.0
     },
     {
@@ -156228,7 +156816,7 @@
       "relation": "references",
       "source": "setup_applicationhttp_get",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L278",
+      "source_location": "L284",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -156648,7 +157236,7 @@
       "relation": "references",
       "source": "setup_backend_discoverescaperoutes",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L108",
+      "source_location": "L109",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -156660,7 +157248,7 @@
       "relation": "references",
       "source": "setup_backend_discoverescaperoutes",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L108",
+      "source_location": "L109",
       "target": "internal_setup_discovery_go_setup_discovery",
       "weight": 1.0
     },
@@ -156672,7 +157260,7 @@
       "relation": "references",
       "source": "setup_backend_discovergpuinventory",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L252",
+      "source_location": "L253",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -156684,7 +157272,7 @@
       "relation": "references",
       "source": "setup_backend_discovergpuinventory",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L252",
+      "source_location": "L253",
       "target": "internal_setup_discovery_go_setup_discovery",
       "weight": 1.0
     },
@@ -171288,7 +171876,7 @@
       "relation": "references",
       "source": "internal_setup_application_probe_probeexecutabledirectory",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L308",
+      "source_location": "L314",
       "target": "internal_setup_application_probe_go_setup_applicationcandidate",
       "weight": 1.0
     },
@@ -171456,7 +172044,7 @@
       "relation": "references",
       "source": "internal_setup_discovery_discoveredownedunitstatus",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L221",
+      "source_location": "L222",
       "target": "setup_ownedunitstatus",
       "weight": 1.0
     },
@@ -171468,7 +172056,7 @@
       "relation": "references",
       "source": "internal_setup_discovery_discoverownedunits",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L150",
+      "source_location": "L151",
       "target": "setup_ownedunitstatus",
       "weight": 1.0
     },
@@ -171962,6 +172550,42 @@
       "source_file": "internal/setup/model_check_test.go",
       "source_location": "L102",
       "target": "setup_checktarget",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_librarycandidates",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L105",
+      "target": "setup_modelcandidate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_librarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L55",
+      "target": "setup_modelcandidate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_setup_model_library_test_ownedprofile",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L26",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
     {
@@ -185282,7 +185906,7 @@
       "relation": "contains",
       "source": "docs_operations_continuous_integration_coverage",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L232",
+      "source_location": "L234",
       "target": "docs_operations_installed_applications_that_need_correction",
       "weight": 1.0
     },
@@ -185293,7 +185917,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L808",
+      "source_location": "L810",
       "target": "docs_operations_placement",
       "weight": 1.0
     },
@@ -185304,7 +185928,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L812",
+      "source_location": "L814",
       "target": "docs_operations_before_enablement",
       "weight": 1.0
     },
@@ -185315,7 +185939,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L818",
+      "source_location": "L820",
       "target": "docs_operations_activation",
       "weight": 1.0
     },
@@ -185326,7 +185950,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L822",
+      "source_location": "L824",
       "target": "docs_operations_idle_transition",
       "weight": 1.0
     },
@@ -185337,7 +185961,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L835",
+      "source_location": "L837",
       "target": "docs_operations_idle_inputs",
       "weight": 1.0
     },
@@ -185348,7 +185972,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L841",
+      "source_location": "L843",
       "target": "docs_operations_ownership_transfer_with_an_armed_idle_deadline",
       "weight": 1.0
     },
@@ -185359,7 +185983,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L845",
+      "source_location": "L847",
       "target": "docs_operations_activity_definition",
       "weight": 1.0
     },
@@ -185370,7 +185994,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L849",
+      "source_location": "L851",
       "target": "docs_operations_settings",
       "weight": 1.0
     },
@@ -185381,7 +186005,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L855",
+      "source_location": "L857",
       "target": "docs_operations_status_interface",
       "weight": 1.0
     },
@@ -185392,7 +186016,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L859",
+      "source_location": "L861",
       "target": "docs_operations_boundaries",
       "weight": 1.0
     },
@@ -185403,7 +186027,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L863",
+      "source_location": "L865",
       "target": "docs_operations_acceptance",
       "weight": 1.0
     },
@@ -185414,7 +186038,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L250",
+      "source_location": "L252",
       "target": "docs_operations_use_and_recover_workloads",
       "weight": 1.0
     },
@@ -185425,7 +186049,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L396",
+      "source_location": "L398",
       "target": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "weight": 1.0
     },
@@ -185436,7 +186060,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L500",
+      "source_location": "L502",
       "target": "docs_operations_local_operator_protocol",
       "weight": 1.0
     },
@@ -185447,7 +186071,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L739",
+      "source_location": "L741",
       "target": "docs_operations_optional_requester_ingress",
       "weight": 1.0
     },
@@ -185469,7 +186093,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L804",
+      "source_location": "L806",
       "target": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "weight": 1.0
     },
@@ -185480,7 +186104,18 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L131",
+      "source_location": "L100",
+      "target": "docs_operations_model_files_in_a_managed_vllm_launch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "docs_operations_local_gnome_desktop_installation",
+      "source_file": "docs/OPERATIONS.md",
+      "source_location": "L133",
       "target": "docs_operations_vllm_kv_cache_and_batching_options",
       "weight": 1.0
     },
@@ -185502,7 +186137,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L175",
+      "source_location": "L177",
       "target": "docs_operations_upgrade_and_interrupted_activation",
       "weight": 1.0
     },
@@ -185513,7 +186148,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L203",
+      "source_location": "L205",
       "target": "docs_operations_restore_and_rollback",
       "weight": 1.0
     },
@@ -185524,7 +186159,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L222",
+      "source_location": "L224",
       "target": "docs_operations_remove_and_reinstall",
       "weight": 1.0
     },
@@ -185535,7 +186170,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L228",
+      "source_location": "L230",
       "target": "docs_operations_continuous_integration_coverage",
       "weight": 1.0
     },
@@ -185557,19 +186192,8 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L64",
+      "source_location": "L66",
       "target": "docs_operations_application_discovery",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "docs_operations_local_gnome_desktop_installation",
-      "source_file": "docs/OPERATIONS.md",
-      "source_location": "L98",
-      "target": "docs_operations_model_files_in_a_managed_vllm_launch",
       "weight": 1.0
     },
     {
@@ -185579,7 +186203,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L508",
+      "source_location": "L510",
       "target": "docs_operations_request_and_response",
       "weight": 1.0
     },
@@ -185590,7 +186214,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L540",
+      "source_location": "L542",
       "target": "docs_operations_other_programs_on_the_gpu",
       "weight": 1.0
     },
@@ -185601,7 +186225,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L569",
+      "source_location": "L571",
       "target": "docs_operations_limit_checks",
       "weight": 1.0
     },
@@ -185612,7 +186236,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L615",
+      "source_location": "L617",
       "target": "docs_operations_operator_settings",
       "weight": 1.0
     },
@@ -185623,7 +186247,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L637",
+      "source_location": "L639",
       "target": "docs_operations_demand_activation",
       "weight": 1.0
     },
@@ -185634,7 +186258,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L669",
+      "source_location": "L671",
       "target": "docs_operations_inactivity_policy_tick",
       "weight": 1.0
     },
@@ -185645,7 +186269,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L681",
+      "source_location": "L683",
       "target": "docs_operations_lifetimes_and_limits",
       "weight": 1.0
     },
@@ -185656,7 +186280,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L699",
+      "source_location": "L701",
       "target": "docs_operations_client_for_the_gnome_shell_extension",
       "weight": 1.0
     },
@@ -185667,7 +186291,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L402",
+      "source_location": "L404",
       "target": "docs_operations_make_a_backup_before_an_upgrade",
       "weight": 1.0
     },
@@ -185678,7 +186302,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L416",
+      "source_location": "L418",
       "target": "docs_operations_pre_migration_snapshots",
       "weight": 1.0
     },
@@ -185689,7 +186313,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L434",
+      "source_location": "L436",
       "target": "docs_operations_restore_a_backup",
       "weight": 1.0
     },
@@ -185700,7 +186324,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L476",
+      "source_location": "L478",
       "target": "docs_operations_roll_back_a_release",
       "weight": 1.0
     },
@@ -185711,7 +186335,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L743",
+      "source_location": "L745",
       "target": "docs_operations_configuration",
       "weight": 1.0
     },
@@ -185722,7 +186346,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L770",
+      "source_location": "L772",
       "target": "docs_operations_requests_and_cancellation",
       "weight": 1.0
     },
@@ -185733,7 +186357,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L798",
+      "source_location": "L800",
       "target": "docs_operations_durable_evidence",
       "weight": 1.0
     },
@@ -185744,7 +186368,7 @@
       "relation": "contains",
       "source": "docs_operations_ownership_and_unfinished_work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L347",
+      "source_location": "L349",
       "target": "docs_operations_recover_after_a_failed_transfer_or_switch",
       "weight": 1.0
     },
@@ -185755,7 +186379,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L256",
+      "source_location": "L258",
       "target": "docs_operations_check_the_deployment",
       "weight": 1.0
     },
@@ -185766,7 +186390,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L268",
+      "source_location": "L270",
       "target": "docs_operations_switch_workloads",
       "weight": 1.0
     },
@@ -185777,7 +186401,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L278",
+      "source_location": "L280",
       "target": "docs_operations_boot_and_explicit_recovery",
       "weight": 1.0
     },
@@ -185788,7 +186412,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L303",
+      "source_location": "L305",
       "target": "docs_operations_interrupted_legacy_discovery",
       "weight": 1.0
     },
@@ -185799,7 +186423,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L321",
+      "source_location": "L323",
       "target": "docs_operations_ownership_and_unfinished_work",
       "weight": 1.0
     },
@@ -185810,7 +186434,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L357",
+      "source_location": "L359",
       "target": "docs_operations_resolve_orphaned_work",
       "weight": 1.0
     },
@@ -185821,7 +186445,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L371",
+      "source_location": "L373",
       "target": "docs_operations_restore_state",
       "weight": 1.0
     },
@@ -185832,7 +186456,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L377",
+      "source_location": "L379",
       "target": "docs_operations_keep_or_archive_audit_history",
       "weight": 1.0
     },
@@ -185843,7 +186467,7 @@
       "relation": "contains",
       "source": "docs_operations_vllm_kv_cache_and_batching_options",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L159",
+      "source_location": "L161",
       "target": "docs_operations_setup_controls",
       "weight": 1.0
     },
@@ -185854,7 +186478,7 @@
       "relation": "contains",
       "source": "docs_operations_vllm_kv_cache_and_batching_options",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L169",
+      "source_location": "L171",
       "target": "docs_operations_capacity_admission",
       "weight": 1.0
     },
@@ -209295,7 +209919,7 @@
       "relation": "contains",
       "source": "internal_setup_application_probe",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L271",
+      "source_location": "L277",
       "target": "setup_applicationhttp",
       "weight": 1.0
     },
@@ -209306,7 +209930,7 @@
       "relation": "contains",
       "source": "internal_setup_application_probe",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L275",
+      "source_location": "L281",
       "target": "setup_probehttperror",
       "weight": 1.0
     },
@@ -209317,7 +209941,7 @@
       "relation": "contains",
       "source": "internal_setup_application_probe",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L308",
+      "source_location": "L314",
       "target": "internal_setup_application_probe_probeexecutabledirectory",
       "weight": 1.0
     },
@@ -211033,7 +211657,7 @@
       "relation": "contains",
       "source": "internal_setup_discovery",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L135",
+      "source_location": "L136",
       "target": "internal_setup_discovery_trustfailure",
       "weight": 1.0
     },
@@ -211044,7 +211668,7 @@
       "relation": "contains",
       "source": "internal_setup_discovery",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L150",
+      "source_location": "L151",
       "target": "internal_setup_discovery_discoverownedunits",
       "weight": 1.0
     },
@@ -211055,7 +211679,7 @@
       "relation": "contains",
       "source": "internal_setup_discovery",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L193",
+      "source_location": "L194",
       "target": "internal_setup_discovery_discovercurrent",
       "weight": 1.0
     },
@@ -211077,7 +211701,7 @@
       "relation": "contains",
       "source": "internal_setup_discovery",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L210",
+      "source_location": "L211",
       "target": "internal_setup_discovery_serviceunits",
       "weight": 1.0
     },
@@ -211088,7 +211712,7 @@
       "relation": "contains",
       "source": "internal_setup_discovery",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L221",
+      "source_location": "L222",
       "target": "internal_setup_discovery_discoveredownedunitstatus",
       "weight": 1.0
     },
@@ -211099,7 +211723,7 @@
       "relation": "contains",
       "source": "internal_setup_discovery",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L235",
+      "source_location": "L236",
       "target": "internal_setup_discovery_physicalgpuinventory",
       "weight": 1.0
     },
@@ -211110,7 +211734,7 @@
       "relation": "contains",
       "source": "internal_setup_discovery",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L260",
+      "source_location": "L261",
       "target": "internal_setup_discovery_inspectgpuinventory",
       "weight": 1.0
     },
@@ -213048,6 +213672,204 @@
       "source_file": "internal/setup/model_fixture_test.go",
       "source_location": "L25",
       "target": "internal_setup_model_fixture_test_testmodelpath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L105",
+      "target": "internal_setup_model_library_librarycandidates",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L128",
+      "target": "internal_setup_model_library_offerlibrarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L136",
+      "target": "internal_setup_model_library_addlibrarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L154",
+      "target": "internal_setup_model_library_mergemodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L21",
+      "target": "internal_setup_model_library_libraryroots",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L39",
+      "target": "internal_setup_model_library_libraryroot",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L55",
+      "target": "internal_setup_model_library_librarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L70",
+      "target": "internal_setup_model_library_libraryfolder",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L109",
+      "target": "internal_setup_model_library_test_testdiscoveryofferslibrarymodelstonewownedlaunches",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L132",
+      "target": "internal_setup_model_library_test_testdiscoverywithoutconfiguredmodelsscansnothing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L139",
+      "target": "internal_setup_model_library_test_testchosenmodelfolderoffersthefoldersbesideit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L14",
+      "target": "internal_setup_model_library_test_librarymodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L26",
+      "target": "internal_setup_model_library_test_ownedprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L30",
+      "target": "internal_setup_model_library_test_modelids",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L38",
+      "target": "internal_setup_model_library_test_testlibraryrootsaretheparentsofconfiguredmodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L49",
+      "target": "internal_setup_model_library_test_testlibrarylistsonlymodelfolders",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L80",
+      "target": "internal_setup_model_library_test_testlibrarynamesthefolderofmodelswiththesamename",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_model_library_test",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L93",
+      "target": "internal_setup_model_library_test_testlibrarystopswhencancelled",
       "weight": 1.0
     },
     {
@@ -242251,7 +243073,7 @@
       "relation": "method",
       "source": "setup_applicationhttp",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L278",
+      "source_location": "L284",
       "target": "setup_applicationhttp_get",
       "weight": 1.0
     },
@@ -242570,7 +243392,7 @@
       "relation": "method",
       "source": "setup_backend",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L108",
+      "source_location": "L109",
       "target": "setup_backend_discoverescaperoutes",
       "weight": 1.0
     },
@@ -242581,7 +243403,7 @@
       "relation": "method",
       "source": "setup_backend",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L252",
+      "source_location": "L253",
       "target": "setup_backend_discovergpuinventory",
       "weight": 1.0
     },
@@ -243307,7 +244129,7 @@
       "relation": "method",
       "source": "setup_probehttperror",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L277",
+      "source_location": "L283",
       "target": "setup_probehttperror_error",
       "weight": 1.0
     },
@@ -247542,7 +248364,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L230",
+      "source_location": "L232",
       "target": "docs_maintenance",
       "weight": 1.0
     },
@@ -247553,7 +248375,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L252",
+      "source_location": "L254",
       "target": "docs_deployment",
       "weight": 1.0
     },
@@ -247564,7 +248386,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L58",
+      "source_location": "L60",
       "target": "docs_resource_limits",
       "weight": 1.0
     },
@@ -247575,7 +248397,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L62",
+      "source_location": "L64",
       "target": "docs_integration",
       "weight": 1.0
     },
@@ -247586,7 +248408,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L96",
+      "source_location": "L98",
       "target": "docs_model_checks",
       "weight": 1.0
     },
@@ -276684,8 +277506,44 @@
       "relation": "calls",
       "source": "internal_setup_application_probe_probeexecutabledirectory",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L313",
+      "source_location": "L319",
       "target": "internal_setup_application_executables_inspectinstalledexecutables",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_application_probe_referencedcandidate",
+      "source_file": "internal/setup/application_probe.go",
+      "source_location": "L267",
+      "target": "internal_setup_model_library_libraryroot",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_application_probe_referencedcandidate",
+      "source_file": "internal/setup/application_probe.go",
+      "source_location": "L268",
+      "target": "internal_setup_model_library_librarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_application_probe_referencedcandidate",
+      "source_file": "internal/setup/application_probe.go",
+      "source_location": "L269",
+      "target": "internal_setup_model_library_mergemodels",
       "weight": 1.0
     },
     {
@@ -278208,7 +279066,7 @@
       "relation": "calls",
       "source": "internal_setup_discovery_discovercurrent",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L194",
+      "source_location": "L195",
       "target": "internal_setup_transaction_privateread",
       "weight": 1.0
     },
@@ -278220,7 +279078,7 @@
       "relation": "calls",
       "source": "internal_setup_discovery_discovercurrent",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L198",
+      "source_location": "L199",
       "target": "internal_setup_backup_readcatalog",
       "weight": 1.0
     },
@@ -278232,7 +279090,7 @@
       "relation": "calls",
       "source": "internal_setup_discovery_discoveredownedunitstatus",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L222",
+      "source_location": "L223",
       "target": "internal_setup_transaction_digest",
       "weight": 1.0
     },
@@ -278244,7 +279102,7 @@
       "relation": "calls",
       "source": "internal_setup_discovery_discoveredownedunitstatus",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L228",
+      "source_location": "L229",
       "target": "internal_setup_owned_units_ownedunitdirectory",
       "weight": 1.0
     },
@@ -278256,7 +279114,7 @@
       "relation": "calls",
       "source": "internal_setup_discovery_discoverownedunits",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L151",
+      "source_location": "L152",
       "target": "internal_setup_owned_units_ownedunitdirectory",
       "weight": 1.0
     },
@@ -278268,7 +279126,7 @@
       "relation": "calls",
       "source": "internal_setup_discovery_discoverownedunits",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L180",
+      "source_location": "L181",
       "target": "internal_setup_transaction_privateread",
       "weight": 1.0
     },
@@ -281042,6 +281900,138 @@
       "source_file": "internal/setup/model_check.go",
       "source_location": "L170",
       "target": "internal_modelcheck_check_test_write",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_libraryfolder",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L83",
+      "target": "internal_setup_application_models_inventorybound",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_libraryfolder",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L95",
+      "target": "internal_setup_application_models_validmodelid",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_librarymodels",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L63",
+      "target": "internal_setup_application_models_inventorybound",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testchosenmodelfolderoffersthefoldersbesideit",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L143",
+      "target": "internal_setup_application_probe_probe",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testdiscoveryofferslibrarymodelstonewownedlaunches",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L118",
+      "target": "internal_setup_model_library_addlibrarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testdiscoverywithoutconfiguredmodelsscansnothing",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L134",
+      "target": "internal_setup_model_library_addlibrarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testlibrarylistsonlymodelfolders",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L70",
+      "target": "internal_setup_model_library_librarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testlibrarynamesthefolderofmodelswiththesamename",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L84",
+      "target": "internal_setup_model_library_librarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testlibraryrootsaretheparentsofconfiguredmodels",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L44",
+      "target": "internal_setup_model_library_libraryroots",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testlibrarystopswhencancelled",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L103",
+      "target": "internal_setup_model_library_offerlibrarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_model_library_test_testlibrarystopswhencancelled",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L98",
+      "target": "internal_setup_model_library_librarymodels",
       "weight": 1.0
     },
     {
@@ -302266,6 +303256,18 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "setup_backend_discover",
+      "source_file": "internal/setup/discovery.go",
+      "source_location": "L85",
+      "target": "internal_setup_model_library_offerlibrarymodels",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "setup_backend_discoverapplications",
       "source_file": "internal/setup/application_discovery.go",
       "source_location": "L24",
@@ -305916,7 +306918,7 @@
       "relation": "references",
       "source": "docs_operations_status_interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L857",
+      "source_location": "L859",
       "target": "internal_control_state_go_control_state",
       "weight": 1.0
     },
@@ -305928,7 +306930,7 @@
       "relation": "references",
       "source": "docs_operations_other_programs_on_the_gpu",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L554",
+      "source_location": "L556",
       "target": "internal_operator_gpu_gpucheck",
       "weight": 1.0
     },
@@ -305940,7 +306942,7 @@
       "relation": "references",
       "source": "docs_operations_request_and_response",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L538",
+      "source_location": "L540",
       "target": "internal_operator_gpu_gpucheck",
       "weight": 1.0
     },
@@ -305952,7 +306954,7 @@
       "relation": "references",
       "source": "docs_operations_limit_checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L577",
+      "source_location": "L579",
       "target": "runtime_hostcap",
       "weight": 1.0
     },
@@ -306078,10 +307080,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "e1fdac928431bc4bc4601d1a6381c304de0f926579233596a83762b8433d6dd8",
+    "content_sha256": "683266c8261eb43a574696f9a585100722da2ee67ce805988610dcf2725cbc13",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "52e09b709fa7c9d750fe274d3b23f9ff012f6886caa6b53cde64c99507078451",
+    "source_sha256": "42dd430e86edfdb5602efa3630d73a90599c0ff15670961740aacb929f885c12",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -311021,7 +312023,7 @@
       "label": "applicationHTTP",
       "norm_label": "applicationhttp",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L271"
+      "source_location": "L277"
     },
     {
       "_callable": true,
@@ -311457,7 +312459,7 @@
       "label": "probeHTTPError",
       "norm_label": "probehttperror",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L275"
+      "source_location": "L281"
     },
     {
       "_callable": true,
@@ -341308,7 +342310,7 @@
       "label": "probeExecutableDirectory()",
       "norm_label": "probeexecutabledirectory()",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L308"
+      "source_location": "L314"
     },
     {
       "_callable": true,
@@ -342892,7 +343894,7 @@
       "label": "discoverCurrent()",
       "norm_label": "discovercurrent()",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L193"
+      "source_location": "L194"
     },
     {
       "_callable": true,
@@ -342903,7 +343905,7 @@
       "label": "discoveredOwnedUnitStatus()",
       "norm_label": "discoveredownedunitstatus()",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L221"
+      "source_location": "L222"
     },
     {
       "_callable": true,
@@ -342914,7 +343916,7 @@
       "label": "discoverOwnedUnits()",
       "norm_label": "discoverownedunits()",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L150"
+      "source_location": "L151"
     },
     {
       "_callable": true,
@@ -342925,7 +343927,7 @@
       "label": "inspectGPUInventory()",
       "norm_label": "inspectgpuinventory()",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L260"
+      "source_location": "L261"
     },
     {
       "_callable": true,
@@ -342991,7 +343993,7 @@
       "label": "physicalGPUInventory()",
       "norm_label": "physicalgpuinventory()",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L235"
+      "source_location": "L236"
     },
     {
       "_callable": true,
@@ -343002,7 +344004,7 @@
       "label": "serviceUnits()",
       "norm_label": "serviceunits()",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L210"
+      "source_location": "L211"
     },
     {
       "_callable": true,
@@ -343013,7 +344015,7 @@
       "label": "trustFailure()",
       "norm_label": "trustfailure()",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L135"
+      "source_location": "L136"
     },
     {
       "_callable": true,
@@ -344686,6 +345688,204 @@
       "norm_label": "testmodelpath()",
       "source_file": "internal/setup/model_fixture_test.go",
       "source_location": "L25"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_addlibrarymodels",
+      "label": "addLibraryModels()",
+      "norm_label": "addlibrarymodels()",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L136"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_librarycandidates",
+      "label": "libraryCandidates()",
+      "norm_label": "librarycandidates()",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L105"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_libraryfolder",
+      "label": "libraryFolder()",
+      "norm_label": "libraryfolder()",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L70"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_librarymodels",
+      "label": "libraryModels()",
+      "norm_label": "librarymodels()",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L55"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_libraryroot",
+      "label": "libraryRoot()",
+      "norm_label": "libraryroot()",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L39"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_libraryroots",
+      "label": "libraryRoots()",
+      "norm_label": "libraryroots()",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L21"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_mergemodels",
+      "label": "mergeModels()",
+      "norm_label": "mergemodels()",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L154"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_offerlibrarymodels",
+      "label": "offerLibraryModels()",
+      "norm_label": "offerlibrarymodels()",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L128"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_test_librarymodel",
+      "label": "libraryModel()",
+      "norm_label": "librarymodel()",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L14"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_test_modelids",
+      "label": "modelIDs()",
+      "norm_label": "modelids()",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L30"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_test_ownedprofile",
+      "label": "ownedProfile()",
+      "norm_label": "ownedprofile()",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L26"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_test_testchosenmodelfolderoffersthefoldersbesideit",
+      "label": "TestChosenModelFolderOffersTheFoldersBesideIt()",
+      "norm_label": "testchosenmodelfolderoffersthefoldersbesideit()",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L139"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_test_testdiscoveryofferslibrarymodelstonewownedlaunches",
+      "label": "TestDiscoveryOffersLibraryModelsToNewOwnedLaunches()",
+      "norm_label": "testdiscoveryofferslibrarymodelstonewownedlaunches()",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L109"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_test_testdiscoverywithoutconfiguredmodelsscansnothing",
+      "label": "TestDiscoveryWithoutConfiguredModelsScansNothing()",
+      "norm_label": "testdiscoverywithoutconfiguredmodelsscansnothing()",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L132"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_test_testlibrarylistsonlymodelfolders",
+      "label": "TestLibraryListsOnlyModelFolders()",
+      "norm_label": "testlibrarylistsonlymodelfolders()",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L49"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_test_testlibrarynamesthefolderofmodelswiththesamename",
+      "label": "TestLibraryNamesTheFolderOfModelsWithTheSameName()",
+      "norm_label": "testlibrarynamesthefolderofmodelswiththesamename()",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L80"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_test_testlibraryrootsaretheparentsofconfiguredmodels",
+      "label": "TestLibraryRootsAreTheParentsOfConfiguredModels()",
+      "norm_label": "testlibraryrootsaretheparentsofconfiguredmodels()",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L38"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_test_testlibrarystopswhencancelled",
+      "label": "TestLibraryStopsWhenCancelled()",
+      "norm_label": "testlibrarystopswhencancelled()",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L93"
     },
     {
       "_callable": true,
@@ -363396,7 +364596,7 @@
       "label": ".get()",
       "norm_label": ".get()",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L278"
+      "source_location": "L284"
     },
     {
       "_callable": true,
@@ -363594,7 +364794,7 @@
       "label": ".discoverEscapeRoutes()",
       "norm_label": ".discoverescaperoutes()",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L108"
+      "source_location": "L109"
     },
     {
       "_callable": true,
@@ -363605,7 +364805,7 @@
       "label": ".discoverGPUInventory()",
       "norm_label": ".discovergpuinventory()",
       "source_file": "internal/setup/discovery.go",
-      "source_location": "L252"
+      "source_location": "L253"
     },
     {
       "_callable": true,
@@ -364672,7 +365872,7 @@
       "label": ".Error()",
       "norm_label": ".error()",
       "source_file": "internal/setup/application_probe.go",
-      "source_location": "L277"
+      "source_location": "L283"
     },
     {
       "_callable": true,
@@ -380930,6 +382130,26 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_setup_model_library",
+      "label": "model_library.go",
+      "norm_label": "model_library.go",
+      "source_file": "internal/setup/model_library.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_model_library_test",
+      "label": "model_library_test.go",
+      "norm_label": "model_library_test.go",
+      "source_file": "internal/setup/model_library_test.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_setup_model_status_test",
       "label": "model_status_test.go",
       "norm_label": "model_status_test.go",
@@ -384980,7 +386200,7 @@
       "node_kind": "heading",
       "norm_label": "acceptance",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L863"
+      "source_location": "L865"
     },
     {
       "_origin": "ast",
@@ -384991,7 +386211,7 @@
       "node_kind": "heading",
       "norm_label": "activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L818"
+      "source_location": "L820"
     },
     {
       "_origin": "ast",
@@ -385002,7 +386222,7 @@
       "node_kind": "heading",
       "norm_label": "activity definition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L845"
+      "source_location": "L847"
     },
     {
       "_origin": "ast",
@@ -385013,7 +386233,7 @@
       "node_kind": "heading",
       "norm_label": "application discovery",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L64"
+      "source_location": "L66"
     },
     {
       "_origin": "ast",
@@ -385024,7 +386244,7 @@
       "node_kind": "heading",
       "norm_label": "before enablement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L812"
+      "source_location": "L814"
     },
     {
       "_origin": "ast",
@@ -385035,7 +386255,7 @@
       "node_kind": "heading",
       "norm_label": "boot and explicit recovery",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L278"
+      "source_location": "L280"
     },
     {
       "_origin": "ast",
@@ -385046,7 +386266,7 @@
       "node_kind": "heading",
       "norm_label": "boundaries",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L859"
+      "source_location": "L861"
     },
     {
       "_origin": "ast",
@@ -385057,7 +386277,7 @@
       "node_kind": "heading",
       "norm_label": "capacity admission",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L169"
+      "source_location": "L171"
     },
     {
       "_origin": "ast",
@@ -385068,7 +386288,7 @@
       "node_kind": "heading",
       "norm_label": "check the deployment",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L256"
+      "source_location": "L258"
     },
     {
       "_origin": "ast",
@@ -385079,7 +386299,7 @@
       "node_kind": "heading",
       "norm_label": "client for the gnome shell extension",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L699"
+      "source_location": "L701"
     },
     {
       "_origin": "ast",
@@ -385090,7 +386310,7 @@
       "node_kind": "heading",
       "norm_label": "configuration",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L743"
+      "source_location": "L745"
     },
     {
       "_origin": "ast",
@@ -385101,7 +386321,7 @@
       "node_kind": "heading",
       "norm_label": "continuous integration coverage",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L228"
+      "source_location": "L230"
     },
     {
       "_origin": "ast",
@@ -385112,7 +386332,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L637"
+      "source_location": "L639"
     },
     {
       "_origin": "ast",
@@ -385123,7 +386343,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation and inactivity idle plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L804"
+      "source_location": "L806"
     },
     {
       "_origin": "ast",
@@ -385145,7 +386365,7 @@
       "node_kind": "heading",
       "norm_label": "durable evidence",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L798"
+      "source_location": "L800"
     },
     {
       "_origin": "ast",
@@ -385156,7 +386376,7 @@
       "node_kind": "heading",
       "norm_label": "idle inputs",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L835"
+      "source_location": "L837"
     },
     {
       "_origin": "ast",
@@ -385167,7 +386387,7 @@
       "node_kind": "heading",
       "norm_label": "idle transition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L822"
+      "source_location": "L824"
     },
     {
       "_origin": "ast",
@@ -385178,7 +386398,7 @@
       "node_kind": "heading",
       "norm_label": "inactivity policy tick",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L669"
+      "source_location": "L671"
     },
     {
       "_origin": "ast",
@@ -385200,7 +386420,7 @@
       "node_kind": "heading",
       "norm_label": "installed applications that need correction",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L232"
+      "source_location": "L234"
     },
     {
       "_origin": "ast",
@@ -385211,7 +386431,7 @@
       "node_kind": "heading",
       "norm_label": "interrupted legacy discovery",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L303"
+      "source_location": "L305"
     },
     {
       "_origin": "ast",
@@ -385222,7 +386442,7 @@
       "node_kind": "heading",
       "norm_label": "keep or archive audit history",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L377"
+      "source_location": "L379"
     },
     {
       "_origin": "ast",
@@ -385233,7 +386453,7 @@
       "node_kind": "heading",
       "norm_label": "lifetimes and limits",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L681"
+      "source_location": "L683"
     },
     {
       "_origin": "ast",
@@ -385244,7 +386464,7 @@
       "node_kind": "heading",
       "norm_label": "limit checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L569"
+      "source_location": "L571"
     },
     {
       "_origin": "ast",
@@ -385266,7 +386486,7 @@
       "node_kind": "heading",
       "norm_label": "local operator protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L500"
+      "source_location": "L502"
     },
     {
       "_origin": "ast",
@@ -385277,7 +386497,7 @@
       "node_kind": "heading",
       "norm_label": "make a backup before an upgrade",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L402"
+      "source_location": "L404"
     },
     {
       "_origin": "ast",
@@ -385288,7 +386508,7 @@
       "node_kind": "heading",
       "norm_label": "make a backup, restore, and roll back state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L396"
+      "source_location": "L398"
     },
     {
       "_origin": "ast",
@@ -385310,7 +386530,7 @@
       "node_kind": "heading",
       "norm_label": "model files in a managed vllm launch",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L98"
+      "source_location": "L100"
     },
     {
       "_origin": "ast",
@@ -385321,7 +386541,7 @@
       "node_kind": "heading",
       "norm_label": "operator settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L615"
+      "source_location": "L617"
     },
     {
       "_origin": "ast",
@@ -385332,7 +386552,7 @@
       "node_kind": "heading",
       "norm_label": "optional requester ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L739"
+      "source_location": "L741"
     },
     {
       "_origin": "ast",
@@ -385343,7 +386563,7 @@
       "node_kind": "heading",
       "norm_label": "other programs on the gpu",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L540"
+      "source_location": "L542"
     },
     {
       "_origin": "ast",
@@ -385354,7 +386574,7 @@
       "node_kind": "heading",
       "norm_label": "ownership and unfinished work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L321"
+      "source_location": "L323"
     },
     {
       "_origin": "ast",
@@ -385365,7 +386585,7 @@
       "node_kind": "heading",
       "norm_label": "ownership transfer with an armed idle deadline",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L841"
+      "source_location": "L843"
     },
     {
       "_origin": "ast",
@@ -385376,7 +386596,7 @@
       "node_kind": "heading",
       "norm_label": "placement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L808"
+      "source_location": "L810"
     },
     {
       "_origin": "ast",
@@ -385387,7 +386607,7 @@
       "node_kind": "heading",
       "norm_label": "pre-migration snapshots",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L416"
+      "source_location": "L418"
     },
     {
       "_origin": "ast",
@@ -385398,7 +386618,7 @@
       "node_kind": "heading",
       "norm_label": "recover after a failed transfer or switch",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L347"
+      "source_location": "L349"
     },
     {
       "_origin": "ast",
@@ -385409,7 +386629,7 @@
       "node_kind": "heading",
       "norm_label": "remove and reinstall",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L222"
+      "source_location": "L224"
     },
     {
       "_origin": "ast",
@@ -385420,7 +386640,7 @@
       "node_kind": "heading",
       "norm_label": "request and response",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L508"
+      "source_location": "L510"
     },
     {
       "_origin": "ast",
@@ -385431,7 +386651,7 @@
       "node_kind": "heading",
       "norm_label": "requests and cancellation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L770"
+      "source_location": "L772"
     },
     {
       "_origin": "ast",
@@ -385442,7 +386662,7 @@
       "node_kind": "heading",
       "norm_label": "resolve orphaned work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L357"
+      "source_location": "L359"
     },
     {
       "_origin": "ast",
@@ -385453,7 +386673,7 @@
       "node_kind": "heading",
       "norm_label": "restore a backup",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L434"
+      "source_location": "L436"
     },
     {
       "_origin": "ast",
@@ -385464,7 +386684,7 @@
       "node_kind": "heading",
       "norm_label": "restore and rollback",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L203"
+      "source_location": "L205"
     },
     {
       "_origin": "ast",
@@ -385475,7 +386695,7 @@
       "node_kind": "heading",
       "norm_label": "restore state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L371"
+      "source_location": "L373"
     },
     {
       "_origin": "ast",
@@ -385486,7 +386706,7 @@
       "node_kind": "heading",
       "norm_label": "roll back a release",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L476"
+      "source_location": "L478"
     },
     {
       "_origin": "ast",
@@ -385497,7 +386717,7 @@
       "node_kind": "heading",
       "norm_label": "settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L849"
+      "source_location": "L851"
     },
     {
       "_origin": "ast",
@@ -385508,7 +386728,7 @@
       "node_kind": "heading",
       "norm_label": "setup controls",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L159"
+      "source_location": "L161"
     },
     {
       "_origin": "ast",
@@ -385519,7 +386739,7 @@
       "node_kind": "heading",
       "norm_label": "status interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L855"
+      "source_location": "L857"
     },
     {
       "_origin": "ast",
@@ -385530,7 +386750,7 @@
       "node_kind": "heading",
       "norm_label": "switch workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L268"
+      "source_location": "L270"
     },
     {
       "_origin": "ast",
@@ -385541,7 +386761,7 @@
       "node_kind": "heading",
       "norm_label": "upgrade and interrupted activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L175"
+      "source_location": "L177"
     },
     {
       "_origin": "ast",
@@ -385552,7 +386772,7 @@
       "node_kind": "heading",
       "norm_label": "use and recover workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L250"
+      "source_location": "L252"
     },
     {
       "_origin": "ast",
@@ -385563,7 +386783,7 @@
       "node_kind": "heading",
       "norm_label": "vllm kv cache and batching options",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L131"
+      "source_location": "L133"
     },
     {
       "_origin": "ast",
