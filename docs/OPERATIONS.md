@@ -34,7 +34,7 @@ Open **Manage workloads** from GPU Control in GNOME Quick Settings or the packag
 
 When the review matches the active setup, setup does not apply the configuration again. If the model of a workload must pass a check before the workload can start, the main button has the label `Check models`. This button only runs those checks.
 
-Setup shows a spinner and names each background step while it runs. Examples are the first discovery, the installation checks after **Continue**, the configuration check and the vLLM sandbox check.
+Setup shows a spinner and names each background step while it runs. Examples are the first discovery, the installation checks after **Continue**, the configuration check and the vLLM sandbox check. While `Check again` or another installation check runs, a spinner replaces the status icon of the installation card and shows beside the Configuration details title.
 
 For a new managed vLLM launch, setup lists the model folders beside the models that you configured before. When you choose a model folder, setup also lists the model folders beside it. A model folder is a folder that contains a `config.json` file. Setup reads only the folder names and the file types. It does not follow links, open model files or load a model. The model checks still run before a launch.
 
