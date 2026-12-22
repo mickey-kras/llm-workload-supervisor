@@ -55,8 +55,7 @@ test('limits of an owned unit reach validate and apply with catalog v5 and the d
     assert.deepEqual(request.catalog.profiles[0].nativeModel.owned.limits, {version: 1, memoryHighMiB: 8192, memoryMaxMiB: 10752, tasksMax: 4096, cpuQuotaPercent: 400});
     assert.equal(request.hostCap, undefined); assert.equal(request.profile.limitReserve, undefined);
     await ui.click('Finish setup');
-    const applied = JSON.parse(ui.calls.at(-1).input);
-    assert.equal(ui.calls.at(-1).argv[1], 'apply');
+    const applied = JSON.parse(ui.calls.findLast(call => call.argv[1] === 'apply').input);
     assert.equal(applied.catalog.profiles[0].nativeModel.owned.limits.memoryMaxMiB, 10752);
 });
 

@@ -117,7 +117,7 @@ const templatePassed = entry => entry.checks?.length === 3 && entry.checks.find(
 
 // logFailure writes the error of llm-setup to the application log. The
 // card shows fixed text only.
-function logFailure(error, action = 'model-status') {
+export function logFailure(error, action = 'model-status') {
     console.warn(`llm-setup ${action} failed: ${error.message}`);
 }
 

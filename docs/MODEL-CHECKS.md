@@ -363,6 +363,10 @@ action runs the file allowlist and the chat template check on the model
 directory of the accepted launch. It stores the result with the workload ID
 as the model ID. Setup then shows the new status.
 
+After **Finish setup**, setup runs the same checks for each LLM workload that
+cannot start without a check. It runs one check at a time and shows each
+result on the done page. A check that you stop stores nothing.
+
 Before you start a run, read the warning on the card. Some results block
 the launch of the workload until a new check allows it. These are an error,
 findings and an unsupported model.

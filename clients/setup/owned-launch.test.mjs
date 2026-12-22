@@ -58,7 +58,7 @@ test('managed launch is previewed without fingerprinting a nonexistent unit or s
 
 
     await ui.by('Finish setup').emit('clicked');
-    const applied = JSON.parse(ui.calls.at(-1).input);
+    const applied = JSON.parse(ui.calls.findLast(call => call.argv[1] === 'apply').input);
     assert.deepEqual(applied.catalog.profiles[0], owned);
     assert.equal(applied.confirmQuiesced, true);
     assert.equal(applied.catalog.version, 2);
