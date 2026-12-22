@@ -87,26 +87,28 @@ export class FinishChecks {
         });
         this.spinner.visible = this.spinner.spinning = true;
         this.stop.visible = true; this.stop.sensitive = true;
-        for (const [index, entry] of pending.entries()) {
-            const item = lines[index];
-            if (this.stopped || ui.closed) { item.set('dialog-information-symbolic', `${entry.label} was not checked. It cannot start until a check allows it. Run the checks on its Model scan card in Manage workloads.`); continue; }
-            item.set('content-loading-symbolic', runningText(entry.label, index + 1, pending.length));
-            this.cancellable = new Gio.Cancellable();
-            try {
-                const result = JSON.parse(await ui.command(['/usr/bin/llm-setup', 'model-check'], JSON.stringify({version: 1, workload: entry.workload}), this.cancellable));
-                if (result?.workload !== entry.workload) throw new Error('The result is not for this workload.');
-                ui.modelStatus.entries.set(entry.workload, result);
-                const shown = resultText(entry.label, result);
-                item.set(shown.icon, shown.text);
-            } catch (error) {
-                if (this.cancellable.is_cancelled()) item.set('dialog-information-symbolic', `The check of ${entry.label} was stopped. Setup stored nothing. ${entry.label} cannot start until a check allows it.`);
-                else {
-                    logFailure(error, 'model-check');
-                    item.set('dialog-warning-symbolic', `The check of ${entry.label} did not finish. Setup stored nothing. Run the checks again on its Model scan card in Manage workloads.`);
-                }
-            } finally { this.cancellable = null; }
-        }
+        // The checks run one at a time: each reads every file of a model.
+        await pending.reduce((previous, entry, index) => previous.then(() => this.check(ui, entry, lines[index], index, pending.length)), Promise.resolve());
         this.spinner.visible = this.spinner.spinning = false;
         this.stop.visible = false;
+    }
+
+    async check(ui, entry, item, index, total) {
+        if (this.stopped || ui.closed) { item.set('dialog-information-symbolic', `${entry.label} was not checked. It cannot start until a check allows it. Run the checks on its Model scan card in Manage workloads.`); return; }
+        item.set('content-loading-symbolic', runningText(entry.label, index + 1, total));
+        this.cancellable = new Gio.Cancellable();
+        try {
+            const result = JSON.parse(await ui.command(['/usr/bin/llm-setup', 'model-check'], JSON.stringify({version: 1, workload: entry.workload}), this.cancellable));
+            if (result?.workload !== entry.workload) throw new Error('The result is not for this workload.');
+            ui.modelStatus.entries.set(entry.workload, result);
+            const shown = resultText(entry.label, result);
+            item.set(shown.icon, shown.text);
+        } catch (error) {
+            if (this.cancellable.is_cancelled()) item.set('dialog-information-symbolic', `The check of ${entry.label} was stopped. Setup stored nothing. ${entry.label} cannot start until a check allows it.`);
+            else {
+                logFailure(error, 'model-check');
+                item.set('dialog-warning-symbolic', `The check of ${entry.label} did not finish. Setup stored nothing. Run the checks again on its Model scan card in Manage workloads.`);
+            }
+        } finally { this.cancellable = null; }
     }
 }
