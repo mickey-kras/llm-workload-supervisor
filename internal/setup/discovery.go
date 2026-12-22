@@ -82,6 +82,10 @@ func (b Backend) Discover(parent context.Context, home string) (Discovery, error
 	}
 	result.Units = []string{}
 	b.discoverApplications(ctx, &result, units, home)
+	// Listing is best-effort: a model can still be chosen by its folder.
+	if err := addLibraryModels(ctx, &result); err != nil {
+		result.Errors = append(result.Errors, "Model folders could not be listed. Choose a model folder.")
+	}
 	b.discoverTrainers(ctx, &result)
 	b.discoverGPUInventory(ctx, &result)
 	b.discoverHostCap(ctx, &result)
