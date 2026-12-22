@@ -194,12 +194,18 @@ class DraftEditor {
         this.sourceCommand = new this.Gtk.Label({wrap: true, xalign: 0, selectable: true});
         this.sourceCommand.add_css_class('monospace');
         this.sourceCommand.update_property([this.Gtk.AccessibleProperty.LABEL], ['Download command']);
-        const box = new this.Gtk.Box({orientation: this.Gtk.Orientation.VERTICAL, spacing: 8, margin_top: 8});
-        box.append(this.sourceText); box.append(this.sourceCommand);
-        this.source = new this.Gtk.Expander({label: 'Where to get a model', margin_top: 12, expanded: false});
-        this.source.set_child(box);
-        this.modelGroup.add(this.source);
+        this.source = new this.Gtk.Box({orientation: this.Gtk.Orientation.VERTICAL, spacing: 8, visible: false});
+        this.source.append(this.sourceText); this.source.append(this.sourceCommand);
+        this.sourceToggle = new this.Gtk.Button({label: 'Where to get a model', halign: this.Gtk.Align.START, margin_top: 12});
+        this.sourceToggle.add_css_class('flat'); this.sourceToggle.add_css_class('setup-link');
+        this.sourceToggle.connect('clicked', () => this.openModelSource(!this.source.visible));
+        this.openModelSource(false);
+        this.modelGroup.add(this.sourceToggle); this.modelGroup.add(this.source);
         this.showModelSource();
+    }
+    openModelSource(open) {
+        this.source.visible = open;
+        this.sourceToggle.update_state([this.Gtk.AccessibleState.EXPANDED], [open ? this.Gtk.AccessibleTristate.TRUE : this.Gtk.AccessibleTristate.FALSE]);
     }
     showModelSource() {
         if (!this.source) return;
@@ -268,7 +274,7 @@ class DraftEditor {
         this.model.selected = selection || (candidate.recognized && this.models.length === 1 && !chosen ? 1 : 0);
         this.syncing = false;
         if (candidate.recognized && !chosen && this.models.length === 1) this.draft.edit({model: this.models[0].id});
-        if (this.source && !this.models.length) this.source.expanded = true;
+        if (this.source && !this.models.length) this.openModelSource(true);
         this.model.visible = !(candidate.recognized && candidate.configurationStatus === 'ready' && this.draft.snapshot().model);
     }
     modelPrompt(candidate, chosen, selection) {

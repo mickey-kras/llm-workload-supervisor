@@ -17,7 +17,13 @@ Install a verified release `.deb` with the distribution package manager. Open **
 
 Applications, environments and models must already exist. Setup never installs, updates or downloads them. Other installation controls remain future work. ComfyUI workflows choose their models.
 
-The vLLM model card has a `Where to get a model` section. It opens by itself when the installation lists no model. It tells you to download a model from Hugging Face in the safetensors format, and shows an `hf download` command to copy. When you already chose a model, the command puts the new model into its own folder beside it. Discovery reads the GPU memory with `nvidia-smi --query-gpu=memory.total`. When it has the memory, the section also gives the largest model size. This size is about 75% of the memory of the largest GPU. The rest is for the context. After the download, select `Check again`: setup lists the new folder beside the models that you chose. When you chose no model yet, select `Choose another model…` and choose the new folder.
+The vLLM model card has a `Where to get a model` button. It opens a section, and the section opens by itself when the installation lists no model. It tells you to download a model from Hugging Face in the safetensors format, and shows an `hf download` command to copy.
+
+When you already chose a model, the command puts the new model into its own folder beside it.
+
+Discovery reads the GPU memory with `nvidia-smi --query-gpu=memory.total`. When it has the memory, the section also gives the largest model size. This size is about 75% of the memory of the largest GPU. The rest is for the context.
+
+After the download, select `Check again`: setup lists the new folder beside the models that you chose. When you chose no model yet, select `Choose another model…` and choose the new folder.
 
 Setup rejects unsupported Shell versions or sessions. A new system-wide extension can need logout and login for discovery. Then enable **LLM Workload Supervisor** in GNOME Extensions. Setup enables future-login reconciliation without `--now`: a oneshot, not a UI daemon.
 

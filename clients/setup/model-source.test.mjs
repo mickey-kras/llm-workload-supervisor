@@ -19,13 +19,17 @@ async function models(applications, extra = {}) {
     assert.equal(heading(ui).label, 'Choose models');
     return ui;
 }
-const source = ui => ui.widgets.find(widget => widget.widgetType === 'Expander' && widget.label === 'Where to get a model');
+const source = ui => ui.widgets.find(widget => widget.widgetType === 'Button' && widget.label === 'Where to get a model');
+const opened = ui => ui.visible(ui.widgets.find(widget => widget.label?.startsWith('Setup does not download models.')));
 
 test('with no model to choose, the model card opens where to get one, in the model library', async () => {
     const ui = await models([vllm([])], {modelLibraries: ['/mnt/models'], gpuMemoryMiB: 32607});
     const section = source(ui);
     assert.ok(section && ui.visible(section), 'the section is in the model card');
-    assert.equal(section.expanded, true, 'it opens by itself when nothing can be chosen');
+    assert.equal(opened(ui), true, 'it opens by itself when nothing can be chosen');
+    await ui.click('Where to get a model');
+    assert.equal(opened(ui), false, 'the button closes it');
+    await ui.click('Where to get a model');
     const text = ui.widgets.find(widget => widget.label?.startsWith('Setup does not download models.'));
     assert.ok(ui.visible(text));
     assert.match(text.label, /beside your other models, in \/mnt\/models\. Then select Check again, and choose the new model\./);
@@ -36,13 +40,14 @@ test('with no model to choose, the model card opens where to get one, in the mod
 
 test('with models to choose, where to get another one stays closed', async () => {
     const ui = await models([vllm([{id: 'a', label: 'Model A'}, {id: 'b', label: 'Model B'}])]);
-    assert.equal(source(ui).expanded, false);
+    assert.ok(ui.visible(source(ui)));
+    assert.equal(opened(ui), false);
     assert.equal(ui.visible(ui.by('hf download ORG/MODEL --local-dir /path/to/models/MODEL')), false);
 });
 
 test('ComfyUI chooses its models in its workflows, so its card has no download advice', async () => {
     const ui = await models([comfyui, vllm([])]);
-    assert.equal(ui.widgets.filter(widget => widget.widgetType === 'Expander' && widget.label === 'Where to get a model').length, 1, 'only vLLM has the advice');
+    assert.equal(ui.widgets.filter(widget => widget.widgetType === 'Button' && widget.label === 'Where to get a model').length, 1, 'only vLLM has the advice');
 });
 
 test('the advice names a safe library folder and quotes it for the shell', () => {
