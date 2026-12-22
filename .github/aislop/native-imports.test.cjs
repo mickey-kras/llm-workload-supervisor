@@ -7,6 +7,7 @@ const test = require('node:test');
 
 const root = path.resolve(__dirname, '../..');
 const files = [
+  'clients/gnome/llm-workload-supervisor@local/check.js',
   'clients/gnome/llm-workload-supervisor@local/dialogs.js',
   'clients/gnome/llm-workload-supervisor@local/extension.js',
   'clients/gnome/llm-workload-supervisor@local/transport.js',
@@ -41,7 +42,7 @@ function nativeImports() {
       imports.push(`${line}\n${lines[index + 1]}`);
     });
   }
-  assert.equal(imports.length, 33);
+  assert.equal(imports.length, 35);
   return imports;
 }
 

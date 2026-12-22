@@ -2,10 +2,11 @@ import {
     compareVersions,
     CLOSE_ACTION,
     GPU_CODES,
+    MODEL_CHECK_CODE,
     SETTINGS_ACTIONS,
 } from './contract.js';
 const FRESH_MS = 30000;
-const REFUSALS = new Set([...GPU_CODES, 'not_permitted']);
+const REFUSALS = new Set([...GPU_CODES, 'not_permitted', MODEL_CHECK_CODE]);
 const IDLE_ACTION = 'set-idle-policy';
 export class Model {
     generation = 1;
@@ -18,6 +19,9 @@ export class Model {
     // The last start that the GPU check refused: its target, and the
     // processes on the GPU or the failure of the check.
     blocked = null;
+    // The last start that the model check refused: its target. Check model
+    // runs the check of that workload, and Retry starts it again.
+    needsCheck = null;
     // The last idle policy that get-settings or set-idle-policy returned, or
     // null when the operator has none to offer. Stale asks for a new read.
     settings = null;
@@ -27,6 +31,7 @@ export class Model {
         this.pending = null;
         this.error = 'unavailable';
         this.blocked = null;
+        this.needsCheck = null;
     }
     view(now) {
         const fresh =
@@ -39,6 +44,7 @@ export class Model {
             fresh: !!fresh,
             age: this.status ? Math.max(0, now - this.dispatch) : null,
             blocked: this.blocked,
+            needsCheck: this.needsCheck,
             mutable:
                 !!fresh &&
                 !this.pending &&
@@ -93,6 +99,10 @@ export class Model {
     retryIntent(now) {
         if (!this.blocked) return null;
         return this.intent('user-switch', this.blocked.target, now);
+    }
+    checkRetryIntent(now) {
+        if (!this.needsCheck) return null;
+        return this.intent('user-switch', this.needsCheck.target, now);
     }
     // The idle policy is global: one timeout, whatever workload is active.
     idleIntent(timeoutMinutes, now) {
@@ -173,6 +183,7 @@ export class Model {
         if (SETTINGS_ACTIONS.includes(c.request.action))
             return this._acceptSettings(c, r);
         this._trackGPU(c.request, r);
+        this._trackModelCheck(c.request, r);
         if (r.code !== 'ok') {
             this.fail(c, r.code);
             // A refused start changed nothing: refresh the status soon, so
@@ -227,6 +238,10 @@ export class Model {
         } else if (r.code === 'ok' && request.action === 'user-switch') {
             this.blocked = null;
         }
+    }
+    _trackModelCheck(request, r) {
+        if (r.code === MODEL_CHECK_CODE) this.needsCheck = { target: request.target };
+        else if (r.code === 'ok' && request.action === 'user-switch') this.needsCheck = null;
     }
     fail(c, code = 'unavailable') {
         if (!this.current(c)) return;

@@ -11,6 +11,22 @@ import (
 	"github.com/mickey-kras/llm-workload-supervisor/internal/store"
 )
 
+// ErrModelRefused marks a start that the model check gate refused before
+// any change: the current workload keeps running and nothing was written.
+// The check again in the start step keeps the usual transition failure.
+var ErrModelRefused = errors.New("start refused by the model check before any change")
+
+// refuseModelCheckFirst is refuseModelCheck before any change. A refusal by
+// the stored result is marked ErrModelRefused; a result that cannot be
+// read keeps its error.
+func (c *Controller) refuseModelCheckFirst(ctx context.Context, target control.Workload, startsNothing bool) error {
+	err := c.refuseModelCheck(ctx, target, startsNothing)
+	if errors.Is(err, modelcheck.ErrLaunchRefused) {
+		return fmt.Errorf("%w: %w", ErrModelRefused, err)
+	}
+	return err
+}
+
 // refuseModelCheck is the model check gate for a new launch. Switch,
 // ownership changes and activation run it before any side effect, so a
 // refused launch has no effect. Transitions that start nothing skip it: a
