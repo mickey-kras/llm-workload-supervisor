@@ -146,13 +146,17 @@ def assert_qlora_quantization(root, config):
     from types import SimpleNamespace
 
     from axolotl.cli.config import load_cfg
+    from axolotl.integrations.base import PluginManager
     from axolotl.loaders.model import ModelLoader
     from transformers import AutoConfig
 
     qlora = dict(config, adapter="qlora", load_in_4bit=True, bf16=True)
     path = root / "qlora-config.json"
     path.write_text(json.dumps(qlora))
-    loader = SimpleNamespace(cfg=load_cfg(str(path)), model_config=SimpleNamespace(), model_kwargs={}, is_fsdp_enabled=False)
+    # The loader step reads the plugin manager, which ModelLoader takes from
+    # the PluginManager singleton.
+    loader = SimpleNamespace(cfg=load_cfg(str(path)), model_config=SimpleNamespace(), model_kwargs={}, is_fsdp_enabled=False,
+                             plugin_manager=PluginManager.get_instance())
     ModelLoader._set_quantization_config(loader)
     model_config = AutoConfig.from_pretrained(root / "base", local_files_only=True, trust_remote_code=False)
     model_config.quantization_config = loader.model_kwargs["quantization_config"]
