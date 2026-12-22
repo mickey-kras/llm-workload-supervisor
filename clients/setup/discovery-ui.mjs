@@ -314,7 +314,7 @@ class DraftEditor {
         this.bindingFields = addBindingEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, status: this.status, parent: this.parent, removed: this.removed, bind: this.bind, command: this.command, changed: this.changed, taken: this.taken, reportError: this.reportError, isSyncing: () => this.syncing, edited: key => {
                 this.bindingEdits.add(key); this.installationEvidence = null; this.settings.invalidate();
                 this.syncing = true; this.health.text = this.draft.snapshot().binding?.healthURL ?? ''; this.syncing = false;
-                this.settings.identity.label = candidateIdentity({...this.draft.snapshot(), ...this.draft.snapshot().binding});
+                this.settings.showIdentity({...this.draft.snapshot(), ...this.draft.snapshot().binding});
             }});
     }
     buildResources() {

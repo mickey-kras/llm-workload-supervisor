@@ -574,7 +574,7 @@ app.connect('activate', () => {
             const gear = ui.applicationCards.get('comfyui').gear;
             await activate(ui, gear, 'ComfyUI');
             const ready = ['ready', 'running', 'recognized-unreachable'].includes(state);
-            const identity = state === 'unreachable' ? `Address: ${longEndpoint}` : ['inspection-failed', 'unsupported-home'].includes(state) ? serviceIdentity : longIdentity;
+            const identity = state === 'unreachable' ? `Address: ${longEndpoint}` : `Service: ${longUnit.replace(/\.service$/, '')}`;
             wrapping(ui, identity);
             assert(ui.settingsTitle.get_mapped() && !ui.heading.get_mapped() && ui.settingsBack.get_mapped(), 'settings uses the visible centered header title and native header Back');
             const notice = widgets(ui.window).filter(widget => widget.get_mapped() && widget.has_css_class('setup-status'));
@@ -587,6 +587,11 @@ app.connect('activate', () => {
                 ready ? ['Ready for setup', 'Checks passed. The workload runs on the GPU when you first start it.'] : state === 'unsupported-home' ? ['HOME uses an unsupported format.'] : state === 'gpu-unresolved' ? ['Needs setup', 'GPU identity needs setup. Review'] : ['Needs setup']);
             await capture(ui, `settings-${state}`);
             if (state === 'ready') {
+                // The full identity has one part per line in Advanced settings.
+                await activate(ui, named(ui, 'Advanced settings'), 'Advanced settings');
+                wrapping(ui, `Service: ${longUnit}\nLaunch file: ${longLocation}\nAddress: ${longEndpoint}`);
+                await capture(ui, 'settings-installation-details');
+                await tabTo(ui, ui.settingsBack); run(['xdotool', 'key', 'space']); await delay(80);
                 await capture(ui, 'settings-stopped');
                 await activate(ui, named(ui, 'Change installation…'), 'Change installation');
                 const choice = `ComfyUI · ${longIdentity} · stopped`;
