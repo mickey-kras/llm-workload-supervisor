@@ -2935,10 +2935,10 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
-      "source": "clients_setup_finish_checks_finishchecks_constructor",
+      "source": "clients_setup_finish_checks_finishchecks_check",
       "source_file": "clients/setup/finish-checks.mjs",
-      "source_location": "L58",
-      "target": "clients_setup_finish_checks_finishchecks_cancel",
+      "source_location": "L104",
+      "target": "clients_setup_finish_checks_resulttext",
       "weight": 1.0
     },
     {
@@ -2947,10 +2947,34 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
-      "source": "clients_setup_finish_checks_finishchecks_run",
+      "source": "clients_setup_finish_checks_finishchecks_check",
       "source_file": "clients/setup/finish-checks.mjs",
-      "source_location": "L104",
+      "source_location": "L109",
       "target": "clients_setup_model_status_logfailure",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_finish_checks_finishchecks_check",
+      "source_file": "clients/setup/finish-checks.mjs",
+      "source_location": "L98",
+      "target": "clients_setup_finish_checks_runningtext",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_finish_checks_finishchecks_constructor",
+      "source_file": "clients/setup/finish-checks.mjs",
+      "source_location": "L58",
+      "target": "clients_setup_finish_checks_finishchecks_cancel",
       "weight": 1.0
     },
     {
@@ -2997,20 +3021,8 @@
       "relation": "calls",
       "source": "clients_setup_finish_checks_finishchecks_run",
       "source_file": "clients/setup/finish-checks.mjs",
-      "source_location": "L93",
-      "target": "clients_setup_finish_checks_runningtext",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_finish_checks_finishchecks_run",
-      "source_file": "clients/setup/finish-checks.mjs",
-      "source_location": "L99",
-      "target": "clients_setup_finish_checks_resulttext",
+      "source_location": "L91",
+      "target": "clients_setup_finish_checks_finishchecks_check",
       "weight": 1.0
     },
     {
@@ -29075,6 +29087,90 @@
       "source_file": "internal/setup/transaction.go",
       "source_location": "L59",
       "target": "internal_setup_transaction_trustedstickyancestor",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_unchanged_preview_test_activesetup",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L17",
+      "target": "internal_setup_unchanged_preview_test_wantunchanged",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_unchanged_preview_test_testplanmarkstheactivesetupunchanged",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L40",
+      "target": "internal_setup_unchanged_preview_test_activesetup",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_unchanged_preview_test_testplanmarkstheactivesetupunchanged",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L44",
+      "target": "internal_setup_unchanged_preview_test_wantunchanged",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_unchanged_preview_test_testplanneedsapplyafteranunfinishedapply",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L52",
+      "target": "internal_setup_unchanged_preview_test_activesetup",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_unchanged_preview_test_testplanneedsapplyafteranunfinishedapply",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L58",
+      "target": "internal_setup_unchanged_preview_test_wantunchanged",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_unchanged_preview_test_testplanneedsapplyforanotherdeploymentmarker",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L77",
+      "target": "internal_setup_unchanged_preview_test_activesetup",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_unchanged_preview_test_testplanneedsapplyforanotherdeploymentmarker",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L94",
+      "target": "internal_setup_unchanged_preview_test_wantunchanged",
       "weight": 1.0
     },
     {
@@ -135826,10 +135922,82 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_setup_unchanged_preview_test_activesetup",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L14",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_setup_unchanged_preview_test_testplanmarkstheactivesetupunchanged",
       "source_file": "internal/setup/unchanged_preview_test.go",
-      "source_location": "L15",
+      "source_location": "L39",
       "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_unchanged_preview_test_testplanneedsapplyafteranunfinishedapply",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L51",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_unchanged_preview_test_testplanneedsapplyforanotherdeploymentmarker",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L76",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_unchanged_preview_test_wantunchanged",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L28",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_unchanged_preview_test_wantunchanged",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L28",
+      "target": "internal_setup_unchanged_preview_test_go_backend",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_setup_unchanged_preview_test_wantunchanged",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L28",
+      "target": "internal_setup_unchanged_preview_test_go_request",
       "weight": 1.0
     },
     {
@@ -171850,6 +172018,30 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "relation": "references",
+      "source": "internal_setup_unchanged_preview_test_activesetup",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L14",
+      "target": "internal_setup_unchanged_preview_test_go_backend",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_setup_unchanged_preview_test_activesetup",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L14",
+      "target": "internal_setup_unchanged_preview_test_go_request",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
       "source": "internal_store_activation_test_activationfixture",
       "source_file": "internal/store/activation_test.go",
       "source_location": "L14",
@@ -178280,7 +178472,7 @@
       "relation": "contains",
       "source": "clients_setup_harness",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L104",
+      "source_location": "L106",
       "target": "clients_setup_harness_subprocesses",
       "weight": 1.0
     },
@@ -178313,7 +178505,7 @@
       "relation": "contains",
       "source": "clients_setup_harness",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L96",
+      "source_location": "L98",
       "target": "clients_setup_harness_cancellable",
       "weight": 1.0
     },
@@ -216197,8 +216389,52 @@
       "relation": "contains",
       "source": "internal_setup_unchanged_preview_test",
       "source_file": "internal/setup/unchanged_preview_test.go",
-      "source_location": "L15",
+      "source_location": "L14",
+      "target": "internal_setup_unchanged_preview_test_activesetup",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_unchanged_preview_test",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L28",
+      "target": "internal_setup_unchanged_preview_test_wantunchanged",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_unchanged_preview_test",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L39",
       "target": "internal_setup_unchanged_preview_test_testplanmarkstheactivesetupunchanged",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_unchanged_preview_test",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L51",
+      "target": "internal_setup_unchanged_preview_test_testplanneedsapplyafteranunfinishedapply",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_unchanged_preview_test",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L76",
+      "target": "internal_setup_unchanged_preview_test_testplanneedsapplyforanotherdeploymentmarker",
       "weight": 1.0
     },
     {
@@ -230913,10 +231149,10 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "method",
-      "source": "clients_setup_harness_cancellable",
-      "source_file": "clients/setup/harness.mjs",
-      "source_location": "L100",
-      "target": "clients_setup_harness_cancellable_cancel",
+      "source": "clients_setup_finish_checks_finishchecks",
+      "source_file": "clients/setup/finish-checks.mjs",
+      "source_location": "L96",
+      "target": "clients_setup_finish_checks_finishchecks_check",
       "weight": 1.0
     },
     {
@@ -230926,7 +231162,7 @@
       "relation": "method",
       "source": "clients_setup_harness_cancellable",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L98",
+      "source_location": "L100",
       "target": "clients_setup_harness_cancellable_connect",
       "weight": 1.0
     },
@@ -230937,8 +231173,19 @@
       "relation": "method",
       "source": "clients_setup_harness_cancellable",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L99",
+      "source_location": "L101",
       "target": "clients_setup_harness_cancellable_is_cancelled",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_harness_cancellable",
+      "source_file": "clients/setup/harness.mjs",
+      "source_location": "L102",
+      "target": "clients_setup_harness_cancellable_cancel",
       "weight": 1.0
     },
     {
@@ -287810,7 +288057,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_setup_unchanged_preview_test_testplanmarkstheactivesetupunchanged",
+      "source": "internal_setup_unchanged_preview_test_activesetup",
       "source_file": "internal/setup/unchanged_preview_test.go",
       "source_location": "L16",
       "target": "internal_setup_backend_test_fixture",
@@ -287822,9 +288069,9 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_setup_unchanged_preview_test_testplanmarkstheactivesetupunchanged",
+      "source": "internal_setup_unchanged_preview_test_activesetup",
       "source_file": "internal/setup/unchanged_preview_test.go",
-      "source_location": "L28",
+      "source_location": "L22",
       "target": "internal_setup_catalog_version_test_acceptedrevision",
       "weight": 1.0
     },
@@ -287834,9 +288081,9 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_setup_unchanged_preview_test_testplanmarkstheactivesetupunchanged",
+      "source": "internal_setup_unchanged_preview_test_testplanneedsapplyafteranunfinishedapply",
       "source_file": "internal/setup/unchanged_preview_test.go",
-      "source_location": "L46",
+      "source_location": "L55",
       "target": "internal_setup_owned_units_writeownedunitjournal",
       "weight": 1.0
     },
@@ -287846,9 +288093,9 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_setup_unchanged_preview_test_testplanmarkstheactivesetupunchanged",
+      "source": "internal_setup_unchanged_preview_test_testplanneedsapplyafteranunfinishedapply",
       "source_file": "internal/setup/unchanged_preview_test.go",
-      "source_location": "L52",
+      "source_location": "L59",
       "target": "internal_setup_owned_units_clearownedunitjournal",
       "weight": 1.0
     },
@@ -305050,10 +305297,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "9d75c95c766d3a7e4642cbf8e168c1675f79ec0041d183a59d215e55b3ff1446",
+    "content_sha256": "3f4ab1029d9c803443276bd44ab6e501734781d6f176600468755bf82b216f31",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "03894df620959301dcd4a78862d04396416be5b828b15843fee5b1c75d49fdba",
+    "source_sha256": "34d47fa5468f1585f8f889ea33f2bb7c870a03b659400881cec395db9bff27a6",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -305348,7 +305595,7 @@
       "label": "Cancellable",
       "norm_label": "cancellable",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L96"
+      "source_location": "L98"
     },
     {
       "_callable": true,
@@ -313951,6 +314198,17 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "clients_setup_finish_checks_finishchecks_check",
+      "label": ".check()",
+      "norm_label": ".check()",
+      "source_file": "clients/setup/finish-checks.mjs",
+      "source_location": "L96"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "clients_setup_finish_checks_finishchecks_constructor",
       "label": ".constructor()",
       "norm_label": ".constructor()",
@@ -314021,7 +314279,7 @@
       "label": ".cancel()",
       "norm_label": ".cancel()",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L100"
+      "source_location": "L102"
     },
     {
       "_callable": true,
@@ -314032,7 +314290,7 @@
       "label": ".connect()",
       "norm_label": ".connect()",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L98"
+      "source_location": "L100"
     },
     {
       "_callable": true,
@@ -314043,7 +314301,7 @@
       "label": ".is_cancelled()",
       "norm_label": ".is_cancelled()",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L99"
+      "source_location": "L101"
     },
     {
       "_callable": true,
@@ -314087,7 +314345,7 @@
       "label": "subprocesses()",
       "norm_label": "subprocesses()",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L104"
+      "source_location": "L106"
     },
     {
       "_callable": true,
@@ -347160,11 +347418,55 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_setup_unchanged_preview_test_activesetup",
+      "label": "activeSetup()",
+      "norm_label": "activesetup()",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L14"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_setup_unchanged_preview_test_testplanmarkstheactivesetupunchanged",
       "label": "TestPlanMarksTheActiveSetupUnchanged()",
       "norm_label": "testplanmarkstheactivesetupunchanged()",
       "source_file": "internal/setup/unchanged_preview_test.go",
-      "source_location": "L15"
+      "source_location": "L39"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_unchanged_preview_test_testplanneedsapplyafteranunfinishedapply",
+      "label": "TestPlanNeedsApplyAfterAnUnfinishedApply()",
+      "norm_label": "testplanneedsapplyafteranunfinishedapply()",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L51"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_unchanged_preview_test_testplanneedsapplyforanotherdeploymentmarker",
+      "label": "TestPlanNeedsApplyForAnotherDeploymentMarker()",
+      "norm_label": "testplanneedsapplyforanotherdeploymentmarker()",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L76"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_unchanged_preview_test_wantunchanged",
+      "label": "wantUnchanged()",
+      "norm_label": "wantunchanged()",
+      "source_file": "internal/setup/unchanged_preview_test.go",
+      "source_location": "L28"
     },
     {
       "_callable": true,
@@ -380112,6 +380414,26 @@
       "norm_label": "unchanged_preview_test.go",
       "source_file": "internal/setup/unchanged_preview_test.go",
       "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_unchanged_preview_test_go_backend",
+      "label": "Backend",
+      "norm_label": "backend",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_unchanged_preview_test_go_request",
+      "label": "Request",
+      "norm_label": "request",
+      "source_file": "",
+      "source_location": ""
     },
     {
       "_origin": "ast",
