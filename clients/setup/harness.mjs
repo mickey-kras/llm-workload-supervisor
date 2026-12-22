@@ -79,9 +79,11 @@ export async function launch({units = [], profiles = [], pending = false, fail =
         await widget.emit('clicked');
     };
     // leaveSettings presses the header Back until the detail page closes.
-    const leaveSettings = async () => {
+    const leaveSettings = async (steps = 8) => {
         const back = widgets.find(widget => widget.icon_name === 'go-previous-symbolic' && widget.accessibleProperties?.label === 'Back');
-        for (let step = 0; step < 8 && visible(back); step++) await back.emit('clicked');
+        if (!steps || !visible(back)) return;
+        await back.emit('clicked');
+        await leaveSettings(steps - 1);
     };
     return {widgets, calls, logs, request, appearance, styleProviders, by, visible, click, leaveSettings, selectApplication(index) {
         const label = ['ComfyUI', 'vLLM'][index];
