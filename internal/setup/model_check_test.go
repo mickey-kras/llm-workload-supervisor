@@ -383,3 +383,16 @@ func TestDesktopFailureCausesMatchTheErrors(t *testing.T) {
 		}
 	}
 }
+
+// A run with progress reports the files it reads and stores the same result.
+func TestModelCheckReportsProgress(t *testing.T) {
+	home, _ := runFixture(t, "run-progress", "{{ messages }}")
+	var seen []modelcheck.Progress
+	entry, err := ModelCheckWithProgress(context.Background(), home, ModelCheckRequest{Version: 1, Workload: "run-progress", Progress: true}, func(p modelcheck.Progress) { seen = append(seen, p) })
+	if err != nil || entry.Workload != "run-progress" || !entry.StaticChecksPassed {
+		t.Fatalf("entry %+v %v", entry, err)
+	}
+	if len(seen) == 0 || seen[0].Index != 1 || seen[len(seen)-1].Index != seen[0].Files || seen[0].File == "" {
+		t.Fatalf("progress %+v", seen)
+	}
+}

@@ -4,6 +4,7 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk?version=4.0';
 // aislop-ignore-next-line ai-slop/hallucinated-import -- GJS runtime supplies this native module, not npm.
 import Pango from 'gi://Pango';
+import {progressText} from './check-progress.mjs';
 import {blockingReason} from './model-reasons.mjs';
 import {loadModelStatus, logFailure} from './model-status.mjs';
 
@@ -95,10 +96,12 @@ export class FinishChecks {
 
     async check(ui, entry, item, index, total) {
         if (this.stopped || ui.closed) { item.set('dialog-information-symbolic', `${entry.label} was not checked. It cannot start until a check allows it. Run the checks on its Model scan card in Manage workloads.`); return; }
-        item.set('content-loading-symbolic', runningText(entry.label, index + 1, total));
-        this.cancellable = new Gio.Cancellable();
+        const running = runningText(entry.label, index + 1, total);
+        item.set('content-loading-symbolic', running);
+        const cancellable = this.cancellable = new Gio.Cancellable();
+        const report = progress => { if (!cancellable.is_cancelled()) item.set('content-loading-symbolic', `${running} ${progressText(progress)}`); };
         try {
-            const result = JSON.parse(await ui.command(['/usr/bin/llm-setup', 'model-check'], JSON.stringify({version: 1, workload: entry.workload}), this.cancellable));
+            const result = JSON.parse(await ui.command(['/usr/bin/llm-setup', 'model-check'], JSON.stringify({version: 1, workload: entry.workload, progress: true}), this.cancellable, report));
             if (result?.workload !== entry.workload) throw new Error('The result is not for this workload.');
             ui.modelStatus.entries.set(entry.workload, result);
             const shown = resultText(entry.label, result);

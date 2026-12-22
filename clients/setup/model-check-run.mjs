@@ -2,6 +2,7 @@
 import Gtk from 'gi://Gtk?version=4.0';
 // aislop-ignore-next-line ai-slop/hallucinated-import -- GJS runtime supplies this native module, not npm.
 import Pango from 'gi://Pango';
+import {progressText} from './check-progress.mjs';
 import {blockingReason} from './model-reasons.mjs';
 
 export const launchWarning = 'A result with an error, findings or an unsupported model blocks the launch of this workload until a new check allows it.';
@@ -52,7 +53,8 @@ export class CheckRunner {
         const hadResult = Boolean(ui.modelStatus.entries.get(workload)?.checkedAt);
         await this.view.operate({start: 'Running checks… This can take a long time for large models.', failed: `The checks did not store a result. ${kept(hadResult)}`,
             canceled: `Check canceled. ${kept(hadResult)}`, action: 'model-check', focus: () => (this.button.visible ? this.button : null)}, async cancellable => {
-            const entry = JSON.parse(await ui.command(['/usr/bin/llm-setup', 'model-check'], JSON.stringify({version: 1, workload}), cancellable));
+            const report = progress => { if (!cancellable.is_cancelled()) this.view.setNote(`Running checks… ${progressText(progress)}`); };
+            const entry = JSON.parse(await ui.command(['/usr/bin/llm-setup', 'model-check'], JSON.stringify({version: 1, workload, progress: true}), cancellable, report));
             if (entry?.workload !== workload) throw new Error('The result is not for this workload.');
             ui.modelStatus.entries.set(workload, entry);
             return runNote(entry);

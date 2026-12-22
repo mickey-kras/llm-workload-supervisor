@@ -416,6 +416,14 @@ account. Give the request on standard input, for example
 `{"version":1,"workload":"chat"}`. The action writes one status entry
 object, in the form of an entry of the `llm-setup model-status` report.
 
+Add `"progress":true` to the request to see which file the check reads.
+The action then writes one line for each file before it reads that file,
+and more lines while it reads a large file. Each line is a JSON object
+such as
+`{"progress":{"file":"model-00001-of-00004.safetensors","index":1,"files":9,"bytes":0,"totalBytes":21474836480}}`.
+`bytes` is how much of all the files the check has read. The status entry
+is the last line. Setup shows the same progress while a check runs.
+
 The request is strict JSON of at most 4 KiB.
 
 ## Model view

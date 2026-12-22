@@ -13,6 +13,7 @@ import (
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/modelcheck"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/setup"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
@@ -258,17 +259,34 @@ func actionContext(action string) (context.Context, context.CancelFunc) {
 }
 
 // runModelCheck runs the model checks of one workload and writes the
-// status entry of the stored result as one JSON object.
+// status entry of the stored result as one JSON object. A request with
+// progress first writes one {"progress": ...} line for each file read, so
+// the result is the last line.
 func runModelCheck(ctx context.Context, home string, input io.Reader, output io.Writer) error {
 	request, err := setup.DecodeModelCheckRequest(input)
 	if err != nil {
 		return err
 	}
-	result, err := setup.ModelCheck(ctx, home, request)
+	encoder := json.NewEncoder(output)
+	var progress func(modelcheck.Progress)
+	if request.Progress {
+		progress = progressLines(encoder)
+	}
+	result, err := setup.ModelCheckWithProgress(ctx, home, request, progress)
 	if err != nil {
 		return err
 	}
-	return json.NewEncoder(output).Encode(result)
+	return encoder.Encode(result)
+}
+
+// progressLines writes each report as one {"progress": ...} line. A lost
+// progress line is not a failed check.
+func progressLines(encoder *json.Encoder) func(modelcheck.Progress) {
+	return func(p modelcheck.Progress) {
+		_ = encoder.Encode(struct {
+			Progress modelcheck.Progress `json:"progress"`
+		}{p})
+	}
 }
 
 // modelStatusContext limits a model status request without a recheck to

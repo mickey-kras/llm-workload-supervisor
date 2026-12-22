@@ -24,6 +24,9 @@ const MaxModelCheckRequestBytes = 4096
 type ModelCheckRequest struct {
 	Version  int    `json:"version"`
 	Workload string `json:"workload"`
+	// Progress asks for a line for each file that the check reads, before
+	// the result.
+	Progress bool `json:"progress,omitempty"`
 }
 
 // Errors of the model check actions. They hold no path.
@@ -177,11 +180,17 @@ func writeTarget(ctx context.Context, home string, target checkTarget, write fun
 // result, also with findings or an error. The entry describes the stored
 // result.
 func ModelCheck(ctx context.Context, home string, request ModelCheckRequest) (ModelStatusEntry, error) {
+	return ModelCheckWithProgress(ctx, home, request, nil)
+}
+
+// ModelCheckWithProgress is ModelCheck that calls progress before each file
+// that the check reads and as it reads a large file. progress can be nil.
+func ModelCheckWithProgress(ctx context.Context, home string, request ModelCheckRequest, progress func(modelcheck.Progress)) (ModelStatusEntry, error) {
 	target, err := loadWriteTarget(ctx, home, request.Workload)
 	if err != nil {
 		return ModelStatusEntry{}, err
 	}
-	checker := modelcheck.Checker{Version: modelcheck.CheckerVersion}
+	checker := modelcheck.Checker{Version: modelcheck.CheckerVersion, Progress: progress}
 	record, err := checker.Run(ctx, modelcheck.Request{Model: request.Workload, Root: target.root})
 	if err != nil {
 		return ModelStatusEntry{}, err

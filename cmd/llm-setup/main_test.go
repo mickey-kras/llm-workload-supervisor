@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/modelcheck"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/setup"
 	"os"
 	"strings"
@@ -387,5 +388,17 @@ func TestSandboxCheckWritesTheResultAndRefusesRoot(t *testing.T) {
 	actions.euid = func() int { return 0 }
 	if err := actions.run([]string{"sandbox-check"}, nil, &bytes.Buffer{}); err == nil {
 		t.Fatal("sandbox-check ran as root")
+	}
+}
+
+func TestModelCheckProgressIsOneLinePerReport(t *testing.T) {
+	var output bytes.Buffer
+	report := progressLines(json.NewEncoder(&output))
+	report(modelcheck.Progress{File: "a.safetensors", Index: 1, Files: 2, Bytes: 0, TotalBytes: 10})
+	report(modelcheck.Progress{File: "b.safetensors", Index: 2, Files: 2, Bytes: 4, TotalBytes: 10})
+	want := `{"progress":{"file":"a.safetensors","index":1,"files":2,"bytes":0,"totalBytes":10}}` + "\n" +
+		`{"progress":{"file":"b.safetensors","index":2,"files":2,"bytes":4,"totalBytes":10}}` + "\n"
+	if output.String() != want {
+		t.Fatalf("output %q", output.String())
 	}
 }
