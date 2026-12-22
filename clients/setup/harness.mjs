@@ -25,13 +25,13 @@ export async function launch({units = [], profiles = [], pending = false, fail =
     const native = {
         'gi://Adw?version=1': {default: {StyleManager: {get_default: () => appearance}, ...Object.fromEntries(['Application', 'ApplicationWindow', 'HeaderBar', 'ToolbarView', 'PreferencesGroup', 'EntryRow', 'ComboRow', 'ExpanderRow'].map(name => [name, class extends Widget { constructor(properties) { super(properties); this.widgetType = name; } }]))}},
         'gi://Gtk?version=4.0': {default: {
-            ...Object.fromEntries(['Box', 'Label', 'ScrolledWindow', 'Button', 'CheckButton', 'Image', 'Picture', 'Separator', 'Expander', 'Spinner'].map(name => [name, class extends Widget { constructor(properties) { super(properties); this.widgetType = name; } }])),
+            ...Object.fromEntries(['Box', 'Label', 'ScrolledWindow', 'Button', 'CheckButton', 'Image', 'Picture', 'Separator', 'Expander', 'Spinner', 'ListBox'].map(name => [name, class extends Widget { constructor(properties) { super(properties); this.widgetType = name; } }])),
             IconTheme: {get_for_display: () => ({lookup_by_gicon: (icon, size, scale) => ({icon, size, scale})})},
             TextDirection: {NONE: 0}, IconLookupFlags: {FORCE_REGULAR: 1},
             CssProvider: class { load_from_data(data) { this.data = data; } }, StyleContext: {add_provider_for_display(display, provider) { styleProviders.add(provider); },
                 remove_provider_for_display(display, provider) { styleProviders.delete(provider); }}, STYLE_PROVIDER_PRIORITY_APPLICATION: 600,
             ContentFit: {CONTAIN: 1},
-            Align: {CENTER: 3, START: 1}, AccessibleRole: {PRESENTATION: 1, HEADING: 2},
+            Align: {CENTER: 3, START: 1}, SelectionMode: {NONE: 0}, AccessibleRole: {PRESENTATION: 1, HEADING: 2},
             FileDialog: class { open(window, cancel, callback) { callback(this, {}); } select_folder(window, cancel, callback) { callback(this, {}); }
                 open_finish() {
                     if (fileError) throw fileError;

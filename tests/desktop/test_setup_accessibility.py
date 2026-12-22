@@ -23,6 +23,7 @@ with patch.dict(sys.modules, {'pyatspi': types.ModuleType('pyatspi'), 'gi': type
 def model_tree(focus=True):
     content = [('Model', 'combo box'),
                ('Settings for ComfyUI', 'push button'), ('Settings for vLLM', 'push button'),
+               ('Set up ComfyUI later', 'push button'), ('Set up vLLM later', 'push button'),
                ('Continue', 'push button'), ('Back', 'push button')]
     return [{'name': name, 'role': role, 'showing': True, 'focused': focus and name == 'Continue', 'expanded': False, 'enabled': True, 'sensitive': True}
             for name, role in content]

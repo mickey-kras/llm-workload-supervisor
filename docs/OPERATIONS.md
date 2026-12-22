@@ -28,7 +28,7 @@ Setup exposes `discover`, `probe`, `correct-gpu`, `prepare`, `fingerprint`, `ren
 Open **Manage workloads** from GPU Control in GNOME Quick Settings or the packaged application list.
 
 1. Select application cards. Select **Continue**. Setup shows ComfyUI and vLLM once each and selects an unambiguous recognized installation.
-2. Choose one model per application, except ComfyUI. Discovery refresh reads metadata without startup. Select **Continue**.
+2. Choose one model per application, except ComfyUI. Discovery refresh reads metadata without startup. To leave an application for later, select `Set up <application> later` on its card. Select **Continue**.
 3. Review the summary, finish active jobs, switch to Idle, confirm **Finish setup**. This permits Supervisor starts and stops. Switching away closes ComfyUI.
 4. On the done page, setup runs the model checks of each LLM workload that cannot start without a check. It checks one model at a time and shows the result of each. The `Stop checks` button stops the run, and setup then stores nothing for that workload.
 
