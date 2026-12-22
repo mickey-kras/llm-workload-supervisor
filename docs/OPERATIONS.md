@@ -36,6 +36,8 @@ When the review matches the active setup, setup does not apply the configuration
 
 Setup shows a spinner and names each background step while it runs. Examples are the first discovery, the installation checks after **Continue**, the configuration check and the vLLM sandbox check.
 
+For a new managed vLLM launch, setup lists the model folders beside the models that you configured before. When you choose a model folder, setup also lists the model folders beside it. A model folder is a folder that contains a `config.json` file. Setup reads only the folder names and the file types. It does not follow links, open model files or load a model. The model checks still run before a launch.
+
 Discovery and preview never start applications, load models or change services. Automatic and manual configuration share validation. Activation rejects stale configuration or previews, edited integration files, live workloads, unfinished transitions, unsafe ownership or state relocation and blocked installations.
 
 New or edited adopted services receive read-only launch and cgroup preflight and complete activation and GPU-release checks. `render-owned` previews. `apply` creates managed files. The controller rechecks model identity before admission.

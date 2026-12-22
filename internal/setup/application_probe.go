@@ -226,7 +226,7 @@ func probeReferenceWithExecutableValidator(ctx context.Context, r ProbeRequest, 
 		result.NextStep = "ComfyUI workflows select models. Select its application or configuration."
 		return result, nil
 	}
-	return referencedCandidate(r, directory, result), nil
+	return referencedCandidate(ctx, r, directory, result), nil
 }
 
 // Qualification failures are inspectable candidate states, not probe errors.
@@ -260,9 +260,15 @@ func missingReference(err error, result ApplicationCandidate) ApplicationCandida
 	}
 	return result
 }
-func referencedCandidate(r ProbeRequest, directory bool, result ApplicationCandidate) ApplicationCandidate {
+func referencedCandidate(ctx context.Context, r ProbeRequest, directory bool, result ApplicationCandidate) ApplicationCandidate {
 	if directory && r.ReferenceKind == referenceModelDirectory {
 		result.Models = []ModelCandidate{{ID: r.Reference, Label: filepath.Base(r.Reference), Source: "directory", Loaded: "unknown", Locality: "local"}}
+		// The other model folders beside the chosen one are offered too.
+		if root := libraryRoot(r.Reference); root != "" {
+			if siblings, err := libraryModels(ctx, []string{root}); err == nil {
+				result.Models = mergeModels(result.Models, siblings)
+			}
+		}
 	}
 	result.NextStep = "Reference saved as a candidate only. Verify application compatibility and lifecycle control."
 	return result
