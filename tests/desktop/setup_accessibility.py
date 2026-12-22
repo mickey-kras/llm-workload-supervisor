@@ -39,6 +39,7 @@ def validate_tree(tree, screen, expected_focus, disclosure=None, contract=None):
         assert present('Model', 'combo box'), 'missing model choice: Model'
         for application in ('ComfyUI', 'vLLM'):
             assert present(f'Settings for {application}', 'push button'), f'missing model settings: {application}'
+            assert present(f'Set up {application} later', 'push button'), f'missing set up later: {application}'
         assert present('Continue', 'push button') and present('Back', 'push button'), 'missing model navigation'
     elif screen == 'review':
         assert present('Finish setup', 'push button') and present('Back', 'push button'), 'missing review actions'

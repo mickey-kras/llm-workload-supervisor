@@ -30,7 +30,7 @@ export const modelMissing = 'Choose an existing model.';
 export function addDraftEditor(options) { return new DraftEditor(options).view(); }
 
 class DraftEditor {
-    constructor({Adw, Gtk, window, parent, initial, detected, discovered, gpuUUIDs, gpuInventoryStatus, discoveryErrors, command, changed, removed, bind, taken, modelParent, openSettings, reportProblem, navigateSettings, saveSelections}) {
+    constructor({Adw, Gtk, window, parent, initial, detected, discovered, gpuUUIDs, gpuInventoryStatus, discoveryErrors, command, changed, removed, bind, taken, modelParent, openSettings, setUpLater, reportProblem, navigateSettings, saveSelections}) {
         this.Adw = Adw; this.Gtk = Gtk;
         this.window = window; this.parent = parent;
         this.initial = initial; this.detected = detected;
@@ -40,7 +40,7 @@ class DraftEditor {
         this.removed = removed;
         this.bind = bind; this.taken = taken;
         this.modelParent = modelParent;
-        this.openSettings = openSettings; this.reportProblem = reportProblem; this.navigateSettings = navigateSettings; this.saveSelections = saveSelections;
+        this.openSettings = openSettings; this.setUpLater = setUpLater; this.reportProblem = reportProblem; this.navigateSettings = navigateSettings; this.saveSelections = saveSelections;
         this.discoveryErrors ??= [];
         this.syncing = false; this.bindingFields = {}; this.ownedFields = {}; this.overrides = {}; this.bindingEdits = new Set();
         if (Object.hasOwn(initial, 'requiredMiB')) this.overrides.requiredMiB = initial.requiredMiB || undefined;
@@ -170,9 +170,24 @@ class DraftEditor {
         this.model = null;
         if (this.draft.needsModel) {
             this.model = new this.Adw.ComboRow({title: 'Model', use_markup: false, model: this.Gtk.StringList.new([this.initial.model || 'Check an instance to list models']), selected: 0});
-            this.modelGroup.add(this.model);
+            // A preferences group draws its rows before its other children,
+            // so the row gets its own list to stay below the card header.
+            if (this.modelParent) {
+                const list = new this.Gtk.ListBox({selection_mode: this.Gtk.SelectionMode.NONE}); list.add_css_class('boxed-list');
+                list.append(this.model); this.modelGroup.add(list);
+            } else this.modelGroup.add(this.model);
         }
         this.models = [];
+    }
+    // addSetUpLater gives the model card a way to leave this application for
+    // later without going back to the first step.
+    addSetUpLater() {
+        if (!this.modelParent || !this.setUpLater) return;
+        const label = applications.find(app => app.id === this.initial.app).label;
+        const later = new this.Gtk.Button({label: `Set up ${label} later`, halign: this.Gtk.Align.START, margin_top: 12});
+        later.add_css_class('flat'); later.add_css_class('setup-link');
+        later.connect('clicked', () => this.setUpLater());
+        this.modelGroup.add(later);
     }
     clearModels() {
         this.models = [];
@@ -294,6 +309,7 @@ class DraftEditor {
             return discovery.applications?.find(candidate => candidate.app === input.app && candidate.unit === input.binding.unit) ?? null;
         }});
         addFilePickers({Gtk: this.Gtk, window: this.window, group: this.settings.selection, advancedGroup: this.settings.selection, draft: this.draft, reference: this.reference, endpoint: this.endpoint, status: this.status, changed: this.changed, clearBinding: () => this.clearBinding(), clearModels: () => this.clearModels(), clearOwnedReference: () => this.clearOwnedReference(), setSync: value => this.syncing = value, selectedReference: (path, kind) => this.selectOwnedReference(path, kind), selectedExecutable: path => this.selectExecutable(path), modelGroup: this.modelParent ? this.modelGroup : null, selectionChanged: () => this.resetSelection()});
+        this.addSetUpLater();
         if (this.draft.needsModel) this.ownedFields = addOwnedEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, command: this.command, bind: this.bind, changed: this.changed, taken: this.taken, status: this.status, isSyncing: () => this.syncing, edited: () => { this.installationEvidence = null; this.settings.invalidate(); }, reportError: this.reportError, parent: this.parent, removed: this.removed});
         this.bindingFields = addBindingEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, status: this.status, parent: this.parent, removed: this.removed, bind: this.bind, command: this.command, changed: this.changed, taken: this.taken, reportError: this.reportError, isSyncing: () => this.syncing, edited: key => {
                 this.bindingEdits.add(key); this.installationEvidence = null; this.settings.invalidate();

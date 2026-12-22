@@ -38,11 +38,12 @@ export class InstallationSettings {
         const noticeRow = new Gtk.Box({orientation: Gtk.Orientation.HORIZONTAL, spacing: 16});
         this.noticeIcon = new Gtk.Image({icon_name: 'dialog-warning-symbolic', pixel_size: 32, valign: Gtk.Align.START}); noticeRow.append(this.noticeIcon);
         const noticeText = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 6, hexpand: true});
-        this.noticeTitle = new Gtk.Label({label: 'Choose an installation', wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0}); this.noticeTitle.add_css_class('title-2'); noticeText.append(this.noticeTitle); noticeText.append(this.status); noticeRow.append(noticeText); this.notice.append(noticeRow);
+        this.noticeTitle = new Gtk.Label({label: 'Choose an installation', wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0}); this.noticeTitle.add_css_class('title-2'); noticeText.append(this.noticeTitle); noticeText.append(this.status);
+        const guidance = new Gtk.Label({label: app === 'comfyui' ? 'Models are chosen in ComfyUI.' : 'Existing models are chosen in the next step.', wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0}); guidance.add_css_class('dim-label'); noticeText.append(guidance);
+        noticeRow.append(noticeText); this.notice.append(noticeRow);
         this.viewDetails = this.navigation('View details', 'configuration'); this.notice.append(this.viewDetails); this.viewDetails.visible = false;
         main.append(this.notice);
         main.append(this.navigation('Advanced settings', 'advanced'));
-        const guidance = new Gtk.Label({label: app === 'comfyui' ? 'Models are chosen in ComfyUI.' : 'Existing models are chosen in the next step.', wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0}); guidance.add_css_class('dim-label'); main.append(guidance);
         this.selection = new Adw.PreferencesGroup(); this.pages.get('selection').append(this.selection);
         this.general = new Adw.PreferencesGroup({title: 'General'}); this.pages.get('advanced').append(this.general);
         const optional = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 12});
