@@ -5,7 +5,7 @@ import Gdk from 'gi://Gdk?version=4.0';
 // aislop-ignore-next-line ai-slop/hallucinated-import -- GJS runtime supplies this native module, not npm.
 import Pango from 'gi://Pango';
 import {applicationHeader, linkButton, roundedCard} from './presentation.mjs';
-import {applications, candidateChoice, candidateDiagnostics, candidateIdentity, candidateMessage, candidateReady, correctionPreview, recoveryGuidance} from './onboarding.mjs';
+import {applications, candidateChoice, candidateDiagnostics, candidateDetails, candidateMessage, candidateName, candidateReady, correctionPreview, recoveryGuidance} from './onboarding.mjs';
 
 const manualCorrectionInstructions = 'Not applied. Have the service administrator add only the reviewed assignments with systemctl --user edit SERVICE (replace SERVICE with the service shown above). Save the drop-in, run systemctl --user daemon-reload, then Check again. Restart=no disables automatic crash recovery. Copying applies nothing.';
 
@@ -49,6 +49,8 @@ export class InstallationSettings {
         const optional = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 12});
         optional.append(this.navigation('Resource checks', 'resources')); optional.append(this.navigation('Launch details', 'launch'));
         this.pages.get('advanced').append(optional);
+        const installation = new Gtk.Label({label: 'Installation', xalign: 0}); installation.add_css_class('heading'); this.pages.get('advanced').append(installation);
+        this.installationDetails = new Gtk.Label({label: 'No installation selected', wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0, selectable: true}); this.pages.get('advanced').append(this.installationDetails);
         this.ownership = new Gtk.Label({label: 'External service files are preserved.', wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0}); this.ownership.add_css_class('dim-label'); this.pages.get('advanced').append(this.ownership);
         this.resources = new Adw.PreferencesGroup({description: 'Capacity has not been measured. An empty requirement does not prove that a model fits.'}); this.pages.get('resources').append(this.resources);
         this.launch = new Adw.PreferencesGroup(); this.pages.get('launch').append(this.launch);
@@ -121,7 +123,7 @@ export class InstallationSettings {
     }
     candidate(candidate) {
         this.currentCandidate = candidate; this.gpuPlan = null; this.updateCorrection();
-        this.identity.label = candidateIdentity(candidate);
+        this.showIdentity(candidate);
         this.state.label = candidate.installed || candidate.instanceStatus === 'installed' ? 'Installed' : 'Unverified';
         if (candidate.instanceStatus === 'not-running' && candidate.unit) this.state.label = 'Stopped';
         if (candidate.instanceStatus === 'available') this.state.label = 'Reachable';
@@ -141,6 +143,12 @@ export class InstallationSettings {
         this.viewDetails.visible = !this.ready;
         this.ownership.label = candidate.binding?.owned ? 'Supervisor manages this launch. Applications and model files are preserved.' : 'External service files are preserved.';
         this.notify();
+    }
+    // The main page names the installation in short; Advanced settings
+    // shows each part of its identity.
+    showIdentity(candidate) {
+        this.identity.label = candidateName(candidate);
+        this.installationDetails.label = candidateDetails(candidate);
     }
     updateGPUInventory(uuids, status) {
         this.gpuPlan = null;
