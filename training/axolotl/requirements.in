@@ -1,29 +1,32 @@
-# Explicit SFT/LoRA runtime subset for Axolotl commit
-# 1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1; install source separately --no-deps.
+# Explicit SFT/LoRA runtime subset for Axolotl v0.22.0, commit
+# e7207a8ebb77e0652eee29ed2cc65bc7be14f22d; install source separately --no-deps.
 # Omit UI/telemetry UI, remote filesystems, evaluation harness and environment server:
 # trackio, gradio, s3fs, gcsfs, adlfs, ocifs, lm_eval, openenv-core.
 # check_environment.py audits every declared dependency deviation.
 # Candidate Linux x86_64 / CPython 3.12.14; CPU smoke is not GPU qualification.
-torch>=2.13.0,<2.15.0
-packaging==26.0
-huggingface_hub>=1.31.0
-peft==0.21.2
+torch>=2.13.0,<2.16.0
+packaging==26.3
+huggingface_hub>=2.4.0
+peft==0.22.0
 tokenizers==0.23.3
-transformers==5.20.1
-accelerate==1.15.0
-datasets==5.0.1
-trl==1.14.1
+transformers==5.27.0
+accelerate==1.16.0
+datasets==5.2.0
+trl==1.19.0
+tree-recurrence>=0.1.5,<0.2
 hf_xet>=1.8.2
-kernels>=0.17.2,<0.18.0
+kernels>=0.19.1,<0.20.0
 typing-extensions==4.15.0
 optimum==1.16.2
 hf_transfer
 sentencepiece
+pillow>=13.0.0
 pydantic==2.13.5
 addict
 fire
 PyYAML==6.0.3
 requests
+certifi>=2026.10.19
 wandb
 einops
 colorama
@@ -35,8 +38,8 @@ scipy
 nvidia-ml-py==12.560.30
 art
 tensorboard
-python-dotenv>=1.2.2
-zstandard==0.22.0
+python-dotenv==1.2.4
+zstandard==0.25.0
 fastcore
 langdetect==1.0.9
 immutabledict==4.2.0
@@ -44,23 +47,22 @@ antlr4-python3-runtime==4.13.2
 schedulefree==1.4.1
 axolotl-contribs-lgpl==0.0.7
 axolotl-contribs-mit==0.0.6
+axolotl-cut-cross-entropy[transformers]==0.3.3
 posthog==6.7.11
-mistral-common==1.12.0
+mistral-common==1.13.0
 bitsandbytes==0.50.2 ; sys_platform != 'darwin'
 triton>=3.4.0 ; sys_platform != 'darwin'
-xformers>=0.0.33.post2 ; sys_platform != 'darwin' and platform_machine != 'aarch64'
-liger-kernel==0.8.4 ; sys_platform != 'darwin'
+xformers>=0.0.33.post2,<0.0.36 ; sys_platform != 'darwin' and platform_machine != 'aarch64'
+liger-kernel==0.8.5 ; sys_platform != 'darwin'
 torchao==0.18.0 ; sys_platform != 'darwin' and platform_machine != 'aarch64'
-fla-core==0.5.2 ; platform_machine != 'aarch64'
-flash-linear-attention==0.5.2 ; platform_machine != 'aarch64'
+fla-core==0.6.0 ; platform_machine != 'aarch64'
+flash-linear-attention==0.6.0 ; platform_machine != 'aarch64'
 torch==2.14.0
 # The Qwen3.5 processor loads a video processor, which needs torchvision.
 torchvision==0.29.2
-setuptools>=64
-wheel
+setuptools>=70.1
 setuptools-scm>=8
 # Security floors no longer constrained by the omitted integrations.
 fsspec>=2026.6.0
-pillow>=13
 filelock>=4.4.1
 opentelemetry-api>=1.45.2

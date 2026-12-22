@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import sys
 
-SOURCE_REVISION = "1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1"
+SOURCE_REVISION = "e7207a8ebb77e0652eee29ed2cc65bc7be14f22d"
 BUILTIN_ENTRY_POINTS = {
     "axolotl.plugins": {
         "context-parallel": "axolotl.integrations.context_parallel:ContextParallelPlugin",

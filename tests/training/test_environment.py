@@ -60,13 +60,14 @@ class SubsetTests(unittest.TestCase):
             worker.verify_subset()
 
     def test_exact_upstream_deviations(self):
-        requires = [name + spec for name, spec in checker.OMITTED.items()] + ["python-dotenv==1.0.1"]
-        installed = [distribution("axolotl", requires=requires), distribution("python-dotenv", "1.2.2")]
+        requires = [name + spec for name, spec in checker.OMITTED.items()] + ["python-dotenv==1.2.4"]
+        installed = [distribution("axolotl", requires=requires), distribution("python-dotenv", "1.2.4")]
         self.assertEqual(checker.deviations(installed), checker.EXPECTED)
         for changed in (
-            installed + [distribution("trackio", "0.40.0")],
+            installed + [distribution("trackio", "0.45.1")],
+            [installed[0], distribution("python-dotenv", "1.0.1")],
             installed + [distribution("unexpected", requires=["absent>=2"])],
-            [distribution("axolotl", requires=requires[:-1])] + installed[1:],
+            [distribution("axolotl", requires=requires[1:])] + installed[1:],
             [distribution("axolotl", requires=requires + ["new-extra>=1"])] + installed[1:],
         ):
             self.assertNotEqual(checker.deviations(changed), checker.EXPECTED)
@@ -361,7 +362,7 @@ class RuntimeTests(unittest.TestCase):
     def test_dependency_problems_carry_one_remedy_each(self):
         versions = {
             "python-dotenv": "1.2.2", "fsspec": "2026.6.0", "pillow": "13.0",
-            "filelock": "4.3.0", "opentelemetry-api": "1.45.2",
+            "filelock": "4.3.0", "opentelemetry-api": "1.45.2", "transformers": "5.25.0",
         }
 
         def raising(error):
@@ -386,6 +387,9 @@ class RuntimeTests(unittest.TestCase):
             ):
                 with self.subTest(error=error):
                     self.assertEqual(checker.dependency_problems(raising(error)), [expected])
+            versions["transformers"] = "5.20.1"
+            self.assertEqual(checker.dependency_problems(raising(None)), [f"security floor not met: transformers; {worker.SYNC}"])
+            versions["transformers"] = "5.25.0"
             versions["pillow"] = "12.0"
             self.assertEqual(checker.dependency_problems(raising(None)), [f"security floor not met: pillow; {worker.SYNC}"])
         with patch.object(checker, "deviations", return_value=checker.EXPECTED), \
