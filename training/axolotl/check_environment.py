@@ -30,14 +30,13 @@ import tempfile
 from typing import NamedTuple
 
 # Exact requirements from the unchanged source commit. Absence is intentional only
-# for these optional integrations; python-dotenv is replaced by a patched version.
+# for these optional integrations.
 OMITTED = {
-    "trackio": "==0.40.0", "gradio": "==6.29.1", "s3fs": "==2025.10.0",
-    "gcsfs": "==2025.10.0", "adlfs": "==2026.2.0", "ocifs": "==1.3.2",
+    "trackio": "==0.45.1", "gradio": "==6.32.0", "s3fs": "==2026.9.0",
+    "gcsfs": "==2026.10.1", "adlfs": "==2026.8.0", "ocifs": "==1.3.4",
     "lm-eval": "==0.4.11", "openenv-core": ">=0.1.0",
 }
 EXPECTED = {("axolotl", name, spec, "missing") for name, spec in OMITTED.items()}
-EXPECTED.add(("axolotl", "python-dotenv", "==1.0.1", "version"))
 
 
 def deviations(distributions):
@@ -338,7 +337,7 @@ def dependency_problems(worker):
             return [f"dependency deviations changed: missing={missing}, unexpected={unexpected}; {worker.SYNC}"]
         for name, floor in {
             "python-dotenv": ">=1.2.2", "fsspec": ">=2026.6.0", "pillow": ">=13",
-            "filelock": ">=4.3.0", "opentelemetry-api": ">=1.45.2",
+            "filelock": ">=4.3.0", "opentelemetry-api": ">=1.45.2", "transformers": ">=5.25.0",
         }.items():
             if not Requirement(name + floor).specifier.contains(metadata.version(name)):
                 return [f"security floor not met: {name}; {worker.SYNC}"]

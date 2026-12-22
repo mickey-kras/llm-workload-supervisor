@@ -34,7 +34,7 @@ jobs:
           .training-tools/bin/python -m pip install --require-hashes --only-binary :all: --no-deps -r .github/training-tools-requirements.txt
           .training-tools/bin/uv venv .training-runtime --python "$(command -v python)"
           .training-tools/bin/uv pip sync --python .training-runtime/bin/python --require-hashes training/axolotl/requirements.txt
-          .training-tools/bin/uv pip install --python .training-runtime/bin/python --no-deps --no-build-isolation 'axolotl @ git+https://github.com/axolotl-ai-cloud/axolotl.git@1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1'
+          .training-tools/bin/uv pip install --python .training-runtime/bin/python --no-deps --no-build-isolation 'axolotl @ git+https://github.com/axolotl-ai-cloud/axolotl.git@e7207a8ebb77e0652eee29ed2cc65bc7be14f22d'
       - name: Enforce exact dependency deviations, runtime compatibility and worker boundary
         run: |
           check() { .training-runtime/bin/python -I -S -B training/axolotl/check_environment.py "$@"; }
