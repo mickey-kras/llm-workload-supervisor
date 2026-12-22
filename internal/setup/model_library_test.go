@@ -98,6 +98,12 @@ func TestLibraryStopsWhenCancelled(t *testing.T) {
 	if _, err := libraryModels(ctx, []string{root}); err == nil {
 		t.Fatal("a cancelled listing succeeded")
 	}
+	result := Discovery{}
+	result.Request.Catalog.Profiles = []control.WorkloadProfile{ownedProfile(filepath.Join(root, "Model"))}
+	offerLibraryModels(ctx, &result)
+	if len(result.Errors) != 1 {
+		t.Fatalf("errors = %v", result.Errors)
+	}
 }
 
 func TestDiscoveryOffersLibraryModelsToNewOwnedLaunches(t *testing.T) {

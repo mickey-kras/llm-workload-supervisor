@@ -123,6 +123,14 @@ func libraryCandidates(paths []string) []ModelCandidate {
 	return models
 }
 
+// offerLibraryModels is best-effort: a model can still be chosen by its
+// folder when the listing fails.
+func offerLibraryModels(ctx context.Context, result *Discovery) {
+	if err := addLibraryModels(ctx, result); err != nil {
+		result.Errors = append(result.Errors, "Model folders could not be listed. Choose a model folder.")
+	}
+}
+
 // addLibraryModels offers the library models to each new supervisor-owned
 // vLLM launch, after the models it already lists.
 func addLibraryModels(ctx context.Context, result *Discovery) error {
