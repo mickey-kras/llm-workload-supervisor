@@ -306,3 +306,31 @@ func TestWrongApplicationSelectionCannotHideCorrectExecutableAtSamePath(t *testi
 		t.Fatalf("invalid app request suppressed qualification: %+v", found)
 	}
 }
+
+func TestGPUMemoryIsTheLargestTotalOrNothing(t *testing.T) {
+	for output, want := range map[string]uint64{
+		"32607\n24564\n":            32607,
+		"24564":                     24564,
+		"32607\nN/A":                0,
+		"0":                         0,
+		"16777217":                  0,
+		"":                          0,
+		strings.Repeat("1\n", 3000): 0,
+	} {
+		got := inspectGPUMemory(context.Background(), func(_ context.Context, path string, args ...string) ([]byte, error) {
+			if path != gpuInventoryExecutable || strings.Join(args, " ") != "--query-gpu=memory.total --format=csv,noheader,nounits" {
+				t.Fatal(path, args)
+			}
+			return []byte(output), nil
+		})
+		if got != want {
+			t.Fatalf("memory of %q = %d, want %d", output, got, want)
+		}
+	}
+	failed := inspectGPUMemory(context.Background(), func(context.Context, string, ...string) ([]byte, error) {
+		return []byte("32607"), errors.New("query failed")
+	})
+	if failed != 0 {
+		t.Fatal("a failed query must give no memory")
+	}
+}

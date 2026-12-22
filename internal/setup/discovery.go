@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
@@ -19,15 +20,21 @@ import (
 const gpuInventoryExecutable = "/usr/bin/nvidia-smi"
 
 type Discovery struct {
-	GPUInventoryStatus string                 `json:"gpuInventoryStatus"`
-	GPUUUIDs           []string               `json:"gpuUUIDs,omitempty"`
-	Errors             []string               `json:"errors,omitempty"`
-	Request            Request                `json:"request"`
-	Units              []string               `json:"units"`
-	Pending            bool                   `json:"pending"`
-	Applications       []ApplicationCandidate `json:"applications"`
-	OwnedUnits         []OwnedUnitStatus      `json:"ownedUnits"`
-	Trainers           []TrainerCandidate     `json:"trainers"`
+	GPUInventoryStatus string   `json:"gpuInventoryStatus"`
+	GPUUUIDs           []string `json:"gpuUUIDs,omitempty"`
+	// GPUMemoryMiB is the total memory of the largest GPU, or 0 when it is
+	// not known. Setup uses it only for advice on model size.
+	GPUMemoryMiB uint64 `json:"gpuMemoryMiB,omitempty"`
+	// ModelLibraries are the folders that hold the models already chosen,
+	// as libraryRoots finds them. Setup suggests them as download folders.
+	ModelLibraries []string               `json:"modelLibraries,omitempty"`
+	Errors         []string               `json:"errors,omitempty"`
+	Request        Request                `json:"request"`
+	Units          []string               `json:"units"`
+	Pending        bool                   `json:"pending"`
+	Applications   []ApplicationCandidate `json:"applications"`
+	OwnedUnits     []OwnedUnitStatus      `json:"ownedUnits"`
+	Trainers       []TrainerCandidate     `json:"trainers"`
 	// EscapeRoutes are advisory: ways through which programs of this
 	// account can run outside host protection. They do not block limits.
 	// A scan gives a list, also an empty one. null means no scan ran.
@@ -256,6 +263,30 @@ func (b Backend) discoverGPUInventory(ctx context.Context, result *Discovery) {
 		return
 	}
 	result.GPUUUIDs, result.GPUInventoryStatus = inspectGPUInventory(ctx, b.runCommand, gpuruntime.ValidateGPUInventoryExecutable)
+	if result.GPUInventoryStatus == "available" {
+		result.GPUMemoryMiB = inspectGPUMemory(ctx, b.runCommand)
+	}
+}
+
+// maxGPUMemoryMiB bounds a reported GPU memory total: 16 TiB.
+const maxGPUMemoryMiB = 1 << 24
+
+// inspectGPUMemory is the largest memory.total of the GPUs, in MiB. It is
+// advice only: any failure or unexpected output gives 0.
+func inspectGPUMemory(ctx context.Context, run func(context.Context, string, ...string) ([]byte, error)) uint64 {
+	output, err := run(ctx, gpuInventoryExecutable, "--query-gpu=memory.total", "--format=csv,noheader,nounits")
+	if err != nil || len(output) > 4096 {
+		return 0
+	}
+	var largest uint64
+	for _, line := range strings.Split(strings.TrimSpace(string(output)), "\n") {
+		total, err := strconv.ParseUint(strings.TrimSpace(line), 10, 64)
+		if err != nil || total == 0 || total > maxGPUMemoryMiB {
+			return 0
+		}
+		largest = max(largest, total)
+	}
+	return largest
 }
 
 func inspectGPUInventory(ctx context.Context, run func(context.Context, string, ...string) ([]byte, error), validate func(string) error) ([]string, string) {
