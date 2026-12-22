@@ -53,7 +53,7 @@ def run_case(root, output, dimensions):
     # A report can only qualify captured production widgets; require every
     # issue state so an accidentally skipped path cannot produce a green run.
     required = {'settings-rechecked-ready', 'settings-stopped', 'settings-installation-long-identity', 'installation-selection', 'application-settings', 'settings-advanced-edited',
-                'settings-resource-checks', 'settings-launch-details', 'settings-draft-cancelled',
+                'settings-resource-checks', 'settings-launch-details', 'settings-draft-kept',
                 'configuration-checking', 'settings-stale-check', 'settings-stale-endpoint-check'}
     required.update(('diagnostic-export', 'settings-installed-blocked', 'correction-unavailable', 'correction-selected-preview', 'correction-inventory-disappeared'))
     required.update(('included-unresolved-settings', 'included-unresolved-blocked', 'included-valid-rest-review'))

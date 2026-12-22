@@ -25,7 +25,7 @@ for (const status of ['invalid', 'missing', 'unsupported', 'inspection-failed', 
         await ui.click('View details');
         assert.equal(heading(ui).label, 'Configuration details');
         assert.equal(ui.visible(ui.by('Copy details')), true);
-        await ui.click('Cancel');
+        await ui.click('Back'); await ui.click('Back');
         assert.equal(ui.by('Use ComfyUI').active, true);
         assert.equal(ui.by('Settings for ComfyUI').focused, true);
         assert.equal(ui.by('Finish setup').sensitive, false);
@@ -79,7 +79,7 @@ for (const failure of ['prepare', 'validate', 'verify-bindings']) {
     });
 }
 
-test('a busy installation check cannot be counted as passed after cancelling settings', async () => {
+test('a busy installation check cannot be counted as passed after leaving settings', async () => {
     const ui = await launch({...options([installation]), deferAction: 'discover', deferOccurrence: 2});
     await ui.click('Settings for ComfyUI'); await ui.click('Advanced settings');
     ui.edit(ui.by('Health endpoint'), 'text', 'http://127.0.0.1:8188/changed');
@@ -87,7 +87,7 @@ test('a busy installation check cannot be counted as passed after cancelling set
     const checking = ui.by('Check again').emit('clicked');
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(ui.by('Check again').sensitive, false);
-    await ui.click('Cancel'); await ui.click('Continue');
+    await ui.click('Back'); await ui.click('Back'); await ui.click('Continue');
     assert.equal(ui.by('Use ComfyUI').active, true);
     assert.equal(ui.by('Finish setup').sensitive, false);
     assert.equal(ui.calls.some(call => call.argv[1] === 'prepare'), false);

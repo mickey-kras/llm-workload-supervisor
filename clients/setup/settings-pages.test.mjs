@@ -100,7 +100,16 @@ test('details preserve diagnostics, copy them, and recheck repaired service meta
     assert.equal(ui.calls.some(call => ['prepare', 'apply'].includes(call.argv[1])), false);
 });
 
-test('selection exposes full identities and Cancel restores installation, draft fields and focus', async () => {
+test('a detail page offers Back and no Cancel', async () => {
+    const ui = await launch(options());
+    await ui.click('Settings for ComfyUI');
+    assert.equal(ui.visible(ui.by('Set up later')), false);
+    assert.equal(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'Cancel'), false);
+    await ui.leaveSettings();
+    assert.equal(ui.visible(ui.by('Set up later')), true);
+});
+
+test('selection exposes full identities and Back keeps the installation, draft fields and focus', async () => {
     const second = {...ready, unit: `${'long'.repeat(90)}.service`, location: `/${'path'.repeat(120)}`, binding: {...ready.binding, unit: `${'long'.repeat(90)}.service`}};
     const ui = await launch(options(ready, {discover: {request, units: [], applications: [ready, second]}}));
     await ui.click('Settings for ComfyUI'); await ui.click('Change installation…');
@@ -108,12 +117,12 @@ test('selection exposes full identities and Cancel restores installation, draft 
     assert.equal(row.accessibleProperties.label, identity); assert.equal(row.children[0].wrap_mode, 2);
     await ui.click(identity); await ui.click('Advanced settings');
     ui.edit(ui.by('Installation display name'), 'text', 'Draft name');
-    await ui.click('Cancel');
+    await ui.leaveSettings();
     assert.equal(ui.by('Settings for ComfyUI').focused, true);
     await ui.click('Settings for ComfyUI'); await ui.click('Advanced settings'); await ui.click('Launch details');
     await ui.click('Save selections for later');
     const saved = JSON.parse(ui.calls.at(-1).input).drafts[0];
-    assert.equal(saved.label, 'ComfyUI'); assert.equal(saved.binding, undefined);
+    assert.equal(saved.label, 'Draft name'); assert.equal(saved.binding.unit, second.unit);
 });
 
 test('multiple setup blockers remain visible and copyable until a fresh check succeeds', async () => {
@@ -243,11 +252,11 @@ test('a saved endpoint override remains editable without inheriting readiness fr
     assert.equal(ui.calls.some(call => ['probe', 'prepare', 'apply'].includes(call.argv[1])), false);
 });
 
-test('Cancel cannot resurrect old ready evidence after preserving and reopening an edited endpoint', async () => {
+test('reopening an edited endpoint never resurrects old ready evidence', async () => {
     const ui = await launch(options()); await ui.click('Settings for ComfyUI'); await ui.click('Advanced settings');
     ui.edit(ui.by('Health endpoint'), 'text', 'http://127.0.0.1:8188/unsupported');
     await ui.click('Back'); await ui.click('Back'); await ui.click('Settings for ComfyUI');
-    assert.equal(ui.by('Use installation').sensitive, false); await ui.click('Cancel'); await ui.click('Settings for ComfyUI');
+    assert.equal(ui.by('Use installation').sensitive, false); await ui.leaveSettings(); await ui.click('Settings for ComfyUI');
     assert.equal(ui.by('Use installation').sensitive, false);
     assert.equal(ui.calls.some(call => ['probe', 'prepare', 'apply'].includes(call.argv[1])), false);
     await ui.click('Advanced settings');
@@ -327,12 +336,12 @@ for (const value of ['abc', 'Infinity', '-1', '1.5', '9007199254740992']) {
     });
 }
 
-test('invalid resource input survives preserved edits and Cancel without becoming a savable null', async () => {
+test('invalid resource input survives preserved edits and reopening without becoming a savable null', async () => {
     const ui = await launch(options()); await ui.click('Settings for ComfyUI'); await ui.click('Advanced settings'); await ui.click('Resource checks');
     ui.edit(ui.by('Measured VRAM requirement (MiB; optional)'), 'text', 'abc');
     await ui.click('Done'); await ui.click('Launch details'); await ui.click('Save selections for later');
     await ui.click('Back'); await ui.click('Back'); await ui.click('Back');
-    await ui.click('Settings for ComfyUI'); await ui.click('Cancel'); await ui.click('Settings for ComfyUI');
+    await ui.click('Settings for ComfyUI'); await ui.leaveSettings(); await ui.click('Settings for ComfyUI');
     await ui.click('Advanced settings'); await ui.click('Resource checks');
     assert.equal(ui.by('Measured VRAM requirement (MiB; optional)').text, 'abc');
     await ui.click('Done'); await ui.click('Launch details'); await ui.click('Save selections for later');
@@ -363,17 +372,17 @@ test('health edits in Launch details stay synchronized with the General field', 
     await ui.click('Launch details'); assert.equal(ui.by('Loopback health URL').text, 'http://127.0.0.1:8188/changed');
 });
 
-test('owned launch edits invalidate readiness while Cancel restores the checked original', async () => {
+test('owned launch edits invalidate readiness and stay after leaving settings', async () => {
     const binding = {instance: 'local', owned: {executable: '/installed/vllm', port: 8000}};
     const candidate = {app: 'vllm', label: 'vLLM', recognized: true, sourceKind: 'owned', configurationStatus: 'model-required', instanceStatus: 'installed',
         reference: '/installed/vllm', referenceKind: 'application', binding, models: []};
     const ui = await launch(options(candidate)); await ui.click('Settings for vLLM'); await ui.click('Advanced settings'); await ui.click('Launch details');
     ui.edit(ui.by('Launch port'), 'text', '12345'); await ui.click('Done'); await ui.click('Back');
     assert.equal(ui.by('Use installation').sensitive, false);
-    await ui.click('Cancel'); await ui.click('Settings for vLLM');
-    assert.equal(ui.by('Use installation').sensitive, true);
+    await ui.leaveSettings(); await ui.click('Settings for vLLM');
+    assert.equal(ui.by('Use installation').sensitive, false);
     await ui.click('Advanced settings'); await ui.click('Launch details');
-    assert.equal(ui.by('Launch port').text, '8000');
+    assert.equal(ui.by('Launch port').text, '12345');
 });
 
 test('checking an empty installation selection keeps visible guidance and blocks review', async () => {
@@ -393,14 +402,14 @@ test('rechecking a repaired service updates the main card without reopening or s
     assert.equal(heading.selectable, false);
     await ui.click('Settings for ComfyUI'); await ui.click('View details');
     const selections = ui.widgets.filter(widget => widget.widgetType === 'CheckButton').map(widget => Boolean(widget.active));
-    await ui.click('Check again'); await ui.click('Cancel');
+    await ui.click('Check again'); await ui.leaveSettings();
     assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label === 'Installed · Stopped · Ready to configure'));
     assert.deepEqual(ui.widgets.filter(widget => widget.widgetType === 'CheckButton').map(widget => Boolean(widget.active)), selections);
     await ui.click('Settings for ComfyUI');
     assert.equal(ui.by('Use installation').sensitive, true);
 });
 
-test('Cancel cannot restore readiness after the selected service disappears during recheck', async () => {
+test('readiness stays off after the selected service disappears during recheck', async () => {
     let count = 0;
     const ui = await launch(options(ready, {discover: () => ({request, units: [], applications: count++ ? [] : [ready]}),
         probe: {app: 'comfyui', instanceStatus: 'unreachable', configurationStatus: 'unverified'}}));
@@ -408,11 +417,11 @@ test('Cancel cannot restore readiness after the selected service disappears duri
     ui.edit(ui.by('Health endpoint'), 'text', 'http://127.0.0.1:8188/changed');
     await ui.click('Back'); await ui.click('View details'); await ui.click('Check again');
     assert.equal(count, 2, 'the service inventory was refreshed');
-    await ui.click('Cancel'); await ui.click('Settings for ComfyUI');
+    await ui.leaveSettings(); await ui.click('Settings for ComfyUI');
     assert.equal(ui.by('Use installation').sensitive, false);
 });
 
-test('recheck refreshes installation choices and preserves service selection across reorder and Cancel', async () => {
+test('recheck refreshes installation choices and preserves service selection across reorder and reopening', async () => {
     const stale = {...ready, unit: 'removed.service', recognized: false, binding: {...ready.binding, unit: 'removed.service'}};
     const added = {...ready, unit: 'new.service', endpoint: 'http://127.0.0.1:9000', binding: {...ready.binding, unit: 'new.service'}};
     const updated = {...ready, location: '/updated/comfyui.service'};
@@ -434,13 +443,13 @@ test('recheck refreshes installation choices and preserves service selection acr
     assert.equal(ui.by('Application address').text, added.endpoint);
     await ui.click('Advanced settings'); await ui.click('Launch details'); await ui.click('Save selections for later');
     assert.equal(JSON.parse(ui.calls.at(-1).input).drafts[0].binding.unit, added.unit);
-    await ui.click('Cancel'); await ui.click('Settings for ComfyUI');
-    assert.equal(picker.selected, 2, 'Cancel restores the service identity at its new index');
-    assert.equal(ui.by('Application address').text, ready.endpoint);
+    await ui.leaveSettings(); await ui.click('Settings for ComfyUI');
+    assert.equal(picker.model.get_string(picker.selected), candidateChoice(added), 'reopening keeps the chosen service');
+    assert.equal(ui.by('Application address').text, added.endpoint);
     assert.equal(ui.calls.some(call => ['prepare', 'apply'].includes(call.argv[1])), false);
 });
 
-test('recheck clears a removed choice without adopting its replacement, including after Cancel', async () => {
+test('recheck clears a removed choice without adopting its replacement, including after reopening', async () => {
     const added = {...ready, unit: 'new.service', binding: {...ready.binding, unit: 'new.service'}};
     let count = 0;
     const ui = await launch(options(ready, {discover: () => ({request, units: [], applications: count++ ? [added] : [ready]}),
@@ -449,7 +458,7 @@ test('recheck clears a removed choice without adopting its replacement, includin
     ui.edit(ui.by('Health endpoint'), 'text', 'http://127.0.0.1:8188/changed');
     await ui.click('Back'); await ui.click('View details'); await ui.click('Check again');
     assert.equal(ui.by('Detected instance').selected, 0);
-    await ui.click('Cancel'); await ui.click('Settings for ComfyUI');
+    await ui.leaveSettings(); await ui.click('Settings for ComfyUI');
     assert.equal(ui.by('Detected instance').selected, 0);
     assert.equal(ui.by('Use installation').sensitive, false);
     await ui.click('Change installation…');

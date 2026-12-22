@@ -41,7 +41,7 @@ New or edited adopted services receive read-only launch and cgroup preflight and
 | Control or condition | Behavior |
 | --- | --- |
 | **Save selections for later** | Saves choices without selectable workloads. `Set up later` closes without applying. Save first to keep new choices |
-| Gear, **Back** | The gear opens service, endpoint, launch and resource settings at the view's beginning. **Back** returns to the originating screen and gear while keeping selections |
+| Gear, **Back** | The gear opens service, endpoint, launch and resource settings at the view's beginning. **Back** returns to the originating screen and gear and keeps selections and edits. Detail pages have no `Cancel` button. To undo an edit, change the field back |
 | Candidate | Shows the service or address and its status. Full identity appears as wrapped selectable text. `Use installation` checks and reviews. Only **Finish setup** activates |
 | Missing or unsupported installation | Offers location or address fallback and missing-evidence guidance. Custom wrappers or ambiguity need supported launches or validated Advanced configuration. Healthy endpoints do not prove ownership |
 | Inspection failure | Separate guidance for stopped services, missing paths or models and unreachable addresses. **View details** opens Configuration details, which shows the reported problems. Use **Copy details** to copy them or `Check again` to repeat inspection |

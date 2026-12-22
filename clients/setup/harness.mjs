@@ -78,7 +78,12 @@ export async function launch({units = [], profiles = [], pending = false, fail =
         if (!visible(widget) || !widget.sensitive) throw new Error(`Control is not actionable: ${label}`);
         await widget.emit('clicked');
     };
-    return {widgets, calls, logs, request, appearance, styleProviders, by, visible, click, selectApplication(index) {
+    // leaveSettings presses the header Back until the detail page closes.
+    const leaveSettings = async () => {
+        const back = widgets.find(widget => widget.icon_name === 'go-previous-symbolic' && widget.accessibleProperties?.label === 'Back');
+        for (let step = 0; step < 8 && visible(back); step++) await back.emit('clicked');
+    };
+    return {widgets, calls, logs, request, appearance, styleProviders, by, visible, click, leaveSettings, selectApplication(index) {
         const label = ['ComfyUI', 'vLLM'][index];
         by(`Use ${label}`).active = true;
         by(`Settings for ${label}`).emit('clicked');

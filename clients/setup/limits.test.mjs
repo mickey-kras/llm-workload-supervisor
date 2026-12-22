@@ -113,15 +113,15 @@ test('an adopted unit gets the convert-first refusal and no review', async () =>
     assert.ok(visibleText(ui).includes('Limits need a launch that Supervisor manages. Clear Limit the resources of this workload to adopt this service, or use a managed launch.'));
 });
 
-test('Cancel restores the limits form of the session', async () => {
+test('Back keeps the limits form of the session', async () => {
     const ui = await start();
     await openResources(ui);
     ui.by('Limit the resources of this workload').active = true;
     ui.edit(ui.by('Memory high (GiB)'), 'text', '8');
-    await ui.click('Cancel');
+    await ui.leaveSettings();
     await openResources(ui);
-    assert.equal(ui.by('Limit the resources of this workload').active, false);
-    assert.equal(ui.by('Memory high (GiB)').text, '');
+    assert.equal(ui.by('Limit the resources of this workload').active, true);
+    assert.equal(ui.by('Memory high (GiB)').text, '8');
 });
 
 test('the host protection page shows the status, usage, root step and escape routes', async () => {

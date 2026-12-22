@@ -186,7 +186,7 @@ test('configured application gear opens its own settings; removal and Back do no
     await ui.click('Settings for ComfyUI');
     assert.equal(heading(ui).label, 'ComfyUI');
     assert.equal(ui.visible(ui.by('Installation display name')), false);
-    await ui.click('Cancel'); ui.edit(ui.by('Use ComfyUI'), 'active', false); await ui.click('Continue');
+    await ui.click('Back'); ui.edit(ui.by('Use ComfyUI'), 'active', false); await ui.click('Continue');
     const reviewed = JSON.parse(ui.calls.find(call => call.argv[1] === 'validate').input);
     assert.deepEqual(reviewed.catalog.profiles.map(profile => profile.id), ['native']);
     assert.equal(ui.calls.some(call => call.argv[1] === 'apply'), false);
@@ -218,7 +218,8 @@ test('removing a configured edit and reopening it uses the newly attached live e
     const parent = ui.widgets.find(widget => widget.children.includes(oldCard));
     await ui.click('Advanced settings'); await ui.click('Launch details'); await ui.click('Remove this application');
     assert.equal(parent.children.includes(oldCard), false);
-    await ui.click('Cancel'); await ui.click('Settings for vLLM');
+    assert.equal(ui.by('Settings for vLLM').focused, true, 'removal closes the detail page');
+    await ui.click('Settings for vLLM');
     const newCard = parent.children.find(widget => widget !== oldCard);
     assert.ok(newCard && newCard !== oldCard, 'new edit belongs to a newly attached editor');
     assert.equal(ui.visible(newCard), true);
