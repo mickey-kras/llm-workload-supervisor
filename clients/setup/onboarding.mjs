@@ -113,14 +113,37 @@ function stoppedCandidateMessage(candidate) {
 
 // A service and an endpoint are separate candidates unless discovery established
 // their binding. Keep their complete identities available even when GTK elides a row.
+function identityKind(candidate) {
+    if (candidate.unit) return 'Service';
+    if (candidate.sourceKind === 'owned' || candidate.referenceKind === 'application') return 'Executable';
+    if (candidate.endpoint) return 'Address';
+    if (candidate.referenceKind === 'configuration') return 'Configuration';
+    return 'Location';
+}
+
 export function candidateIdentity(candidate) {
-    let kind = 'Location';
-    if (candidate.unit) kind = 'Service';
-    else if (candidate.sourceKind === 'owned' || candidate.referenceKind === 'application') kind = 'Executable';
-    else if (candidate.endpoint) kind = 'Address';
-    else if (candidate.referenceKind === 'configuration') kind = 'Configuration';
     const identities = [candidate.unit, candidate.location, candidate.reference, candidate.endpoint].filter(Boolean);
-    return `${kind}: ${[...new Set(identities)].join(' · ') || candidate.id || candidate.label}`;
+    return `${identityKind(candidate)}: ${[...new Set(identities)].join(' · ') || candidate.id || candidate.label}`;
+}
+
+// candidateName is the short name of an installation: its service without
+// the .service suffix, the last part of a path, or its address.
+export function candidateName(candidate) {
+    const first = [candidate.unit, candidate.reference, candidate.endpoint, candidate.location].find(Boolean);
+    let name = first ?? candidate.id ?? candidate.label;
+    if (first && first === candidate.unit) name = first.replace(/\.service$/, '');
+    else if (first?.startsWith('/')) name = first.split('/').filter(Boolean).at(-1) ?? first;
+    return `${identityKind(candidate)}: ${name}`;
+}
+
+// candidateDetails names each part of the identity on its own line.
+export function candidateDetails(candidate) {
+    const kind = identityKind(candidate);
+    const parts = [['Service', candidate.unit], [candidate.unit ? 'Launch file' : 'Location', candidate.location],
+        [kind === 'Address' || kind === 'Service' ? 'Location' : kind, candidate.reference], ['Address', candidate.endpoint]];
+    const seen = new Set();
+    const lines = parts.filter(([, value]) => value && !seen.has(value) && seen.add(value)).map(([label, value]) => `${label}: ${value}`);
+    return lines.join('\n') || candidateIdentity(candidate);
 }
 
 export function candidateChoice(candidate) {

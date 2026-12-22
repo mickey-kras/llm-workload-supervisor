@@ -205,7 +205,8 @@ test('a real unit-only HOME inspection failure can be checked again without inve
     assert.equal(ui.calls.filter(call => call.argv[1] === 'discover').length, 2);
     assert.equal(ui.calls.some(call => ['probe', 'prepare', 'apply'].includes(call.argv[1])), false);
     assert.equal(ui.by('Use installation').sensitive, true);
-    assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label?.includes(ready.endpoint)));
+    await ui.click('Advanced settings');
+    assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label?.includes(`Address: ${ready.endpoint}`)));
 });
 
 for (const value of ['12000', '']) {
@@ -232,8 +233,10 @@ test('manual service changes invalidate readiness and show the entered identity'
     ui.edit(ui.by('Existing user service'), 'text', 'other.service');
     await ui.click('Back'); await ui.click('Back');
     assert.equal(ui.by('Use installation').sensitive, false);
-    assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label?.includes('other.service')));
+    assert.equal(ui.visible(ui.by('Service: other')), true);
     assert.equal(ui.visible(ui.by('Ready for setup')), false);
+    await ui.click('Advanced settings');
+    assert.ok(ui.widgets.some(widget => ui.visible(widget) && widget.label?.startsWith('Service: other.service')));
 });
 
 test('a saved endpoint override remains editable without inheriting readiness from its service', async () => {
