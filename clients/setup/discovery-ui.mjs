@@ -5,6 +5,7 @@ import {addOwnedEditor, addBindingEditor} from './launch-ui.mjs';
 import {ApplicationDraft, applications, candidateChoice, candidateIdentity, profileIDFromModel} from './onboarding.mjs';
 import {PlainLimitError, UnitLimitsForm, checkFormLimits, withFormLimits} from './limits-ui.mjs';
 import {ServingOptionsForm, checkFormServing, withFormServing} from './serving-ui.mjs';
+import {adviceOf, modelSource} from './model-source.mjs';
 
 // Backend error detail stays available but collapsed behind the actionable summary.
 export function addErrorReporter({Adw, Gtk, parent, status}) {
@@ -30,7 +31,7 @@ export const modelMissing = 'Choose an existing model.';
 export function addDraftEditor(options) { return new DraftEditor(options).view(); }
 
 class DraftEditor {
-    constructor({Adw, Gtk, window, parent, initial, detected, discovered, gpuUUIDs, gpuInventoryStatus, discoveryErrors, command, changed, removed, bind, taken, modelParent, openSettings, setUpLater, reportProblem, navigateSettings, saveSelections}) {
+    constructor({Adw, Gtk, window, parent, initial, detected, discovered, gpuUUIDs, gpuInventoryStatus, discoveryErrors, modelAdvice, command, changed, removed, bind, taken, modelParent, openSettings, setUpLater, reportProblem, navigateSettings, saveSelections}) {
         this.Adw = Adw; this.Gtk = Gtk;
         this.window = window; this.parent = parent;
         this.initial = initial; this.detected = detected;
@@ -42,6 +43,7 @@ class DraftEditor {
         this.modelParent = modelParent;
         this.openSettings = openSettings; this.setUpLater = setUpLater; this.reportProblem = reportProblem; this.navigateSettings = navigateSettings; this.saveSelections = saveSelections;
         this.discoveryErrors ??= [];
+        this.modelAdvice = modelAdvice ?? adviceOf(null);
         this.syncing = false; this.bindingFields = {}; this.ownedFields = {}; this.overrides = {}; this.bindingEdits = new Set();
         if (Object.hasOwn(initial, 'requiredMiB')) this.overrides.requiredMiB = initial.requiredMiB || undefined;
         if (Object.hasOwn(initial, 'bootPolicy')) this.overrides.bootPolicy = initial.bootPolicy || undefined;
@@ -142,6 +144,8 @@ class DraftEditor {
             this.settings.invalidate();
         }
         this.settings.updateGPUInventory(discovery.gpuUUIDs ?? [], discovery.gpuInventoryStatus);
+        this.modelAdvice = adviceOf(discovery);
+        this.showModelSource();
     }
     connectAddress() {
         this.endpoint.connect('changed', () => {
@@ -178,6 +182,35 @@ class DraftEditor {
             } else this.modelGroup.add(this.model);
         }
         this.models = [];
+        this.buildModelSource();
+    }
+    // buildModelSource says, in the model card, where to get another model.
+    // Setup never downloads one. The section opens by itself while the
+    // installation lists no model to choose.
+    buildModelSource() {
+        if (!this.modelParent || !modelSource(this.initial.app)) return;
+        this.sourceText = new this.Gtk.Label({wrap: true, xalign: 0});
+        this.sourceText.add_css_class('setup-guidance');
+        this.sourceCommand = new this.Gtk.Label({wrap: true, xalign: 0, selectable: true});
+        this.sourceCommand.add_css_class('monospace');
+        this.sourceCommand.update_property([this.Gtk.AccessibleProperty.LABEL], ['Download command']);
+        this.source = new this.Gtk.Box({orientation: this.Gtk.Orientation.VERTICAL, spacing: 8, visible: false});
+        this.source.append(this.sourceText); this.source.append(this.sourceCommand);
+        this.sourceToggle = new this.Gtk.Button({label: 'Where to get a model', halign: this.Gtk.Align.START, margin_top: 12});
+        this.sourceToggle.add_css_class('flat'); this.sourceToggle.add_css_class('setup-link');
+        this.sourceToggle.connect('clicked', () => this.openModelSource(!this.source.visible));
+        this.openModelSource(false);
+        this.modelGroup.add(this.sourceToggle); this.modelGroup.add(this.source);
+        this.showModelSource();
+    }
+    openModelSource(open) {
+        this.source.visible = open;
+        this.sourceToggle.update_state([this.Gtk.AccessibleState.EXPANDED], [open ? this.Gtk.AccessibleTristate.TRUE : this.Gtk.AccessibleTristate.FALSE]);
+    }
+    showModelSource() {
+        if (!this.source) return;
+        const {text, command} = modelSource(this.initial.app, this.modelAdvice);
+        this.sourceText.label = text; this.sourceCommand.label = command;
     }
     // addSetUpLater gives the model card a way to leave this application for
     // later without going back to the first step.
@@ -241,6 +274,7 @@ class DraftEditor {
         this.model.selected = selection || (candidate.recognized && this.models.length === 1 && !chosen ? 1 : 0);
         this.syncing = false;
         if (candidate.recognized && !chosen && this.models.length === 1) this.draft.edit({model: this.models[0].id});
+        if (this.source && !this.models.length) this.openModelSource(true);
         this.model.visible = !(candidate.recognized && candidate.configurationStatus === 'ready' && this.draft.snapshot().model);
     }
     modelPrompt(candidate, chosen, selection) {
