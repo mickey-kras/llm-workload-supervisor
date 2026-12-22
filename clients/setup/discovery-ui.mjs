@@ -5,6 +5,7 @@ import {addOwnedEditor, addBindingEditor} from './launch-ui.mjs';
 import {ApplicationDraft, applications, candidateChoice, candidateIdentity, profileIDFromModel} from './onboarding.mjs';
 import {PlainLimitError, UnitLimitsForm, checkFormLimits, withFormLimits} from './limits-ui.mjs';
 import {ServingOptionsForm, checkFormServing, withFormServing} from './serving-ui.mjs';
+import {architectureWarning, choiceLabel} from './model-architecture.mjs';
 
 // Backend error detail stays available but collapsed behind the actionable summary.
 export function addErrorReporter({Adw, Gtk, parent, status}) {
@@ -176,6 +177,11 @@ class DraftEditor {
                 const list = new this.Gtk.ListBox({selection_mode: this.Gtk.SelectionMode.NONE}); list.add_css_class('boxed-list');
                 list.append(this.model); this.modelGroup.add(list);
             } else this.modelGroup.add(this.model);
+            // The architecture note warns, before any check, about a model
+            // that the vLLM of this launch cannot load.
+            this.architectureNote = new this.Gtk.Label({wrap: true, xalign: 0, visible: false});
+            this.architectureNote.add_css_class('setup-guidance'); this.architectureNote.add_css_class('warning');
+            this.modelGroup.add(this.architectureNote);
         }
         this.models = [];
     }
@@ -195,6 +201,7 @@ class DraftEditor {
         if (this.model) { this.model.model = this.Gtk.StringList.new(['Check an instance to list models']); this.model.selected = 0; }
         this.syncing = false;
         this.draft.edit({model: undefined});
+        this.showArchitecture();
     }
     clearOwnedReference() {
         if (this.ownedFields.modelPath) this.ownedFields.modelPath.text = '';
@@ -224,6 +231,7 @@ class DraftEditor {
             if (this.bindingFields.model) this.bindingFields.model.text = selected.id;
             this.syncing = false;
             if (this.ownedFields.modelPath) this.ownedFields.modelPath.text = selected.id.startsWith('/') ? selected.id : '';
+            this.showArchitecture();
             this.changed(this.draft.snapshot());
         });
     }
@@ -237,11 +245,21 @@ class DraftEditor {
         const selection = this.models.findIndex(item => item.id === chosen) + 1;
         const prompt = this.modelPrompt(candidate, chosen, selection);
         this.syncing = true;
-        this.model.model = this.Gtk.StringList.new([prompt, ...this.models.map(item => item.label || item.id)]);
+        this.model.model = this.Gtk.StringList.new([prompt, ...this.models.map(choiceLabel)]);
         this.model.selected = selection || (candidate.recognized && this.models.length === 1 && !chosen ? 1 : 0);
         this.syncing = false;
         if (candidate.recognized && !chosen && this.models.length === 1) this.draft.edit({model: this.models[0].id});
         this.model.visible = !(candidate.recognized && candidate.configurationStatus === 'ready' && this.draft.snapshot().model);
+        this.showArchitecture();
+    }
+    // showArchitecture shows the architecture warning of the chosen model:
+    // the model of the draft, or the model folder of a managed launch.
+    showArchitecture() {
+        if (!this.architectureNote) return;
+        const input = this.draft.snapshot();
+        const chosen = input.model || input.binding?.owned?.modelPath;
+        const text = architectureWarning(this.models.find(item => item.id === chosen));
+        this.architectureNote.label = text; this.architectureNote.visible = Boolean(text);
     }
     modelPrompt(candidate, chosen, selection) {
         if (chosen && !selection) return `Saved model unavailable: ${chosen}`;

@@ -36,7 +36,11 @@ When the review matches the active setup, setup does not apply the configuration
 
 Setup shows a spinner and names each background step while it runs. Examples are the first discovery, the installation checks after **Continue**, the configuration check and the vLLM sandbox check. While `Check again` or another installation check runs, a spinner replaces the status icon of the installation card and shows beside the Configuration details title.
 
-For a new managed vLLM launch, setup lists the model folders beside the models that you configured before. When you choose a model folder, setup also lists the model folders beside it. A model folder is a folder that contains a `config.json` file. Setup reads only the folder names and the file types. It does not follow links, open model files or load a model. The model checks still run before a launch.
+For a new managed vLLM launch, setup lists the model folders beside the models that you configured before. When you choose a model folder, setup also lists the model folders beside it. A model folder is a folder that contains a `config.json` file. Setup reads the folder names, the file types and the `config.json` files. It does not follow links, open the weights or load a model. The model checks still run before a launch.
+
+Setup also compares the architecture that the `config.json` file names with the architectures that the selected vLLM lists. It reads the model registry file of the vLLM package as text, and does not run vLLM. When vLLM does not list the architecture, the model list marks the model, and a warning shows when you choose it. The warning tells you to update vLLM or to choose another model. When vLLM removed the architecture, the warning names the vLLM version that removed it.
+
+The warning does not stop you from choosing the model. vLLM can load some models through a plugin or through its Transformers backend. Setup gives no warning when it cannot read the registry or the `config.json` file.
 
 Discovery and preview never start applications, load models or change services. Automatic and manual configuration share validation. Activation rejects stale configuration or previews, edited integration files, live workloads, unfinished transitions, unsafe ownership or state relocation and blocked installations.
 

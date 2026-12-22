@@ -59,6 +59,14 @@ type ModelCandidate struct {
 	Loaded   string   `json:"loaded"`
 	Locality string   `json:"locality"`
 	Aliases  []string `json:"aliases,omitempty"`
+	// Architecture is the model architecture that the config.json of a
+	// local model names. ArchitectureSupport says whether the vLLM of the
+	// launch lists it: listed, unlisted or removed. ArchitectureRemovedIn
+	// is the vLLM version that removed it. All are empty when setup does
+	// not know.
+	Architecture          string `json:"architecture,omitempty"`
+	ArchitectureSupport   string `json:"architectureSupport,omitempty"`
+	ArchitectureRemovedIn string `json:"architectureRemovedIn,omitempty"`
 }
 
 const (

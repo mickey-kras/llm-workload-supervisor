@@ -83,6 +83,7 @@ func (b Backend) Discover(parent context.Context, home string) (Discovery, error
 	result.Units = []string{}
 	b.discoverApplications(ctx, &result, units, home)
 	offerLibraryModels(ctx, &result)
+	addModelArchitectures(ctx, &result)
 	b.discoverTrainers(ctx, &result)
 	b.discoverGPUInventory(ctx, &result)
 	b.discoverHostCap(ctx, &result)
