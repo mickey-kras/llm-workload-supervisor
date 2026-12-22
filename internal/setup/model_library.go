@@ -138,6 +138,7 @@ func addLibraryModels(ctx context.Context, result *Discovery) error {
 	if len(roots) == 0 {
 		return nil
 	}
+	result.ModelLibraries = roots
 	models, err := libraryModels(ctx, roots)
 	if err != nil || len(models) == 0 {
 		return err

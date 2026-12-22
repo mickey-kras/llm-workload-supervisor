@@ -151,3 +151,12 @@ func TestChosenModelFolderOffersTheFoldersBesideIt(t *testing.T) {
 		t.Fatalf("sources = %+v", got.Models)
 	}
 }
+
+func TestDiscoveryNamesTheModelLibraries(t *testing.T) {
+	root := t.TempDir()
+	result := Discovery{}
+	result.Request.Catalog.Profiles = []control.WorkloadProfile{ownedProfile(libraryModel(t, root, "Configured"))}
+	if err := addLibraryModels(context.Background(), &result); err != nil || !reflect.DeepEqual(result.ModelLibraries, []string{root}) {
+		t.Fatalf("libraries = %v, err = %v", result.ModelLibraries, err)
+	}
+}
