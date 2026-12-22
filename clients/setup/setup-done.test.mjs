@@ -82,7 +82,7 @@ test('Finish setup checks each blocked model in turn and shows the result of eac
     await ui.by('Finish setup').emit('clicked'); await settle();
     assert.equal(heading(ui).label, 'Setup is complete');
     assert.ok(shown(ui, 'Model checks'));
-    assert.deepEqual(checkCalls(ui).map(call => JSON.parse(call.input)), [{version: 1, workload: 'qwen'}], 'one check runs at a time, and only for blocked LLM workloads');
+    assert.deepEqual(checkCalls(ui).map(call => JSON.parse(call.input)), [{version: 1, workload: 'qwen', progress: true}], 'one check runs at a time, and only for blocked LLM workloads');
     assert.ok(shown(ui, 'Checking the model of Qwen (1 of 2)… Setup reads every model file, which can take several minutes for a large model.'));
     assert.ok(shown(ui, 'Coder waits for its check.'));
     assert.equal(ui.by('Stop checks').visible, true);
@@ -94,6 +94,17 @@ test('Finish setup checks each blocked model in turn and shows the result of eac
     assert.ok(shown(ui, 'Coder cannot start: the check result blocks the launch. The model folder has a code or pickle file. Its Model scan card in Manage workloads shows the details.'));
     assert.equal(ui.by('Stop checks').visible, false);
     assert.deepEqual(ui.logs, []);
+});
+
+test('the done page shows the file that each check reads', async () => {
+    const status = {version: 1, models: [unchecked('qwen', 'Qwen')]};
+    const reading = {file: 'model-00002-of-00004.safetensors', index: 3, files: 6, bytes: 3 * 2 ** 30, totalBytes: 12 * 2 ** 30};
+    const ui = await launch(withResponses({'model-status': status, 'model-check': modelResults({qwen: passed('qwen', 'Qwen')})}, {deferAction: 'model-check', progress: {'model-check': [reading]}}));
+    await reachFinish(ui);
+    await ui.by('Finish setup').emit('clicked'); await settle();
+    assert.ok(shown(ui, 'Checking the model of Qwen… Setup reads every model file, which can take several minutes for a large model. Reading model-00002-of-00004.safetensors, file 3 of 6. 25% of 12.0 GiB read.'));
+    ui.finish(); await settle();
+    assert.ok(shown(ui, 'Qwen is ready to start.'));
 });
 
 test('Stop checks stops the running check and skips the rest', async () => {

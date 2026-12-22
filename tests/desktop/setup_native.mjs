@@ -380,7 +380,7 @@ app.connect('activate', () => {
             await capture(ui, 'settings-model-run');
             run(['xdotool', 'key', 'space']);
             await waitFor(() => statusReply, 'Run checks starts one run');
-            assert(JSON.stringify(commandRecords.at(-1)) === JSON.stringify({action: 'model-check', input: {version: 1, workload: 'chat'}}), 'the run names the workload');
+            assert(JSON.stringify(commandRecords.at(-1)) === JSON.stringify({action: 'model-check', input: {version: 1, workload: 'chat', progress: true}}), 'the run names the workload');
             await waitFor(() => ownsFocus(ui, named(ui, 'Cancel check')), 'focus moves to Cancel check');
             await settingsTree(ui, 'settings-model-run-running', 'Cancel check', [button('Cancel check')], ['Run checks', 'Check files again'], ['Running checks']);
             await capture(ui, 'settings-model-run-running');

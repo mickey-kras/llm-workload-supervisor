@@ -7,7 +7,7 @@ function FileIcon(properties) { return {...properties}; }
 function fileAtURI() { return {get_parent: () => ({get_child: () => ({query_exists: () => true})})}; }
 
 // Substitute only GI widgets and subprocesses; run the setup's real event handlers.
-export async function launch({units = [], profiles = [], pending = false, fail = null, version = 'GNOME Shell 50.1', responses = {}, filePath = '/models/selected', fileError = null, deferAction = 'validate', deferOccurrence = null, stderr = {}} = {}) {
+export async function launch({units = [], profiles = [], pending = false, fail = null, version = 'GNOME Shell 50.1', responses = {}, filePath = '/models/selected', fileError = null, deferAction = 'validate', deferOccurrence = null, stderr = {}, progress = {}} = {}) {
     const widgets = []; const calls = []; const deferred = []; let uuidSequence = 0;
     const Widget = createWidgetClass(widgets);
     const request = {profile: {statePath: '/state.db', gpuIndex: 2, extra: 'profile'},
@@ -52,11 +52,11 @@ export async function launch({units = [], profiles = [], pending = false, fail =
         'gi://Pango': {default: {WrapMode: {WORD_CHAR: 2}}},
         'gi://Gdk?version=4.0': {default: {ContentProvider: {new_for_value: value => ({value})}}},
         'gi://GObject': {default: {TYPE_STRING: 'string', Value: class { init(type) { this.type = type; } set_string(text) { this.text = text; } }}},
-        'gi://GLib': {default: {ChecksumType: {SHA256: 2}, compute_checksum_for_string: (type, text) => createHash('sha256').update(text).digest('hex'), PRIORITY_DEFAULT_IDLE: 200, SOURCE_REMOVE: false, idle_add(priority, callback) { callback(); return 1; }, getenv: () => 'GNOME', uuid_string_random: () => uuidSequence++ ? `unique-id-${uuidSequence}` : 'unique-id',
+        'gi://GLib': {default: {Bytes: class { constructor(data) { this.data = data; } }, ChecksumType: {SHA256: 2}, compute_checksum_for_string: (type, text) => createHash('sha256').update(text).digest('hex'), PRIORITY_DEFAULT_IDLE: 200, SOURCE_REMOVE: false, idle_add(priority, callback) { callback(); return 1; }, getenv: () => 'GNOME', uuid_string_random: () => uuidSequence++ ? `unique-id-${uuidSequence}` : 'unique-id',
             markup_escape_text: text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
         }},
         'gi://Gio': {default: {FileIcon, File: {new_for_uri: fileAtURI}, SubprocessFlags: {STDIN_PIPE: 1, STDOUT_PIPE: 2, STDERR_PIPE: 4},
-            Cancellable, Subprocess: subprocesses({calls, deferred, deferAction, deferOccurrence, version, responses, fallback: {request, units, pending}, fail, stderr})}},
+            Cancellable, DataInputStream, Subprocess: subprocesses({calls, deferred, deferAction, deferOccurrence, version, responses, fallback: {request, units, pending}, fail, stderr, progress})}},
     };
     // The application log of the module, as console.warn writes it in GJS.
     const logs = [];
@@ -102,23 +102,90 @@ class Cancellable {
     cancel() { this.cancelled = true; for (const fn of this.handlers) fn(); }
 }
 
-// Deferred calls complete with finish(); a call stopped before then never does.
-function subprocesses({calls, deferred, deferAction, deferOccurrence, version, responses, fallback, fail, stderr}) {
-    return {new(argv) { let requestInput; let call; let waiting = null; let killed = false; return {
-        communicate_utf8_async(input, cancel, callback) {
-            requestInput = input; call = {argv, input, cancellable: cancel}; calls.push(call);
-            if (argv[1] === deferAction && (deferOccurrence === null || calls.filter(item => item.argv[1] === deferAction).length === deferOccurrence)) {
-                waiting = () => callback(this, {});
-                deferred.push(() => waiting?.());
-            } else callback(this, {});
-        },
-        force_exit() { killed = true; call.killed = true; const finish = waiting; waiting = null; finish?.(); },
-        communicate_utf8_finish() {
-            if (killed) throw new Error('Operation was cancelled');
-            if (argv[1] === '--version') return [true, version, 'Backend unavailable'];
-            const response = argv[1] === 'discover' ? fallback : {changes: ['Reviewed change']};
-            return [true, JSON.stringify(typeof responses[argv[1]] === 'function' ? responses[argv[1]](JSON.parse(requestInput ?? 'null'), calls) : responses[argv[1]] ?? response), stderr[argv[1]] ?? 'Backend unavailable'];
-        },
-        get_successful: () => argv[1] !== fail,
-    }; }};
+// DataInputStream reads the lines of a fake pipe.
+class DataInputStream {
+    constructor({base_stream: pipe}) { this.pipe = pipe; }
+    read_line_async(priority, cancellable, callback) { this.pipe.next(line => callback(this, {line}), cancellable); }
+    read_line_finish_utf8({line}) { return [line, line?.length ?? 0]; }
+    read_line_utf8() { const line = this.pipe.lines.shift() ?? null; return [line, line?.length ?? 0]; }
+}
+
+// FakeProcess answers one llm-setup call. Deferred calls complete with
+// finish(); a call stopped before then never does. A streamed call writes
+// its progress lines at once; finish() then releases its result line.
+class FakeProcess {
+    constructor(argv, options) {
+        this.argv = argv; this.options = options;
+        this.call = null; this.waiting = null; this.killed = false; this.output = null; this.input = null;
+    }
+
+    start(input, cancellable) {
+        this.call = {argv: this.argv, input, cancellable}; this.options.calls.push(this.call);
+    }
+
+    deferred() {
+        const {calls, deferAction, deferOccurrence} = this.options;
+        return this.argv[1] === deferAction && (deferOccurrence === null || calls.filter(item => item.argv[1] === deferAction).length === deferOccurrence);
+    }
+
+    wait(release) {
+        this.waiting = release;
+        this.options.deferred.push(() => this.waiting?.());
+    }
+
+    communicate_utf8_async(input, cancellable, callback) {
+        this.start(input, cancellable);
+        if (this.deferred()) this.wait(() => callback(this, {}));
+        else callback(this, {});
+    }
+
+    force_exit() {
+        this.killed = true;
+        if (this.call) this.call.killed = true;
+        const release = this.waiting; this.waiting = null; release?.();
+    }
+
+    response() {
+        const {version, responses, fallback, calls} = this.options;
+        const action = this.argv[1];
+        if (action === '--version') return version;
+        const response = action === 'discover' ? fallback : {changes: ['Reviewed change']};
+        return JSON.stringify(typeof responses[action] === 'function' ? responses[action](JSON.parse(this.call?.input ?? 'null'), calls) : responses[action] ?? response);
+    }
+
+    communicate_utf8_finish() {
+        if (this.killed) throw new Error('Operation was cancelled');
+        return [true, this.response(), this.options.stderr[this.argv[1]] ?? 'Backend unavailable'];
+    }
+
+    get_successful() { return this.argv[1] !== this.options.fail; }
+
+    get_stdin_pipe() {
+        return {write_bytes: bytes => { this.input = new TextDecoder().decode(bytes.data); }, close: () => this.start(this.input, null)};
+    }
+
+    // nextLine gives the progress lines, then the result line, then the end.
+    nextLine(deliver, cancellable) {
+        if (this.call) this.call.cancellable = cancellable;
+        this.output ??= (this.options.progress[this.argv[1]] ?? []).map(item => (typeof item === 'string' ? item : JSON.stringify({progress: item})));
+        if (this.killed || this.output.done) { deliver(null); return; }
+        if (this.output.length) { deliver(this.output.shift()); return; }
+        const last = () => { this.output.done = true; deliver(this.killed || !this.get_successful() ? null : this.response()); };
+        if (this.deferred() && !this.output.released) { this.output.released = true; this.wait(last); } else last();
+    }
+
+    get_stdout_pipe() { return {next: (deliver, cancellable) => this.nextLine(deliver, cancellable)}; }
+
+    get_stderr_pipe() {
+        const {fail, stderr} = this.options;
+        return {lines: this.argv[1] === fail ? [stderr[this.argv[1]] ?? 'Backend unavailable'] : []};
+    }
+
+    wait_async(cancellable, callback) { callback(this, {}); }
+
+    wait_finish() { return true; }
+}
+
+function subprocesses(options) {
+    return {new: argv => new FakeProcess(argv, options)};
 }

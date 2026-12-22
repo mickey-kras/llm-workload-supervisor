@@ -83,7 +83,7 @@ func digestFile(ctx context.Context, path string) (string, FileStat, error) {
 		return "", FileStat{}, errors.New("model file exceeds its size limit")
 	}
 	h := sha256.New()
-	n, err := io.Copy(h, ContextReader(ctx, io.LimitReader(f, maxFileBytes+1)))
+	n, err := io.Copy(h, trackedReader(ctx, ContextReader(ctx, io.LimitReader(f, maxFileBytes+1))))
 	if err != nil {
 		return "", FileStat{}, err
 	}

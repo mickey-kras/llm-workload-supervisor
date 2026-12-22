@@ -20,6 +20,9 @@ type Request struct {
 type Checker struct {
 	Version string
 	Now     func() time.Time
+	// Progress, when set, is called before each file that the check reads
+	// and as it reads a large file. It runs on the goroutine of Run.
+	Progress func(Progress)
 }
 
 // Run checks one model and gives a record bound to its file digests. A
@@ -33,7 +36,7 @@ func (c Checker) Run(ctx context.Context, r Request) (Record, error) {
 	if !modelPattern.MatchString(r.Model) || !cleanAbsolute(r.Root) {
 		return Record{}, errors.New("model check needs a model ID and a clean absolute root")
 	}
-	files, stats, leftOut, reason, err := InventoryWithStats(ctx, r.Root)
+	files, stats, leftOut, reason, err := InventoryWithStats(withTracker(ctx, c.Progress), r.Root)
 	if err := Stopped(ctx); err != nil {
 		return Record{}, err
 	}

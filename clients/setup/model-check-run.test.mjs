@@ -38,7 +38,7 @@ test('run checks stores the result and shows it', async () => {
     const running = ui.click('Run checks');
     const call = ui.calls.at(-1);
     assert.deepEqual([...call.argv], ['/usr/bin/llm-setup', 'model-check']);
-    assert.deepEqual(JSON.parse(call.input), {version: 1, workload});
+    assert.deepEqual(JSON.parse(call.input), {version: 1, workload, progress: true});
     assert.ok(call.cancellable, 'the run can be canceled');
     assert.ok(shown(ui, 'Running checks… This can take a long time for large models.'));
     assert.equal(ui.by('Cancel check').focused, true, 'focus moves to the control that stops the run');

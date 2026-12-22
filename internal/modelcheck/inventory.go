@@ -68,6 +68,9 @@ func inventory(ctx context.Context, root string, stats map[string]FileStat) (map
 	if err != nil {
 		return nil, nil, "", err
 	}
+	if t := trackerOf(ctx); t != nil {
+		t.plan(entries)
+	}
 	files := map[string]string{}
 	var leftOut []string
 	for _, entry := range entries {
@@ -100,6 +103,9 @@ func addEntry(ctx context.Context, root string, entry os.DirEntry, files map[str
 		return "", nil
 	case allowed(name) == "" && !bindableName(name):
 		return ReasonUnbindableName, nil
+	}
+	if t := trackerOf(ctx); t != nil {
+		t.start(name)
 	}
 	digest, stat, err := digestFile(ctx, filepath.Join(root, name))
 	if ctxErr := ctx.Err(); ctxErr != nil {
