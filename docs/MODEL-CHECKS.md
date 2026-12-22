@@ -421,7 +421,7 @@ The action then writes one line for each file before it reads that file,
 and more lines while it reads a large file. Each line is a JSON object
 such as
 `{"progress":{"file":"model-00001-of-00004.safetensors","index":1,"files":9,"bytes":0,"totalBytes":21474836480}}`.
-`bytes` is how much of all the files the check has read. The status entry
+`bytes` is the number of bytes that the check read from all the files. The status entry
 is the last line. Setup shows the same progress while a check runs.
 
 The request is strict JSON of at most 4 KiB.
