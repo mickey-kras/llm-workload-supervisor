@@ -177,12 +177,13 @@ func OwnedEnvironmentFile(home string, id control.Workload) string {
 func deriveModelView(n *control.NativeModel) {
 	o := n.Owned
 	if !o.ArtifactSandbox || !n.Hardened() {
-		o.ModelFiles, o.KeepCache = "", false
+		o.ModelFiles, o.KeepCache, o.KernelCacheDirs = "", false, false
 		return
 	}
 	names, err := modelcheck.ViewNames(o.ModelPath)
 	if err != nil {
 		o.KeepCache = o.KeepCache && o.ModelFiles != ""
+		o.KernelCacheDirs = o.ModelFiles != ""
 		return
 	}
 	files := strings.Fields(names)
@@ -190,8 +191,10 @@ func deriveModelView(n *control.NativeModel) {
 	if !weights || !slices.Contains(files, filepath.Base(n.ChatTemplate)) {
 		names = ""
 	}
-	// Only the model view sandbox can keep a cache.
+	// Only the model view sandbox can keep a cache. Its home directory is
+	// read-only, so it also names the kernel library directories.
 	o.ModelFiles, o.KeepCache = names, o.KeepCache && names != ""
+	o.KernelCacheDirs = names != ""
 }
 
 func ownedProfileModel(owned control.OwnedLaunch) string {

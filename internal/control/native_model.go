@@ -133,6 +133,13 @@ type OwnedLaunch struct {
 	// kernels. Absent keeps them in the runtime directory, which systemd
 	// removes when the service stops. Present needs ModelFiles.
 	KeepCache bool `json:"keepCache,omitempty"`
+	// KernelCacheDirs is setup-derived for a launch with a model view. The
+	// sandbox then also points the cache and temporary directories of the
+	// Humming kernel library (HUMMING_CACHE_DIR, HUMMING_TMP_DIR) at the
+	// directories of the unit. Without them Humming writes under the home
+	// directory, which the model view sandbox makes read-only. Absent keeps
+	// the exact earlier unit bytes and fingerprint. Present needs ModelFiles.
+	KernelCacheDirs bool `json:"kernelCacheDirs,omitempty"`
 }
 
 // MaxModelViewFiles bounds the files of one model view.
@@ -160,6 +167,9 @@ func (n NativeModel) validateModelView() error {
 	if files == nil {
 		if n.Owned.KeepCache {
 			return errors.New("owned keepCache needs a model view")
+		}
+		if n.Owned.KernelCacheDirs {
+			return errors.New("owned kernelCacheDirs needs a model view")
 		}
 		return nil
 	}

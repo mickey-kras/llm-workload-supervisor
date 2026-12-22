@@ -384,7 +384,8 @@ func diagnosticServerFlag(key string) string {
 	switch key {
 	case "--host", "--port", flagServedModelName, flagMaxModelLen, flagLoadFormat, flagChatTemplate,
 		control.FlagGPUMemoryUtilization, control.FlagKVCacheDType, control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching,
-		control.FlagPrefixCachingHash, control.FlagEnableChunkedPrefill, control.FlagMaxNumSeqs, control.FlagMaxNumBatchedTokens:
+		control.FlagPrefixCachingHash, control.FlagEnableChunkedPrefill, control.FlagMaxNumSeqs, control.FlagMaxNumBatchedTokens,
+		control.FlagTokenizerMode:
 		return key
 	}
 	return "(unqualified option)"
@@ -440,6 +441,10 @@ func (f *serverFlags) applyServing(key, value string) error {
 		return boundedDecimal(value, 1, control.MaxServingNumSeqs)
 	case control.FlagMaxNumBatchedTokens:
 		return boundedDecimal(value, control.MinBatchedTokens, control.MaxBatchedTokens)
+	case control.FlagTokenizerMode:
+		if value != control.TokenizerModeHF {
+			return ErrLaunchUnsupported
+		}
 	default:
 		return ErrLaunchUnsupported
 	}
