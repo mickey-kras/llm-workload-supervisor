@@ -16,6 +16,8 @@ import { Model } from './model.js';
 import { Transport } from './transport.js';
 import { closeProcessDialog, ownershipDialog } from './dialogs.js';
 import { CLOSE_ACTION } from './contract.js';
+import { ModelCheck } from './check.js';
+import { checkHeader, progressText } from './check-text.js';
 const now = () => GLib.get_monotonic_time() / 1000;
 const messages = {
     unavailable: 'Unavailable — outcome may be uncertain',
@@ -30,6 +32,7 @@ const messages = {
     gpu_in_use: 'GPU in use — see menu',
     gpu_check_failed: 'GPU check failed — see menu',
     not_permitted: 'Not your process — not closed',
+    model_check_required: 'Model check needed — see menu',
 };
 // The idle policy is global. Switching it on picks 60 minutes; the submenu
 // offers this fixed list only.
@@ -73,6 +76,11 @@ export default class GPUControl extends Extension {
         this._gpuKey = null;
         this._gpuActions = [];
         this._toggle.menu.addMenuItem(this._gpu);
+        this._check = new PopupMenu.PopupMenuSection();
+        this._checkKey = null;
+        this._checkRun = null;
+        this._checkActions = [];
+        this._toggle.menu.addMenuItem(this._check);
         this._toggle.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         this._idle = new PopupMenu.PopupSwitchMenuItem(
             'Auto-idle after inactivity',
@@ -109,6 +117,7 @@ export default class GPUControl extends Extension {
         this._setup.visible = Main.sessionMode.allowSettings;
         this._sessionSignal = Main.sessionMode.connect('updated', () => {
             this._setup.visible = Main.sessionMode.allowSettings;
+            this._render();
         });
         Main.panel.statusArea.quickSettings.addExternalIndicator(
             this._indicator,
@@ -184,6 +193,37 @@ export default class GPUControl extends Extension {
         const d = this._model.retryIntent(now());
         if (d) this._call(d.action, d);
     }
+    // checkModel runs the model check of the refused target. It changes
+    // only the stored check result of that workload, and starts nothing.
+    checkModel() {
+        const target = this._model.needsCheck?.target;
+        if (!target || this._checkRun?.state === 'running' || !Main.sessionMode.allowSettings) return;
+        const run = { target, state: 'running', progress: null };
+        run.check = new ModelCheck(target, {
+            onProgress: (progress) => {
+                if (this._checkRun !== run) return;
+                run.progress = progress;
+                if (this._checkProgress) this._checkProgress.label.text = progressText(progress);
+            },
+            onDone: ({ state }) => {
+                if (this._checkRun !== run) return;
+                run.state = state;
+                if (this._alive) this._render();
+            },
+        });
+        this._checkRun = run;
+        this._render();
+        run.check.start();
+    }
+    stopCheck() {
+        this._checkRun?.check.stop();
+    }
+    checkRetry() {
+        const d = this._model.checkRetryIntent(now());
+        if (!d) return;
+        this._checkRun = null;
+        this._call(d.action, d);
+    }
     async _call(action, decision = null) {
         if (!this._alive) return;
         const m = this._model,
@@ -223,6 +263,7 @@ export default class GPUControl extends Extension {
         this._refresh.setSensitive(!v.pending);
         this._renderWorkloads(m, s);
         this._renderGPU(m, v.blocked);
+        this._renderCheck(m, v.needsCheck);
         this._renderIdle(m);
         this._renderDetails(v, s);
     }
@@ -278,6 +319,41 @@ export default class GPUControl extends Extension {
         }
         const retry = this._gpu.addAction('Retry', () => this.retry());
         this._gpuActions.push({ pid: null, item: retry });
+    }
+    // The model check section shows why the target did not start, and
+    // the check of its model. A finished run stays until Retry.
+    _renderCheck(m, needsCheck) {
+        const run = this._checkRun?.target === needsCheck?.target ? this._checkRun : null;
+        if (!run && this._checkRun?.state !== 'running') this._checkRun = null;
+        const allowed = Main.sessionMode.allowSettings;
+        const key = JSON.stringify([needsCheck, run?.state ?? null, allowed]);
+        if (key !== this._checkKey) {
+            this._checkKey = key;
+            this._check.removeAll();
+            this._checkActions = [];
+            this._checkProgress = null;
+            if (needsCheck) this._buildCheck(needsCheck.target, run, allowed);
+        }
+        for (const { retry, item } of this._checkActions)
+            item.setSensitive(retry ? !!m.checkRetryIntent(now()) : true);
+    }
+    _buildCheck(target, run, allowed) {
+        const state = run?.state ?? 'needed';
+        this._check.addMenuItem(
+            new PopupMenu.PopupMenuItem(checkHeader(state, this._label(target)), { reactive: false }),
+        );
+        if (state === 'running') {
+            this._checkProgress = new PopupMenu.PopupMenuItem(
+                run.progress ? progressText(run.progress) : 'Listing the model files…',
+                { reactive: false },
+            );
+            this._check.addMenuItem(this._checkProgress);
+            this._checkActions.push({ retry: false, item: this._check.addAction('Stop check', () => this.stopCheck()) });
+        } else if (state === 'passed') {
+            this._checkActions.push({ retry: true, item: this._check.addAction('Retry', () => this.checkRetry()) });
+        } else if (state !== 'blocked' && allowed) {
+            this._checkActions.push({ retry: false, item: this._check.addAction('Check model', () => this.checkModel()) });
+        }
     }
     _subtitle(v) {
         if (v.pending) return 'Request pending…';
@@ -347,6 +423,8 @@ export default class GPUControl extends Extension {
         if (this._sessionSignal)
             Main.sessionMode.disconnect(this._sessionSignal);
         this._sessionSignal = 0;
+        this._checkRun?.check.stop();
+        this._checkRun = null;
         this._dialog?.destroy();
         this._dialog = null;
         this._toggle?.destroy();

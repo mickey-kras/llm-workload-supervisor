@@ -38,7 +38,7 @@ func (c *Controller) ActivateWorkload(ctx context.Context, target control.Worklo
 	if err := c.store.CheckActivationPrecondition(ctx, e, target); err != nil {
 		return current, err
 	}
-	if err := c.refuseModelCheck(ctx, target, false); err != nil {
+	if err := c.refuseModelCheckFirst(ctx, target, false); err != nil {
 		return current, err
 	}
 	if err := c.refuseGPUInUse(ctx, target); err != nil {

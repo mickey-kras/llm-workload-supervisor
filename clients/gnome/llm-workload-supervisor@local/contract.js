@@ -13,10 +13,14 @@ export const ERROR_CODES = [
     'gpu_in_use',
     'gpu_check_failed',
     'not_permitted',
+    'model_check_required',
 ];
 // A refused start that names what blocks it: the processes on the GPU, or
 // the failure of the GPU check. A failed check never reads as a free GPU.
 export const GPU_CODES = ['gpu_in_use', 'gpu_check_failed'];
+// A start that the model check of its target refused: llm-setup
+// model-check for that workload can allow it.
+export const MODEL_CHECK_CODE = 'model_check_required';
 export const CLOSE_ACTION = 'close-gpu-process';
 const MAX_PID = 4194304;
 const UNSAFE_TEXT = /[\p{Cc}\u202a-\u202e\u2066-\u2069]/u;
@@ -258,6 +262,10 @@ function validateResponseKeys(r, action) {
         keys(r, [...base, 'gpuCheck']);
     } else if (r.code === 'not_permitted') {
         if (action !== CLOSE_ACTION) fail();
+        keys(r, base);
+    } else if (r.code === MODEL_CHECK_CODE) {
+        // Only an action that starts a workload runs the model check.
+        if (!GPU_ACTIONS.has(action) || action === CLOSE_ACTION) fail();
         keys(r, base);
     } else {
         keys(r, base);
