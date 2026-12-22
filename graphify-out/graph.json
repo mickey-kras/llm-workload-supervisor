@@ -2157,7 +2157,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_addactions",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L332",
+      "source_location": "L328",
       "target": "clients_setup_onboarding_profileidfrommodel",
       "weight": 1.0
     },
@@ -2169,7 +2169,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_addactions",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L338",
+      "source_location": "L334",
       "target": "clients_setup_limits_ui_checkformlimits",
       "weight": 1.0
     },
@@ -2181,7 +2181,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_addactions",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L339",
+      "source_location": "L335",
       "target": "clients_setup_serving_ui_checkformserving",
       "weight": 1.0
     },
@@ -2193,7 +2193,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_addactions",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L347",
+      "source_location": "L343",
       "target": "clients_setup_discovery_ui_drafteditor_reporterror",
       "weight": 1.0
     },
@@ -2253,7 +2253,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_buildmodels",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L170",
+      "source_location": "L166",
       "target": "clients_setup_presentation_applicationheader",
       "weight": 1.0
     },
@@ -2265,7 +2265,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_buildresources",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L314",
+      "source_location": "L310",
       "target": "clients_setup_discovery_ui_drafteditor_changed",
       "weight": 1.0
     },
@@ -2277,7 +2277,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_buildresources",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L316",
+      "source_location": "L312",
       "target": "clients_setup_presentation_wrappedcheckbutton",
       "weight": 1.0
     },
@@ -2289,7 +2289,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_buildresources",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L322",
+      "source_location": "L318",
       "target": "clients_setup_limits_ui_unitlimitsform",
       "weight": 1.0
     },
@@ -2301,7 +2301,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_buildresources",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L323",
+      "source_location": "L319",
       "target": "clients_setup_serving_ui_servingoptionsform",
       "weight": 1.0
     },
@@ -2349,7 +2349,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectaddress",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L153",
+      "source_location": "L149",
       "target": "clients_setup_discovery_ui_drafteditor_resetselection",
       "weight": 1.0
     },
@@ -2361,7 +2361,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectaddress",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L154",
+      "source_location": "L150",
       "target": "clients_setup_discovery_ui_drafteditor_clearbinding",
       "weight": 1.0
     },
@@ -2373,7 +2373,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectaddress",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L154",
+      "source_location": "L150",
       "target": "clients_setup_discovery_ui_drafteditor_clearmodels",
       "weight": 1.0
     },
@@ -2385,7 +2385,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectaddress",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L155",
+      "source_location": "L151",
       "target": "clients_setup_discovery_ui_drafteditor_clearownedreference",
       "weight": 1.0
     },
@@ -2397,7 +2397,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectaddress",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L156",
+      "source_location": "L152",
       "target": "clients_setup_discovery_ui_drafteditor_changed",
       "weight": 1.0
     },
@@ -2409,7 +2409,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L276",
+      "source_location": "L272",
       "target": "clients_setup_discovery_inputs_watchinstanceselection",
       "weight": 1.0
     },
@@ -2421,7 +2421,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L276",
+      "source_location": "L272",
       "target": "clients_setup_discovery_ui_drafteditor_clearbinding",
       "weight": 1.0
     },
@@ -2433,7 +2433,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L276",
+      "source_location": "L272",
       "target": "clients_setup_discovery_ui_drafteditor_clearmodels",
       "weight": 1.0
     },
@@ -2445,7 +2445,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L276",
+      "source_location": "L272",
       "target": "clients_setup_discovery_ui_drafteditor_show",
       "weight": 1.0
     },
@@ -2457,7 +2457,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L293",
+      "source_location": "L289",
       "target": "clients_setup_discovery_ui_drafteditor_clearownedreference",
       "weight": 1.0
     },
@@ -2469,7 +2469,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L293",
+      "source_location": "L289",
       "target": "clients_setup_discovery_ui_drafteditor_selectownedreference",
       "weight": 1.0
     },
@@ -2481,7 +2481,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L294",
+      "source_location": "L290",
       "target": "clients_setup_discovery_inputs_addrefreshbutton",
       "weight": 1.0
     },
@@ -2493,7 +2493,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L297",
+      "source_location": "L293",
       "target": "clients_setup_discovery_ui_drafteditor_updatediscovery",
       "weight": 1.0
     },
@@ -2505,7 +2505,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L300",
+      "source_location": "L296",
       "target": "clients_setup_discovery_inputs_addfilepickers",
       "weight": 1.0
     },
@@ -2517,7 +2517,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L300",
+      "source_location": "L296",
       "target": "clients_setup_discovery_ui_drafteditor_resetselection",
       "weight": 1.0
     },
@@ -2529,7 +2529,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L300",
+      "source_location": "L296",
       "target": "clients_setup_discovery_ui_drafteditor_selectexecutable",
       "weight": 1.0
     },
@@ -2541,7 +2541,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L301",
+      "source_location": "L297",
       "target": "clients_setup_launch_ui_addownededitor",
       "weight": 1.0
     },
@@ -2553,7 +2553,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L301",
+      "source_location": "L297",
       "target": "clients_setup_limits_ui_checkformlimits",
       "weight": 1.0
     },
@@ -2565,7 +2565,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L301",
+      "source_location": "L297",
       "target": "clients_setup_serving_ui_checkformserving",
       "weight": 1.0
     },
@@ -2577,7 +2577,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L302",
+      "source_location": "L298",
       "target": "clients_setup_launch_ui_addbindingeditor",
       "weight": 1.0
     },
@@ -2589,7 +2589,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L305",
+      "source_location": "L301",
       "target": "clients_setup_onboarding_candidateidentity",
       "weight": 1.0
     },
@@ -2601,7 +2601,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectmodelpicker",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L216",
+      "source_location": "L212",
       "target": "clients_setup_discovery_ui_drafteditor_changed",
       "weight": 1.0
     },
@@ -2709,7 +2709,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_initialdiscovery",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L361",
+      "source_location": "L357",
       "target": "clients_setup_discovery_ui_drafteditor_show",
       "weight": 1.0
     },
@@ -2733,7 +2733,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_modelinput",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L436",
+      "source_location": "L406",
       "target": "clients_setup_onboarding_profileidfrommodel",
       "weight": 1.0
     },
@@ -2745,7 +2745,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_prepare",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L448",
+      "source_location": "L418",
       "target": "clients_setup_limits_ui_checkformlimits",
       "weight": 1.0
     },
@@ -2757,7 +2757,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_prepare",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L449",
+      "source_location": "L419",
       "target": "clients_setup_serving_ui_checkformserving",
       "weight": 1.0
     },
@@ -2769,7 +2769,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_prepare",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L450",
+      "source_location": "L420",
       "target": "clients_setup_discovery_ui_drafteditor_modelinput",
       "weight": 1.0
     },
@@ -2815,45 +2815,9 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_restore",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L421",
-      "target": "clients_setup_discovery_ui_drafteditor_instanceindex",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_restore",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L422",
-      "target": "clients_setup_discovery_ui_drafteditor_changed",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_restore",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L429",
-      "target": "clients_setup_discovery_ui_drafteditor_show",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_show",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L245",
+      "source_location": "L241",
       "target": "clients_setup_discovery_ui_drafteditor_selectexecutable",
       "weight": 1.0
     },
@@ -2865,7 +2829,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_show",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L248",
+      "source_location": "L244",
       "target": "clients_setup_discovery_ui_drafteditor_reconcileservice",
       "weight": 1.0
     },
@@ -2877,7 +2841,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_show",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L255",
+      "source_location": "L251",
       "target": "clients_setup_discovery_ui_drafteditor_showmodels",
       "weight": 1.0
     },
@@ -2889,7 +2853,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_show",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L256",
+      "source_location": "L252",
       "target": "clients_setup_discovery_ui_drafteditor_changed",
       "weight": 1.0
     },
@@ -2901,7 +2865,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_showmodels",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L227",
+      "source_location": "L223",
       "target": "clients_setup_discovery_ui_drafteditor_modelprompt",
       "weight": 1.0
     },
@@ -2913,7 +2877,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_updatediscovery",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L142",
+      "source_location": "L138",
       "target": "clients_setup_discovery_ui_drafteditor_rebuildinstancechoices",
       "weight": 1.0
     },
@@ -2925,7 +2889,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_view",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L373",
+      "source_location": "L369",
       "target": "clients_setup_discovery_ui_drafteditor_updatediscovery",
       "weight": 1.0
     },
@@ -2937,31 +2901,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_view",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L382",
-      "target": "clients_setup_discovery_ui_drafteditor_capture",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_view",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L390",
-      "target": "clients_setup_discovery_ui_drafteditor_restore",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_view",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L392",
+      "source_location": "L387",
       "target": "clients_setup_limits_ui_checkformlimits",
       "weight": 1.0
     },
@@ -2973,7 +2913,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_view",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L392",
+      "source_location": "L387",
       "target": "clients_setup_serving_ui_checkformserving",
       "weight": 1.0
     },
@@ -2985,7 +2925,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_view",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L397",
+      "source_location": "L392",
       "target": "clients_setup_discovery_ui_drafteditor_prepare",
       "weight": 1.0
     },
@@ -3549,7 +3489,7 @@
       "relation": "calls",
       "source": "clients_setup_limits_ui_checkformlimits",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L214",
+      "source_location": "L203",
       "target": "clients_setup_limits_ui_plainlimiterror",
       "weight": 1.0
     },
@@ -3561,7 +3501,7 @@
       "relation": "calls",
       "source": "clients_setup_limits_ui_labelledlimitcheck",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L224",
+      "source_location": "L213",
       "target": "clients_setup_limits_ui_plainlimiterror",
       "weight": 1.0
     },
@@ -3573,7 +3513,7 @@
       "relation": "calls",
       "source": "clients_setup_limits_ui_limitsummary",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L261",
+      "source_location": "L250",
       "target": "clients_setup_limits_ui_limiterrortext",
       "weight": 1.0
     },
@@ -3597,7 +3537,7 @@
       "relation": "calls",
       "source": "clients_setup_limits_ui_refuseadoptedlimits",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L232",
+      "source_location": "L221",
       "target": "clients_setup_limits_ui_limiterrortext",
       "weight": 1.0
     },
@@ -3609,7 +3549,7 @@
       "relation": "calls",
       "source": "clients_setup_limits_ui_refuseadoptedlimits",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L232",
+      "source_location": "L221",
       "target": "clients_setup_limits_ui_plainlimiterror",
       "weight": 1.0
     },
@@ -3679,21 +3619,9 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
-      "source": "clients_setup_limits_ui_unitlimitsform_restore",
-      "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L152",
-      "target": "clients_setup_limits_ui_unitlimitsform_toggled",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
       "source": "clients_setup_limits_ui_unitlimitsform_setusage",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L157",
+      "source_location": "L146",
       "target": "clients_setup_limits_ui_formatgib",
       "weight": 1.0
     },
@@ -3717,7 +3645,7 @@
       "relation": "calls",
       "source": "clients_setup_limits_ui_unitlimitsform_value",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L166",
+      "source_location": "L155",
       "target": "clients_setup_limits_ui_readfield",
       "weight": 1.0
     },
@@ -3729,7 +3657,7 @@
       "relation": "calls",
       "source": "clients_setup_limits_ui_unitlimitsform_value",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L167",
+      "source_location": "L156",
       "target": "clients_setup_limits_ui_unitlimitsform_fail",
       "weight": 1.0
     },
@@ -3741,7 +3669,7 @@
       "relation": "calls",
       "source": "clients_setup_limits_ui_unitlimitsform_value",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L170",
+      "source_location": "L159",
       "target": "clients_setup_limits_ui_checklimits",
       "weight": 1.0
     },
@@ -3753,7 +3681,7 @@
       "relation": "calls",
       "source": "clients_setup_limits_ui_withformlimits",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L191",
+      "source_location": "L180",
       "target": "clients_setup_limits_ui_formstate",
       "weight": 1.0
     },
@@ -4761,7 +4689,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_checkformserving",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L239",
+      "source_location": "L218",
       "target": "clients_setup_limits_ui_plainlimiterror",
       "weight": 1.0
     },
@@ -4833,7 +4761,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_readfields",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L193",
+      "source_location": "L172",
       "target": "clients_setup_serving_ui_readfield",
       "weight": 1.0
     },
@@ -4843,9 +4771,9 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
-      "source": "clients_setup_serving_ui_servingoptionsform_restore",
+      "source": "clients_setup_serving_ui_servingoptionsform_sync",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L149",
+      "source_location": "L151",
       "target": "clients_setup_serving_ui_servingoptionsform_toggled",
       "weight": 1.0
     },
@@ -4857,19 +4785,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_sync",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L172",
-      "target": "clients_setup_serving_ui_servingoptionsform_toggled",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_serving_ui_servingoptionsform_sync",
-      "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L173",
+      "source_location": "L152",
       "target": "clients_setup_serving_ui_formstate",
       "weight": 1.0
     },
@@ -4881,7 +4797,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_sync",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L173",
+      "source_location": "L152",
       "target": "clients_setup_serving_ui_servingoptionsform_value",
       "weight": 1.0
     },
@@ -4893,7 +4809,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_value",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L181",
+      "source_location": "L160",
       "target": "clients_setup_serving_ui_servingoptionsform_readfields",
       "weight": 1.0
     },
@@ -4905,7 +4821,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_value",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L182",
+      "source_location": "L161",
       "target": "clients_setup_serving_ui_servingoptionsform_fail",
       "weight": 1.0
     },
@@ -4917,7 +4833,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_value",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L185",
+      "source_location": "L164",
       "target": "clients_setup_serving_ui_checkserving",
       "weight": 1.0
     },
@@ -4929,7 +4845,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingsummaries",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L263",
+      "source_location": "L242",
       "target": "clients_setup_serving_ui_servingsummary",
       "weight": 1.0
     },
@@ -4941,7 +4857,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingsummary",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L249",
+      "source_location": "L228",
       "target": "clients_setup_serving_ui_formatutilization",
       "weight": 1.0
     },
@@ -4953,7 +4869,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_test",
       "source_file": "clients/setup/serving-ui.test.mjs",
-      "source_location": "L185",
+      "source_location": "L177",
       "target": "clients_setup_serving_ui_test_start",
       "weight": 1.0
     },
@@ -4965,7 +4881,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_test",
       "source_file": "clients/setup/serving-ui.test.mjs",
-      "source_location": "L186",
+      "source_location": "L178",
       "target": "clients_setup_serving_ui_test_openlaunchdetails",
       "weight": 1.0
     },
@@ -4977,7 +4893,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_test",
       "source_file": "clients/setup/serving-ui.test.mjs",
-      "source_location": "L193",
+      "source_location": "L185",
       "target": "clients_setup_serving_ui_test_review",
       "weight": 1.0
     },
@@ -4989,7 +4905,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_test",
       "source_file": "clients/setup/serving-ui.test.mjs",
-      "source_location": "L230",
+      "source_location": "L222",
       "target": "clients_setup_serving_ui_test_visibletext",
       "weight": 1.0
     },
@@ -5025,7 +4941,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_withformserving",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L216",
+      "source_location": "L195",
       "target": "clients_setup_serving_ui_formstate",
       "weight": 1.0
     },
@@ -5817,7 +5733,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L543",
+      "source_location": "L539",
       "target": "clients_setup_setup_window_sandboxblocks",
       "weight": 1.0
     },
@@ -5829,7 +5745,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L543",
+      "source_location": "L539",
       "target": "clients_setup_setup_window_usessandbox",
       "weight": 1.0
     },
@@ -5841,7 +5757,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L544",
+      "source_location": "L540",
       "target": "clients_setup_setup_window_setupwindow_showdone",
       "weight": 1.0
     },
@@ -5853,7 +5769,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L556",
+      "source_location": "L552",
       "target": "clients_setup_limits_ui_limitsummary",
       "weight": 1.0
     },
@@ -5865,7 +5781,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L559",
+      "source_location": "L555",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -5937,7 +5853,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_allowsandbox",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L538",
+      "source_location": "L534",
       "target": "clients_setup_setup_window_setupwindow_checksandbox",
       "weight": 1.0
     },
@@ -5949,7 +5865,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_allowsandbox",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L539",
+      "source_location": "L535",
       "target": "clients_setup_setup_window_sandboxblocks",
       "weight": 1.0
     },
@@ -6115,6 +6031,18 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_appenddraft",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L260",
+      "target": "clients_setup_setup_window_setupwindow_closeapplicationsettings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_appendunsupporteddraft",
       "source_file": "clients/setup/setup-window.mjs",
       "source_location": "L273",
@@ -6141,7 +6069,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_checksandbox",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L511",
+      "source_location": "L507",
       "target": "clients_setup_setup_window_usessandbox",
       "weight": 1.0
     },
@@ -6153,7 +6081,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_checksandbox",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L520",
+      "source_location": "L516",
       "target": "clients_setup_setup_window_sandboxblocks",
       "weight": 1.0
     },
@@ -6177,7 +6105,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_closerequested",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L589",
+      "source_location": "L585",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -6189,7 +6117,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_closerequested",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L590",
+      "source_location": "L586",
       "target": "clients_setup_model_status_cancelmodelchecks",
       "weight": 1.0
     },
@@ -6201,7 +6129,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_closerequested",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L590",
+      "source_location": "L586",
       "target": "clients_setup_setup_window_setupwindow_canceleditors",
       "weight": 1.0
     },
@@ -6465,7 +6393,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_goback",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L493",
+      "source_location": "L489",
       "target": "clients_setup_setup_window_setupwindow_invalidate",
       "weight": 1.0
     },
@@ -6477,7 +6405,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_goback",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L496",
+      "source_location": "L492",
       "target": "clients_setup_setup_window_setupwindow_canceleditors",
       "weight": 1.0
     },
@@ -6489,7 +6417,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_goback",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L497",
+      "source_location": "L493",
       "target": "clients_setup_setup_window_setupwindow_closeapplicationsettings",
       "weight": 1.0
     },
@@ -6501,7 +6429,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_goback",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L497",
+      "source_location": "L493",
       "target": "clients_setup_setup_window_setupwindow_setstep",
       "weight": 1.0
     },
@@ -6513,7 +6441,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L607",
+      "source_location": "L603",
       "target": "clients_setup_setup_window_setupwindow_appenddraft",
       "weight": 1.0
     },
@@ -6525,7 +6453,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L608",
+      "source_location": "L604",
       "target": "clients_setup_setup_window_setupwindow_appendunsupporteddraft",
       "weight": 1.0
     },
@@ -6537,7 +6465,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L615",
+      "source_location": "L611",
       "target": "clients_setup_setup_window_setupwindow_field",
       "weight": 1.0
     },
@@ -6549,7 +6477,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L617",
+      "source_location": "L613",
       "target": "clients_setup_setup_window_setupwindow_addprofile",
       "weight": 1.0
     },
@@ -6561,7 +6489,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L620",
+      "source_location": "L616",
       "target": "clients_setup_model_status_loadmodelstatus",
       "weight": 1.0
     },
@@ -6573,7 +6501,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_initialize",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L620",
+      "source_location": "L616",
       "target": "clients_setup_setup_window_setupwindow_updateapplicationcards",
       "weight": 1.0
     },
@@ -6585,7 +6513,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_markunchanged",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L566",
+      "source_location": "L562",
       "target": "clients_setup_finish_checks_blockedworkloads",
       "weight": 1.0
     },
@@ -6645,19 +6573,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_postponesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L486",
-      "target": "clients_setup_setup_window_setupwindow_closeapplicationsettings",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_setup_window_setupwindow_postponesetup",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L489",
+      "source_location": "L485",
       "target": "clients_setup_model_status_cancelmodelchecks",
       "weight": 1.0
     },
@@ -6669,7 +6585,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_postponesetup",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L489",
+      "source_location": "L485",
       "target": "clients_setup_setup_window_setupwindow_canceleditors",
       "weight": 1.0
     },
@@ -6981,7 +6897,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_showfinish",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L503",
+      "source_location": "L499",
       "target": "clients_setup_setup_window_setupwindow_rendersummary",
       "weight": 1.0
     },
@@ -6993,7 +6909,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_showfinish",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L503",
+      "source_location": "L499",
       "target": "clients_setup_setup_window_setupwindow_setstep",
       "weight": 1.0
     },
@@ -7005,7 +6921,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_showfinish",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L506",
+      "source_location": "L502",
       "target": "clients_setup_setup_window_setupwindow_checksandbox",
       "weight": 1.0
     },
@@ -178364,6 +178280,17 @@
       "relation": "contains",
       "source": "clients_setup_harness",
       "source_file": "clients/setup/harness.mjs",
+      "source_location": "L104",
+      "target": "clients_setup_harness_subprocesses",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_harness",
+      "source_file": "clients/setup/harness.mjs",
       "source_location": "L6",
       "target": "clients_setup_harness_fileicon",
       "weight": 1.0
@@ -178386,19 +178313,8 @@
       "relation": "contains",
       "source": "clients_setup_harness",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L91",
+      "source_location": "L96",
       "target": "clients_setup_harness_cancellable",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "clients_setup_harness",
-      "source_file": "clients/setup/harness.mjs",
-      "source_location": "L99",
-      "target": "clients_setup_harness_subprocesses",
       "weight": 1.0
     },
     {
@@ -178859,8 +178775,19 @@
       "relation": "contains",
       "source": "clients_setup_limits_ui",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L186",
+      "source_location": "L175",
       "target": "clients_setup_limits_ui_withformlimits",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_limits_ui",
+      "source_file": "clients/setup/limits-ui.mjs",
+      "source_location": "L193",
+      "target": "clients_setup_limits_ui_formstate",
       "weight": 1.0
     },
     {
@@ -178881,18 +178808,7 @@
       "relation": "contains",
       "source": "clients_setup_limits_ui",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L204",
-      "target": "clients_setup_limits_ui_formstate",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "clients_setup_limits_ui",
-      "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L212",
+      "source_location": "L201",
       "target": "clients_setup_limits_ui_checkformlimits",
       "weight": 1.0
     },
@@ -178903,8 +178819,30 @@
       "relation": "contains",
       "source": "clients_setup_limits_ui",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L220",
+      "source_location": "L209",
       "target": "clients_setup_limits_ui_labelledlimitcheck",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_limits_ui",
+      "source_file": "clients/setup/limits-ui.mjs",
+      "source_location": "L220",
+      "target": "clients_setup_limits_ui_refuseadoptedlimits",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_limits_ui",
+      "source_file": "clients/setup/limits-ui.mjs",
+      "source_location": "L227",
+      "target": "clients_setup_limits_ui_errortexts",
       "weight": 1.0
     },
     {
@@ -178925,29 +178863,7 @@
       "relation": "contains",
       "source": "clients_setup_limits_ui",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L231",
-      "target": "clients_setup_limits_ui_refuseadoptedlimits",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "clients_setup_limits_ui",
-      "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L238",
-      "target": "clients_setup_limits_ui_errortexts",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "clients_setup_limits_ui",
-      "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L250",
+      "source_location": "L239",
       "target": "clients_setup_limits_ui_limiterrortext",
       "weight": 1.0
     },
@@ -178958,7 +178874,7 @@
       "relation": "contains",
       "source": "clients_setup_limits_ui",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L260",
+      "source_location": "L249",
       "target": "clients_setup_limits_ui_limitsummary",
       "weight": 1.0
     },
@@ -180267,7 +180183,7 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L211",
+      "source_location": "L190",
       "target": "clients_setup_serving_ui_withformserving",
       "weight": 1.0
     },
@@ -180278,8 +180194,30 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L229",
+      "source_location": "L208",
       "target": "clients_setup_serving_ui_formstate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_serving_ui",
+      "source_file": "clients/setup/serving-ui.mjs",
+      "source_location": "L216",
+      "target": "clients_setup_serving_ui_checkformserving",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_serving_ui",
+      "source_file": "clients/setup/serving-ui.mjs",
+      "source_location": "L225",
+      "target": "clients_setup_serving_ui_servingsummary",
       "weight": 1.0
     },
     {
@@ -180300,19 +180238,8 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L237",
-      "target": "clients_setup_serving_ui_checkformserving",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "clients_setup_serving_ui",
-      "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L246",
-      "target": "clients_setup_serving_ui_servingsummary",
+      "source_location": "L239",
+      "target": "clients_setup_serving_ui_servingsummaries",
       "weight": 1.0
     },
     {
@@ -180335,17 +180262,6 @@
       "source_file": "clients/setup/serving-ui.mjs",
       "source_location": "L26",
       "target": "clients_setup_serving_ui_count",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "clients_setup_serving_ui",
-      "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L260",
-      "target": "clients_setup_serving_ui_servingsummaries",
       "weight": 1.0
     },
     {
@@ -180421,7 +180337,7 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui_test",
       "source_file": "clients/setup/serving-ui.test.mjs",
-      "source_location": "L150",
+      "source_location": "L142",
       "target": "clients_setup_serving_ui_test_cancel",
       "weight": 1.0
     },
@@ -230702,7 +230618,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L150",
+      "source_location": "L146",
       "target": "clients_setup_discovery_ui_drafteditor_connectaddress",
       "weight": 1.0
     },
@@ -230713,7 +230629,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L161",
+      "source_location": "L157",
       "target": "clients_setup_discovery_ui_drafteditor_buildmodels",
       "weight": 1.0
     },
@@ -230724,7 +230640,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L181",
+      "source_location": "L177",
       "target": "clients_setup_discovery_ui_drafteditor_clearmodels",
       "weight": 1.0
     },
@@ -230735,7 +230651,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L188",
+      "source_location": "L184",
       "target": "clients_setup_discovery_ui_drafteditor_clearownedreference",
       "weight": 1.0
     },
@@ -230746,7 +230662,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L191",
+      "source_location": "L187",
       "target": "clients_setup_discovery_ui_drafteditor_selectownedreference",
       "weight": 1.0
     },
@@ -230757,7 +230673,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L196",
+      "source_location": "L192",
       "target": "clients_setup_discovery_ui_drafteditor_clearbinding",
       "weight": 1.0
     },
@@ -230768,7 +230684,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L205",
+      "source_location": "L201",
       "target": "clients_setup_discovery_ui_drafteditor_connectmodelpicker",
       "weight": 1.0
     },
@@ -230779,7 +230695,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L219",
+      "source_location": "L215",
       "target": "clients_setup_discovery_ui_drafteditor_showmodels",
       "weight": 1.0
     },
@@ -230790,7 +230706,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L235",
+      "source_location": "L231",
       "target": "clients_setup_discovery_ui_drafteditor_modelprompt",
       "weight": 1.0
     },
@@ -230801,7 +230717,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L242",
+      "source_location": "L238",
       "target": "clients_setup_discovery_ui_drafteditor_show",
       "weight": 1.0
     },
@@ -230812,7 +230728,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L258",
+      "source_location": "L254",
       "target": "clients_setup_discovery_ui_drafteditor_reconcileservice",
       "weight": 1.0
     },
@@ -230823,7 +230739,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L275",
+      "source_location": "L271",
       "target": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "weight": 1.0
     },
@@ -230834,7 +230750,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L308",
+      "source_location": "L304",
       "target": "clients_setup_discovery_ui_drafteditor_buildresources",
       "weight": 1.0
     },
@@ -230845,7 +230761,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L325",
+      "source_location": "L321",
       "target": "clients_setup_discovery_ui_drafteditor_addactions",
       "weight": 1.0
     },
@@ -230867,7 +230783,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L354",
+      "source_location": "L350",
       "target": "clients_setup_discovery_ui_drafteditor_initialdiscovery",
       "weight": 1.0
     },
@@ -230878,7 +230794,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L370",
+      "source_location": "L366",
       "target": "clients_setup_discovery_ui_drafteditor_view",
       "weight": 1.0
     },
@@ -230900,7 +230816,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L400",
+      "source_location": "L395",
       "target": "clients_setup_discovery_ui_drafteditor_resetselection",
       "weight": 1.0
     },
@@ -230911,7 +230827,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L401",
+      "source_location": "L396",
       "target": "clients_setup_discovery_ui_drafteditor_selectexecutable",
       "weight": 1.0
     },
@@ -230922,29 +230838,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L408",
-      "target": "clients_setup_discovery_ui_drafteditor_capture",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_discovery_ui_drafteditor",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L413",
-      "target": "clients_setup_discovery_ui_drafteditor_restore",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_discovery_ui_drafteditor",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L433",
+      "source_location": "L403",
       "target": "clients_setup_discovery_ui_drafteditor_modelinput",
       "weight": 1.0
     },
@@ -230955,7 +230849,7 @@
       "relation": "method",
       "source": "clients_setup_discovery_ui_drafteditor",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L442",
+      "source_location": "L412",
       "target": "clients_setup_discovery_ui_drafteditor_prepare",
       "weight": 1.0
     },
@@ -231021,7 +230915,18 @@
       "relation": "method",
       "source": "clients_setup_harness_cancellable",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L93",
+      "source_location": "L100",
+      "target": "clients_setup_harness_cancellable_cancel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_harness_cancellable",
+      "source_file": "clients/setup/harness.mjs",
+      "source_location": "L98",
       "target": "clients_setup_harness_cancellable_connect",
       "weight": 1.0
     },
@@ -231032,19 +230937,8 @@
       "relation": "method",
       "source": "clients_setup_harness_cancellable",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L94",
+      "source_location": "L99",
       "target": "clients_setup_harness_cancellable_is_cancelled",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_harness_cancellable",
-      "source_file": "clients/setup/harness.mjs",
-      "source_location": "L95",
-      "target": "clients_setup_harness_cancellable_cancel",
       "weight": 1.0
     },
     {
@@ -231220,28 +231114,6 @@
       "source": "clients_setup_limits_ui_unitlimitsform",
       "source_file": "clients/setup/limits-ui.mjs",
       "source_location": "L144",
-      "target": "clients_setup_limits_ui_unitlimitsform_capture",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_limits_ui_unitlimitsform",
-      "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L147",
-      "target": "clients_setup_limits_ui_unitlimitsform_restore",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_limits_ui_unitlimitsform",
-      "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L155",
       "target": "clients_setup_limits_ui_unitlimitsform_setusage",
       "weight": 1.0
     },
@@ -231252,7 +231124,7 @@
       "relation": "method",
       "source": "clients_setup_limits_ui_unitlimitsform",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L161",
+      "source_location": "L150",
       "target": "clients_setup_limits_ui_unitlimitsform_value",
       "weight": 1.0
     },
@@ -231263,7 +231135,7 @@
       "relation": "method",
       "source": "clients_setup_limits_ui_unitlimitsform",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L174",
+      "source_location": "L163",
       "target": "clients_setup_limits_ui_unitlimitsform_fail",
       "weight": 1.0
     },
@@ -231571,29 +231443,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L134",
-      "target": "clients_setup_serving_ui_servingoptionsform_capture",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_serving_ui_servingoptionsform",
-      "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L139",
-      "target": "clients_setup_serving_ui_servingoptionsform_restore",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_serving_ui_servingoptionsform",
-      "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L154",
+      "source_location": "L133",
       "target": "clients_setup_serving_ui_servingoptionsform_sync",
       "weight": 1.0
     },
@@ -231604,7 +231454,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L177",
+      "source_location": "L156",
       "target": "clients_setup_serving_ui_servingoptionsform_value",
       "weight": 1.0
     },
@@ -231615,7 +231465,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L191",
+      "source_location": "L170",
       "target": "clients_setup_serving_ui_servingoptionsform_readfields",
       "weight": 1.0
     },
@@ -231626,7 +231476,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L199",
+      "source_location": "L178",
       "target": "clients_setup_serving_ui_servingoptionsform_fail",
       "weight": 1.0
     },
@@ -232088,7 +231938,7 @@
       "relation": "method",
       "source": "clients_setup_setup_window_setupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L492",
+      "source_location": "L488",
       "target": "clients_setup_setup_window_setupwindow_goback",
       "weight": 1.0
     },
@@ -232099,7 +231949,7 @@
       "relation": "method",
       "source": "clients_setup_setup_window_setupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L502",
+      "source_location": "L498",
       "target": "clients_setup_setup_window_setupwindow_showfinish",
       "weight": 1.0
     },
@@ -232110,7 +231960,7 @@
       "relation": "method",
       "source": "clients_setup_setup_window_setupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L509",
+      "source_location": "L505",
       "target": "clients_setup_setup_window_setupwindow_checksandbox",
       "weight": 1.0
     },
@@ -232121,7 +231971,7 @@
       "relation": "method",
       "source": "clients_setup_setup_window_setupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L526",
+      "source_location": "L522",
       "target": "clients_setup_setup_window_setupwindow_allowsandbox",
       "weight": 1.0
     },
@@ -232132,7 +231982,7 @@
       "relation": "method",
       "source": "clients_setup_setup_window_setupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L542",
+      "source_location": "L538",
       "target": "clients_setup_setup_window_setupwindow_activateconfiguration",
       "weight": 1.0
     },
@@ -232143,7 +231993,7 @@
       "relation": "method",
       "source": "clients_setup_setup_window_setupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L564",
+      "source_location": "L560",
       "target": "clients_setup_setup_window_setupwindow_markunchanged",
       "weight": 1.0
     },
@@ -232154,7 +232004,7 @@
       "relation": "method",
       "source": "clients_setup_setup_window_setupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L574",
+      "source_location": "L570",
       "target": "clients_setup_setup_window_setupwindow_showdone",
       "weight": 1.0
     },
@@ -232165,8 +232015,19 @@
       "relation": "method",
       "source": "clients_setup_setup_window_setupwindow",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L588",
+      "source_location": "L584",
       "target": "clients_setup_setup_window_setupwindow_closerequested",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_setup_window_setupwindow",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L589",
+      "target": "clients_setup_setup_window_setupwindow_initialize",
       "weight": 1.0
     },
     {
@@ -232178,17 +232039,6 @@
       "source_file": "clients/setup/setup-window.mjs",
       "source_location": "L59",
       "target": "clients_setup_setup_window_setupwindow_constructor",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "clients_setup_setup_window_setupwindow",
-      "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L593",
-      "target": "clients_setup_setup_window_setupwindow_initialize",
       "weight": 1.0
     },
     {
@@ -249142,7 +248992,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_addactions",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L330",
+      "source_location": "L326",
       "target": "clients_setup_onboarding_applicationdraft_snapshot",
       "weight": 1.0
     },
@@ -249154,7 +249004,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_addactions",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L336",
+      "source_location": "L332",
       "target": "clients_setup_settings_pages_installationsettings_checking",
       "weight": 1.0
     },
@@ -249166,7 +249016,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_addactions",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L345",
+      "source_location": "L341",
       "target": "clients_setup_onboarding_applicationdraft_cancel",
       "weight": 1.0
     },
@@ -249214,7 +249064,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_buildresources",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L314",
+      "source_location": "L310",
       "target": "clients_setup_onboarding_applicationdraft_edit",
       "weight": 1.0
     },
@@ -249226,55 +249076,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_buildresources",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L314",
-      "target": "clients_setup_onboarding_applicationdraft_snapshot",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_capture",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L410",
-      "target": "clients_setup_onboarding_applicationdraft_snapshot",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_capture",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L411",
-      "target": "clients_setup_limits_ui_unitlimitsform_capture",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_capture",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L411",
-      "target": "clients_setup_serving_ui_servingoptionsform_capture",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_clearbinding",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L200",
+      "source_location": "L310",
       "target": "clients_setup_onboarding_applicationdraft_snapshot",
       "weight": 1.0
     },
@@ -249286,7 +249088,19 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_clearbinding",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L203",
+      "source_location": "L196",
+      "target": "clients_setup_onboarding_applicationdraft_snapshot",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_discovery_ui_drafteditor_clearbinding",
+      "source_file": "clients/setup/discovery-ui.mjs",
+      "source_location": "L199",
       "target": "clients_setup_onboarding_applicationdraft_edit",
       "weight": 1.0
     },
@@ -249298,7 +249112,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_clearmodels",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L186",
+      "source_location": "L182",
       "target": "clients_setup_onboarding_applicationdraft_edit",
       "weight": 1.0
     },
@@ -249310,7 +249124,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectaddress",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L153",
+      "source_location": "L149",
       "target": "clients_setup_onboarding_applicationdraft_endpoint",
       "weight": 1.0
     },
@@ -249322,7 +249136,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectaddress",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L156",
+      "source_location": "L152",
       "target": "clients_setup_onboarding_applicationdraft_snapshot",
       "weight": 1.0
     },
@@ -249334,7 +249148,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectaddress",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L156",
+      "source_location": "L152",
       "target": "clients_setup_settings_pages_installationsettings_invalidate",
       "weight": 1.0
     },
@@ -249346,7 +249160,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L290",
+      "source_location": "L286",
       "target": "clients_setup_serving_ui_servingoptionsform_sync",
       "weight": 1.0
     },
@@ -249358,7 +249172,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L294",
+      "source_location": "L290",
       "target": "clients_setup_settings_pages_installationsettings_checking",
       "weight": 1.0
     },
@@ -249370,7 +249184,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L301",
+      "source_location": "L297",
       "target": "clients_setup_settings_pages_installationsettings_invalidate",
       "weight": 1.0
     },
@@ -249382,7 +249196,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectinputs",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L304",
+      "source_location": "L300",
       "target": "clients_setup_onboarding_applicationdraft_snapshot",
       "weight": 1.0
     },
@@ -249394,7 +249208,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectmodelpicker",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L210",
+      "source_location": "L206",
       "target": "clients_setup_onboarding_applicationdraft_snapshot",
       "weight": 1.0
     },
@@ -249406,7 +249220,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_connectmodelpicker",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L211",
+      "source_location": "L207",
       "target": "clients_setup_onboarding_applicationdraft_edit",
       "weight": 1.0
     },
@@ -249418,7 +249232,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_initialdiscovery",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L367",
+      "source_location": "L363",
       "target": "clients_setup_settings_pages_installationsettings_problem",
       "weight": 1.0
     },
@@ -249430,7 +249244,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_prepare",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L444",
+      "source_location": "L414",
       "target": "clients_setup_onboarding_applicationdraft_snapshot",
       "weight": 1.0
     },
@@ -249454,7 +249268,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_reconcileservice",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L259",
+      "source_location": "L255",
       "target": "clients_setup_onboarding_applicationdraft_snapshot",
       "weight": 1.0
     },
@@ -249466,7 +249280,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_reconcileservice",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L268",
+      "source_location": "L264",
       "target": "clients_setup_onboarding_applicationdraft_edit",
       "weight": 1.0
     },
@@ -249490,79 +249304,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_resetselection",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L400",
-      "target": "clients_setup_settings_pages_installationsettings_invalidate",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_restore",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L419",
-      "target": "clients_setup_limits_ui_unitlimitsform_restore",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_restore",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L420",
-      "target": "clients_setup_serving_ui_servingoptionsform_restore",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_restore",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L421",
-      "target": "clients_setup_onboarding_applicationdraft_cancel",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_restore",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L422",
-      "target": "clients_setup_onboarding_applicationdraft_snapshot",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_restore",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L430",
-      "target": "clients_setup_settings_pages_installationsettings_problem",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_discovery_ui_drafteditor_restore",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L431",
+      "source_location": "L395",
       "target": "clients_setup_settings_pages_installationsettings_invalidate",
       "weight": 1.0
     },
@@ -249574,7 +249316,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_show",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L244",
+      "source_location": "L240",
       "target": "clients_setup_onboarding_applicationdraft_snapshot",
       "weight": 1.0
     },
@@ -249586,7 +249328,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_show",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L245",
+      "source_location": "L241",
       "target": "clients_setup_onboarding_applicationdraft_reference",
       "weight": 1.0
     },
@@ -249598,7 +249340,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_show",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L249",
+      "source_location": "L245",
       "target": "clients_setup_settings_pages_installationsettings_candidate",
       "weight": 1.0
     },
@@ -249610,7 +249352,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_show",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L253",
+      "source_location": "L249",
       "target": "clients_setup_settings_pages_installationsettings_problem",
       "weight": 1.0
     },
@@ -249622,7 +249364,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_showmodels",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L220",
+      "source_location": "L216",
       "target": "clients_setup_onboarding_applicationdraft_snapshot",
       "weight": 1.0
     },
@@ -249634,7 +249376,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_showmodels",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L232",
+      "source_location": "L228",
       "target": "clients_setup_onboarding_applicationdraft_edit",
       "weight": 1.0
     },
@@ -249658,7 +249400,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_updatediscovery",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L146",
+      "source_location": "L142",
       "target": "clients_setup_settings_pages_installationsettings_invalidate",
       "weight": 1.0
     },
@@ -249670,7 +249412,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_updatediscovery",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L148",
+      "source_location": "L144",
       "target": "clients_setup_settings_pages_installationsettings_updategpuinventory",
       "weight": 1.0
     },
@@ -249682,7 +249424,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_view",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L380",
+      "source_location": "L376",
       "target": "clients_setup_onboarding_applicationdraft_snapshot",
       "weight": 1.0
     },
@@ -249694,7 +249436,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_view",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L382",
+      "source_location": "L378",
       "target": "clients_setup_settings_pages_installationsettings_show",
       "weight": 1.0
     },
@@ -249706,7 +249448,7 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_view",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L386",
+      "source_location": "L382",
       "target": "clients_setup_settings_pages_installationsettings_back",
       "weight": 1.0
     },
@@ -249718,8 +249460,8 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_view",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L390",
-      "target": "clients_setup_onboarding_applicationdraft_cancel",
+      "source_location": "L387",
+      "target": "clients_setup_limits_ui_unitlimitsform_setusage",
       "weight": 1.0
     },
     {
@@ -249730,8 +249472,8 @@
       "relation": "calls",
       "source": "clients_setup_discovery_ui_drafteditor_view",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L392",
-      "target": "clients_setup_limits_ui_unitlimitsform_setusage",
+      "source_location": "L389",
+      "target": "clients_setup_onboarding_applicationdraft_cancel",
       "weight": 1.0
     },
     {
@@ -249802,7 +249544,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_activateconfiguration",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L545",
+      "source_location": "L541",
       "target": "clients_setup_review_reviewedconfiguration_confirmed",
       "weight": 1.0
     },
@@ -249814,7 +249556,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_closerequested",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L590",
+      "source_location": "L586",
       "target": "clients_setup_finish_checks_finishchecks_cancel",
       "weight": 1.0
     },
@@ -249862,7 +249604,7 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_showdone",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L585",
+      "source_location": "L581",
       "target": "clients_setup_finish_checks_finishchecks_run",
       "weight": 1.0
     },
@@ -305308,10 +305050,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "380f9be4e3c7c82ded0effb530fffa13eb10e6c4f99795fa76fc6c8c8c6f05de",
+    "content_sha256": "9d75c95c766d3a7e4642cbf8e168c1675f79ec0041d183a59d215e55b3ff1446",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "24c920ba2ebab2dcdac8b431a08b52e22d6352acb6516c355b9d97ee40a0f7d7",
+    "source_sha256": "03894df620959301dcd4a78862d04396416be5b828b15843fee5b1c75d49fdba",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -305606,7 +305348,7 @@
       "label": "Cancellable",
       "norm_label": "cancellable",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L91"
+      "source_location": "L96"
     },
     {
       "_callable": true,
@@ -313916,7 +313658,7 @@
       "label": ".addActions()",
       "norm_label": ".addactions()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L325"
+      "source_location": "L321"
     },
     {
       "_callable": true,
@@ -313938,7 +313680,7 @@
       "label": ".buildModels()",
       "norm_label": ".buildmodels()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L161"
+      "source_location": "L157"
     },
     {
       "_callable": true,
@@ -313949,18 +313691,7 @@
       "label": ".buildResources()",
       "norm_label": ".buildresources()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L308"
-    },
-    {
-      "_callable": true,
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
-      "id": "clients_setup_discovery_ui_drafteditor_capture",
-      "label": ".capture()",
-      "norm_label": ".capture()",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L408"
+      "source_location": "L304"
     },
     {
       "_callable": true,
@@ -313971,7 +313702,7 @@
       "label": ".clearBinding()",
       "norm_label": ".clearbinding()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L196"
+      "source_location": "L192"
     },
     {
       "_callable": true,
@@ -313982,7 +313713,7 @@
       "label": ".clearModels()",
       "norm_label": ".clearmodels()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L181"
+      "source_location": "L177"
     },
     {
       "_callable": true,
@@ -313993,7 +313724,7 @@
       "label": ".clearOwnedReference()",
       "norm_label": ".clearownedreference()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L188"
+      "source_location": "L184"
     },
     {
       "_callable": true,
@@ -314004,7 +313735,7 @@
       "label": ".connectAddress()",
       "norm_label": ".connectaddress()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L150"
+      "source_location": "L146"
     },
     {
       "_callable": true,
@@ -314015,7 +313746,7 @@
       "label": ".connectInputs()",
       "norm_label": ".connectinputs()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L275"
+      "source_location": "L271"
     },
     {
       "_callable": true,
@@ -314026,7 +313757,7 @@
       "label": ".connectModelPicker()",
       "norm_label": ".connectmodelpicker()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L205"
+      "source_location": "L201"
     },
     {
       "_callable": true,
@@ -314048,7 +313779,7 @@
       "label": ".initialDiscovery()",
       "norm_label": ".initialdiscovery()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L354"
+      "source_location": "L350"
     },
     {
       "_callable": true,
@@ -314070,7 +313801,7 @@
       "label": ".modelInput()",
       "norm_label": ".modelinput()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L433"
+      "source_location": "L403"
     },
     {
       "_callable": true,
@@ -314081,7 +313812,7 @@
       "label": ".modelPrompt()",
       "norm_label": ".modelprompt()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L235"
+      "source_location": "L231"
     },
     {
       "_callable": true,
@@ -314092,7 +313823,7 @@
       "label": ".prepare()",
       "norm_label": ".prepare()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L442"
+      "source_location": "L412"
     },
     {
       "_callable": true,
@@ -314114,7 +313845,7 @@
       "label": ".reconcileService()",
       "norm_label": ".reconcileservice()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L258"
+      "source_location": "L254"
     },
     {
       "_callable": true,
@@ -314125,18 +313856,7 @@
       "label": ".resetSelection()",
       "norm_label": ".resetselection()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L400"
-    },
-    {
-      "_callable": true,
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
-      "id": "clients_setup_discovery_ui_drafteditor_restore",
-      "label": ".restore()",
-      "norm_label": ".restore()",
-      "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L413"
+      "source_location": "L395"
     },
     {
       "_callable": true,
@@ -314147,7 +313867,7 @@
       "label": ".selectExecutable()",
       "norm_label": ".selectexecutable()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L401"
+      "source_location": "L396"
     },
     {
       "_callable": true,
@@ -314158,7 +313878,7 @@
       "label": ".selectOwnedReference()",
       "norm_label": ".selectownedreference()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L191"
+      "source_location": "L187"
     },
     {
       "_callable": true,
@@ -314169,7 +313889,7 @@
       "label": ".show()",
       "norm_label": ".show()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L242"
+      "source_location": "L238"
     },
     {
       "_callable": true,
@@ -314180,7 +313900,7 @@
       "label": ".showModels()",
       "norm_label": ".showmodels()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L219"
+      "source_location": "L215"
     },
     {
       "_callable": true,
@@ -314202,7 +313922,7 @@
       "label": ".view()",
       "norm_label": ".view()",
       "source_file": "clients/setup/discovery-ui.mjs",
-      "source_location": "L370"
+      "source_location": "L366"
     },
     {
       "_callable": true,
@@ -314301,7 +314021,7 @@
       "label": ".cancel()",
       "norm_label": ".cancel()",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L95"
+      "source_location": "L100"
     },
     {
       "_callable": true,
@@ -314312,7 +314032,7 @@
       "label": ".connect()",
       "norm_label": ".connect()",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L93"
+      "source_location": "L98"
     },
     {
       "_callable": true,
@@ -314323,7 +314043,7 @@
       "label": ".is_cancelled()",
       "norm_label": ".is_cancelled()",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L94"
+      "source_location": "L99"
     },
     {
       "_callable": true,
@@ -314367,7 +314087,7 @@
       "label": "subprocesses()",
       "norm_label": "subprocesses()",
       "source_file": "clients/setup/harness.mjs",
-      "source_location": "L99"
+      "source_location": "L104"
     },
     {
       "_callable": true,
@@ -314741,7 +314461,7 @@
       "label": "checkFormLimits()",
       "norm_label": "checkformlimits()",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L212"
+      "source_location": "L201"
     },
     {
       "_callable": true,
@@ -314785,7 +314505,7 @@
       "label": "formState()",
       "norm_label": "formstate()",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L204"
+      "source_location": "L193"
     },
     {
       "_callable": true,
@@ -314796,7 +314516,7 @@
       "label": "labelledLimitCheck()",
       "norm_label": "labelledlimitcheck()",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L220"
+      "source_location": "L209"
     },
     {
       "_callable": true,
@@ -314807,7 +314527,7 @@
       "label": "limitErrorText()",
       "norm_label": "limiterrortext()",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L250"
+      "source_location": "L239"
     },
     {
       "_callable": true,
@@ -314818,7 +314538,7 @@
       "label": "limitSummary()",
       "norm_label": "limitsummary()",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L260"
+      "source_location": "L249"
     },
     {
       "_callable": true,
@@ -314884,7 +314604,7 @@
       "label": "refuseAdoptedLimits()",
       "norm_label": "refuseadoptedlimits()",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L231"
+      "source_location": "L220"
     },
     {
       "_callable": true,
@@ -314896,17 +314616,6 @@
       "norm_label": ".addrow()",
       "source_file": "clients/setup/limits-ui.mjs",
       "source_location": "L116"
-    },
-    {
-      "_callable": true,
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
-      "id": "clients_setup_limits_ui_unitlimitsform_capture",
-      "label": ".capture()",
-      "norm_label": ".capture()",
-      "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L144"
     },
     {
       "_callable": true,
@@ -314928,7 +314637,7 @@
       "label": ".fail()",
       "norm_label": ".fail()",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L174"
+      "source_location": "L163"
     },
     {
       "_callable": true,
@@ -314946,22 +314655,11 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
-      "id": "clients_setup_limits_ui_unitlimitsform_restore",
-      "label": ".restore()",
-      "norm_label": ".restore()",
-      "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L147"
-    },
-    {
-      "_callable": true,
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
       "id": "clients_setup_limits_ui_unitlimitsform_setusage",
       "label": ".setUsage()",
       "norm_label": ".setusage()",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L155"
+      "source_location": "L144"
     },
     {
       "_callable": true,
@@ -314983,7 +314681,7 @@
       "label": ".value()",
       "norm_label": ".value()",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L161"
+      "source_location": "L150"
     },
     {
       "_callable": true,
@@ -314994,7 +314692,7 @@
       "label": "withFormLimits()",
       "norm_label": "withformlimits()",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L186"
+      "source_location": "L175"
     },
     {
       "_callable": true,
@@ -316028,7 +315726,7 @@
       "label": "checkFormServing()",
       "norm_label": "checkformserving()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L237"
+      "source_location": "L216"
     },
     {
       "_callable": true,
@@ -316061,7 +315759,7 @@
       "label": "formState()",
       "norm_label": "formstate()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L229"
+      "source_location": "L208"
     },
     {
       "_callable": true,
@@ -316101,17 +315799,6 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
-      "id": "clients_setup_serving_ui_servingoptionsform_capture",
-      "label": ".capture()",
-      "norm_label": ".capture()",
-      "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L134"
-    },
-    {
-      "_callable": true,
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
       "id": "clients_setup_serving_ui_servingoptionsform_constructor",
       "label": ".constructor()",
       "norm_label": ".constructor()",
@@ -316127,7 +315814,7 @@
       "label": ".fail()",
       "norm_label": ".fail()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L199"
+      "source_location": "L178"
     },
     {
       "_callable": true,
@@ -316138,18 +315825,7 @@
       "label": ".readFields()",
       "norm_label": ".readfields()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L191"
-    },
-    {
-      "_callable": true,
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
-      "id": "clients_setup_serving_ui_servingoptionsform_restore",
-      "label": ".restore()",
-      "norm_label": ".restore()",
-      "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L139"
+      "source_location": "L170"
     },
     {
       "_callable": true,
@@ -316160,7 +315836,7 @@
       "label": ".sync()",
       "norm_label": ".sync()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L154"
+      "source_location": "L133"
     },
     {
       "_callable": true,
@@ -316182,7 +315858,7 @@
       "label": ".value()",
       "norm_label": ".value()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L177"
+      "source_location": "L156"
     },
     {
       "_callable": true,
@@ -316193,7 +315869,7 @@
       "label": "servingSummaries()",
       "norm_label": "servingsummaries()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L260"
+      "source_location": "L239"
     },
     {
       "_callable": true,
@@ -316204,7 +315880,7 @@
       "label": "servingSummary()",
       "norm_label": "servingsummary()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L246"
+      "source_location": "L225"
     },
     {
       "_callable": true,
@@ -316215,7 +315891,7 @@
       "label": "cancel()",
       "norm_label": "cancel()",
       "source_file": "clients/setup/serving-ui.test.mjs",
-      "source_location": "L150"
+      "source_location": "L142"
     },
     {
       "_callable": true,
@@ -316292,7 +315968,7 @@
       "label": "withFormServing()",
       "norm_label": "withformserving()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L211"
+      "source_location": "L190"
     },
     {
       "_callable": true,
@@ -316787,7 +316463,7 @@
       "label": ".activateConfiguration()",
       "norm_label": ".activateconfiguration()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L542"
+      "source_location": "L538"
     },
     {
       "_callable": true,
@@ -316809,7 +316485,7 @@
       "label": ".allowSandbox()",
       "norm_label": ".allowsandbox()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L526"
+      "source_location": "L522"
     },
     {
       "_callable": true,
@@ -316864,7 +316540,7 @@
       "label": ".checkSandbox()",
       "norm_label": ".checksandbox()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L509"
+      "source_location": "L505"
     },
     {
       "_callable": true,
@@ -316886,7 +316562,7 @@
       "label": ".closeRequested()",
       "norm_label": ".closerequested()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L588"
+      "source_location": "L584"
     },
     {
       "_callable": true,
@@ -316941,7 +316617,7 @@
       "label": ".goBack()",
       "norm_label": ".goback()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L492"
+      "source_location": "L488"
     },
     {
       "_callable": true,
@@ -316952,7 +316628,7 @@
       "label": ".initialize()",
       "norm_label": ".initialize()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L593"
+      "source_location": "L589"
     },
     {
       "_callable": true,
@@ -316974,7 +316650,7 @@
       "label": ".markUnchanged()",
       "norm_label": ".markunchanged()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L564"
+      "source_location": "L560"
     },
     {
       "_callable": true,
@@ -317161,7 +316837,7 @@
       "label": ".showDone()",
       "norm_label": ".showdone()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L574"
+      "source_location": "L570"
     },
     {
       "_callable": true,
@@ -317172,7 +316848,7 @@
       "label": ".showFinish()",
       "norm_label": ".showfinish()",
       "source_file": "clients/setup/setup-window.mjs",
-      "source_location": "L502"
+      "source_location": "L498"
     },
     {
       "_callable": true,
@@ -374435,7 +374111,7 @@
       "label": "errorTexts",
       "norm_label": "errortexts",
       "source_file": "clients/setup/limits-ui.mjs",
-      "source_location": "L238"
+      "source_location": "L227"
     },
     {
       "_origin": "ast",
