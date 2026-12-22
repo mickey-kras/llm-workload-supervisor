@@ -41,7 +41,7 @@ test('editing invalidates review and requires fresh explicit confirmation', asyn
     ui.finish(); await second;
     assert.equal(ui.by('Finish setup').sensitive, true, 'Finish setup is the explicit confirmation for the freshly reviewed snapshot');
     await ui.by('Finish setup').emit('clicked');
-    const applied = JSON.parse(ui.calls.at(-1).input);
+    const applied = JSON.parse(ui.calls.findLast(call => call.argv[1] === 'apply').input);
     assert.equal(applied.catalog.profiles[0].id, 'stable');
     assert.equal(applied.catalog.profiles[0].custom, 'keep');
     assert.equal(applied.catalog.profiles[0].label, 'Renamed');
@@ -90,7 +90,7 @@ test('pending activation reviews and resumes its exact original request', async 
 
 
     await ui.by('Finish setup').emit('clicked');
-    assert.deepEqual(JSON.parse(ui.calls.at(-1).input), {...ui.request, confirmQuiesced: true});
+    assert.deepEqual(JSON.parse(ui.calls.findLast(call => call.argv[1] === 'apply').input), {...ui.request, confirmQuiesced: true});
     assert.equal(ui.calls.filter(call => call.argv[1] === 'verify-bindings').length, 0);
 });
 

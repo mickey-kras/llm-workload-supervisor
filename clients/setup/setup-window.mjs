@@ -16,6 +16,7 @@ import {labelledLimitCheck, limitSummary, refuseAdoptedLimits} from './limits-ui
 import {servingSummary, servingSummaries} from './serving-ui.mjs';
 import {hostRequest} from './host-protection.mjs';
 import {createHostProtection} from './host-page.mjs';
+import {FinishChecks, blockedWorkloads} from './finish-checks.mjs';
 import {cancelModelChecks, clearSummaryStatus, dropModelStatus, loadModelStatus, modelStatusLine, refreshModelStatus, showModelStatus} from './model-status.mjs';
 
 // The caller supplies transport; fixture callers never invoke the production subprocess.
@@ -81,6 +82,8 @@ class SetupWindow {
             'continueSetup', 'saveDraftSelections', 'postponeSetup', 'goBack', 'activateConfiguration', 'closeRequested', 'allowSandbox', 'checkSandbox'])
             this[name] = this[name].bind(this);
         createShell(this); createSettings(this); createApplicationCards(this); createFooter(this); createHostProtection(this);
+        this.finishChecks = new FinishChecks(this); this.donePage.append(this.finishChecks.root);
+        this.unchanged = false;
         this.review.connect('clicked', () => {
             if (this.hostPage) return this.closeHostProtection();
             const editor = this.applicationSettings?.editor;
@@ -307,6 +310,7 @@ class SetupWindow {
             const removedProfiles = (this.request.catalog.profiles ?? []).filter(original => !items.some(profile => profile.id === original.id));
             const removal = removedProfiles.length ? ` Remove ${removedProfiles.map(profile => profile.label || profile.id).join(', ')} from Supervisor? Their applications and files are preserved.` : '';
             this.status.label = `Finish setup allows Supervisor to start and stop these workloads. Finish active jobs before continuing.${removal}`;
+            if (!this.pending && preview.unchanged === true) this.markUnchanged();
             this.valid = true; return true;
         } catch (error) {
             this.reportError(limitSummary(error) ?? 'Review failed. Correct the fields above or reopen Manage workloads to refresh, then review again.', error);
@@ -429,7 +433,7 @@ class SetupWindow {
     }
 
     invalidate() {
-        this.ready = false;
+        this.ready = false; this.unchanged = false; this.apply.label = 'Finish setup';
         this.reviewed.invalidate(); this.valid = false; this.apply.sensitive = false;
     }
 
@@ -533,6 +537,7 @@ class SetupWindow {
 
     async activateConfiguration() {
         if (!this.valid || !this.ready || (usesSandbox(this.sandboxItems ?? []) && sandboxBlocks(this.sandbox))) return;
+        if (this.unchanged) { this.showDone(false); return; }
         const activationRequest = this.reviewed.confirmed();
         this.apply.sensitive = false; this.review.sensitive = false; this.add.sensitive = false;
         this.rows.sensitive = false; this.settings.sensitive = false;
@@ -550,23 +555,35 @@ class SetupWindow {
         finally { this.progress.spinning = false; this.progress.visible = false; this.invalidate(); }
     }
 
-    // showDone replaces the review with the next steps and a Close button, so
-    // a finished setup never looks stuck.
-    showDone() {
+    // markUnchanged notes a review that matches the active setup, so Finish
+    // setup applies nothing.
+    markUnchanged() {
+        this.unchanged = true;
+        const blocked = blockedWorkloads(this).length;
+        this.apply.label = blocked ? 'Check models' : 'Finish setup';
+        this.status.label = blocked ? 'Nothing changed since the last Finish setup. Check models runs the model checks of the workloads that cannot start yet.' :
+            'Nothing changed since the last Finish setup. Supervisor keeps the active configuration.';
+    }
+
+    // showDone replaces the review with the next steps and a Close button,
+    // then checks each model that blocks its workload.
+    showDone(applied = true) {
         this.done = true;
         this.reportError.clear();
         this.heading.label = 'Setup is complete';
-        this.introduction.label = 'Supervisor now controls the selected workloads. Reconciliation is on for future logins.';
+        this.introduction.label = applied ? 'Supervisor now controls the selected workloads. Reconciliation is on for future logins.' :
+            'Nothing changed. Supervisor keeps the active configuration.';
         this.applicationPage.visible = false; this.modelPage.visible = false; this.finishPage.visible = false; this.donePage.visible = true;
         this.status.visible = false;
         for (const button of [this.back, this.later, this.review, this.apply]) button.visible = false;
         this.close.visible = true; this.close.grab_focus();
         this.scroll.get_vadjustment().value = 0;
+        void this.finishChecks.run();
     }
 
     closeRequested() {
         this.invalidate();
-        this.closed = true; this.cancelEditors(); cancelModelChecks(this); this.releasePresentation(); return false;
+        this.closed = true; this.cancelEditors(); cancelModelChecks(this); this.finishChecks.cancel(); this.releasePresentation(); return false;
     }
 
     async initialize() {

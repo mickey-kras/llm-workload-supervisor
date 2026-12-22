@@ -49,6 +49,11 @@ type Preview struct {
 	Profile Profile         `json:"profile"`
 	Catalog control.Catalog `json:"catalog"`
 	Changes []string        `json:"changes"`
+	// Unchanged marks a request that would write exactly the active setup:
+	// the accepted catalog, the operator profile of this release, and no
+	// managed unit write or removal. The setup client then does not apply it
+	// again.
+	Unchanged bool `json:"unchanged,omitempty"`
 	// HostCap is the host cap step. Without a unit with limits, its
 	// status is notNeeded.
 	HostCap *gpuruntime.HostCapStep `json:"hostCap,omitempty"`
@@ -155,7 +160,11 @@ func (b Backend) Plan(home string, request Request) (Preview, error) {
 		changes = append(changes, ownedChanges...)
 		changes = append(changes, "Retain verified binary/configuration/state backups")
 	}
-	return Preview{Release: deployment.Release, Profile: profile, Catalog: request.Catalog, Changes: changes, HostCap: hostCap}, nil
+	unchanged, err := activeSetupMatches(home, profile, request.Catalog, len(ownedChanges) == 0)
+	if err != nil {
+		return Preview{}, err
+	}
+	return Preview{Release: deployment.Release, Profile: profile, Catalog: request.Catalog, Changes: changes, HostCap: hostCap, Unchanged: unchanged}, nil
 }
 
 // Backend holds the host interactions setup performs. Tests inject fakes

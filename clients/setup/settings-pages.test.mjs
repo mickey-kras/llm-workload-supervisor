@@ -62,7 +62,7 @@ test('ready settings have one review action and keep activation explicit', async
     assert.equal(ui.by('Finish setup').sensitive, true);
     assert.equal(ui.calls.some(call => call.argv[1] === 'apply'), false);
     await ui.click('Finish setup');
-    assert.equal(JSON.parse(ui.calls.at(-1).input).confirmQuiesced, true);
+    assert.equal(JSON.parse(ui.calls.findLast(call => call.argv[1] === 'apply').input).confirmQuiesced, true);
 });
 
 test('application discovery guidance leads to the address control without checking or activating it', async () => {
