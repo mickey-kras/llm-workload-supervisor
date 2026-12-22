@@ -34,7 +34,7 @@ Open **Manage workloads** from GPU Control in GNOME Quick Settings or the packag
 
 When the review matches the active setup, setup does not apply the configuration again. If the model of a workload must pass a check before the workload can start, the main button has the label `Check models`. This button only runs those checks.
 
-Setup shows a spinner and names each background step while it runs. Examples are the first discovery, the installation checks after **Continue**, the configuration check and the vLLM sandbox check.
+Setup shows a spinner and names each background step while it runs. Examples are the first discovery, the installation checks after **Continue**, the configuration check and the vLLM sandbox check. While `Check again` or another installation check runs, a spinner replaces the status icon of the installation card and shows beside the Configuration details title.
 
 Discovery and preview never start applications, load models or change services. Automatic and manual configuration share validation. Activation rejects stale configuration or previews, edited integration files, live workloads, unfinished transitions, unsafe ownership or state relocation and blocked installations.
 

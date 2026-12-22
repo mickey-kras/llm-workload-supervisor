@@ -37,6 +37,7 @@ export class InstallationSettings {
         this.notice = roundedCard(Gtk); this.notice.add_css_class('setup-status');
         const noticeRow = new Gtk.Box({orientation: Gtk.Orientation.HORIZONTAL, spacing: 16});
         this.noticeIcon = new Gtk.Image({icon_name: 'dialog-warning-symbolic', pixel_size: 32, valign: Gtk.Align.START}); noticeRow.append(this.noticeIcon);
+        this.noticeSpinner = new Gtk.Spinner({visible: false, valign: Gtk.Align.START, width_request: 32, height_request: 32}); noticeRow.append(this.noticeSpinner);
         const noticeText = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 6, hexpand: true});
         this.noticeTitle = new Gtk.Label({label: 'Choose an installation', wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0}); this.noticeTitle.add_css_class('title-2'); noticeText.append(this.noticeTitle); noticeText.append(this.status);
         const guidance = new Gtk.Label({label: app === 'comfyui' ? 'Models are chosen in ComfyUI.' : 'Existing models are chosen in the next step.', wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0}); guidance.add_css_class('dim-label'); noticeText.append(guidance);
@@ -53,7 +54,10 @@ export class InstallationSettings {
         this.resources = new Adw.PreferencesGroup({description: 'Capacity has not been measured. An empty requirement does not prove that a model fits.'}); this.pages.get('resources').append(this.resources);
         this.launch = new Adw.PreferencesGroup(); this.pages.get('launch').append(this.launch);
         this.diagnosticIdentity = new Gtk.Label({wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0, selectable: true}); this.pages.get('configuration').append(this.diagnosticIdentity);
-        this.diagnosticSummary = new Gtk.Label({label: 'Configuration needs attention', wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0}); this.diagnosticSummary.add_css_class('title-2'); this.pages.get('configuration').append(this.diagnosticSummary);
+        this.diagnosticSummary = new Gtk.Label({label: 'Configuration needs attention', wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0}); this.diagnosticSummary.add_css_class('title-2');
+        this.detailSpinner = new Gtk.Spinner({visible: false, valign: Gtk.Align.CENTER});
+        const summaryRow = new Gtk.Box({orientation: Gtk.Orientation.HORIZONTAL, spacing: 12}); summaryRow.append(this.detailSpinner); summaryRow.append(this.diagnosticSummary);
+        this.pages.get('configuration').append(summaryRow);
         this.diagnostic = new Gtk.Label({wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0, selectable: true, hexpand: true}); this.diagnostic.add_css_class('monospace');
         const detailCard = roundedCard(Gtk); detailCard.append(this.diagnostic); this.pages.get('configuration').append(detailCard);
         const copy = new Gtk.Button({label: 'Copy details', halign: Gtk.Align.END}); this.pages.get('configuration').append(copy);
@@ -94,6 +98,7 @@ export class InstallationSettings {
         });
         this.repairInstructions = new Gtk.Label({label: manualCorrectionInstructions, wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0, selectable: true}); this.repair.add(this.repairInstructions);
         this.trustGuidance = new Gtk.Label({wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0, selectable: true}); this.repair.add(this.trustGuidance);
+        for (const spinner of [this.noticeSpinner, this.detailSpinner]) spinner.update_property([Gtk.AccessibleProperty.LABEL], ['Checking the installation']);
         this.updateGPUInventory(gpuUUIDs, gpuInventoryStatus);
     }
     navigation(label, target) {
@@ -182,9 +187,21 @@ export class InstallationSettings {
         this.diagnosticSummary.label = 'Configuration needs attention'; this.rawDiagnostic = error.message; this.diagnostic.label = conciseDiagnostic(error.message);
         this.notify();
     }
+    // A check shows a spinner in place of the notice icon and beside the
+    // details title. A result shown during the check replaces the titles;
+    // otherwise the earlier titles come back.
     checking(busy) {
         this.busy = busy;
-        if (busy) this.diagnosticSummary.label = 'Checking configuration…';
+        for (const spinner of [this.noticeSpinner, this.detailSpinner]) spinner.visible = spinner.spinning = busy;
+        this.noticeIcon.visible = !busy;
+        if (busy) {
+            this.savedTitles ??= {notice: this.noticeTitle.label, summary: this.diagnosticSummary.label};
+            this.noticeTitle.label = 'Checking installation…'; this.diagnosticSummary.label = 'Checking configuration…';
+        } else if (this.savedTitles) {
+            if (this.noticeTitle.label === 'Checking installation…') this.noticeTitle.label = this.savedTitles.notice;
+            if (this.diagnosticSummary.label === 'Checking configuration…') this.diagnosticSummary.label = this.savedTitles.summary;
+            this.savedTitles = null;
+        }
         this.notify();
     }
     invalidate() { this.problem('Configuration changed. Check again before using this installation.', new Error('The installation settings have changed and require validation.')); }
