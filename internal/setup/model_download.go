@@ -113,13 +113,22 @@ func downloadTarget(home, folder, name, model string) (string, error) {
 		return "", errors.New("choose an existing models folder; a link is not accepted")
 	}
 	target := filepath.Join(folder, name)
-	_, err := os.Lstat(target)
-	if errors.Is(err, os.ErrNotExist) {
+	// Mkdir makes the folder or fails, in one step. Thus only one of two
+	// downloads that start together gets a new folder.
+	err := os.Mkdir(target, 0o755)
+	if err == nil {
+		if err := recordModelDownload(home, target, model); err != nil {
+			_ = os.Remove(target)
+			return "", err
+		}
 		return target, nil
+	}
+	if !errors.Is(err, os.ErrExist) {
+		return "", fmt.Errorf("setup cannot make %s", target)
 	}
 	// Two repositories can have the same model name. Only the repository
 	// that setup started in this folder can continue in it.
-	if err != nil || readModelDownloads(home)[target] != model {
+	if readModelDownloads(home)[target] != model {
 		return "", fmt.Errorf("%s exists, and setup did not start a download of %s into it. Move or rename it, then select Download again", target, model)
 	}
 	if info, err := os.Lstat(target); err != nil || !info.IsDir() {
@@ -291,15 +300,12 @@ func DownloadModel(ctx context.Context, home string, request ModelDownloadReques
 	if name == "" {
 		return ModelDownload{}, errors.New("enter the model name from its Hugging Face page, in the form ORG/MODEL")
 	}
-	target, err := downloadTarget(home, request.Folder, name, request.Model)
-	if err != nil {
-		return ModelDownload{}, err
-	}
 	tool := downloadTool(home, request.Executable)
 	if tool == "" {
 		return ModelDownload{}, errors.New("the hf command of Hugging Face is not installed. Install it with: pip install -U huggingface_hub")
 	}
-	if err := recordModelDownload(home, target, request.Model); err != nil {
+	target, err := downloadTarget(home, request.Folder, name, request.Model)
+	if err != nil {
 		return ModelDownload{}, err
 	}
 	stderr := &tailBuffer{}

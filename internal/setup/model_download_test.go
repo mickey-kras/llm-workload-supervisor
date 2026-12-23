@@ -99,13 +99,13 @@ func TestDownloadedSizeFollowsNoLinkAndIsBounded(t *testing.T) {
 }
 
 func TestDownloadModelNamesTheErrorOfHF(t *testing.T) {
-	root := t.TempDir()
+	home, root := t.TempDir(), t.TempDir()
 	for name, test := range map[string]struct{ body, want string }{
 		"message": {`printf 'Fetching 3 files\r\nRepository Not Found for url.\n\n' >&2; exit 1`, "the hf command did not finish: Repository Not Found for url."},
 		"silent":  {`exit 3`, "the hf command did not finish: exit status 3"},
 		"long":    {`head -c 5000 /dev/zero | tr '\0' 'a' >&2; printf '\nlast line\n' >&2; exit 1`, "the hf command did not finish: last line"},
 	} {
-		_, err := DownloadModel(context.Background(), t.TempDir(), ModelDownloadRequest{Version: 1, Model: "org/model", Folder: root, Executable: fakeHF(t, test.body)}, nil)
+		_, err := DownloadModel(context.Background(), home, ModelDownloadRequest{Version: 1, Model: "org/model", Folder: root, Executable: fakeHF(t, test.body)}, nil)
 		if err == nil || err.Error() != test.want {
 			t.Errorf("%s: err = %v, want %s", name, err, test.want)
 		}
@@ -257,5 +257,29 @@ func TestModelDownloadRecordIsBounded(t *testing.T) {
 	}
 	if got := readModelDownloads(home); len(got) != 0 {
 		t.Fatalf("record of a broken file = %v", got)
+	}
+}
+
+func TestDownloadTargetGoesToOneOfTwoDownloadsThatStartTogether(t *testing.T) {
+	home, root := t.TempDir(), t.TempDir()
+	first, err := downloadTarget(home, root, "Model", "org-a/Model")
+	if err != nil || first != filepath.Join(root, "Model") {
+		t.Fatalf("target = %q, %v", first, err)
+	}
+	// The folder is reserved before the hf command writes a file.
+	if _, err := downloadTarget(home, root, "Model", "org-b/Model"); err == nil {
+		t.Fatal("a second repository got the reserved folder")
+	}
+	if again, err := downloadTarget(home, root, "Model", "org-a/Model"); err != nil || again != first {
+		t.Fatalf("the same repository lost its folder: %q, %v", again, err)
+	}
+	locked := filepath.Join(root, "locked")
+	if err := os.Mkdir(locked, 0o500); err != nil {
+		t.Fatal(err)
+	}
+	if os.Geteuid() != 0 {
+		if _, err := downloadTarget(home, locked, "Model", "org-a/Model"); err == nil {
+			t.Fatal("a folder that cannot be written gave a target")
+		}
 	}
 }
