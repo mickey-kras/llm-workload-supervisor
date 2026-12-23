@@ -258,8 +258,8 @@ class DraftEditor {
     // Check again, because a check of one executable lists no folder. A
     // model that the user downloaded since then shows too.
     relistLibrary() {
-        if (this.chosenLibrary && this.draft.snapshot().binding?.owned) return this.useModelLibrary(this.chosenLibrary);
-        return null;
+        // useModelLibrary reports its own errors.
+        if (this.chosenLibrary && this.draft.snapshot().binding?.owned) this.useModelLibrary(this.chosenLibrary).catch(() => {});
     }
     // sayLibrary shows the result of the models folder on the status line
     // of the settings page and, on the models step, in the model card.
