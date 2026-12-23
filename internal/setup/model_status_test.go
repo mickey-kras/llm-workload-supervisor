@@ -175,7 +175,7 @@ func TestRecheckEntryStopsOnCancel(t *testing.T) {
 	entry := ModelStatusEntry{Workload: "status-owned", Status: modelcheck.StatusNotScanned}
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
-	if err := recheckEntry(ctx, &entry, record, root, record.ChatTemplateSHA256); !errors.Is(err, context.Canceled) || entry.Rechecked || entry.Reason != "" {
+	if err := recheckEntry(ctx, &entry, record, checkedLaunch{root: root, pin: record.ChatTemplateSHA256}); !errors.Is(err, context.Canceled) || entry.Rechecked || entry.Reason != "" {
 		t.Fatalf("canceled recheck: %+v %v", entry, err)
 	}
 }

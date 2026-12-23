@@ -21,14 +21,16 @@ var launchChecks = checkOrder[:len(checkOrder)-1]
 // root is the launch's model directory, or empty when the launch does not
 // name one; templateSHA256 is the digest of the pinned --chat-template file.
 // view names the files of the launch's model view in name order, or is nil
-// for a launch that shows the whole model directory.
+// for a launch that shows the whole model directory. compat tells whether
+// the launch uses the compatible tokenizer; the result must be of a check
+// with the same choice.
 //
 // AllowLaunch does not rehash the model files: it compares the stored file
 // identities. It rejects any checked file that is missing, rewritten or
 // replaced. A launch without a view also rejects any extra file, and any
 // left-out file: only a view keeps the loader from reading it.
-func (r Record) AllowLaunch(root, templateSHA256 string, view []string) error {
-	if err := r.AllowLaunchRecord(root, templateSHA256, view); err != nil {
+func (r Record) AllowLaunch(root, templateSHA256 string, view []string, compat bool) error {
+	if err := r.AllowLaunchRecord(root, templateSHA256, view, compat); err != nil {
 		return err
 	}
 	return r.FilesUnchanged(view != nil)
@@ -39,14 +41,14 @@ func (r Record) AllowLaunch(root, templateSHA256 string, view []string) error {
 // inView false, no file is extra either. With inView true, other files can
 // come and go: the model view of the launch shows only the checked files.
 func (r Record) FilesUnchanged(inView bool) error {
-	if err := filesUnchanged(r.Root, r.FileStats, inView); err != nil {
+	if err := filesUnchanged(layout{root: r.Root, compat: r.TokenizerCompat}, r.FileStats, inView); err != nil {
 		return fmt.Errorf("%w: %w", ErrLaunchRefused, err)
 	}
 	return nil
 }
 
 // AllowLaunchRecord is AllowLaunch without the read of the model directory.
-func (r Record) AllowLaunchRecord(root, templateSHA256 string, view []string) error {
+func (r Record) AllowLaunchRecord(root, templateSHA256 string, view []string, compat bool) error {
 	if err := r.Validate(); err != nil {
 		return fmt.Errorf("%w: the stored result is not valid", ErrLaunchRefused)
 	}
@@ -54,6 +56,12 @@ func (r Record) AllowLaunchRecord(root, templateSHA256 string, view []string) er
 		return fmt.Errorf("%w: the result is for another model directory; check the model again", ErrLaunchRefused)
 	}
 	switch {
+	case compat && !r.TokenizerCompat:
+		return fmt.Errorf("%w: the launch uses the compatible tokenizer and the result does not; check the model again", ErrLaunchRefused)
+	case r.TokenizerCompat && !compat:
+		return fmt.Errorf("%w: the result uses the compatible tokenizer and the launch does not; check the model again", ErrLaunchRefused)
+	case compat && view == nil:
+		return fmt.Errorf("%w: the compatible tokenizer needs a model view; finish setup again", ErrLaunchRefused)
 	case view == nil && len(r.LeftOut) > 0:
 		return fmt.Errorf("%w: the model folder has files that only the model view leaves out; finish setup again", ErrLaunchRefused)
 	case view != nil && !slices.Equal(view, sortedNames(r.Files)):

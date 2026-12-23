@@ -123,7 +123,18 @@ type Record struct {
 	LeftOut []string `json:"leftOut,omitempty"`
 	// ProblemFiles names, in name order, the top-level entries that the
 	// file allowlist refused. A result of an earlier release has none.
-	ProblemFiles       []string `json:"problemFiles,omitempty"`
+	ProblemFiles []string `json:"problemFiles,omitempty"`
+	// TokenizerCompat marks a check with the compatible tokenizer: the
+	// files of CompatDirectory are in Files under their top-level names.
+	// Such a result applies only to a launch with the compatible tokenizer,
+	// and a result without it only to a launch without it. A result of an
+	// earlier release has no such field.
+	TokenizerCompat bool `json:"tokenizerCompat,omitempty"`
+	// CompatLeftOut names, in name order, the top-level files that only a
+	// check with the compatible tokenizer leaves out: the Python files of
+	// the model and the files that the compatible tokenizer replaces. The
+	// check does not read them and the model view does not show them.
+	CompatLeftOut      []string `json:"compatLeftOut,omitempty"`
 	Status             Status   `json:"status"`
 	Coverage           Coverage `json:"coverage"`
 	Checks             []Check  `json:"checks"`
@@ -163,6 +174,9 @@ func (r Record) Validate() error {
 	}
 	if !validLeftOut(r.LeftOut, r.Files) {
 		return fmt.Errorf("model check record needs valid left-out names in name order, at most %d", MaxModelFiles)
+	}
+	if !validCompatLeftOut(r.CompatLeftOut, r.TokenizerCompat) {
+		return errors.New("model check record has left-out names that do not follow from the compatible tokenizer")
 	}
 	if !validProblemFiles(r.ProblemFiles, r.Checks[0]) {
 		return errors.New("model check record has problem files that do not follow from the file allowlist check")
@@ -336,10 +350,11 @@ func Current(ctx context.Context, r *Record, model, root string, checker Checker
 // filesMatch reports whether a fresh inventory of root equals the files of
 // r. An inventory error returns the error and no match.
 func filesMatch(ctx context.Context, r Record, root string) (bool, error) {
-	files, reason, err := Inventory(ctx, root)
+	listing, err := inventory(ctx, layout{root: root, compat: r.TokenizerCompat})
 	if err != nil {
 		return false, err
 	}
+	files, reason := listing.Files, listing.Reason
 	if !reflect.DeepEqual(r.Files, files) {
 		return false, nil
 	}

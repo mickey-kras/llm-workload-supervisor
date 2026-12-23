@@ -40,7 +40,7 @@ func sandboxEnvironmentNames(kernelCacheDirs bool) []string {
 
 func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 	model := n.Owned.ModelPath
-	if !n.Hardened() || !validSandboxPath(model) || filepath.Dir(n.ChatTemplate) != model {
+	if !n.Hardened() || !validSandboxPath(model) || filepath.Dir(n.ChatTemplate) != n.Owned.TemplateDirectory() {
 		return "", fmt.Errorf("%w: the artifact sandbox requires a local model directory with its pinned chat template", ErrLaunchUnsupported)
 	}
 	unit, id := sandboxUnitIdentity(n)
@@ -49,7 +49,7 @@ func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 	}
 	dir := sandboxDirectory(unit)
 	if view := n.Owned.ViewFiles(); view != nil {
-		return modelViewSandbox(model, dir, view, n.Owned.KeepCache, n.Owned.KernelCacheDirs), nil
+		return modelViewSandbox(*n.Owned, dir, view), nil
 	}
 	var b strings.Builder
 	// Keep later host mounts from replacing parts of the read-only model tree.
@@ -73,7 +73,12 @@ func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 // write its own cache directory, which keeps the compiled kernels of the
 // vLLM, Triton, CUDA and FlashInfer caches after the service stops. With
 // kernelCacheDirs, the Humming kernel library uses these directories too.
-func modelViewSandbox(model, dir string, view []string, keepCache, kernelCacheDirs bool) string {
+//
+// With the compatible tokenizer, the view shows the files of the
+// tokenizer-compat folder at its top level (see OwnedLaunch.ViewSource).
+// The Python files of the model are not in the view.
+func modelViewSandbox(o control.OwnedLaunch, dir string, view []string) string {
+	model, keepCache, kernelCacheDirs := o.ModelPath, o.KeepCache, o.KernelCacheDirs
 	var b strings.Builder
 	b.WriteString("PrivateUsers=yes\nProtectSystem=strict\nProtectHome=read-only\nMountFlags=private\nInaccessiblePaths=" + model + "\n")
 	b.WriteString("ReadWritePaths=%t/" + dir + "\nRuntimeDirectory=" + dir + "\nRuntimeDirectoryMode=" + sandboxDirectoryMode + "\n")
@@ -82,7 +87,7 @@ func modelViewSandbox(model, dir string, view []string, keepCache, kernelCacheDi
 	}
 	b.WriteString("TemporaryFileSystem=%t/" + dir + "/" + modelViewName + ":ro\n")
 	for _, name := range view {
-		b.WriteString("BindReadOnlyPaths=" + model + "/" + name + ":%t/" + dir + "/" + modelViewName + "/" + name + "\n")
+		b.WriteString("BindReadOnlyPaths=" + model + "/" + o.ViewSource(name) + ":%t/" + dir + "/" + modelViewName + "/" + name + "\n")
 	}
 	writeSandboxEnvironment(&b, dir, keepCache, kernelCacheDirs)
 	return b.String()
@@ -185,7 +190,6 @@ func (u *parsedLaunchUnit) verifyOwnedArtifactSandbox(raw []byte, n control.Nati
 }
 
 func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) error {
-	model := n.Owned.ModelPath
 	resolved, err := trustedSandboxModel(n)
 	if err != nil {
 		return err
@@ -202,7 +206,7 @@ func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) err
 	if u.loadedProperties == nil {
 		u.loadedProperties = map[string]string{}
 	}
-	properties, view := loadedSandboxProperties(model, dir, writable, n.Owned.ViewFiles(), cache != "")
+	properties, view := loadedSandboxProperties(*n.Owned, dir, writable, cache != "")
 	for key, value := range properties {
 		u.loadedProperties[key] = value
 	}
@@ -266,7 +270,8 @@ func (u *parsedLaunchUnit) recordSandboxEnvironment(writable, cache string, kern
 
 // loadedSandboxProperties returns the systemctl show values of the sandbox
 // and, for a launch with a model view, the directory that vLLM serves.
-func loadedSandboxProperties(model, dir, writable string, view []string, keepCache bool) (map[string]string, string) {
+func loadedSandboxProperties(o control.OwnedLaunch, dir, writable string, keepCache bool) (map[string]string, string) {
+	model, view := o.ModelPath, o.ViewFiles()
 	properties := map[string]string{
 		"Type": "exec", "PrivateUsers": "yes", "ProtectSystem": "strict", "ReadOnlyPaths": model,
 		"ReadWritePaths": writable, "RuntimeDirectory": dir, "RuntimeDirectoryMode": sandboxDirectoryMode,
@@ -279,7 +284,7 @@ func loadedSandboxProperties(model, dir, writable string, view []string, keepCac
 	viewDir := filepath.Join(writable, modelViewName)
 	binds := make([]string, len(view))
 	for i, name := range view {
-		binds[i] = model + "/" + name + ":" + viewDir + "/" + name + ":rbind"
+		binds[i] = model + "/" + o.ViewSource(name) + ":" + viewDir + "/" + name + ":rbind"
 	}
 	properties["ReadOnlyPaths"], properties["InaccessiblePaths"] = "", model
 	properties["TemporaryFileSystem"], properties["BindReadOnlyPaths"] = viewDir+":ro", strings.Join(binds, " ")

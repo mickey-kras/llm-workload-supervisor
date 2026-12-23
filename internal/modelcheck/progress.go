@@ -45,16 +45,25 @@ func trackerOf(ctx context.Context) *tracker {
 
 // plan counts the files that the inventory reads, from their directory
 // entries. A file that the inventory does not read adds nothing.
-func (t *tracker) plan(entries []os.DirEntry) {
+// compat holds the entries of the compatible tokenizer, which the inventory
+// reads too.
+func (t *tracker) plan(l layout, entries, compat []os.DirEntry) {
 	for _, entry := range entries {
 		name := entry.Name()
-		if !entry.Type().IsRegular() || LeftOut(name) || (allowed(name) == "" && !bindableName(name)) {
+		if !entry.Type().IsRegular() || LeftOut(name) || l.leavesOut(name) || (allowed(name) == "" && !bindableName(name)) {
 			continue
 		}
-		t.current.Files++
-		if info, err := entry.Info(); err == nil {
-			t.current.TotalBytes += info.Size()
-		}
+		t.count(entry)
+	}
+	for _, entry := range compat {
+		t.count(entry)
+	}
+}
+
+func (t *tracker) count(entry os.DirEntry) {
+	t.current.Files++
+	if info, err := entry.Info(); err == nil {
+		t.current.TotalBytes += info.Size()
 	}
 }
 

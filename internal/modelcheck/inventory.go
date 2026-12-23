@@ -47,17 +47,27 @@ func Inventory(ctx context.Context, root string) (map[string]string, string, err
 // names, in name order, the top-level regular files that no loader reads
 // and that the model view leaves out; they are not hashed. Reason describes
 // a problem with the files, and ProblemFiles names the entries that have it,
-// in name order.
+// in name order. CompatLeftOut names the top-level files that only an
+// inventory with the compatible tokenizer leaves out.
 type Listing struct {
-	Files        map[string]string
-	Stats        map[string]FileStat
-	LeftOut      []string
-	Reason       string
-	ProblemFiles []string
+	Files         map[string]string
+	Stats         map[string]FileStat
+	LeftOut       []string
+	CompatLeftOut []string
+	Reason        string
+	ProblemFiles  []string
 }
 
 // InventoryWithStats is like Inventory but returns the whole listing.
 func InventoryWithStats(ctx context.Context, root string) (Listing, error) {
+	return inventory(ctx, layout{root: root})
+}
+
+// inventory lists and hashes the files of one layout. With the compatible
+// tokenizer, it checks the names and types of CompatDirectory before it
+// reads a file, so a folder that it cannot use stops the inventory at once.
+func inventory(ctx context.Context, l layout) (Listing, error) {
+	root := l.root
 	if !cleanAbsolute(root) {
 		return Listing{}, errors.New("model root must be a clean absolute path")
 	}
@@ -71,20 +81,44 @@ func InventoryWithStats(ctx context.Context, root string) (Listing, error) {
 	if err != nil {
 		return Listing{}, err
 	}
-	if t := trackerOf(ctx); t != nil {
-		t.plan(entries)
-	}
 	listing := Listing{Files: map[string]string{}, Stats: map[string]FileStat{}}
-	for _, entry := range entries {
-		if err := ctx.Err(); err != nil {
-			return Listing{}, err
-		}
-		reason, err := listing.add(ctx, root, entry)
-		if err != nil || reason != "" {
-			listing.Reason, listing.ProblemFiles = reason, sameProblem(entries, entry, reason)
+	var compat []os.DirEntry
+	if l.compat {
+		if compat, listing.Reason, listing.ProblemFiles, err = compatEntries(root); err != nil || listing.Reason != "" {
 			return listing, err
 		}
 	}
+	if t := trackerOf(ctx); t != nil {
+		t.plan(l, entries, compat)
+	}
+	if stopped, err := listing.addAll(ctx, l, entries, compat); stopped {
+		return listing, err
+	}
+	return listing.finish(ctx, root)
+}
+
+// addAll adds the top-level entries, then the files of the compatible
+// tokenizer. It reports true when a problem or an error stops the inventory.
+func (listing *Listing) addAll(ctx context.Context, l layout, entries, compat []os.DirEntry) (bool, error) {
+	for _, entry := range entries {
+		if err := ctx.Err(); err != nil {
+			*listing = Listing{}
+			return true, err
+		}
+		reason, err := listing.add(ctx, l, entry)
+		if err != nil || reason != "" {
+			listing.Reason, listing.ProblemFiles = reason, l.sameProblem(entries, entry, reason)
+			return true, err
+		}
+	}
+	if err := listing.addCompat(ctx, l, compat); err != nil {
+		return true, err
+	}
+	return false, nil
+}
+
+// finish applies the checks that need the complete file list.
+func (listing Listing) finish(ctx context.Context, root string) (Listing, error) {
 	if len(listing.Files) > MaxModelFiles {
 		listing.Reason = ReasonTooManyFiles
 		return listing, nil
@@ -96,10 +130,10 @@ func InventoryWithStats(ctx context.Context, root string) (Listing, error) {
 
 // entryReason checks the type and the name of one top-level entry, without
 // reading it.
-func entryReason(entry os.DirEntry) string {
+func (l layout) entryReason(entry os.DirEntry) string {
 	name := entry.Name()
 	switch {
-	case entry.IsDir() && name == toolMetadata:
+	case entry.IsDir() && name == toolMetadata, l.skips(entry):
 		return ""
 	case entry.IsDir():
 		return ReasonNestedFile
@@ -114,13 +148,13 @@ func entryReason(entry os.DirEntry) string {
 // sameProblem names each entry whose type or name has the problem reason,
 // so the operator can correct them together. A problem that needs a read
 // names only the entry that stopped the inventory.
-func sameProblem(entries []os.DirEntry, stopped os.DirEntry, reason string) []string {
-	if reason == "" || entryReason(stopped) != reason {
+func (l layout) sameProblem(entries []os.DirEntry, stopped os.DirEntry, reason string) []string {
+	if reason == "" || l.entryReason(stopped) != reason {
 		return displayableNames(stopped.Name())
 	}
 	var names []string
 	for _, entry := range entries {
-		if entryReason(entry) == reason {
+		if l.entryReason(entry) == reason {
 			names = append(names, entry.Name())
 		}
 	}
@@ -138,30 +172,57 @@ func displayableNames(names ...string) []string {
 	return shown
 }
 
-func (l *Listing) add(ctx context.Context, root string, entry os.DirEntry) (string, error) {
+func (l *Listing) add(ctx context.Context, at layout, entry os.DirEntry) (string, error) {
 	name := entry.Name()
 	if entry.IsDir() && name == toolMetadata {
-		return checkToolMetadata(filepath.Join(root, name))
+		return checkToolMetadata(filepath.Join(at.root, name))
 	}
-	if reason := entryReason(entry); reason != "" {
+	if reason := at.entryReason(entry); reason != "" {
 		return reason, nil
 	}
-	if LeftOut(name) {
+	switch {
+	case at.skips(entry):
+		return "", nil
+	case at.leavesOut(name):
+		l.CompatLeftOut = append(l.CompatLeftOut, name)
+		return "", nil
+	case LeftOut(name):
 		l.LeftOut = append(l.LeftOut, name)
 		return "", nil
 	}
+	return "", l.hash(ctx, at, name)
+}
+
+// hash reads the model file name of the layout and records its digest and
+// its file identity.
+func (l *Listing) hash(ctx context.Context, at layout, name string) error {
 	if t := trackerOf(ctx); t != nil {
 		t.start(name)
 	}
-	digest, stat, err := digestFile(ctx, filepath.Join(root, name))
+	digest, stat, err := digestFile(ctx, at.path(name))
 	if ctxErr := ctx.Err(); ctxErr != nil {
-		return "", ctxErr
+		return ctxErr
 	}
 	if err != nil {
-		return "", errUnreadable
+		return errUnreadable
 	}
 	l.Files[name], l.Stats[name] = digest, stat
-	return "", nil
+	return nil
+}
+
+// addCompat reads the files of the compatible tokenizer. A file that it
+// cannot read stops the inventory and is the problem file.
+func (l *Listing) addCompat(ctx context.Context, at layout, compat []os.DirEntry) error {
+	for _, entry := range compat {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if err := l.hash(ctx, at, entry.Name()); err != nil {
+			l.ProblemFiles = displayableNames(entry.Name())
+			return err
+		}
+	}
+	return nil
 }
 
 // checkToolMetadata accepts only .cache/huggingface/.gitignore and regular

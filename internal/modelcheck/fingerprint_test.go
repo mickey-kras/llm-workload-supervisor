@@ -55,11 +55,11 @@ func TestAllowLaunchComparesFileFingerprints(t *testing.T) {
 			if len(record.FileStats) != len(record.Files) {
 				t.Fatalf("record has %d fingerprints for %d files", len(record.FileStats), len(record.Files))
 			}
-			if err := record.AllowLaunch(record.Root, record.ChatTemplateSHA256, nil); err != nil {
+			if err := record.AllowLaunch(record.Root, record.ChatTemplateSHA256, nil, false); err != nil {
 				t.Fatalf("unchanged model = %v", err)
 			}
 			change(t, record.Root)
-			err := record.AllowLaunch(record.Root, record.ChatTemplateSHA256, nil)
+			err := record.AllowLaunch(record.Root, record.ChatTemplateSHA256, nil, false)
 			if !errors.Is(err, ErrLaunchRefused) || !strings.Contains(err.Error(), "files changed") || strings.Contains(err.Error(), record.Root) {
 				t.Fatalf("AllowLaunch = %v; want a refusal without a path", err)
 			}
@@ -70,7 +70,7 @@ func TestAllowLaunchComparesFileFingerprints(t *testing.T) {
 func TestAllowLaunchNeedsFingerprint(t *testing.T) {
 	record := launchRecord(t)
 	record.FileStats = nil
-	if err := record.AllowLaunch(record.Root, record.ChatTemplateSHA256, nil); !errors.Is(err, ErrLaunchRefused) || !strings.Contains(err.Error(), "no file fingerprint") {
+	if err := record.AllowLaunch(record.Root, record.ChatTemplateSHA256, nil, false); !errors.Is(err, ErrLaunchRefused) || !strings.Contains(err.Error(), "no file fingerprint") {
 		t.Fatalf("record without fingerprint = %v", err)
 	}
 	record.FileStats = map[string]FileStat{"other": {Size: 1, Inode: 1}}

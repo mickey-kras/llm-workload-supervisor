@@ -140,6 +140,50 @@ type OwnedLaunch struct {
 	// directory, which the model view sandbox makes read-only. Absent keeps
 	// the exact earlier unit bytes and fingerprint. Present needs ModelFiles.
 	KernelCacheDirs bool `json:"kernelCacheDirs,omitempty"`
+	// TokenizerCompat is an operator choice for a launch with a model view.
+	// The view then shows the files of TokenizerCompatDirectory at its top
+	// level, in place of the top-level tokenizer files of the model, and it
+	// shows no Python file of the model. The pinned chat template is the
+	// one in that folder. Absent keeps the exact earlier unit bytes and
+	// fingerprint. Present needs ModelFiles.
+	TokenizerCompat bool `json:"tokenizerCompat,omitempty"`
+}
+
+// TokenizerCompatDirectory is the folder of a model directory that holds a
+// plain tokenizer for runtimes that run no model code.
+const TokenizerCompatDirectory = "tokenizer-compat"
+
+// tokenizerCompatFiles are the only files of TokenizerCompatDirectory that
+// a model view can show. The model check has the same list.
+var tokenizerCompatFiles = []string{
+	"added_tokens.json", "chat_template.jinja", "merges.txt", "special_tokens_map.json",
+	"tokenizer.json", "tokenizer_config.json", "vocab.json",
+}
+
+// TokenizerCompatFiles returns the names that TokenizerCompatDirectory can
+// give to a model view, in name order.
+func TokenizerCompatFiles() []string {
+	return slices.Clone(tokenizerCompatFiles)
+}
+
+// ViewSource returns the place of the view file name below the model
+// directory: the file itself, or the file of that name in
+// TokenizerCompatDirectory for a launch with the compatible tokenizer.
+func (o OwnedLaunch) ViewSource(name string) string {
+	if o.TokenizerCompat && slices.Contains(tokenizerCompatFiles, name) {
+		return TokenizerCompatDirectory + "/" + name
+	}
+	return name
+}
+
+// TemplateDirectory is the folder that holds the pinned chat template of a
+// launch with an artifact sandbox: the model directory, or its
+// TokenizerCompatDirectory for a launch with the compatible tokenizer.
+func (o OwnedLaunch) TemplateDirectory() string {
+	if o.TokenizerCompat {
+		return filepath.Join(o.ModelPath, TokenizerCompatDirectory)
+	}
+	return o.ModelPath
 }
 
 // MaxModelViewFiles bounds the files of one model view.
@@ -162,16 +206,25 @@ func (o OwnedLaunch) ViewFiles() []string {
 	return strings.Split(o.ModelFiles, " ")
 }
 
+// needsModelView refuses the options of a launch that work only with a
+// model view.
+func (o OwnedLaunch) needsModelView() error {
+	if o.KeepCache {
+		return errors.New("owned keepCache needs a model view")
+	}
+	if o.KernelCacheDirs {
+		return errors.New("owned kernelCacheDirs needs a model view")
+	}
+	if o.TokenizerCompat {
+		return errors.New("owned tokenizerCompat needs a model view")
+	}
+	return nil
+}
+
 func (n NativeModel) validateModelView() error {
 	files := n.Owned.ViewFiles()
 	if files == nil {
-		if n.Owned.KeepCache {
-			return errors.New("owned keepCache needs a model view")
-		}
-		if n.Owned.KernelCacheDirs {
-			return errors.New("owned kernelCacheDirs needs a model view")
-		}
-		return nil
+		return n.Owned.needsModelView()
 	}
 	if !n.Owned.ArtifactSandbox || len(files) == 0 || len(files) > MaxModelViewFiles {
 		return fmt.Errorf("owned model view needs the artifact sandbox and 1 to %d files", MaxModelViewFiles)
@@ -276,8 +329,8 @@ func (n NativeModel) validateOwned() error {
 	if o == nil {
 		return nil
 	}
-	if o.ArtifactSandbox && (!n.Hardened() || filepath.Dir(n.ChatTemplate) != o.ModelPath) {
-		return errors.New("owned artifact sandbox requires a hardened binding with its chat template in the model directory")
+	if o.ArtifactSandbox && (!n.Hardened() || filepath.Dir(n.ChatTemplate) != o.TemplateDirectory()) {
+		return errors.New("owned artifact sandbox requires a hardened binding with its chat template in the model directory, or in its tokenizer-compat folder with the compatible tokenizer")
 	}
 	if err := n.validateModelView(); err != nil {
 		return err

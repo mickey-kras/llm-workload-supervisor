@@ -85,6 +85,22 @@ func proposeStateModelServing(owned *control.OwnedLaunch) {
 	owned.Serving.MaxNumSeqs = control.StateModelMaxNumSeqs
 }
 
+// ErrNoCompatTokenizer refuses a launch with the compatible tokenizer for a
+// model folder that has no usable tokenizer-compat folder.
+var ErrNoCompatTokenizer = errors.New("the model folder has no usable tokenizer-compat folder with a chat template; turn off the compatible tokenizer, or choose a model that has one")
+
+// proposeCompatTokenizerMode selects the Hugging Face tokenizer mode for a
+// launch with the compatible tokenizer. In its automatic mode, vLLM can
+// choose the chat encoder of the model, which is Python code that the model
+// view does not show. The mode shows in the review.
+func proposeCompatTokenizerMode(owned *control.OwnedLaunch) {
+	if !owned.TokenizerCompat || owned.Serving.TokenizerMode != "" {
+		return
+	}
+	owned.Serving.Version = control.ServingOptionsVersion
+	owned.Serving.TokenizerMode = control.TokenizerModeHF
+}
+
 // OwnedProfile synthesizes a catalog profile and its deterministic unit
 // rendering from an owned launch draft. The manager cgroup and home directory
 // are host facts only setup knows; control validation enforces the derived
@@ -112,11 +128,16 @@ func OwnedProfile(d Draft, managerCgroup, home string) (control.WorkloadProfile,
 		Serving:         d.Binding.Owned.Serving,
 		ArtifactSandbox: true,
 		KeepCache:       d.Binding.Owned.KeepCache,
+		TokenizerCompat: d.Binding.Owned.TokenizerCompat,
+	}
+	if owned.TokenizerCompat && !modelcheck.CompatAvailable(owned.ModelPath) {
+		return control.WorkloadProfile{}, nil, ErrNoCompatTokenizer
 	}
 	proposeStateModelServing(&owned)
+	proposeCompatTokenizerMode(&owned)
 	model := ownedProfileModel(owned)
 	id := control.Workload(d.ID)
-	template := filepath.Join(owned.ModelPath, ownedChatTemplateName)
+	template := filepath.Join(owned.TemplateDirectory(), ownedChatTemplateName)
 	templateSHA256, err := gpuruntime.ChatTemplateSHA256(template)
 	if err != nil {
 		return control.WorkloadProfile{}, nil, ownedTemplateError(template, err)
@@ -169,7 +190,8 @@ func OwnedEnvironmentFile(home string, id control.Workload) string {
 }
 
 // deriveModelView lists the model files that the artifact sandbox of n
-// binds into its model view, so vLLM cannot see the files that the model
+// binds into its model view, with the files of the compatible tokenizer
+// when the launch uses it, so vLLM cannot see the files that the model
 // checks leave out, such as a quantizer report. A model directory that
 // cannot be read keeps the recorded list; one without its weights or chat
 // template gets the whole-directory sandbox, which the model checks then
@@ -180,7 +202,7 @@ func deriveModelView(n *control.NativeModel) {
 		o.ModelFiles, o.KeepCache, o.KernelCacheDirs = "", false, false
 		return
 	}
-	names, err := modelcheck.ViewNames(o.ModelPath)
+	names, err := modelcheck.ViewNames(o.ModelPath, o.TokenizerCompat)
 	if err != nil {
 		o.KeepCache = o.KeepCache && o.ModelFiles != ""
 		o.KernelCacheDirs = o.ModelFiles != ""

@@ -74,9 +74,15 @@ type ModelStatusEntry struct {
 	LeftOut []string `json:"leftOut,omitempty"`
 	// ProblemFiles names the top-level entries of the model directory that
 	// the file allowlist refused, so the operator can correct them.
-	ProblemFiles   []string `json:"problemFiles,omitempty"`
-	Identity       string   `json:"identity,omitempty"`
-	TemplateSHA256 string   `json:"templateSHA256,omitempty"`
+	ProblemFiles []string `json:"problemFiles,omitempty"`
+	// TokenizerCompat marks a result of a check with the compatible
+	// tokenizer. CompatLeftOut names the top-level files that only such a
+	// check left out: the Python files of the model and the files that the
+	// compatible tokenizer replaces.
+	TokenizerCompat bool     `json:"tokenizerCompat,omitempty"`
+	CompatLeftOut   []string `json:"compatLeftOut,omitempty"`
+	Identity        string   `json:"identity,omitempty"`
+	TemplateSHA256  string   `json:"templateSHA256,omitempty"`
 	// CheckAvailable marks an LLM workload with a model directory, which
 	// llm-setup model-check can check.
 	CheckAvailable bool `json:"checkAvailable"`
@@ -163,7 +169,7 @@ func ModelStatus(ctx context.Context, home string, request ModelStatusRequest) (
 // result leaves the workload not_scanned, and the launch gate refuses it.
 // Without a results table, no workload has a result.
 func modelStatusEntry(ctx context.Context, db *sql.DB, results bool, p control.WorkloadProfile, recheck bool) (ModelStatusEntry, error) {
-	entry, root, pin := baseEntry(p)
+	entry, launch := baseEntry(p)
 	if entry.Kind != ModelKindLLM || !results {
 		return entry, nil
 	}
@@ -175,65 +181,67 @@ func modelStatusEntry(ctx context.Context, db *sql.DB, results bool, p control.W
 	if record == nil {
 		return entry, nil
 	}
-	entry.Status, entry.Reason = modelcheck.StoredStatus(*record, string(p.ID), root, pin)
+	entry.Status, entry.Reason = modelcheck.StoredStatus(*record, string(p.ID), launch.root, launch.pin, launch.compat)
 	if recheck && entry.Reason == "" {
-		if err := recheckEntry(ctx, &entry, *record, root, pin); err != nil {
+		if err := recheckEntry(ctx, &entry, *record, launch); err != nil {
 			return entry, fmt.Errorf("recheck %s: %w", p.ID, err)
 		}
 	}
-	describeRecord(&entry, *record, root, pin, modelView(p))
+	describeRecord(&entry, *record, launch)
 	return entry, nil
 }
 
-// modelView returns the files of the launch's model view, or nil for a
-// launch that shows its whole model directory.
-func modelView(p control.WorkloadProfile) []string {
-	if p.NativeModel == nil || p.NativeModel.Owned == nil {
-		return nil
-	}
-	return p.NativeModel.Owned.ViewFiles()
+// checkedLaunch holds what the model check gate reads of a launch: its
+// model directory, its chat template pin, the files of its model view (nil
+// for a launch that shows its whole model directory) and whether it uses
+// the compatible tokenizer.
+type checkedLaunch struct {
+	root, pin string
+	view      []string
+	compat    bool
 }
 
 // baseEntry returns the entry of a workload without a stored result, plus
-// the model directory and chat template pin of its launch.
-func baseEntry(p control.WorkloadProfile) (entry ModelStatusEntry, root, pin string) {
-	entry = ModelStatusEntry{Workload: string(p.ID), Label: p.Label, Kind: modelKind(p), Status: modelcheck.StatusNotScanned}
+// the launch facts that the model check gate reads.
+func baseEntry(p control.WorkloadProfile) (ModelStatusEntry, checkedLaunch) {
+	entry := ModelStatusEntry{Workload: string(p.ID), Label: p.Label, Kind: modelKind(p), Status: modelcheck.StatusNotScanned}
 	if entry.Kind != ModelKindLLM {
 		if entry.Kind == ModelKindUnidentified {
 			entry.Reason = ReasonFilesUnidentified
 		}
-		return entry, "", ""
+		return entry, checkedLaunch{}
 	}
-	if p.NativeModel.Owned != nil {
-		root = p.NativeModel.Owned.ModelPath
+	launch := checkedLaunch{pin: p.NativeModel.ChatTemplateSHA256}
+	if o := p.NativeModel.Owned; o != nil {
+		launch.root, launch.view, launch.compat = o.ModelPath, o.ViewFiles(), o.TokenizerCompat
 	}
-	pin = p.NativeModel.ChatTemplateSHA256
-	entry.Identity, entry.TemplateSHA256 = ModelIdentity(p.NativeModel.Model, root), pin
+	entry.Identity, entry.TemplateSHA256 = ModelIdentity(p.NativeModel.Model, launch.root), launch.pin
 	// The launch gate refuses an LLM workload without a stored result.
-	entry.Reason, entry.CheckAvailable, entry.LaunchBlocked = modelcheck.ReasonNoResult, root != "", true
-	if root == "" {
+	entry.Reason, entry.CheckAvailable, entry.LaunchBlocked = modelcheck.ReasonNoResult, launch.root != "", true
+	if launch.root == "" {
 		entry.Reason = ReasonAdoptedLaunch
 	}
-	return entry, root, pin
+	return entry, launch
 }
 
 // describeRecord adds the fields of a result to entry, after its status
 // and reason are set. The static checks count only for a result that
 // applies.
-func describeRecord(entry *ModelStatusEntry, record modelcheck.Record, root, pin string, view []string) {
+func describeRecord(entry *ModelStatusEntry, record modelcheck.Record, launch checkedLaunch) {
 	if entry.Reason == "" {
 		entry.StaticChecksPassed = record.StaticChecksPassed()
 	}
 	checkedAt := record.CheckedAt
 	entry.Coverage, entry.Checker, entry.CheckedAt, entry.Checks = record.Coverage, record.Checker, &checkedAt, record.Checks
 	entry.LeftOut, entry.ProblemFiles = record.LeftOut, record.ProblemFiles
-	entry.LaunchBlocked = record.AllowLaunch(root, pin, view) != nil
+	entry.TokenizerCompat, entry.CompatLeftOut = record.TokenizerCompat, record.CompatLeftOut
+	entry.LaunchBlocked = record.AllowLaunch(launch.root, launch.pin, launch.view, launch.compat) != nil
 }
 
 // recheckEntry reads the model files of a stored result that applies, and
 // sets the status of entry. A canceled read leaves entry as it was.
-func recheckEntry(ctx context.Context, entry *ModelStatusEntry, record modelcheck.Record, root, pin string) error {
-	status, reason, err := modelcheck.RecheckStatus(ctx, record, entry.Workload, root, pin)
+func recheckEntry(ctx context.Context, entry *ModelStatusEntry, record modelcheck.Record, launch checkedLaunch) error {
+	status, reason, err := modelcheck.RecheckStatus(ctx, record, entry.Workload, launch.root, launch.pin, launch.compat)
 	if err != nil {
 		return err
 	}

@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/modelcheck"
 )
 
 // maxLibraryFolders bounds how many model library folders one listing reads.
@@ -156,6 +157,30 @@ func addLibraryModels(ctx context.Context, chosen string, result *Discovery) err
 	return nil
 }
 
+// markTokenizerCompat marks each local model folder that has a usable
+// tokenizer-compat folder. It reads only the names and types of the
+// entries of that folder, at most a few, and follows no link.
+func markTokenizerCompat(ctx context.Context, models []ModelCandidate) {
+	for i := range models {
+		if ctx.Err() != nil {
+			return
+		}
+		model := &models[i]
+		model.TokenizerCompat = model.Locality == "local" && filepath.IsAbs(model.ID) && modelcheck.CompatAvailable(model.ID)
+	}
+}
+
+// addTokenizerCompat marks the local models of each supervisor-owned vLLM
+// launch.
+func addTokenizerCompat(ctx context.Context, result *Discovery) {
+	for i := range result.Applications {
+		found := &result.Applications[i]
+		if found.App == "vllm" && found.Binding != nil && found.Binding.Owned != nil {
+			markTokenizerCompat(ctx, found.Models)
+		}
+	}
+}
+
 func mergeModels(models, more []ModelCandidate) []ModelCandidate {
 	seen := map[string]bool{}
 	merged := append([]ModelCandidate{}, models...)
@@ -223,6 +248,7 @@ func SetModelLibrary(ctx context.Context, home string, request ModelLibraryReque
 		return ModelLibrary{}, err
 	}
 	adviseLibraryModels(ctx, request.Executable, models)
+	markTokenizerCompat(ctx, models)
 	root := filepath.Join(home, filepath.Dir(modelLibraryFile))
 	if err := mkdirTrusted(root); err != nil {
 		return ModelLibrary{}, err

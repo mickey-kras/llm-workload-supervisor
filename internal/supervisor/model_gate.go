@@ -55,10 +55,11 @@ func (c *Controller) refuseModelCheck(ctx context.Context, target control.Worklo
 	}
 	root := ""
 	var view []string
-	if p.NativeModel.Owned != nil {
-		root, view = p.NativeModel.Owned.ModelPath, p.NativeModel.Owned.ViewFiles()
+	compat := false
+	if o := p.NativeModel.Owned; o != nil {
+		root, view, compat = o.ModelPath, o.ViewFiles(), o.TokenizerCompat
 	}
-	if err := record.AllowLaunchRecord(root, p.NativeModel.ChatTemplateSHA256, view); err != nil {
+	if err := record.AllowLaunchRecord(root, p.NativeModel.ChatTemplateSHA256, view, compat); err != nil {
 		return gpuruntime.UnitError(p, err)
 	}
 	if err := c.modelFilesUnchanged(record, view != nil); err != nil {

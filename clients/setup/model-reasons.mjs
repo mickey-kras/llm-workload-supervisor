@@ -25,6 +25,11 @@ const reasonTexts = {
     'chat-template-too-large': 'The chat template is larger than the limit.',
     'chat-template-invalid': 'The chat template is not valid.',
     'chat-template-conflict': 'The model files hold different chat templates.',
+    'compat-tokenizer-missing': 'The model folder has no tokenizer-compat folder. Turn off the compatible tokenizer for this model.',
+    'compat-tokenizer-link': 'The tokenizer-compat folder is a link, or it has a link or a special file.',
+    'compat-tokenizer-nested-folder': 'The tokenizer-compat folder has a subfolder.',
+    'compat-tokenizer-unlisted-file': 'The tokenizer-compat folder has a file that is not a plain tokenizer file or the chat template.',
+    'compat-tokenizer-no-template': 'The tokenizer-compat folder has no chat_template.jinja file.',
 };
 
 // failureCauses map a fixed part of a llm-setup error to its cause. The

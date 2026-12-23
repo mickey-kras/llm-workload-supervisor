@@ -20,6 +20,9 @@ const (
 	ReasonResultUnusable   = "result-unusable"
 	ReasonTemplateChanged  = "template-changed"
 	ReasonFilesUnavailable = "files-unavailable"
+	// ReasonTokenizerChanged marks a result of a check with the compatible
+	// tokenizer for a launch without it, or the other way round.
+	ReasonTokenizerChanged = "tokenizer-option-changed"
 )
 
 // StoredStatus returns the status of r for the model files at root using
@@ -32,7 +35,10 @@ const (
 // whose template check passed applies only to a launch with the same pin (an
 // unpinned launch pins no template). Other records, such as findings, keep
 // their status.
-func StoredStatus(r Record, model, root, pin string) (Status, string) {
+//
+// compat tells whether the launch uses the compatible tokenizer. A record
+// of a check with the other choice is not_scanned.
+func StoredStatus(r Record, model, root, pin string, compat bool) (Status, string) {
 	switch {
 	case r.Model != model:
 		return StatusNotScanned, ReasonNoResult
@@ -40,6 +46,8 @@ func StoredStatus(r Record, model, root, pin string) (Status, string) {
 		return StatusNotScanned, ReasonOtherDirectory
 	case r.Checker != CheckerVersion || r.Configuration != CurrentConfiguration():
 		return StatusNotScanned, ReasonCheckerChanged
+	case r.TokenizerCompat != compat:
+		return StatusNotScanned, ReasonTokenizerChanged
 	case len(r.Checks) == len(checkOrder) && r.Checks[templateIndex].Outcome == OutcomePassed && r.ChatTemplateSHA256 != pin:
 		return StatusNotScanned, ReasonTemplateChanged
 	}
@@ -51,8 +59,8 @@ func StoredStatus(r Record, model, root, pin string) (Status, string) {
 // that cannot be read, such as a missing directory, are not_scanned with
 // ReasonFilesUnavailable. A canceled read returns the context error and no
 // status.
-func RecheckStatus(ctx context.Context, r Record, model, root, pin string) (Status, string, error) {
-	status, reason := StoredStatus(r, model, root, pin)
+func RecheckStatus(ctx context.Context, r Record, model, root, pin string, compat bool) (Status, string, error) {
+	status, reason := StoredStatus(r, model, root, pin, compat)
 	if reason != "" {
 		return status, reason, nil
 	}

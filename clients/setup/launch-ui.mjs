@@ -12,7 +12,30 @@ function keepCacheField(Gtk, active) {
     return {button, get text() { return button.active ? 'true' : ''; }, set text(value) { button.active = value === 'true'; }};
 }
 
-export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, checkLimits, command, bind, changed, taken, status, reportError, parent, removed, isSyncing, edited}) {
+const compatTokenizerLabel = 'Use the compatible tokenizer (no custom code)';
+const compatTokenizerNote = 'This model has a plain tokenizer in its tokenizer-compat folder. With this option, vLLM uses that tokenizer and its chat template, and does not see the Python files of the model. The launch uses --tokenizer-mode hf.';
+
+// compatTokenizerField shows the tokenizerCompat choice of a managed
+// launch, with the text protocol of keepCacheField. The check box and its
+// note show only while the chosen model offers the compatible tokenizer, or
+// while the choice is on, so the operator can always turn it off.
+export function compatTokenizerField(Gtk) {
+    const button = wrappedCheckButton(Gtk, compatTokenizerLabel, {active: false, visible: false});
+    const note = new Gtk.Label({label: compatTokenizerNote, wrap: true, xalign: 0, visible: false});
+    note.add_css_class('dim-label');
+    const field = {button, note, offered: false,
+        get text() { return button.active ? 'true' : ''; },
+        set text(value) { button.active = value === 'true'; field.show(); },
+        offer(offered) { field.offered = offered; field.show(); },
+        show() { const visible = field.offered || button.active; button.visible = visible; note.visible = visible; }};
+    return field;
+}
+
+// The check boxes of the owned launch. A box that is on stores true, and a
+// box that is off stores nothing.
+const ownedChoices = new Set(['keepCache', 'tokenizerCompat']);
+
+export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, checkLimits, command, bind, changed, taken, status, reportError, parent, removed, isSyncing, edited, compatTokenizer}) {
     const launch = new Adw.PreferencesGroup({title: 'Supervisor-managed launch',
         description: 'Create a service for this model using the installed application. Applications and model files are preserved.'});
     group.add(launch);
@@ -23,17 +46,28 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
     const entries = [['executable', 'Installed executable'], ['instance', 'Instance name'], ['port', 'Launch port'], ['modelPath', 'Model directory']];
     const advanced = new Adw.PreferencesGroup({title: 'Launch options'});
     const options = [['maxModelLen', 'Maximum model length'], ['alias', 'Served model name']];
+    let resetting = false;
+    let compatModel;
     function save(markEdited = true) {
-        if (isSyncing()) return;
+        if (isSyncing() || resetting) return;
         const owned = {};
         for (const [key, field] of Object.entries(fields).filter(([, field]) => typeof field !== 'function')) {
             if (key === 'instance' || field.text === '') continue;
-            if (key === 'keepCache') owned.keepCache = true;
+            if (ownedChoices.has(key)) owned[key] = true;
             else owned[key] = ['port', 'maxModelLen'].includes(key) ? Number(field.text) : field.text;
         }
         const previous = draft.snapshot();
         if (!owned.modelPath && previous.referenceKind === expectedModelReference && previous.reference) owned.modelPath = previous.reference;
         const changedModelPath = previous.binding?.owned?.modelPath !== owned.modelPath;
+        // The compatible tokenizer is a choice for one model folder. A
+        // picker clears the launch before it sets the new folder, so the
+        // folder of the choice is kept here.
+        if (!owned.tokenizerCompat) compatModel = undefined;
+        else if (compatModel === undefined) compatModel = owned.modelPath;
+        else if (compatModel !== owned.modelPath) {
+            delete owned.tokenizerCompat; compatModel = undefined;
+            resetting = true; fields.tokenizerCompat.text = ''; resetting = false;
+        }
         draft.edit({binding: {instance: fields.instance.text, owned}, ...(changedModelPath ? {model: undefined} : {})});
         if (markEdited) edited();
         changed(draft.snapshot());
@@ -53,6 +87,12 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
     cacheNote.add_css_class('dim-label');
     advanced.add(fields.keepCache.button); advanced.add(cacheNote);
     fields.keepCache.button.connect('toggled', () => save());
+    if (compatTokenizer) {
+        fields.tokenizerCompat = compatTokenizer;
+        compatTokenizer.text = defaults.tokenizerCompat === true ? 'true' : '';
+        if (defaults.tokenizerCompat === true) compatModel = defaults.modelPath;
+        compatTokenizer.button.connect('toggled', () => { compatTokenizer.show(); save(); });
+    }
     launch.add(advanced);
     const preview = new Gtk.Button({label: 'Preview managed launch and add for review'}); launch.add(preview);
     preview.connect('clicked', async () => {

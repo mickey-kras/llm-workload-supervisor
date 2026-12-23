@@ -405,14 +405,14 @@ func TestFilesChangedDuringTheCheckAreErrors(t *testing.T) {
 		t.Fatal(err)
 	}
 	write(t, filepath.Join(root, "config.json"), `{"architectures":["Other"]}`)
-	_, reason, err := checkAllowlist(context.Background(), root, digests)
+	_, reason, err := checkAllowlist(context.Background(), layout{root: root}, digests)
 	if got := outcome(CheckAllowlist, reason, err); got.Reason != "files-changed" || got.Outcome != OutcomeError {
 		t.Fatalf("allowlist after change = %+v", got)
 	}
 	if err := os.Remove(filepath.Join(root, "config.json")); err != nil {
 		t.Fatal(err)
 	}
-	_, reason, err = checkAllowlist(context.Background(), root, digests)
+	_, reason, err = checkAllowlist(context.Background(), layout{root: root}, digests)
 	if got := outcome(CheckAllowlist, reason, err); got.Reason != "unreadable" {
 		t.Fatalf("allowlist after removal = %+v", got)
 	}
@@ -639,7 +639,7 @@ func TestChecksStopWhenCanceled(t *testing.T) {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
-	if _, _, err := checkAllowlist(ctx, root, digests); !errors.Is(err, context.Canceled) {
+	if _, _, err := checkAllowlist(ctx, layout{root: root}, digests); !errors.Is(err, context.Canceled) {
 		t.Fatal("the allowlist must stop when canceled", err)
 	}
 	if _, _, err := checkShardIndexes(ctx, root, digests); !errors.Is(err, context.Canceled) {
@@ -648,7 +648,7 @@ func TestChecksStopWhenCanceled(t *testing.T) {
 	if _, err := checkJSON(ctx, filepath.Join(root, "config.json"), digests); !errors.Is(err, context.Canceled) {
 		t.Fatal("a single JSON read must stop when canceled", err)
 	}
-	if _, _, err := checkTemplate(ctx, root, digests); !errors.Is(err, context.Canceled) {
+	if _, _, err := checkTemplate(ctx, layout{root: root}, digests); !errors.Is(err, context.Canceled) {
 		t.Fatal("the template check must stop when canceled", err)
 	}
 }
@@ -662,7 +662,7 @@ func TestViewNamesListsTheCheckedFiles(t *testing.T) {
 		files[name] = content
 	}
 	root := writeModel(t, files)
-	names, err := ViewNames(root)
+	names, err := ViewNames(root, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -675,10 +675,10 @@ func TestViewNamesListsTheCheckedFiles(t *testing.T) {
 		write(t, filepath.Join(clean, name), content)
 	}
 	record := run(t, testChecker(), clean)
-	if got, _ := ViewNames(clean); got != strings.Join(sortedNames(record.Files), " ") {
+	if got, _ := ViewNames(clean, false); got != strings.Join(sortedNames(record.Files), " ") {
 		t.Fatalf("view names %q differ from the checked files %q", got, sortedNames(record.Files))
 	}
-	if _, err := ViewNames("relative/model"); err == nil {
+	if _, err := ViewNames("relative/model", false); err == nil {
 		t.Fatal("a relative root must fail")
 	}
 }

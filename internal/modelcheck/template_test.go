@@ -99,23 +99,23 @@ func TestTemplateFileChangeIsAnError(t *testing.T) {
 		digests[name] = sha256Hex(content)
 	}
 	write(t, filepath.Join(root, "chat_template.jinja"), "{{ messages }}!")
-	if _, _, _, err := chatTemplate(context.Background(), root, digests); err != errChanged {
+	if _, _, _, err := chatTemplate(context.Background(), layout{root: root}, digests); err != errChanged {
 		t.Fatal("a changed template must be an error", err)
 	}
 	write(t, filepath.Join(root, "tokenizer_config.json"), `{"x":1}`)
 	write(t, filepath.Join(root, "chat_template.jinja"), "{{ messages }}")
-	if _, _, _, err := chatTemplate(context.Background(), root, digests); err != errChanged {
+	if _, _, _, err := chatTemplate(context.Background(), layout{root: root}, digests); err != errChanged {
 		t.Fatal("a changed configuration must be an error", err)
 	}
 	if err := os.Remove(filepath.Join(root, "tokenizer_config.json")); err != nil {
 		t.Fatal(err)
 	}
-	if _, _, _, err := chatTemplate(context.Background(), root, digests); err != errUnreadable {
+	if _, _, _, err := chatTemplate(context.Background(), layout{root: root}, digests); err != errUnreadable {
 		t.Fatal("a missing configuration must be unreadable", err)
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
-	if _, _, _, err := chatTemplate(ctx, root, digests); err == nil {
+	if _, _, _, err := chatTemplate(ctx, layout{root: root}, digests); err == nil {
 		t.Fatal("a canceled check must stop")
 	}
 }

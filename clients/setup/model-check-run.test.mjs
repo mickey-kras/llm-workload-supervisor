@@ -221,7 +221,7 @@ test('the reason texts cover each reason code of the checks', async () => {
     const go = readdirSync(dir).filter(name => name.endsWith('.go') && !name.endsWith('_test.go'))
         .map(name => readFileSync(new URL(name, dir), 'utf8')).join('\n');
     const codes = [...go.matchAll(/\bReason\w+\s*=\s*"([a-z0-9-]+)"/g)].map(match => match[1]);
-    const display = new Set(['no-result', 'other-directory', 'checker-changed', 'result-unusable', 'template-changed', 'files-unavailable']);
+    const display = new Set(['no-result', 'other-directory', 'checker-changed', 'result-unusable', 'template-changed', 'files-unavailable', 'tokenizer-option-changed']);
     const {reasonText} = await import('./model-reasons.mjs');
     assert.ok(codes.length > 20);
     for (const code of codes.filter(code => !display.has(code))) assert.ok(!reasonText(code).startsWith('Reason code:'), code);

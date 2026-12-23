@@ -708,7 +708,7 @@ func TestOwnedProfileDerivesTheModelView(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := record.AllowLaunch(root, profile.NativeModel.ChatTemplateSHA256, profile.NativeModel.Owned.ViewFiles()); err != nil {
+	if err := record.AllowLaunch(root, profile.NativeModel.ChatTemplateSHA256, profile.NativeModel.Owned.ViewFiles(), false); err != nil {
 		t.Fatalf("the gate refuses the view launch: %v (left out %q)", err, record.LeftOut)
 	}
 	if !strings.Contains(string(raw), "\nProtectHome=read-only\n") || strings.Contains(string(raw), "CacheDirectory=") {

@@ -60,12 +60,14 @@ type checkTarget struct {
 	statePath, release string
 	profile            control.WorkloadProfile
 	root, pin          string
+	// compat tells whether the launch uses the compatible tokenizer.
+	compat bool
 }
 
 // sameLaunch reports whether two targets name the same state, release, model
-// directory and chat template pin.
+// directory, chat template pin and tokenizer choice.
 func (t checkTarget) sameLaunch(other checkTarget) bool {
-	return t.statePath == other.statePath && t.release == other.release && t.root == other.root && t.pin == other.pin
+	return t.statePath == other.statePath && t.release == other.release && t.root == other.root && t.pin == other.pin && t.compat == other.compat
 }
 
 // loadCheckTarget finds an accepted LLM workload that has a model
@@ -92,7 +94,7 @@ func loadCheckTarget(ctx context.Context, home, workload string) (checkTarget, e
 	case p.NativeModel.Owned == nil || p.NativeModel.Owned.ModelPath == "":
 		return checkTarget{}, ErrModelNoDirectory
 	}
-	return checkTarget{statePath: profile.StatePath, release: profile.ActivatedRelease, profile: p, root: p.NativeModel.Owned.ModelPath, pin: p.NativeModel.ChatTemplateSHA256}, nil
+	return checkTarget{statePath: profile.StatePath, release: profile.ActivatedRelease, profile: p, root: p.NativeModel.Owned.ModelPath, pin: p.NativeModel.ChatTemplateSHA256, compat: p.NativeModel.Owned.TokenizerCompat}, nil
 }
 
 // loadWriteTarget is loadCheckTarget for an action that writes: setup must
@@ -191,7 +193,7 @@ func ModelCheckWithProgress(ctx context.Context, home string, request ModelCheck
 		return ModelStatusEntry{}, err
 	}
 	checker := modelcheck.Checker{Version: modelcheck.CheckerVersion, Progress: progress}
-	record, err := checker.Run(ctx, modelcheck.Request{Model: request.Workload, Root: target.root})
+	record, err := checker.Run(ctx, modelcheck.Request{Model: request.Workload, Root: target.root, TokenizerCompat: target.compat})
 	if err != nil {
 		return ModelStatusEntry{}, err
 	}
@@ -214,8 +216,8 @@ func storedEntry(ctx context.Context, st *store.Store, target checkTarget) (Mode
 
 // recordEntry returns the status entry of record for target.
 func recordEntry(target checkTarget, record modelcheck.Record) ModelStatusEntry {
-	entry, _, _ := baseEntry(target.profile)
-	entry.Status, entry.Reason = modelcheck.StoredStatus(record, string(target.profile.ID), target.root, target.pin)
-	describeRecord(&entry, record, target.root, target.pin, modelView(target.profile))
+	entry, launch := baseEntry(target.profile)
+	entry.Status, entry.Reason = modelcheck.StoredStatus(record, string(target.profile.ID), launch.root, launch.pin, launch.compat)
+	describeRecord(&entry, record, launch)
 	return entry
 }

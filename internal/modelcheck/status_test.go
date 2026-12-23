@@ -49,7 +49,7 @@ func TestStoredStatusUsesTheStoredDigests(t *testing.T) {
 		if tc.edit != nil {
 			tc.edit(&r)
 		}
-		if status, reason := StoredStatus(r, tc.model, tc.root, tc.pin); status != tc.status || reason != tc.reason {
+		if status, reason := StoredStatus(r, tc.model, tc.root, tc.pin, false); status != tc.status || reason != tc.reason {
 			t.Errorf("%s: status %s, reason %q", name, status, reason)
 		}
 	}
@@ -72,28 +72,28 @@ func TestRecheckStatusFindsChangedFiles(t *testing.T) {
 	pin := record.ChatTemplateSHA256
 	ctx := context.Background()
 	for _, launchRoot := range []string{root, ""} {
-		if status, reason, err := RecheckStatus(ctx, record, "example", launchRoot, pin); err != nil || status != record.Status || reason != "" {
+		if status, reason, err := RecheckStatus(ctx, record, "example", launchRoot, pin, false); err != nil || status != record.Status || reason != "" {
 			t.Fatalf("recheck of unchanged files at %q = %s, %q, %v", launchRoot, status, reason, err)
 		}
 	}
-	if status, reason, err := RecheckStatus(ctx, record, "other", root, pin); err != nil || reason != ReasonNoResult || status != StatusNotScanned {
+	if status, reason, err := RecheckStatus(ctx, record, "other", root, pin, false); err != nil || reason != ReasonNoResult || status != StatusNotScanned {
 		t.Fatalf("recheck of another model = %s, %q, %v", status, reason, err)
 	}
 	write(t, filepath.Join(root, "config.json"), `{"architectures":["Qwen3ForCausalLM"],"model_type":"qwen3","x":1}`)
 	for _, launchRoot := range []string{root, ""} {
-		if status, reason, err := RecheckStatus(ctx, record, "example", launchRoot, pin); err != nil || status != StatusNotScanned || reason != ReasonFilesChanged {
+		if status, reason, err := RecheckStatus(ctx, record, "example", launchRoot, pin, false); err != nil || status != StatusNotScanned || reason != ReasonFilesChanged {
 			t.Fatalf("recheck of changed files at %q = %s, %q, %v", launchRoot, status, reason, err)
 		}
 	}
 	cancelled, cancel := context.WithCancel(ctx)
 	cancel()
-	if _, _, err := RecheckStatus(cancelled, record, "example", root, pin); !errors.Is(err, context.Canceled) {
+	if _, _, err := RecheckStatus(cancelled, record, "example", root, pin, false); !errors.Is(err, context.Canceled) {
 		t.Fatalf("a canceled recheck gave %v", err)
 	}
 	if err := os.RemoveAll(root); err != nil {
 		t.Fatal(err)
 	}
-	if status, reason, err := RecheckStatus(ctx, record, "example", root, pin); err != nil || status != StatusNotScanned || reason != ReasonFilesUnavailable {
+	if status, reason, err := RecheckStatus(ctx, record, "example", root, pin, false); err != nil || status != StatusNotScanned || reason != ReasonFilesUnavailable {
 		t.Fatalf("recheck of a missing directory = %s, %q, %v", status, reason, err)
 	}
 }

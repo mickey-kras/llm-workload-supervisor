@@ -92,6 +92,7 @@ func (b Backend) Discover(parent context.Context, home string) (Discovery, error
 	b.discoverApplications(ctx, &result, units, home)
 	offerLibraryModels(ctx, home, &result)
 	addModelArchitectures(ctx, &result)
+	addTokenizerCompat(ctx, &result)
 	b.discoverTrainers(ctx, &result)
 	b.discoverGPUInventory(ctx, &result)
 	b.discoverHostCap(ctx, &result)
