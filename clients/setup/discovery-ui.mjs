@@ -227,9 +227,13 @@ class DraftEditor {
             const library = JSON.parse(await this.command(['/usr/bin/llm-setup', 'model-library'], JSON.stringify({version: 1, folder, ...(executable ? {executable} : {})})));
             this.modelAdvice = withLibrary(this.modelAdvice, library.folder); this.showModelSource();
             const managed = Boolean(this.draft.snapshot().binding?.owned);
-            if (managed && this.lastCandidate) {
-                this.lastCandidate = {...this.lastCandidate, models: mergeLibraryModels(this.lastCandidate.models ?? [], library.models)};
-                this.showModels(this.lastCandidate);
+            if (managed && this.model) {
+                // An executable that the user chose has no discovery
+                // candidate: the draft and the listed models stand in.
+                const base = this.lastCandidate ?? {binding: this.draft.snapshot().binding, models: this.models};
+                const shown = {...base, models: mergeLibraryModels(base.models ?? [], library.models)};
+                if (this.lastCandidate) this.lastCandidate = shown;
+                this.showModels(shown);
                 this.changed(this.draft.snapshot());
             }
             this.sayLibrary(libraryStatus(library, managed));

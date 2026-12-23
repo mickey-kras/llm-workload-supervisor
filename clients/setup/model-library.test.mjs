@@ -61,6 +61,21 @@ test('a folder with one model chooses it with its folder for the launch', async 
     assert.equal(JSON.parse(render.input).binding?.owned?.modelPath ?? JSON.parse(render.input).draft?.binding?.owned?.modelPath, '/models/Llama');
 });
 
+test('an executable chosen by hand lists the models of the folder too', async () => {
+    const paths = ['/installed/vllm', '/models', '/models'];
+    const ui = await launch({deferAction: 'unused', filePath: () => paths.shift(),
+        responses: {discover: {request: structuredClone(request), units: [], applications: []}, 'model-library': {version: 1, folder: '/models', models: [llama, qwen]}}});
+    await ui.click('Settings for vLLM'); await ui.click('Change installation…'); await ui.click('Choose installed executable…');
+    await ui.click('Back'); await ui.click('Advanced settings'); await ui.click('Review changes');
+    assert.equal(heading(ui).label, 'Choose models');
+    await chooseFolder(ui);
+    assert.deepEqual(JSON.parse(ui.calls.find(item => item.argv[1] === 'model-library').input), {version: 1, folder: '/models', executable: '/installed/vllm'});
+    assert.deepEqual(choices(ui), ['Choose a model...', 'Llama', 'Qwen9 (not listed by this vLLM)']);
+    await ui.click('Choose your models folder…');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(choices(ui), ['Choose a model...', 'Llama', 'Qwen9 (not listed by this vLLM)'], 'a second choice lists each model once');
+});
+
 test('a second choice of the folder keeps the listed models once', async () => {
     const ui = await modelsStep(managed([mamba, llama]), {responses: {'model-library': {version: 1, folder: '/models', models: [llama, qwen]}}});
     await chooseFolder(ui);
