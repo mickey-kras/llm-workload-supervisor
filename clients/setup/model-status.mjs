@@ -31,6 +31,7 @@ const reasons = {
     'checker-changed': 'The stored result is from another checker version.',
     'result-unusable': 'The stored result cannot be read.',
     'template-changed': 'The chat template of the launch is not the checked template.',
+    'tokenizer-option-changed': 'The stored result is for another tokenizer choice. Run the checks again.',
     'files-changed': 'The model files changed after the last check.',
     'files-unavailable': 'Setup cannot read the model files.',
     'files-unidentified': 'Setup cannot identify the model files of this workload.',
@@ -81,8 +82,7 @@ export function modelStatusDetails(entry, failedAction = '') {
         const line = `${checkNames[check.name] ?? check.name}: ${outcomes[check.outcome] ?? check.outcome}`;
         lines.push(check.reason ? `${line}. ${checkReason(entry, check)}` : line);
     }
-    const leftOut = leftOutLine(entry?.leftOut);
-    if (leftOut) lines.push(leftOut);
+    for (const line of [compatLeftOutLine(entry), leftOutLine(entry?.leftOut)]) if (line) lines.push(line);
     if (failedAction) lines.push(`Error: the ${actionNames[failedAction] ?? 'status'} action of llm-setup failed.`);
     return [...lines, defensiveNote].join('\n');
 }
@@ -92,6 +92,17 @@ export function modelStatusDetails(entry, failedAction = '') {
 export function leftOutLine(names) {
     if (!Array.isArray(names) || names.length === 0) return '';
     return `Left out, not needed by vLLM: ${fileNames(names)}. vLLM does not see these files.`;
+}
+
+// compatLeftOutLine says that the check used the compatible tokenizer, and
+// names the files that it left out for that reason: the Python files of the
+// model and the tokenizer files that the compatible tokenizer replaces.
+export function compatLeftOutLine(entry) {
+    if (entry?.tokenizerCompat !== true) return '';
+    const names = Array.isArray(entry.compatLeftOut) ? entry.compatLeftOut : [];
+    const used = 'Compatible tokenizer: the check used the files of the tokenizer-compat folder.';
+    if (names.length === 0) return used;
+    return `${used} Left out, replaced by the compatible tokenizer or custom code: ${fileNames(names)}. vLLM does not see these files, and their code does not run.`;
 }
 
 function checkDate(at) {
@@ -105,7 +116,7 @@ function modelIdentity(model, path) {
     return GLib.compute_checksum_for_string(GLib.ChecksumType.SHA256, path ? `path:${path}` : `model:${model ?? ''}`, -1);
 }
 // A launch without a pin has the empty pin, as in llm-setup.
-const profileLaunch = profile => ({identity: modelIdentity(profile?.nativeModel?.model, profile?.nativeModel?.owned?.modelPath), path: profile?.nativeModel?.owned?.modelPath, pin: profile?.nativeModel?.chatTemplateSHA256 ?? ''});
+const profileLaunch = profile => ({identity: modelIdentity(profile?.nativeModel?.model, profile?.nativeModel?.owned?.modelPath), path: profile?.nativeModel?.owned?.modelPath, pin: profile?.nativeModel?.chatTemplateSHA256 ?? '', compat: profile?.nativeModel?.owned?.tokenizerCompat === true});
 // As in StoredStatus, the template rule needs the complete list of checks.
 // ReadRecord accepts only complete lists, so this guard only mirrors it.
 const templatePassed = entry => entry.checks?.length === 3 && entry.checks.find(check => check.name === 'chat-template')?.outcome === 'passed';
@@ -171,7 +182,7 @@ export function showModelStatus(ui, editor) {
         const proposed = () => {
             const draft = ui.drafts?.find(item => item.id === editor.id);
             const model = draft?.model ?? draft?.binding?.model;
-            return draft ? {identity: modelIdentity(model, draft.binding?.owned?.modelPath), path: draft.binding?.owned?.modelPath, model} : null;
+            return draft ? {identity: modelIdentity(model, draft.binding?.owned?.modelPath), path: draft.binding?.owned?.modelPath, model, compat: draft.binding?.owned?.tokenizerCompat === true} : null;
         };
         const view = new StatusView(ui, editor.id, editor.app, proposed, true);
         editor.mainPage.append(view.root); ui.modelStatusViews.set(editor, view);
@@ -239,6 +250,9 @@ class StatusView {
         // result for a launch of another model folder.
         if (!entry.identity || proposed.identity !== entry.identity) return notScanned('model-changed', Boolean(entry.checkedAt && proposed.path));
         // The launch gate refuses a passed template check for another pin.
+        // A stored result that applies has the tokenizer choice of the
+        // accepted launch. The gate refuses it for the other choice.
+        if (!entry.reason && entry.checkedAt && proposed.compat !== (entry.tokenizerCompat === true)) return notScanned('tokenizer-option-changed', true);
         if ('pin' in proposed && !entry.reason && templatePassed(entry) && proposed.pin !== (entry.templateSHA256 ?? '')) return notScanned('template-changed', true);
         return entry;
     }

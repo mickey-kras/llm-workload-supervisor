@@ -92,6 +92,54 @@ as a name with a space or a colon (`unbindable-file-name`).
 Checker revision 2 leaves out these files. Revision 1 rejected them, apart
 from `README`, `README.md`, `LICENSE`, `LICENSE.md` and `.gitattributes`.
 
+#### Compatible tokenizer
+
+Some models have a tokenizer that needs Python code from the model folder.
+Qwen4 is an example. Its top-level files have Python files and an `auto_map`
+key, so the checks refuse the model. Such a model can also have a
+`tokenizer-compat` folder with a plain tokenizer that needs no code.
+
+A managed launch can use that tokenizer. The option is `tokenizerCompat` in
+the launch, and it is off by default. In setup, the check box "Use the
+compatible tokenizer (no custom code)" sets it. The check box shows only for
+a model folder that has a usable `tokenizer-compat` folder. Setup does not
+change the model folder.
+
+With the option, the check uses the files of `tokenizer-compat` as top-level
+files. The folder can hold only these files, and it must hold
+`chat_template.jinja`:
+
+- `tokenizer.json`, `tokenizer_config.json`, `special_tokens_map.json`,
+  `added_tokens.json`, `vocab.json`, `merges.txt` and `chat_template.jinja`.
+
+The check then leaves out these top-level files, and the result lists their
+names (`compatLeftOut`):
+
+- Each Python file (`*.py`).
+- Each tokenizer and chat template file of the allowlist, and
+  `processor_config.json`. The files of the folder replace them.
+
+The check does not read or hash these files. The [model view](#model-view)
+does not show them, so vLLM cannot read them, and their code does not run.
+All other rules stay. A pickle file, a link, another subfolder and an
+adapter configuration still fail the check. The files of the folder get the
+same JSON rules and the same chat template check as top-level files. A
+remote code key in `config.json` or in a file of the folder still fails the
+check.
+
+The check refuses the folder for these reasons. Each one is a finding:
+
+| Reason | Rule |
+| --- | --- |
+| `compat-tokenizer-missing` | The model directory has no `tokenizer-compat` folder |
+| `compat-tokenizer-link` | The folder is a link, or it holds a link or a special file |
+| `compat-tokenizer-nested-folder` | The folder holds a subfolder |
+| `compat-tokenizer-unlisted-file` | The folder holds a file that is not in the list, or more than 16 entries |
+| `compat-tokenizer-no-template` | The folder has no `chat_template.jinja` |
+
+Without the option, the rules do not change: the `tokenizer-compat` folder is
+a subfolder, and the check refuses it (`nested-file`).
+
 The check reads each JSON file in one pass, as a stream. A JSON file above
 128 MiB makes the model `unsupported`. The check rejects a file that is not
 valid UTF-8 or not one strict JSON value, and a duplicate key. It also rejects
@@ -240,6 +288,9 @@ as bounded strict JSON of at most 4 MiB. A result holds these items:
   chat template check passed. The result holds no template text.
 - The checker version and the configuration: the file limits and the
   template size limit.
+- The [compatible tokenizer](#compatible-tokenizer) choice (`tokenizerCompat`)
+  and the names of the files that it leaves out (`compatLeftOut`). A result
+  without the option has neither field, so its bytes do not change.
 - The check time.
 
 Reason codes never hold paths or file content. When the file allowlist
@@ -259,6 +310,8 @@ result:
 - The directory.
 - The checker version. Thus a new checker version checks each model again.
 - The configuration.
+- The [compatible tokenizer](#compatible-tokenizer) choice of the launch
+  (`tokenizer-option-changed`).
 
 A check that does not finish stores no result, and the last stored result
 stays. See [Running checks](#running-checks).
@@ -446,6 +499,12 @@ holds one read-only bind for each checked file, and vLLM serves that
 directory. The served model name stays the model directory. Left-out files
 are not in the view.
 
+With the [compatible tokenizer](#compatible-tokenizer), the view binds each
+file of the `tokenizer-compat` folder at the top level. For example, the
+service sees `tokenizer-compat/tokenizer.json` as `tokenizer.json`. The view
+does not hold the Python files or the replaced top-level files. The launch
+pins the chat template of the folder. The option needs a model view.
+
 Setup lists the view files when it writes the unit: the top-level files that
 the allowlist accepts, by name. The checks then decide whether they can
 launch. The checked files can later differ from the view, for example after
@@ -504,6 +563,12 @@ A stored result allows the launch only when all of these are true:
   the service cannot see them. A launch without a model view needs a
   model directory that holds exactly the checked files, and a result without
   left-out files.
+- The launch and the result have the same
+  [compatible tokenizer](#compatible-tokenizer) choice. The gate refuses a
+  result with the option for a launch without it, and a result without the
+  option for a launch with it. With the option, the gate refuses a
+  `tokenizer-compat` folder that is a link. It also compares the file
+  identity of each file in the folder.
 
 A result that the supervisor cannot read refuses the launch, and so does a
 vLLM workload without a stored result. Run the checks in setup before the

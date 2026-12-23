@@ -143,7 +143,7 @@ func bindableName(name string) bool {
 // digests are the inventory SHA-256 values, so the bytes that it reads must
 // still match them. It also returns the names of the files that have the
 // problem: every file with a rejected name, or the one JSON file.
-func checkAllowlist(ctx context.Context, root string, digests map[string]string) ([]string, string, error) {
+func checkAllowlist(ctx context.Context, l layout, digests map[string]string) ([]string, string, error) {
 	names := sortedNames(digests)
 	weights := false
 	for _, name := range names {
@@ -166,7 +166,7 @@ func checkAllowlist(ctx context.Context, root string, digests map[string]string)
 		if err := ctx.Err(); err != nil {
 			return nil, "", err
 		}
-		reason, err := checkJSON(ctx, filepath.Join(root, name), digests)
+		reason, err := checkJSON(ctx, l.path(name), digests)
 		if err != nil || reason != "" {
 			return displayableNames(name), reason, err
 		}
@@ -218,6 +218,10 @@ func sortedNames(files map[string]string) []string {
 	return slices.Sorted(maps.Keys(files))
 }
 
+func sortedKeys(names map[string]bool) []string {
+	return slices.Sorted(maps.Keys(names))
+}
+
 // openRegular opens one regular file without following a final link and
 // without blocking on a FIFO.
 func openRegular(file string) (*os.File, error) {
@@ -240,7 +244,13 @@ func openRegular(file string) (*os.File, error) {
 // names and types of the entries, not their contents. The model checks
 // decide whether the files can launch; ViewNames only lists them. It returns
 // "" when root has no such file or more than maxViewFiles of them.
-func ViewNames(root string) (string, error) {
+//
+// With compat, the view is that of a launch with the compatible tokenizer.
+// It leaves out the top-level Python files and the files that the
+// compatible tokenizer replaces, and it adds the regular files of
+// CompatDirectory that the compatible tokenizer can hold, under their
+// top-level names.
+func ViewNames(root string, compat bool) (string, error) {
 	if !cleanAbsolute(root) {
 		return "", errors.New("model root must be a clean absolute path")
 	}
@@ -254,17 +264,43 @@ func ViewNames(root string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	l := layout{root: root, compat: compat}
 	var names []string
 	for _, entry := range entries {
 		name := entry.Name()
-		if entry.Type().IsRegular() && allowed(name) == "" && !LeftOut(name) && bindableName(name) {
+		if entry.Type().IsRegular() && allowed(name) == "" && !LeftOut(name) && bindableName(name) && !l.leavesOut(name) {
 			names = append(names, name)
 		}
+	}
+	if compat {
+		names = append(names, compatViewNames(root)...)
+		slices.Sort(names)
 	}
 	if len(names) > maxViewFiles {
 		return "", nil
 	}
 	return strings.Join(names, " "), nil
+}
+
+// compatViewNames lists the regular files of CompatDirectory that the
+// compatible tokenizer can hold. A folder that cannot be read lists
+// nothing: the view then has no chat template, and setup refuses it.
+func compatViewNames(root string) []string {
+	directory := filepath.Join(root, CompatDirectory)
+	if info, err := os.Lstat(directory); err != nil || !info.IsDir() {
+		return nil
+	}
+	entries, err := readDirectory(directory, maxCompatEntries)
+	if err != nil {
+		return nil
+	}
+	var names []string
+	for _, entry := range entries {
+		if entry.Type().IsRegular() && compatFiles[entry.Name()] {
+			names = append(names, entry.Name())
+		}
+	}
+	return names
 }
 
 // maxViewFiles is control.MaxModelViewFiles; modelcheck does not import

@@ -5,7 +5,6 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
-	"path/filepath"
 	"strings"
 	"unicode/utf8"
 )
@@ -40,8 +39,8 @@ type templateResult struct {
 // checkTemplate reads the one chat template of the model and gives its pin,
 // or the reason of the first problem. The check does not read the template
 // structure: vLLM renders templates in a sandboxed Jinja environment.
-func checkTemplate(ctx context.Context, root string, digests map[string]string) (templateResult, string, error) {
-	text, file, reason, err := chatTemplate(ctx, root, digests)
+func checkTemplate(ctx context.Context, l layout, digests map[string]string) (templateResult, string, error) {
+	text, file, reason, err := chatTemplate(ctx, l, digests)
 	if err != nil || reason != "" {
 		return templateResult{}, reason, err
 	}
@@ -61,14 +60,14 @@ func PinTemplate(text string) string {
 // chatTemplate reads the model's chat template and returns the name of the
 // first file that contains it. Every file with a template must contain the
 // same text, and the bytes read must still match the inventory digests.
-func chatTemplate(ctx context.Context, root string, digests map[string]string) (string, string, string, error) {
+func chatTemplate(ctx context.Context, l layout, digests map[string]string) (string, string, string, error) {
 	var texts, names []string
 	for _, name := range templateFiles {
 		if digests[name] == "" {
 			continue
 		}
 		limit, tooLarge := limitOf(name)
-		raw, reason, err := readBound(ctx, filepath.Join(root, name), digests[name], limit, tooLarge)
+		raw, reason, err := readBound(ctx, l.path(name), digests[name], limit, tooLarge)
 		if err != nil || reason != "" {
 			return "", "", reason, err
 		}

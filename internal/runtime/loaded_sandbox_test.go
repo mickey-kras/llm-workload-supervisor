@@ -158,8 +158,8 @@ func newOwnedFixture(t *testing.T, endpoint string, sandbox bool) (*SystemdManag
 }
 
 // newOwnedFixtureWith is newOwnedFixture with a change to the owned launch
-// before the render.
-func newOwnedFixtureWith(t *testing.T, endpoint string, change func(*control.OwnedLaunch)) (*SystemdManager, *fakeRunner) {
+// before the render, and then changes to its binding.
+func newOwnedFixtureWith(t *testing.T, endpoint string, change func(*control.OwnedLaunch), bindings ...func(*control.NativeModel)) (*SystemdManager, *fakeRunner) {
 	t.Helper()
 	dir := t.TempDir()
 	key := filepath.Join(dir, "vllm.env")
@@ -185,6 +185,9 @@ func newOwnedFixtureWith(t *testing.T, endpoint string, change func(*control.Own
 		NativeModel: &control.NativeModel{Runtime: "vllm", Instance: "local", Endpoint: endpoint, Model: dir, GPUUUID: ownedGPU, LaunchFile: filepath.Join(dir, "lws-owned-text.service"), ChatTemplate: tpl, ChatTemplateSHA256: fmt.Sprintf("%x", sha256.Sum256([]byte("{{ messages }}"))), EnvironmentFile: key,
 			Owned: &control.OwnedLaunch{Executable: executable, ModelPath: dir, Port: uint16(port), Serving: control.ServingOptions{Version: 1}}}}
 	change(p.NativeModel.Owned)
+	for _, binding := range bindings {
+		binding(p.NativeModel)
+	}
 	raw, err := RenderOwnedUnit(p)
 	if err != nil {
 		t.Fatal(err)

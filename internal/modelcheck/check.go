@@ -13,6 +13,10 @@ import (
 type Request struct {
 	Model string
 	Root  string
+	// TokenizerCompat checks the model with its compatible tokenizer: the
+	// files of CompatDirectory take the place of the top-level tokenizer
+	// files, and the check leaves out the top-level Python files.
+	TokenizerCompat bool
 }
 
 // Checker runs the checks. They read only the local model files.
@@ -36,7 +40,8 @@ func (c Checker) Run(ctx context.Context, r Request) (Record, error) {
 	if !modelPattern.MatchString(r.Model) || !cleanAbsolute(r.Root) {
 		return Record{}, errors.New("model check needs a model ID and a clean absolute root")
 	}
-	listing, err := InventoryWithStats(withTracker(ctx, c.Progress), r.Root)
+	l := layout{root: r.Root, compat: r.TokenizerCompat}
+	listing, err := inventory(withTracker(ctx, c.Progress), l)
 	if err := Stopped(ctx); err != nil {
 		return Record{}, err
 	}
@@ -45,17 +50,17 @@ func (c Checker) Run(ctx context.Context, r Request) (Record, error) {
 	}
 	record := Record{
 		Version: RecordVersion, Model: r.Model, Root: r.Root, Files: listing.Files, FileStats: listing.Stats, LeftOut: listing.LeftOut,
-		ProblemFiles: listing.ProblemFiles,
-		Checker:      c.Version, Configuration: CurrentConfiguration(), CheckedAt: c.now(),
+		ProblemFiles: listing.ProblemFiles, TokenizerCompat: r.TokenizerCompat, CompatLeftOut: listing.CompatLeftOut,
+		Checker: c.Version, Configuration: CurrentConfiguration(), CheckedAt: c.now(),
 	}
 	allow := outcome(CheckAllowlist, listing.Reason, err)
 	if allow.Outcome == OutcomePassed {
-		names, reason, err := checkAllowlist(ctx, r.Root, listing.Files)
+		names, reason, err := checkAllowlist(ctx, l, listing.Files)
 		allow, record.ProblemFiles = outcome(CheckAllowlist, reason, err), names
 	}
 	results := []Check{allow}
 	if allow.Outcome == OutcomePassed {
-		result, reason, err := checkTemplate(ctx, r.Root, listing.Files)
+		result, reason, err := checkTemplate(ctx, l, listing.Files)
 		check := outcome(CheckTemplate, reason, err)
 		if check.Outcome == OutcomePassed {
 			record.ChatTemplateSHA256, record.TemplateFile = result.pin, result.file

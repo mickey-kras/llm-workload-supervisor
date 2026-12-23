@@ -67,6 +67,10 @@ type ModelCandidate struct {
 	Architecture          string `json:"architecture,omitempty"`
 	ArchitectureSupport   string `json:"architectureSupport,omitempty"`
 	ArchitectureRemovedIn string `json:"architectureRemovedIn,omitempty"`
+	// TokenizerCompat marks a local model folder that has a usable
+	// tokenizer-compat folder, so a managed launch can offer the compatible
+	// tokenizer. Setup reads only the names and types of its entries.
+	TokenizerCompat bool `json:"tokenizerCompat,omitempty"`
 }
 
 const (
@@ -277,6 +281,7 @@ func referencedCandidate(ctx context.Context, r ProbeRequest, directory bool, re
 				result.Models = mergeModels(result.Models, siblings)
 			}
 		}
+		markTokenizerCompat(ctx, result.Models)
 	}
 	result.NextStep = "Reference saved as a candidate only. Verify application compatibility and lifecycle control."
 	return result

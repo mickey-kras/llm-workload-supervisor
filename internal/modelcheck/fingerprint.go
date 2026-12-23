@@ -38,11 +38,15 @@ var errFilesChanged = errors.New("the model files changed after the check; check
 // filesUnchanged confirms, without reading file contents, that root holds
 // each checked file with its checked file identity. With inView false, root
 // holds exactly the checked files.
-func filesUnchanged(root string, stats map[string]FileStat, inView bool) error {
+//
+// A layout with the compatible tokenizer needs a view: its files have
+// other places in root than in the view.
+func filesUnchanged(l layout, stats map[string]FileStat, inView bool) error {
+	root := l.root
 	if inView {
-		return checkedFilesUnchanged(root, stats)
+		return checkedFilesUnchanged(l, stats)
 	}
-	if err := noParentLinks(root); err != nil {
+	if err := noParentLinks(root); err != nil || l.compat {
 		return errFilesChanged
 	}
 	entries, err := readDirectory(root, MaxModelFiles+1)
@@ -72,12 +76,16 @@ func filesUnchanged(root string, stats map[string]FileStat, inView bool) error {
 
 // checkedFilesUnchanged compares each checked file and ignores other
 // entries of root.
-func checkedFilesUnchanged(root string, stats map[string]FileStat) error {
-	if len(stats) == 0 || noParentLinks(root) != nil {
+func checkedFilesUnchanged(l layout, stats map[string]FileStat) error {
+	if len(stats) == 0 || noParentLinks(l.root) != nil {
+		return errFilesChanged
+	}
+	// The folder of the compatible tokenizer must still be a real folder.
+	if l.compat && noParentLinks(filepath.Join(l.root, CompatDirectory)) != nil {
 		return errFilesChanged
 	}
 	for name, want := range stats {
-		if got, err := statPath(filepath.Join(root, name)); err != nil || got != want {
+		if got, err := statPath(l.path(name)); err != nil || got != want {
 			return errFilesChanged
 		}
 	}

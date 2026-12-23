@@ -39,6 +39,10 @@ type DraftOwnedLaunch struct {
 	// KeepCache keeps the vLLM kernel caches between runs. It applies only
 	// to a launch with a model view.
 	KeepCache bool `json:"keepCache,omitempty"`
+	// TokenizerCompat serves the model with the plain tokenizer of its
+	// tokenizer-compat folder and without its Python files. It applies only
+	// to a launch with a model view.
+	TokenizerCompat bool `json:"tokenizerCompat,omitempty"`
 }
 
 // hasServing reports owned launch serving options.

@@ -1,7 +1,7 @@
 import {applicationHeader, wrappedCheckButton} from './presentation.mjs';
 import {InstallationSettings, installationChoiceLabel} from './settings-pages.mjs';
 import {watchInstanceSelection, addRefreshButton, addFilePickers} from './discovery-inputs.mjs';
-import {addOwnedEditor, addBindingEditor} from './launch-ui.mjs';
+import {addOwnedEditor, addBindingEditor, compatTokenizerField} from './launch-ui.mjs';
 import {ApplicationDraft, applications, candidateChoice, candidateIdentity, profileIDFromModel} from './onboarding.mjs';
 import {PlainLimitError, UnitLimitsForm, checkFormLimits, withFormLimits} from './limits-ui.mjs';
 import {ServingOptionsForm, checkFormServing, withFormServing} from './serving-ui.mjs';
@@ -187,6 +187,10 @@ class DraftEditor {
             this.architectureNote = new this.Gtk.Label({wrap: true, xalign: 0, visible: false});
             this.architectureNote.add_css_class('setup-guidance'); this.architectureNote.add_css_class('warning');
             this.modelGroup.add(this.architectureNote);
+            // The compatible tokenizer shows only for a model folder that
+            // has a tokenizer-compat folder.
+            this.compatTokenizer = compatTokenizerField(this.Gtk);
+            this.modelGroup.add(this.compatTokenizer.button); this.modelGroup.add(this.compatTokenizer.note);
         }
         this.models = [];
         this.buildModelSource();
@@ -369,6 +373,9 @@ class DraftEditor {
         if (!this.architectureNote) return;
         const input = this.draft.snapshot();
         const chosen = input.model || input.binding?.owned?.modelPath;
+        // Discovery marks the model folders that have a compatible tokenizer.
+        const folder = this.models.find(item => item.id === input.binding?.owned?.modelPath);
+        this.compatTokenizer.offer(folder?.tokenizerCompat === true);
         const applies = this.adviceIsCurrent();
         if (this.models.length && applies !== this.adviceApplies) { this.adviceApplies = applies; this.relabelModels(); }
         const text = applies ? architectureWarning(this.models.find(item => item.id === chosen)) : '';
@@ -453,7 +460,7 @@ class DraftEditor {
         addFilePickers({Gtk: this.Gtk, window: this.window, group: this.settings.selection, advancedGroup: this.settings.selection, draft: this.draft, reference: this.reference, endpoint: this.endpoint, status: this.status, changed: this.changed, clearBinding: () => this.clearBinding(), clearModels: () => this.clearModels(), clearOwnedReference: () => this.clearOwnedReference(), setSync: value => this.syncing = value, selectedReference: (path, kind) => this.selectOwnedReference(path, kind), selectedExecutable: path => this.selectExecutable(path), modelGroup: this.modelParent ? this.modelGroup : null, selectionChanged: () => this.resetSelection(), chooseLibrary: folder => this.useModelLibrary(folder), sayLibrary: text => this.sayLibrary(text)});
         this.addLibraryNote();
         this.addSetUpLater();
-        if (this.draft.needsModel) this.ownedFields = addOwnedEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, command: this.command, bind: this.bind, changed: value => { this.showArchitecture(); this.changed(value); }, taken: this.taken, status: this.status, isSyncing: () => this.syncing, edited: () => { this.installationEvidence = null; this.settings.invalidate(); }, reportError: this.reportError, parent: this.parent, removed: this.removed});
+        if (this.draft.needsModel) this.ownedFields = addOwnedEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, command: this.command, bind: this.bind, changed: value => { this.showArchitecture(); this.changed(value); }, taken: this.taken, status: this.status, isSyncing: () => this.syncing, edited: () => { this.installationEvidence = null; this.settings.invalidate(); }, reportError: this.reportError, parent: this.parent, removed: this.removed, compatTokenizer: this.compatTokenizer});
         this.bindingFields = addBindingEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, status: this.status, parent: this.parent, removed: this.removed, bind: this.bind, command: this.command, changed: this.changed, taken: this.taken, reportError: this.reportError, isSyncing: () => this.syncing, edited: key => {
                 this.bindingEdits.add(key); this.installationEvidence = null; this.settings.invalidate();
                 this.syncing = true; this.health.text = this.draft.snapshot().binding?.healthURL ?? ''; this.syncing = false;

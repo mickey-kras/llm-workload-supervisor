@@ -179,6 +179,10 @@ vLLM picks a tokenizer mode for some model architectures. For Qwen4, vLLM picks 
 
 With `tokenizerMode: "hf"`, vLLM uses the tokenizer files and the pinned chat template that the model checks accept. Setup refuses every other mode, because we tested only `hf` with the pinned chat template. The help check proves that the installed vLLM lists `hf` as a choice.
 
+A model can also have a plain tokenizer in a `tokenizer-compat` folder. With `tokenizerCompat: true` in the managed launch, the service gets those files at the top level of its model view. It does not see the Python files of the model. Refer to [Compatible tokenizer](MODEL-CHECKS.md#compatible-tokenizer). The option is off by default.
+
+When the option is on and the launch has no `tokenizerMode`, setup sets `tokenizerMode: "hf"`, and the review shows it. Setup refuses the option for a model directory without a usable `tokenizer-compat` folder.
+
 `--max-model-len` (`maxModelLen`) stays the main control of the KV cache size. The `fp8` KV cache needs a qualification run for the model and the GPU ([#453](https://github.com/mickey-kras/llm-workload-supervisor/issues/453)). Until that run exists, the supervisor refuses `fp8`. The supervisor does not support CPU offload of the KV cache, disaggregated prefill or `--calculate-kv-scales`.
 
 Before preview and apply, setup runs `vllm serve --help=all` with the executable of the managed launch. A plain `--help` shows only the option groups. Setup reads at most 1 MiB of output and stops the command after 2 minutes. Setup refuses the launch if the help does not show an option or a rendered value. It never passes an unknown option to vLLM.
@@ -193,6 +197,8 @@ In setup, the Launch details page of a managed vLLM launch has a "KV cache and b
 GPU memory use is 0.50 to 0.95, shown as the exact rendered value (default 0.90). Maximum concurrent sequences is 1 to 64. The chunked prefill budget is 256 to 65536 tokens. An empty field keeps the vLLM default, and the KV cache dtype stays `auto`. `fp8` needs a qualification run first ([#453](https://github.com/mickey-kras/llm-workload-supervisor/issues/453)). The diagnosis-only switch disables prefix caching (`--no-enable-prefix-caching`) and never combines with the prefix caching flags.
 
 A check box sets the `hf` tokenizer mode (`--tokenizer-mode hf`). Keep it off, unless vLLM picks a mode that refuses the pinned chat template.
+
+On the models page, the check box "Use the compatible tokenizer (no custom code)" shows for a model folder that has a `tokenizer-compat` folder. It is off by default. Turn it on for a model whose own tokenizer needs Python code, such as Qwen4. The launch then uses `--tokenizer-mode hf`. Run the model checks again after you change this choice, because a stored result applies to one choice only.
 
 A hybrid model has state layers, such as Mamba or linear attention layers. Qwen3.8 and Qwen4 are examples. vLLM keeps one state block for each running sequence. Its default of 256 sequences can need more blocks than fit on the GPU, and the engine then fails at start. Setup reads `config.json` of the model. For a hybrid model with an empty field, setup renders 64 sequences, and the review shows the limit. A value that you set stays.
 

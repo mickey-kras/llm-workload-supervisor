@@ -25,17 +25,17 @@ func launchRecord(t *testing.T) Record {
 func TestAllowLaunch(t *testing.T) {
 	clean := launchRecord(t)
 	pin := clean.ChatTemplateSHA256
-	if err := clean.AllowLaunch(clean.Root, pin, nil); err != nil {
+	if err := clean.AllowLaunch(clean.Root, pin, nil, false); err != nil {
 		t.Fatalf("a clean result with the checked template = %v", err)
 	}
-	if err := clean.AllowLaunch("", pin, nil); err != nil {
+	if err := clean.AllowLaunch("", pin, nil, false); err != nil {
 		t.Fatalf("a launch that does not state its directory = %v", err)
 	}
 	scanned := clean
 	scanned.Checks = append([]Check(nil), clean.Checks...)
 	scanned.Checks[2].Outcome = OutcomePassed
 	scanned.Status, scanned.Coverage = StatusPassed, CoverageComplete
-	if err := scanned.AllowLaunch(clean.Root, pin, nil); err != nil {
+	if err := scanned.AllowLaunch(clean.Root, pin, nil, false); err != nil {
 		t.Fatalf("a passed result = %v", err)
 	}
 	failed := clean
@@ -54,7 +54,7 @@ func TestAllowLaunch(t *testing.T) {
 		"invalid result":   {Record{}, clean.Root, pin, "not valid"},
 	} {
 		t.Run(name, func(t *testing.T) {
-			err := tc.record.AllowLaunch(tc.root, tc.template, nil)
+			err := tc.record.AllowLaunch(tc.root, tc.template, nil, false)
 			if !errors.Is(err, ErrLaunchRefused) || !strings.Contains(err.Error(), tc.want) {
 				t.Fatalf("AllowLaunch = %v; want a refusal with %q", err, tc.want)
 			}
@@ -77,10 +77,10 @@ func TestAllowLaunchWithModelView(t *testing.T) {
 	if !slices.Equal(record.LeftOut, []string{".quant_summary.txt"}) {
 		t.Fatalf("left out = %q", record.LeftOut)
 	}
-	if err := record.AllowLaunch(record.Root, pin, view); err != nil {
+	if err := record.AllowLaunch(record.Root, pin, view, false); err != nil {
 		t.Fatalf("a view launch with a left-out file = %v", err)
 	}
-	err := record.AllowLaunch(record.Root, pin, nil)
+	err := record.AllowLaunch(record.Root, pin, nil, false)
 	if !errors.Is(err, ErrLaunchRefused) || !strings.Contains(err.Error(), "finish setup again") {
 		t.Fatalf("a whole-folder launch with a left-out file = %v; want a refusal", err)
 	}
@@ -88,17 +88,17 @@ func TestAllowLaunchWithModelView(t *testing.T) {
 	if err := os.Remove(filepath.Join(record.Root, ".quant_summary.txt")); err != nil {
 		t.Fatal(err)
 	}
-	if err := record.AllowLaunch(record.Root, pin, view); err != nil {
+	if err := record.AllowLaunch(record.Root, pin, view, false); err != nil {
 		t.Fatalf("files outside the view came and went = %v", err)
 	}
-	if err := record.AllowLaunch(record.Root, pin, view[1:]); !errors.Is(err, ErrLaunchRefused) || !strings.Contains(err.Error(), "differ from the files of the model view") {
+	if err := record.AllowLaunch(record.Root, pin, view[1:], false); !errors.Is(err, ErrLaunchRefused) || !strings.Contains(err.Error(), "differ from the files of the model view") {
 		t.Fatalf("a view without a checked file = %v; want a refusal", err)
 	}
 	later := time.Now().Add(time.Hour)
 	if err := os.Chtimes(filepath.Join(record.Root, "config.json"), later, later); err != nil {
 		t.Fatal(err)
 	}
-	if err := record.AllowLaunch(record.Root, pin, view); !errors.Is(err, ErrLaunchRefused) || !strings.Contains(err.Error(), "files changed") {
+	if err := record.AllowLaunch(record.Root, pin, view, false); !errors.Is(err, ErrLaunchRefused) || !strings.Contains(err.Error(), "files changed") {
 		t.Fatalf("a changed checked file = %v; want a refusal", err)
 	}
 }
