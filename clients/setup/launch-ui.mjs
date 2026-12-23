@@ -47,6 +47,7 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
     const advanced = new Adw.PreferencesGroup({title: 'Launch options'});
     const options = [['maxModelLen', 'Maximum model length'], ['alias', 'Served model name']];
     let resetting = false;
+    let compatModel;
     function save(markEdited = true) {
         if (isSyncing() || resetting) return;
         const owned = {};
@@ -58,9 +59,13 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
         const previous = draft.snapshot();
         if (!owned.modelPath && previous.referenceKind === expectedModelReference && previous.reference) owned.modelPath = previous.reference;
         const changedModelPath = previous.binding?.owned?.modelPath !== owned.modelPath;
-        // The compatible tokenizer is a choice for one model folder.
-        if (changedModelPath && previous.binding?.owned?.modelPath && owned.tokenizerCompat) {
-            delete owned.tokenizerCompat;
+        // The compatible tokenizer is a choice for one model folder. A
+        // picker clears the launch before it sets the new folder, so the
+        // folder of the choice is kept here.
+        if (!owned.tokenizerCompat) compatModel = undefined;
+        else if (compatModel === undefined) compatModel = owned.modelPath;
+        else if (compatModel !== owned.modelPath) {
+            delete owned.tokenizerCompat; compatModel = undefined;
             resetting = true; fields.tokenizerCompat.text = ''; resetting = false;
         }
         draft.edit({binding: {instance: fields.instance.text, owned}, ...(changedModelPath ? {model: undefined} : {})});
@@ -85,6 +90,7 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
     if (compatTokenizer) {
         fields.tokenizerCompat = compatTokenizer;
         compatTokenizer.text = defaults.tokenizerCompat === true ? 'true' : '';
+        if (defaults.tokenizerCompat === true) compatModel = defaults.modelPath;
         compatTokenizer.button.connect('toggled', () => { compatTokenizer.show(); save(); });
     }
     launch.add(advanced);

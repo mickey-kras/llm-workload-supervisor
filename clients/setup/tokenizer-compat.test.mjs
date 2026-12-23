@@ -57,6 +57,23 @@ test('the choice goes in the managed launch draft and belongs to one model folde
     assert.deepEqual(rendered(ui), {executable: '/opt/vllm/bin/vllm', port: 9000, modelPath: '/models/Llama'});
 });
 
+test('a model folder from the picker does not keep the choice of the earlier folder', async () => {
+    const ui = await launch({deferAction: 'unused', filePath: '/models/selected',
+        responses: {discover: {request: structuredClone(request), units: [], applications: [managed([qwen4, llama])]}, fingerprint: {sha256: 'fresh'}}});
+    ui.edit(ui.by('Use vLLM'), 'active', true);
+    await ui.by('Continue').emit('clicked');
+    ui.edit(ui.by('Model'), 'selected', 1);
+    ui.edit(ui.by(label), 'active', true);
+    await ui.click('Choose another model…');
+    await ui.click('Choose model folder...');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(ui.by('Model directory').text, '/models/selected');
+    assert.equal(ui.by(label).active, false);
+    await ui.by('Continue').emit('clicked');
+    assert.equal(rendered(ui).modelPath, '/models/selected');
+    assert.equal('tokenizerCompat' in rendered(ui), false);
+});
+
 test('a saved choice stays visible, so you can turn it off', async () => {
     const draft = {id: 'draft-one', app: 'vllm', label: 'Qwen4', binding: {instance: 'local', owned: {port: 8000, modelPath: '/models/Qwen4', tokenizerCompat: true}}};
     const owned = {id: 'vllm-models-qwen4', label: 'Qwen4', adapter: 'systemd', bootPolicy: 'stop-to-idle', unit: 'lws-owned-vllm-models-qwen4.service',
