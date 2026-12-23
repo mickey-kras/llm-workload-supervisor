@@ -292,8 +292,7 @@ func excludeArguments(ctx context.Context, home, tool string) ([]string, error) 
 
 // downloadCommand prepares hf in its own process group. The group stops
 // when setup stops it, and hf stops when setup dies.
-func downloadCommand(ctx context.Context, home, tool, model, target string, excluded []string, stderr *tailBuffer) *exec.Cmd {
-	arguments := append([]string{"download", model, "--repo-type", "model", "--local-dir", target}, excluded...)
+func downloadCommand(ctx context.Context, home, tool, target string, arguments []string, stderr *tailBuffer) *exec.Cmd {
 	command := exec.CommandContext(ctx, tool, arguments...)
 	command.Env = downloadEnv(home)
 	command.Dir = filepath.Dir(target)
@@ -357,7 +356,8 @@ func DownloadModel(ctx context.Context, home string, request ModelDownloadReques
 		return ModelDownload{}, err
 	}
 	stderr := &tailBuffer{}
-	if err := runDownload(ctx, downloadCommand(ctx, home, tool, request.Model, target, excluded, stderr), target, stderr, progress); err != nil {
+	arguments := append([]string{"download", request.Model, "--repo-type", "model", "--local-dir", target}, excluded...)
+	if err := runDownload(ctx, downloadCommand(ctx, home, tool, target, arguments, stderr), target, stderr, progress); err != nil {
 		return ModelDownload{}, err
 	}
 	library, err := SetModelLibrary(ctx, home, ModelLibraryRequest{Version: 1, Folder: request.Folder, Executable: request.Executable})
