@@ -4,8 +4,8 @@
 // block a choice: vLLM can also load some models through plugins or its
 // Transformers backend, and the model check still runs before a launch.
 
-const architecturePattern = /^[A-Za-z][A-Za-z0-9_]{0,127}$/;
-const versionPattern = /^[0-9][0-9A-Za-z.+-]{0,31}$/;
+const architecturePattern = /^[A-Za-z]\w{0,127}$/;
+const versionPattern = /^\d[\dA-Za-z.+-]{0,31}$/;
 
 // architectureOf returns the checked advice of a model: its architecture,
 // its support, and the version that removed it, or null.
