@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {launch} from './harness.mjs';
-import {libraryStatus, mergeLibraryModels, modelSource, withLibrary} from './model-source.mjs';
+import {libraryStatus, mergeLibraryModels, withLibrary} from './model-source.mjs';
 
 const request = {profile: {statePath: '/state.db', gpuIndex: 0}, catalog: {version: 1, profiles: []}, expectedRevision: 7};
 const endpoint = 'http://127.0.0.1:8000';
@@ -148,5 +148,4 @@ test('the library helpers merge models and put the chosen folder first', () => {
     assert.deepEqual(mergeLibraryModels([llama], [llama, qwen]), [llama, qwen]);
     assert.deepEqual(withLibrary({libraries: ['/a', '/b'], gpuMemoryMiB: 1}, '/b'), {libraries: ['/b', '/a'], gpuMemoryMiB: 1});
     assert.equal(libraryStatus({folder: '/models', models: [llama]}, true), 'Setup found 1 model in /models. Choose one in the Model list.');
-    assert.match(modelSource('vllm').text, /Then select Choose another model and Choose your models folder, and choose that folder\./);
 });

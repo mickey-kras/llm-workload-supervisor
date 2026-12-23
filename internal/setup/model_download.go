@@ -1,0 +1,258 @@
+package setup
+
+import (
+	"bytes"
+	"context"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"syscall"
+	"time"
+)
+
+// A guided download runs the hf command of Hugging Face as the desktop
+// account, into the models folder that the user chose. It is the only setup
+// action that makes network requests other than to local applications. The
+// model check still runs before a launch: a download proves nothing about a
+// model.
+
+// MaxModelDownloadRequestBytes bounds a model-download request.
+const MaxModelDownloadRequestBytes = 16384
+
+// maxDownloadEntries bounds the folder entries that one progress report
+// counts.
+const maxDownloadEntries = 16384
+
+// downloadStderrTail is how much of the last output of hf an error keeps.
+const downloadStderrTail = 2048
+
+// downloadProgressInterval is the time between two progress reports.
+var downloadProgressInterval = time.Second
+
+// downloadEnvironment are the variables of the desktop session that the hf
+// command gets, next to HOME and PATH: its token, its cache, its endpoint
+// and the proxy of the network.
+var downloadEnvironment = []string{"HF_TOKEN", "HF_HOME", "HF_ENDPOINT", "HTTPS_PROXY", "https_proxy", "NO_PROXY", "no_proxy", "LANG"}
+
+// ModelDownloadRequest names a model on Hugging Face and the models folder
+// that gets it. Executable is optional: the vLLM of the launch. Setup looks
+// for the hf command beside it first, and uses it for architecture advice.
+type ModelDownloadRequest struct {
+	Version    int    `json:"version"`
+	Model      string `json:"model"`
+	Folder     string `json:"folder"`
+	Executable string `json:"executable,omitempty"`
+	Progress   bool   `json:"progress,omitempty"`
+}
+
+// DownloadProgress is how much of a model is on disk now.
+type DownloadProgress struct {
+	Bytes uint64 `json:"bytes"`
+	Files int    `json:"files"`
+}
+
+// ModelDownload is the folder of the downloaded model and the models
+// folder with its model folders, as ModelLibrary lists them.
+type ModelDownload struct {
+	Version int              `json:"version"`
+	Folder  string           `json:"folder"`
+	Model   string           `json:"model"`
+	Models  []ModelCandidate `json:"models"`
+}
+
+// repositoryPart reports one part of a Hugging Face model name: 1 to 96
+// letters, digits, '.', '_' and '-', with a letter or a digit first.
+func repositoryPart(part string) bool {
+	if part == "" || len(part) > 96 || strings.Contains(part, "..") {
+		return false
+	}
+	for i, c := range part {
+		alphanumeric := (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+		if !alphanumeric && (i == 0 || !strings.ContainsRune("._-", c)) {
+			return false
+		}
+	}
+	return true
+}
+
+// repositoryName returns the folder name of a model name of the form
+// ORG/MODEL, or "" when the name has another form.
+func repositoryName(model string) string {
+	organization, name, found := strings.Cut(model, "/")
+	if !found || !repositoryPart(organization) || !repositoryPart(name) {
+		return ""
+	}
+	return name
+}
+
+// downloadTool finds the hf command: beside the vLLM executable, then in
+// the usual places of the account and of the host.
+func downloadTool(home, executable string) string {
+	places := []string{filepath.Join(home, ".local/bin/hf"), "/usr/local/bin/hf", "/usr/bin/hf"}
+	if filepath.IsAbs(executable) && filepath.Clean(executable) == executable {
+		places = append([]string{filepath.Join(filepath.Dir(executable), "hf")}, places...)
+	}
+	for _, place := range places {
+		if info, err := os.Stat(place); err == nil && info.Mode().IsRegular() && info.Mode().Perm()&0111 != 0 {
+			return place
+		}
+	}
+	return ""
+}
+
+// downloadTarget is the folder of the model in the models folder. A folder
+// from an earlier download is accepted, so that hf can continue it.
+func downloadTarget(folder, name string) (string, error) {
+	if !usableLibrary(folder) {
+		return "", errors.New("choose an existing models folder; a link is not accepted")
+	}
+	target := filepath.Join(folder, name)
+	info, err := os.Lstat(target)
+	if errors.Is(err, os.ErrNotExist) {
+		return target, nil
+	}
+	if err != nil || !info.IsDir() {
+		return "", fmt.Errorf("%s exists and is not a folder", target)
+	}
+	return target, nil
+}
+
+// downloadedSize counts the regular files below a folder and their bytes.
+// It follows no link and stops at maxDownloadEntries.
+func downloadedSize(folder string) DownloadProgress {
+	progress := DownloadProgress{}
+	entries := 0
+	_ = filepath.WalkDir(folder, func(_ string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+		if entries++; entries > maxDownloadEntries {
+			return filepath.SkipAll
+		}
+		if info, err := entry.Info(); err == nil && info.Mode().IsRegular() {
+			progress.Bytes += uint64(info.Size())
+			progress.Files++
+		}
+		return nil
+	})
+	return progress
+}
+
+// reportDownload reports the size of the target until done closes.
+func reportDownload(target string, progress func(DownloadProgress), done <-chan struct{}) {
+	ticker := time.NewTicker(downloadProgressInterval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-done:
+			return
+		case <-ticker.C:
+			progress(downloadedSize(target))
+		}
+	}
+}
+
+// tailBuffer keeps the last bytes that a command wrote.
+type tailBuffer struct{ data []byte }
+
+func (t *tailBuffer) Write(data []byte) (int, error) {
+	t.data = append(t.data, data...)
+	if len(t.data) > downloadStderrTail {
+		t.data = t.data[len(t.data)-downloadStderrTail:]
+	}
+	return len(data), nil
+}
+
+// lastLine is the last line with text. A progress bar ends its updates
+// with a carriage return, so that is a line end too.
+func (t *tailBuffer) lastLine() string {
+	lines := bytes.FieldsFunc(t.data, func(c rune) bool { return c == '\n' || c == '\r' })
+	for i := len(lines) - 1; i >= 0; i-- {
+		if line := strings.TrimSpace(string(lines[i])); line != "" {
+			return strings.ToValidUTF8(line, "?")
+		}
+	}
+	return ""
+}
+
+// downloadCommand prepares hf in its own process group. The group stops
+// when setup stops it, and hf stops when setup dies.
+func downloadCommand(ctx context.Context, home, tool, model, target string, stderr *tailBuffer) *exec.Cmd {
+	command := exec.CommandContext(ctx, tool, "download", model, "--repo-type", "model", "--local-dir", target)
+	command.Env = []string{"HOME=" + home, "PATH=/usr/local/bin:/usr/bin:/bin", "HF_HUB_DISABLE_TELEMETRY=1"}
+	for _, name := range downloadEnvironment {
+		if value, set := os.LookupEnv(name); set {
+			command.Env = append(command.Env, name+"="+value)
+		}
+	}
+	command.Dir = filepath.Dir(target)
+	command.Stderr = stderr
+	command.SysProcAttr = &syscall.SysProcAttr{Setpgid: true, Pdeathsig: syscall.SIGKILL}
+	command.Cancel = func() error { return syscall.Kill(-command.Process.Pid, syscall.SIGTERM) }
+	command.WaitDelay = 5 * time.Second
+	return command
+}
+
+// runDownload runs hf and reports the size of the target while it runs.
+func runDownload(ctx context.Context, command *exec.Cmd, target string, stderr *tailBuffer, progress func(DownloadProgress)) error {
+	done := make(chan struct{})
+	finished := make(chan struct{})
+	go func() {
+		defer close(finished)
+		if progress != nil {
+			reportDownload(target, progress, done)
+		}
+	}()
+	// Pdeathsig follows the thread that starts hf, so this thread stays
+	// with the command until hf stops.
+	runtime.LockOSThread()
+	err := command.Run()
+	runtime.UnlockOSThread()
+	close(done)
+	<-finished
+	if ctx.Err() != nil {
+		return fmt.Errorf("the download stopped. The files so far stay in %s", target)
+	}
+	if err != nil {
+		if line := stderr.lastLine(); line != "" {
+			return fmt.Errorf("the hf command did not finish: %s", line)
+		}
+		return fmt.Errorf("the hf command did not finish: %w", err)
+	}
+	return nil
+}
+
+// DownloadModel downloads one model from Hugging Face into its own folder
+// in the models folder, then lists and stores the models folder as
+// SetModelLibrary does. It runs no code of the model.
+func DownloadModel(ctx context.Context, home string, request ModelDownloadRequest, progress func(DownloadProgress)) (ModelDownload, error) {
+	if request.Version != 1 {
+		return ModelDownload{}, errors.New("unsupported model download request version")
+	}
+	name := repositoryName(request.Model)
+	if name == "" {
+		return ModelDownload{}, errors.New("enter the model name from its Hugging Face page, in the form ORG/MODEL")
+	}
+	target, err := downloadTarget(request.Folder, name)
+	if err != nil {
+		return ModelDownload{}, err
+	}
+	tool := downloadTool(home, request.Executable)
+	if tool == "" {
+		return ModelDownload{}, errors.New("the hf command of Hugging Face is not installed. Install it with: pip install -U huggingface_hub")
+	}
+	stderr := &tailBuffer{}
+	if err := runDownload(ctx, downloadCommand(ctx, home, tool, request.Model, target, stderr), target, stderr, progress); err != nil {
+		return ModelDownload{}, err
+	}
+	library, err := SetModelLibrary(ctx, home, ModelLibraryRequest{Version: 1, Folder: request.Folder, Executable: request.Executable})
+	if err != nil {
+		return ModelDownload{}, err
+	}
+	return ModelDownload{Version: 1, Folder: library.Folder, Model: target, Models: library.Models}, nil
+}

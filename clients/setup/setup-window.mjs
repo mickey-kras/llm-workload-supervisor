@@ -292,6 +292,12 @@ class SetupWindow {
         for (const editor of this.draftEditors) editor.cancel();
     }
 
+    // stopDownloads stops each model download before the window closes. A
+    // download that setup started does not outlive setup.
+    stopDownloads() {
+        for (const editor of this.draftEditors) editor.stopDownload();
+    }
+
     async reviewConfiguration({items, current, commit}) {
         if (!this.request) return;
         this.invalidate(); this.review.sensitive = false;
@@ -501,7 +507,7 @@ class SetupWindow {
     }
 
     postponeSetup() {
-        this.cancelEditors(); cancelModelChecks(this); this.closed = true; this.releasePresentation(); this.window.close();
+        this.cancelEditors(); this.stopDownloads(); cancelModelChecks(this); this.closed = true; this.releasePresentation(); this.window.close();
     }
 
     goBack() {
@@ -604,7 +610,7 @@ class SetupWindow {
 
     closeRequested() {
         this.invalidate();
-        this.closed = true; this.cancelEditors(); cancelModelChecks(this); this.finishChecks.cancel(); this.releasePresentation(); return false;
+        this.closed = true; this.cancelEditors(); this.stopDownloads(); cancelModelChecks(this); this.finishChecks.cancel(); this.releasePresentation(); return false;
     }
 
     async initialize() {

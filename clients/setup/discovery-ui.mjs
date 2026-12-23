@@ -6,7 +6,8 @@ import {ApplicationDraft, applications, candidateChoice, candidateIdentity, prof
 import {PlainLimitError, UnitLimitsForm, checkFormLimits, withFormLimits} from './limits-ui.mjs';
 import {ServingOptionsForm, checkFormServing, withFormServing} from './serving-ui.mjs';
 import {architectureWarning, choiceLabel} from './model-architecture.mjs';
-import {adviceOf, libraryStatus, mergeLibraryModels, modelSource, withLibrary} from './model-source.mjs';
+import {adviceOf, libraryFolder, libraryStatus, mergeLibraryModels, modelSource, withLibrary} from './model-source.mjs';
+import {ModelDownloader} from './model-download.mjs';
 
 // Backend error detail stays available but collapsed behind the actionable summary.
 export function addErrorReporter({Adw, Gtk, parent, status}) {
@@ -202,6 +203,9 @@ class DraftEditor {
         this.sourceCommand.update_property([this.Gtk.AccessibleProperty.LABEL], ['Download command']);
         this.source = new this.Gtk.Box({orientation: this.Gtk.Orientation.VERTICAL, spacing: 8, visible: false});
         this.source.append(this.sourceText); this.source.append(this.sourceCommand);
+        this.downloader = new ModelDownloader({command: this.command, reportError: this.reportError, folder: () => libraryFolder(this.modelAdvice),
+            executable: () => this.draft.snapshot().binding?.owned?.executable, downloaded: (result, model) => this.showDownload(result, model)});
+        this.source.append(this.downloader.root);
         this.sourceToggle = new this.Gtk.Button({label: 'Where to get a model', halign: this.Gtk.Align.START, margin_top: 12});
         this.sourceToggle.add_css_class('flat'); this.sourceToggle.add_css_class('setup-link');
         this.sourceToggle.connect('clicked', () => this.openModelSource(!this.source.visible));
@@ -218,6 +222,25 @@ class DraftEditor {
         const {text, command} = modelSource(this.initial.app, this.modelAdvice);
         this.sourceText.label = text; this.sourceCommand.label = command;
     }
+    // showLibrary shows the models of the models folder for a vLLM that
+    // Supervisor starts, and reports whether this is one.
+    showLibrary(library) {
+        this.modelAdvice = withLibrary(this.modelAdvice, library.folder); this.showModelSource();
+        const managed = Boolean(this.draft.snapshot().binding?.owned);
+        if (managed && this.model) {
+            // An executable that the user chose has no discovery
+            // candidate of its own, and an earlier candidate can be of
+            // a service: the draft and the listed models then stand in.
+            const own = this.lastCandidate?.binding?.owned ? this.lastCandidate : null;
+            const base = own ?? {binding: this.draft.snapshot().binding, models: this.lastCandidate ? [] : this.models};
+            const shown = {...base, models: mergeLibraryModels(base.models ?? [], library.models)};
+            if (own) this.lastCandidate = shown;
+            this.chosenLibrary = library.folder;
+            this.showModels(shown);
+            this.changed(this.draft.snapshot());
+        }
+        return managed;
+    }
     // useModelLibrary lists the model folders in the folder that the user
     // chose. Setup stores the folder, so a later discovery lists them too.
     async useModelLibrary(folder) {
@@ -225,21 +248,7 @@ class DraftEditor {
         this.sayLibrary(`Looking for models in ${folder}…`);
         try {
             const library = JSON.parse(await this.command(['/usr/bin/llm-setup', 'model-library'], JSON.stringify({version: 1, folder, ...(executable ? {executable} : {})})));
-            this.modelAdvice = withLibrary(this.modelAdvice, library.folder); this.showModelSource();
-            const managed = Boolean(this.draft.snapshot().binding?.owned);
-            if (managed && this.model) {
-                // An executable that the user chose has no discovery
-                // candidate of its own, and an earlier candidate can be of
-                // a service: the draft and the listed models then stand in.
-                const own = this.lastCandidate?.binding?.owned ? this.lastCandidate : null;
-                const base = own ?? {binding: this.draft.snapshot().binding, models: this.lastCandidate ? [] : this.models};
-                const shown = {...base, models: mergeLibraryModels(base.models ?? [], library.models)};
-                if (own) this.lastCandidate = shown;
-                this.chosenLibrary = library.folder;
-                this.showModels(shown);
-                this.changed(this.draft.snapshot());
-            }
-            this.sayLibrary(libraryStatus(library, managed));
+            this.sayLibrary(libraryStatus(library, this.showLibrary(library)));
         } catch (error) {
             this.sayLibrary('Setup could not read the models folder. Choose another folder.');
             this.reportError('Setup could not read the models folder. Choose another folder.', error);
@@ -265,6 +274,16 @@ class DraftEditor {
         this.libraryNote = new this.Gtk.Label({wrap: true, xalign: 0, visible: false});
         this.libraryNote.add_css_class('setup-guidance');
         this.modelGroup.add(this.libraryNote);
+    }
+    // showDownload lists the downloaded model and chooses it for a vLLM
+    // that Supervisor starts. It returns the text for the download note.
+    showDownload(result, model) {
+        const managed = this.showLibrary(result);
+        const index = this.models.findIndex(item => item.id === result.model);
+        if (index < 0) return `Setup downloaded ${model} to ${result.model}, and found no config.json file in it. Thus setup cannot list it as a model.`;
+        if (!managed) return `Setup downloaded ${model} to ${result.model}. This installation keeps the model of its service.`;
+        this.model.selected = index + 1;
+        return `Setup downloaded ${model} to ${result.model} and chose it. The model check runs before the first start.`;
     }
     // addSetUpLater gives the model card a way to leave this application for
     // later without going back to the first step.
@@ -543,6 +562,7 @@ class DraftEditor {
             setHostUsage: usage => this.limits.setUsage(usage), checkLimits: () => { checkFormLimits(this.limits, this.draft.snapshot()); checkFormServing(this.serving, this.draft.snapshot()); },
             showProblem: this.reportError,
             cancel: () => this.draft.cancel(),
+            stopDownload: () => this.downloader?.cancel(),
             checking: () => this.settings.busy,
             needsModelDecision: () => this.draft.needsModel && (this.models.length > 1 || !(this.draft.snapshot().model || this.draft.snapshot().binding?.owned?.modelPath)),
             prepare: () => this.prepare(),

@@ -1,5 +1,5 @@
 // Pure: where to get a model for an application, and what size fits the
-// GPU. Setup never downloads a model; this text says how to do it yourself.
+// GPU. The text says how to download a model in setup or by hand.
 
 // A model's files take about this share of GPU memory at most, so the
 // context cache and the runtime fit beside them.
@@ -40,19 +40,25 @@ export function fitText(gpuMemoryMiB) {
 // ComfyUI workflows do.
 export function modelSource(app, {libraries = [], gpuMemoryMiB = 0} = {}) {
     if (app !== 'vllm') return null;
-    const folder = withoutTrailingSlashes(libraries.find(usableFolder) ?? '');
+    const folder = libraryFolder({libraries});
     const target = folder ? `${shellQuote(folder)}/MODEL` : '/path/to/models/MODEL';
     return {
         text: [
-            'Setup does not download models. Get a model from Hugging Face in the safetensors format, into its own folder.',
-            'Replace ORG/MODEL with the name on the model page.',
+            'Setup can download a model from Hugging Face in the safetensors format, into its own folder.',
             folder
-                ? `The command puts it beside your other models, in ${folder}. Then select Check again, and choose the new model.`
-                : 'Use one folder for all your models. Then select Choose another model and Choose your models folder, and choose that folder.',
+                ? `Enter the name from the model page and select Download. The model goes into ${folder}.`
+                : 'First select Choose another model and Choose your models folder, and choose one folder for all your models. Then enter the name from the model page and select Download.',
+            'To download it yourself, replace ORG/MODEL in the command with that name.',
             fitText(gpuMemoryMiB),
         ].filter(Boolean).join(' '),
         command: `hf download ORG/MODEL --local-dir ${target}`,
     };
+}
+
+// libraryFolder is the models folder that a download uses: the first
+// usable model library, or ''.
+export function libraryFolder(advice) {
+    return withoutTrailingSlashes(advice.libraries.find(usableFolder) ?? '');
 }
 
 // adviceOf takes the facts for the advice from a discovery result.
@@ -84,3 +90,26 @@ export function libraryStatus({folder, models}, managed) {
     if (!managed) return `Setup found ${found} in ${folder}. This installation keeps the model of its service. The list is for a vLLM that Supervisor starts.`;
     return `Setup found ${found} in ${folder}. Choose one in the Model list.`;
 }
+
+const namePart = String.raw`[A-Za-z\d][\w.-]{0,95}`;
+const namePattern = new RegExp(`^${namePart}/${namePart}$`);
+
+// validModelName accepts a model name of Hugging Face in the form
+// ORG/MODEL, as the backend does.
+export function validModelName(name) {
+    return typeof name === 'string' && namePattern.test(name) && !name.includes('..');
+}
+
+function size(bytes) {
+    if (bytes >= 2 ** 30) return `${(bytes / 2 ** 30).toFixed(1)} GiB`;
+    return `${Math.floor(bytes / 2 ** 20)} MiB`;
+}
+
+// downloadText says how much of a model that setup downloads is on disk.
+export function downloadText(model, {bytes, files}) {
+    const count = files === 1 ? '1 file' : `${files} files`;
+    return `Downloading ${model}… ${size(bytes)} in ${count} on disk.`;
+}
+
+export const needsFolder = 'Choose your models folder first: select Choose another model, then Choose your models folder.';
+export const needsName = 'Enter the name from the model page on Hugging Face, in the form ORG/MODEL.';
