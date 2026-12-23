@@ -15,11 +15,23 @@ CI builds for Linux amd64 and arm64 do not qualify distributions or hosts. Befor
 
 Install a verified release `.deb` with the distribution package manager. Open **LLM Workload Setup** as the desktop account. Installation only adds files: maintainer scripts never inspect sessions, open user databases, stop workloads or enable arbitrary users' services.
 
-Applications, environments and models must already exist. Setup never installs, updates or downloads them. Other installation controls remain future work. ComfyUI workflows choose their models.
+Applications and environments must already exist. Setup never installs or updates them. Setup downloads a model only when you select `Download`. Other installation controls remain future work. ComfyUI workflows choose their models.
 
-The vLLM model card has a `Where to get a model` button. It opens a section, and the section opens by itself when the installation lists no model. It tells you to download a model from Hugging Face in the safetensors format, and shows an `hf download` command to copy.
+The vLLM model card has a `Where to get a model` button. It opens a section, and the section opens by itself when the installation lists no model. The section downloads a model from Hugging Face in the safetensors format. It also shows an `hf download` command to copy.
 
-When you already chose a model, the command puts the new model into its own folder beside it.
+To download a model in setup, enter its name from the model page in the form `ORG/MODEL`, and select `Download`. Setup needs your models folder first. See `Choose your models folder…` below. The model goes into its own folder in the models folder. The section shows the size on disk during the download.
+
+`Stop download` stops the download. The files so far stay in the folder, and `Download` continues with them. Setup also stops the download when you close setup or remove the application from setup. After the download, setup lists the model and chooses it for a vLLM that Supervisor starts.
+
+Setup downloads only into a new folder, or into a folder where it started the same model before. Setup records each of these folders in a file in `~/.config/llm-workload-supervisor/model-downloads`. It refuses a folder that exists for another reason, such as a model of the same name from another organization. Move or rename that folder first.
+
+Setup runs `llm-setup model-download` as the desktop account. This action runs the `hf` command of Hugging Face with the model name and the folder. It looks for `hf` beside the vLLM executable first, then in `~/.local/bin`, `/usr/local/bin` and `/usr/bin`. When there is no `hf` command, the action says how to install it. It reads the version of the `hf` command first, because the form of the options changed in release 1.0.
+
+A download leaves Python files, pickle files and other weight formats on the server, such as `.bin`, `.pt`, `.gguf` and `.onnx` files. The model checks refuse code and pickle files, and vLLM reads none of the other formats. A repository that has more folders can still fail the file check. The check names the folder to move.
+
+The `hf` command uses the token and the cache of your account, and it contacts Hugging Face. No other setup action contacts a remote host. A download runs no code of the model. A downloaded model is not a checked model: the model check runs before the first start.
+
+When you already chose a model, the command to copy puts the new model into its own folder beside it.
 
 Discovery reads the GPU memory with `nvidia-smi --query-gpu=memory.total`. When it has the memory, the section also gives the largest model size. This size is about 75% of the memory of the largest GPU. The rest is for the context.
 
@@ -33,7 +45,7 @@ Setup rejects unsupported Shell versions or sessions. A new system-wide extensio
 
 The OS home of the effective account fixes `~/.config/llm-workload-supervisor/operator.json`. Ambient HOME and XDG overrides cannot choose runtime configuration. SQLite holds the accepted catalog and opaque revision. Setup owns `catalog.json` for setup and backup only. Ordinary controls ignore mirror edits.
 
-Setup exposes `discover`, `probe`, `correct-gpu`, `prepare`, `fingerprint`, `render-owned`, `drafts`, `save-drafts`, `verify-bindings`, `validate`, `apply`, `reconcile`, `idle-policy-tick`, `remove-integration`, `model-status`, `model-check`, `sandbox-check`, `model-library`. Request and response commands use strict versioned stdin and stdout JSON. The desktop supplies requests and shows concrete previews.
+Setup exposes `discover`, `probe`, `correct-gpu`, `prepare`, `fingerprint`, `render-owned`, `drafts`, `save-drafts`, `verify-bindings`, `validate`, `apply`, `reconcile`, `idle-policy-tick`, `remove-integration`, `model-status`, `model-check`, `sandbox-check`, `model-library`, `model-download`. Request and response commands use strict versioned stdin and stdout JSON. The desktop supplies requests and shows concrete previews.
 
 ### Manage workloads in setup
 

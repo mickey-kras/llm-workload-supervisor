@@ -147,7 +147,7 @@ export function createApplicationCards(ui) {
                     drafts: appDrafts,
                     editors: ui.draftEditors.filter(editor => appDrafts.some(draft => draft.id === editor.id)),
                 });
-                for (const editor of ui.draftEditors.filter(editor => editor.app === choice.id)) { editor.cancel(); editor.group.visible = false; editor.modelGroup.visible = false; }
+                for (const editor of ui.draftEditors.filter(editor => editor.app === choice.id)) { editor.cancel(); editor.stopDownload(); editor.group.visible = false; editor.modelGroup.visible = false; }
                 ui.drafts = ui.drafts.filter(draft => draft.app !== choice.id);
                 for (const profile of [...ui.profiles].filter(profile => ui.runtimeOf(profile) === choice.id)) {
                     ui.profiles.splice(ui.profiles.indexOf(profile), 1); ui.rows.remove(ui.profileRows.get(profile)); ui.profileRows.delete(profile);

@@ -25,6 +25,7 @@ const (
 	cmdModelCheck     = "model-check"
 	cmdSandboxCheck   = "sandbox-check"
 	cmdModelLibrary   = "model-library"
+	cmdModelDownload  = "model-download"
 )
 
 type setupActions struct {
@@ -72,7 +73,7 @@ func (a setupActions) run(args []string, input io.Reader, output io.Writer) erro
 		return err
 	}
 	if len(args) != 1 {
-		return errors.New("usage: llm-setup -version|temporary-status|temporary-cleanup|discover|probe|prepare|correct-gpu|fingerprint|render-owned|drafts|save-drafts|verify-bindings|validate|apply|reconcile|idle-policy-tick|remove-integration|model-status|model-check|sandbox-check|model-library")
+		return errors.New("usage: llm-setup -version|temporary-status|temporary-cleanup|discover|probe|prepare|correct-gpu|fingerprint|render-owned|drafts|save-drafts|verify-bindings|validate|apply|reconcile|idle-policy-tick|remove-integration|model-status|model-check|sandbox-check|model-library|model-download")
 	}
 	ctx, cancel := actionContext(args[0])
 	defer cancel()
@@ -81,7 +82,7 @@ func (a setupActions) run(args []string, input io.Reader, output io.Writer) erro
 		return err
 	}
 	switch args[0] {
-	case "temporary-status", "temporary-cleanup", "correct-gpu", "discover", "fingerprint", "probe", "prepare", "reconcile", "idle-policy-tick", "drafts", "save-drafts", "remove-integration", cmdVerifyBindings, "validate", "apply", "render-owned", cmdModelStatus, cmdModelCheck, cmdSandboxCheck, cmdModelLibrary:
+	case "temporary-status", "temporary-cleanup", "correct-gpu", "discover", "fingerprint", "probe", "prepare", "reconcile", "idle-policy-tick", "drafts", "save-drafts", "remove-integration", cmdVerifyBindings, "validate", "apply", "render-owned", cmdModelStatus, cmdModelCheck, cmdSandboxCheck, cmdModelLibrary, cmdModelDownload:
 		if a.euid() == 0 {
 			return errors.New("run guided setup as the desktop account, not root")
 		}
@@ -127,6 +128,8 @@ func (a setupActions) runAction(ctx context.Context, home, action string, input 
 		return json.NewEncoder(output).Encode(a.sandboxCheck(ctx))
 	case cmdModelLibrary:
 		return runModelLibrary(ctx, home, input, output)
+	case cmdModelDownload:
+		return runModelDownload(ctx, home, input, output)
 	case "drafts":
 		return runDrafts(home, output)
 	case "save-drafts":
@@ -212,6 +215,30 @@ func runModelLibrary(ctx context.Context, home string, input io.Reader, output i
 	}
 	return json.NewEncoder(output).Encode(result)
 }
+
+// runModelDownload downloads one model and writes the models folder as
+// one JSON object. A request with progress first writes {"progress": ...}
+// lines with the size on disk, so the result is the last line.
+func runModelDownload(ctx context.Context, home string, input io.Reader, output io.Writer) error {
+	var request setup.ModelDownloadRequest
+	if err := strictjson.DecodeLimited(input, setup.MaxModelDownloadRequestBytes, &request); err != nil {
+		return err
+	}
+	encoder := json.NewEncoder(output)
+	var progress func(setup.DownloadProgress)
+	if request.Progress {
+		progress = func(p setup.DownloadProgress) {
+			_ = encoder.Encode(struct {
+				Progress setup.DownloadProgress `json:"progress"`
+			}{p})
+		}
+	}
+	result, err := setup.DownloadModel(ctx, home, request, progress)
+	if err != nil {
+		return err
+	}
+	return encoder.Encode(result)
+}
 func (a setupActions) runProbe(ctx context.Context, input io.Reader, output io.Writer) error {
 	request, err := setup.DecodeProbe(input)
 	if err != nil {
@@ -252,6 +279,8 @@ const (
 	actionTimeout     = 5 * time.Minute
 	recheckTimeout    = 30 * time.Minute
 	modelCheckTimeout = 60 * time.Minute
+	// A model download moves many gigabytes over the network.
+	modelDownloadTimeout = 24 * time.Hour
 )
 
 // actionContext returns the context for an action, with its timeout. A
@@ -267,6 +296,10 @@ func actionContext(action string) (context.Context, context.CancelFunc) {
 	case cmdModelCheck:
 		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 		ctx, cancel := context.WithTimeout(ctx, modelCheckTimeout)
+		return ctx, func() { cancel(); stop() }
+	case cmdModelDownload:
+		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+		ctx, cancel := context.WithTimeout(ctx, modelDownloadTimeout)
 		return ctx, func() { cancel(); stop() }
 	}
 	return context.WithTimeout(context.Background(), actionTimeout)

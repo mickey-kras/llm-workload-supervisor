@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {launch} from './harness.mjs';
-import {adviceOf, fitText, modelSource} from './model-source.mjs';
+import {adviceOf, fitText, libraryFolder, modelSource} from './model-source.mjs';
 
 const request = {profile: {statePath: '/state.db', gpuIndex: 0}, catalog: {version: 1, profiles: []}, expectedRevision: 7};
 const endpoint = 'http://127.0.0.1:8000';
@@ -20,7 +20,7 @@ async function models(applications, extra = {}) {
     return ui;
 }
 const source = ui => ui.widgets.find(widget => widget.widgetType === 'Button' && widget.label === 'Where to get a model');
-const opened = ui => ui.visible(ui.widgets.find(widget => widget.label?.startsWith('Setup does not download models.')));
+const opened = ui => ui.visible(ui.widgets.find(widget => widget.label?.startsWith('Setup can download a model')));
 
 test('with no model to choose, the model card opens where to get one, in the model library', async () => {
     const ui = await models([vllm([])], {modelLibraries: ['/mnt/models'], gpuMemoryMiB: 32607});
@@ -30,9 +30,9 @@ test('with no model to choose, the model card opens where to get one, in the mod
     await ui.click('Where to get a model');
     assert.equal(opened(ui), false, 'the button closes it');
     await ui.click('Where to get a model');
-    const text = ui.widgets.find(widget => widget.label?.startsWith('Setup does not download models.'));
+    const text = ui.widgets.find(widget => widget.label?.startsWith('Setup can download a model'));
     assert.ok(ui.visible(text));
-    assert.match(text.label, /beside your other models, in \/mnt\/models\. Then select Check again, and choose the new model\./);
+    assert.match(text.label, /Enter the name from the model page and select Download\. The model goes into \/mnt\/models\./);
     assert.match(text.label, /Your GPU has 32 GiB of memory\. Choose a model whose files take at most about 23 GiB/);
     assert.ok(ui.visible(ui.by('hf download ORG/MODEL --local-dir /mnt/models/MODEL')));
     assert.equal(ui.by('hf download ORG/MODEL --local-dir /mnt/models/MODEL').selectable, true, 'the command can be copied');
@@ -55,7 +55,9 @@ test('the advice names a safe library folder and quotes it for the shell', () =>
     assert.equal(modelSource('vllm', {libraries: ["/m/it's"]}).command, "hf download ORG/MODEL --local-dir '/m/it'\\''s'/MODEL");
     for (const bad of ['relative/models', '/m/\u202emodels', `/${'a'.repeat(4096)}`, 7])
         assert.equal(modelSource('vllm', {libraries: [bad]}).command, 'hf download ORG/MODEL --local-dir /path/to/models/MODEL', String(bad));
-    assert.match(modelSource('vllm').text, /Use one folder for all your models\. Then select Choose another model and Choose your models folder, and choose that folder\./);
+    assert.match(modelSource('vllm').text, /First select Choose another model and Choose your models folder, and choose one folder for all your models\./);
+    assert.equal(libraryFolder({libraries: ['relative', '/mnt/models/']}), '/mnt/models');
+    assert.equal(libraryFolder({libraries: []}), '');
     assert.equal(modelSource('comfyui'), null);
 });
 

@@ -269,7 +269,7 @@ class SetupWindow {
                 if (this.drafts.find(item => item.id === initial.id)?.label !== value.label) this.editedLabels.delete(editor?.replacing ?? replacing);
                 this.invalidate(); this.drafts = this.drafts.map(item => item.id === initial.id ? value : item); this.draftGeneration++; this.saveDrafts.sensitive = !this.pending;
             },
-            removed: (finished = false) => { if (!finished) { this.invalidate(); if (this.applicationSettings?.editor === editor) this.closeApplicationSettings(); } editor.group.visible = false; editor.modelGroup.visible = false; this.drafts = this.drafts.filter(item => item.id !== initial.id); this.draftEditors = this.draftEditors.filter(item => item !== editor); dropModelStatus(this, editor); this.draftGeneration++; this.saveDrafts.sensitive = !this.pending; },
+            removed: (finished = false) => { editor.stopDownload(); if (!finished) { this.invalidate(); if (this.applicationSettings?.editor === editor) this.closeApplicationSettings(); } editor.group.visible = false; editor.modelGroup.visible = false; this.drafts = this.drafts.filter(item => item.id !== initial.id); this.draftEditors = this.draftEditors.filter(item => item !== editor); dropModelStatus(this, editor); this.draftGeneration++; this.saveDrafts.sensitive = !this.pending; },
             taken: () => this.profiles.map(profile => profile.id)});
         editor.group.visible = reveal; editor.replacing = replacing; this.draftEditors.push(editor);
         editor.setHostUsage(this.hostProtection.usage);
@@ -290,6 +290,12 @@ class SetupWindow {
 
     cancelEditors() {
         for (const editor of this.draftEditors) editor.cancel();
+    }
+
+    // stopDownloads stops each model download before the window closes. A
+    // download that setup started does not outlive setup.
+    stopDownloads() {
+        for (const editor of this.draftEditors) editor.stopDownload();
     }
 
     async reviewConfiguration({items, current, commit}) {
@@ -501,7 +507,7 @@ class SetupWindow {
     }
 
     postponeSetup() {
-        this.cancelEditors(); cancelModelChecks(this); this.closed = true; this.releasePresentation(); this.window.close();
+        this.cancelEditors(); this.stopDownloads(); cancelModelChecks(this); this.closed = true; this.releasePresentation(); this.window.close();
     }
 
     goBack() {
@@ -604,7 +610,7 @@ class SetupWindow {
 
     closeRequested() {
         this.invalidate();
-        this.closed = true; this.cancelEditors(); cancelModelChecks(this); this.finishChecks.cancel(); this.releasePresentation(); return false;
+        this.closed = true; this.cancelEditors(); this.stopDownloads(); cancelModelChecks(this); this.finishChecks.cancel(); this.releasePresentation(); return false;
     }
 
     async initialize() {
