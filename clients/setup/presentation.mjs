@@ -13,6 +13,7 @@ export function installSetupStyle(window) {
     const provider = new Gtk.CssProvider();
     provider.load_from_data(`
         .setup-window button.suggested-action:not(:disabled), .setup-window checkbutton check:checked:not(:disabled) { background: #c64600; color: white; }
+        .setup-window button.suggested-action:disabled { background: alpha(currentColor, .1); color: inherit; }
         .setup-window.setup-high-contrast button.suggested-action:not(:disabled), .setup-window.setup-high-contrast checkbutton check:checked:not(:disabled) { background: @accent_bg_color; color: @accent_fg_color; }
         .setup-window.setup-high-contrast .setup-link { color: @accent_color; }
         .setup-window.setup-dark:not(.setup-high-contrast) .setup-link { color: #ff854b; }

@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -130,6 +131,60 @@ func TestAllowlistRejectsFiles(t *testing.T) {
 				t.Fatal("a failed check must stop the later checks")
 			}
 		})
+	}
+}
+
+// A refused result names every entry with the same problem, so the operator
+// can correct them in one step.
+func TestRefusedResultsNameTheirFiles(t *testing.T) {
+	for name, tc := range map[string]struct {
+		files map[string]string
+		want  []string
+	}{
+		"code and pickle files": {map[string]string{"b.py": "x", "a.bin": "x", "notes.txt": "x"}, []string{"a.bin", "b.py"}},
+		"adapter configuration": {map[string]string{"adapter_config.json": "{}", "z.py": "x"}, []string{"adapter_config.json"}},
+		"folders":               {map[string]string{"original/a": "x", "tokenizer-compat/b": "x"}, []string{"original", "tokenizer-compat"}},
+		"unbindable names":      {map[string]string{"model 2.safetensors": "x", "model:3.safetensors": "x"}, []string{"model 2.safetensors", "model:3.safetensors"}},
+		"unexpected cache file": {map[string]string{".cache/other/file": "x"}, []string{".cache"}},
+		"remote code key":       {map[string]string{"tokenizer_config.json": `{"auto_map":{}}`}, []string{"tokenizer_config.json"}},
+		"invalid shard index":   {map[string]string{"model.safetensors.index.json": `{}`}, []string{"model.safetensors.index.json"}},
+		"unprintable name":      {map[string]string{"notes\x01.txt": "x"}, nil},
+	} {
+		t.Run(name, func(t *testing.T) {
+			files := modelFiles()
+			maps.Copy(files, tc.files)
+			record := run(t, testChecker(), writeModel(t, files))
+			if record.Checks[0].Outcome != OutcomeFailed || !slices.Equal(record.ProblemFiles, tc.want) {
+				t.Fatalf("allowlist = %+v, problem files = %q; want %q", record.Checks[0], record.ProblemFiles, tc.want)
+			}
+			raw, err := MarshalRecord(record)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if stored, err := ReadRecord(raw); err != nil || !slices.Equal(stored.ProblemFiles, tc.want) {
+				t.Fatalf("stored problem files = %q, %v", stored.ProblemFiles, err)
+			}
+		})
+	}
+}
+
+func TestProblemFilesFollowFromTheAllowlist(t *testing.T) {
+	passed := run(t, testChecker(), writeModel(t, modelFiles()))
+	if passed.ProblemFiles != nil {
+		t.Fatalf("a passed allowlist names problem files: %q", passed.ProblemFiles)
+	}
+	passed.ProblemFiles = []string{"a.py"}
+	if passed.Validate() == nil {
+		t.Fatal("a passed allowlist with problem files was accepted")
+	}
+	files := modelFiles()
+	files["a.py"], files["b.py"] = "x", "x"
+	failed := run(t, testChecker(), writeModel(t, files))
+	for _, names := range [][]string{{}, {"b.py", "a.py"}, {"a.py", "a.py"}, {"sub/a.py"}, {"a\n.py"}} {
+		failed.ProblemFiles = names
+		if failed.Validate() == nil {
+			t.Fatalf("problem files %q were accepted", names)
+		}
 	}
 }
 
@@ -350,19 +405,19 @@ func TestFilesChangedDuringTheCheckAreErrors(t *testing.T) {
 		t.Fatal(err)
 	}
 	write(t, filepath.Join(root, "config.json"), `{"architectures":["Other"]}`)
-	reason, err := checkAllowlist(context.Background(), root, digests)
+	_, reason, err := checkAllowlist(context.Background(), root, digests)
 	if got := outcome(CheckAllowlist, reason, err); got.Reason != "files-changed" || got.Outcome != OutcomeError {
 		t.Fatalf("allowlist after change = %+v", got)
 	}
 	if err := os.Remove(filepath.Join(root, "config.json")); err != nil {
 		t.Fatal(err)
 	}
-	reason, err = checkAllowlist(context.Background(), root, digests)
+	_, reason, err = checkAllowlist(context.Background(), root, digests)
 	if got := outcome(CheckAllowlist, reason, err); got.Reason != "unreadable" {
 		t.Fatalf("allowlist after removal = %+v", got)
 	}
 	write(t, filepath.Join(root, "model.safetensors.index.json"), indexJSON+" ")
-	if _, err := checkShardIndexes(context.Background(), root, digests); !errors.Is(err, errChanged) {
+	if _, _, err := checkShardIndexes(context.Background(), root, digests); !errors.Is(err, errChanged) {
 		t.Fatal("a shard index changed after the inventory must be an error", err)
 	}
 }
@@ -399,7 +454,7 @@ func TestUnreadableShardIndexIsAnError(t *testing.T) {
 	if err := os.Symlink("config.json", index); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := checkShardIndexes(context.Background(), root, digests); !errors.Is(err, errUnreadable) {
+	if _, _, err := checkShardIndexes(context.Background(), root, digests); !errors.Is(err, errUnreadable) {
 		t.Fatal("an index that becomes a link must be an error, not a finding", err)
 	}
 }
@@ -584,10 +639,10 @@ func TestChecksStopWhenCanceled(t *testing.T) {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
-	if _, err := checkAllowlist(ctx, root, digests); !errors.Is(err, context.Canceled) {
+	if _, _, err := checkAllowlist(ctx, root, digests); !errors.Is(err, context.Canceled) {
 		t.Fatal("the allowlist must stop when canceled", err)
 	}
-	if _, err := checkShardIndexes(ctx, root, digests); !errors.Is(err, context.Canceled) {
+	if _, _, err := checkShardIndexes(ctx, root, digests); !errors.Is(err, context.Canceled) {
 		t.Fatal("the shard index check must stop when canceled", err)
 	}
 	if _, err := checkJSON(ctx, filepath.Join(root, "config.json"), digests); !errors.Is(err, context.Canceled) {

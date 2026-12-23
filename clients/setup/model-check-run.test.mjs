@@ -273,3 +273,20 @@ test('the details name the files that the check left out', async () => {
     const none = await openSettings({});
     assert.doesNotMatch(none.widgets.find(widget => widget.label?.startsWith('Checker revision')).label, /Left out/);
 });
+
+test('a refused file is named on the card with the fix', async () => {
+    const refused = (reason, problemFiles) => ({status: 'findings', launchBlocked: true, staticChecksPassed: false, problemFiles,
+        checks: [{name: 'file-allowlist', outcome: 'failed', reason}, {name: 'chat-template', outcome: 'not_run'}, {name: 'behavioral-scan', outcome: 'not_run'}]});
+    const code = await openSettings(refused('code-or-pickle-file', ['a.py', 'b.bin']));
+    const text = 'The model folder has a code or pickle file. Found: a.py, b.bin. Move them out of the model folder, then run the checks again.';
+    assert.ok(shown(code, text));
+    assert.ok(code.widgets.find(widget => widget.label?.startsWith('Checker revision')).label.includes(`File allowlist: failed. ${text}`));
+    const folder = await openSettings(refused('nested-file', ['tokenizer-compat']));
+    assert.ok(shown(folder, 'The model folder has a subfolder. Found: tokenizer-compat. Move it out of the model folder, then run the checks again.'));
+    const key = await openSettings(refused('remote-code-mapping', ['config.json']));
+    assert.ok(shown(key, 'A configuration file maps remote code. Found: config.json.'), 'a needed file is not to be moved');
+    const many = await openSettings(refused('code-or-pickle-file', Array.from({length: 10}, (_, i) => `${i}.py`)));
+    assert.ok(many.widgets.some(widget => widget.label?.includes('6.py, 7.py and 2 more.')));
+    const earlier = await openSettings(refused('code-or-pickle-file'));
+    assert.ok(shown(earlier, 'The model folder has a code or pickle file.'), 'a result of an earlier release names no file');
+});

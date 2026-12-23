@@ -267,7 +267,9 @@ class DraftEditor {
         // models require a separately validated launch, never a unit rewrite.
         if (candidate.recognized && this.initial.app === 'vllm' && candidate.binding?.model)
             this.models = this.models.filter(item => item.id === candidate.binding.model);
-        const selection = this.models.findIndex(item => item.id === chosen) + 1;
+        const listed = id => this.models.findIndex(item => item.id === id) + 1;
+        // An alias hides the model folder of a managed launch.
+        const selection = listed(chosen) || listed(this.draft.snapshot().binding?.owned?.modelPath);
         const prompt = this.modelPrompt(candidate, chosen, selection);
         this.syncing = true;
         this.model.model = this.Gtk.StringList.new([prompt, ...this.models.map(item => item.label || item.id)]);
@@ -406,12 +408,28 @@ class DraftEditor {
             const selected = this.instances.find(candidate => candidate.unit === this.initial.binding.unit);
             if (selected) { this.syncing = true; this.instance.selected = this.instances.indexOf(selected) + 1; this.syncing = false; this.show(selected); }
             else this.show({app: this.initial.app, label: this.initial.label, unit: this.initial.binding.unit, endpoint: this.initial.endpoint, recognized: false, configurationStatus: 'unverified', instanceStatus: 'candidate'});
+        } else if (this.initial.binding?.owned?.executable) {
+            this.showManaged(this.initial.binding.owned.executable);
         } else if (!recognized.length && this.instances.length) {
             const selected = this.instances.find(candidate => candidate.unit || candidate.installed) ?? this.instances[0];
             this.instance.selected = this.instances.indexOf(selected) + 1;
         } else if (!this.instances.length) {
             this.settings.problem('Installation not detected', new Error(`${applications.find(app => app.id === this.initial.app).label} wasn’t detected. Install it first, or choose its location. Supported detection uses recognized user services; custom launch wrappers need Advanced settings.`));
         }
+    }
+    // showManaged shows the installation of a managed launch that setup knows
+    // from its workload or a saved selection. It keeps every launch setting.
+    showManaged(executable) {
+        const found = this.instances.find(candidate => candidate.binding?.owned?.executable === executable);
+        if (!found) {
+            this.settings.showIdentity({sourceKind: 'owned', reference: executable});
+            this.settings.problem('The installation of this workload was not detected. Check that its executable still exists, or choose another installation.', new Error(`Setup did not detect ${executable}.`));
+            return;
+        }
+        this.syncing = true; this.instance.selected = this.instances.indexOf(found) + 1; this.syncing = false;
+        this.lastCandidate = found;
+        this.settings.candidate(found);
+        if (this.model) this.showModels(found);
     }
     view() {
         return {
