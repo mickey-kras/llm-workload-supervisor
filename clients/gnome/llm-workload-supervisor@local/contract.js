@@ -243,19 +243,23 @@ function successfulResponseKeys(base, action) {
     return [...base, 'status'];
 }
 
+function validateDeferredKeys(r, base, action) {
+    // Deferred is defined only for activate-workload; on any other action
+    // it is a malformed response and fails closed.
+    if (action !== ACTIVATE_ACTION) fail();
+    // A deferred activation reports the observed current status so the
+    // desktop can render why the workload did not start, and optionally
+    // the current lease fence so a caller that lost a committed
+    // activation response can recover the committed generation.
+    keys(r, 'leaseFence' in r ? [...base, 'status', 'leaseFence'] : [...base, 'status']);
+}
+
 function validateResponseKeys(r, action) {
     const base = ['protocolVersion', 'requestId', 'code'];
     if (r.code === 'ok') {
         keys(r, successfulResponseKeys(base, action));
     } else if (r.code === 'deferred') {
-        // Deferred is defined only for activate-workload; on any other action
-        // it is a malformed response and fails closed.
-        if (action !== ACTIVATE_ACTION) fail();
-        // A deferred activation reports the observed current status so the
-        // desktop can render why the workload did not start, and optionally
-        // the current lease fence so a caller that lost a committed
-        // activation response can recover the committed generation.
-        keys(r, 'leaseFence' in r ? [...base, 'status', 'leaseFence'] : [...base, 'status']);
+        validateDeferredKeys(r, base, action);
     } else if (GPU_CODES.includes(r.code)) {
         // Only an action that starts a workload, or Close, reports the GPU.
         if (!GPU_ACTIONS.has(action)) fail();

@@ -132,7 +132,7 @@ export function candidateName(candidate) {
     const first = [candidate.unit, candidate.reference, candidate.endpoint, candidate.location].find(Boolean);
     let name = first ?? candidate.id ?? candidate.label;
     if (first && first === candidate.unit) name = first.replace(/\.service$/, '');
-    else if (first?.startsWith('/')) name = first.split('/').filter(Boolean).at(-1) ?? first;
+    else if (first?.startsWith('/')) name = first.split('/').findLast(Boolean) ?? first;
     return `${identityKind(candidate)}: ${name}`;
 }
 
