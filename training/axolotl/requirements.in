@@ -17,7 +17,7 @@ tree-recurrence>=0.1.5,<0.2
 hf_xet>=1.8.2
 kernels>=0.19.1,<0.20.0
 typing-extensions==4.15.0
-optimum==1.16.2
+optimum==2.3.1
 hf_transfer
 sentencepiece
 pillow>=13.0.0
