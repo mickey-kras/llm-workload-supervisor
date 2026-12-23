@@ -68,7 +68,8 @@ def validate_tree(tree, screen, expected_focus, disclosure=None, contract=None):
     if disclosure is not None and screen == 'models':
         expanded = disclosure == 'open'
         assert any(node['name'] == 'Choose another model…' and node['role'] == 'push button' and node['expanded'] == expanded for node in visible), 'model chooser accessible expansion state'
-        assert present('Choose model folder...', 'push button') == expanded, 'picker visibility: Choose model folder...'
+        for picker in ('Choose your models folder…', 'Choose model folder...'):
+            assert present(picker, 'push button') == expanded, f'picker visibility: {picker}'
     assert any(node['focused'] and node['name'] == expected_focus for node in visible), (expected_focus, [node for node in visible if node['focused']])
 
 

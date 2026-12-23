@@ -2,6 +2,7 @@ package setup
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"io"
 	"os"
@@ -15,20 +16,23 @@ import (
 // maxLibraryFolders bounds how many model library folders one listing reads.
 const maxLibraryFolders = 16
 
-// libraryRoots are the folders that hold the local models the user already
-// chose: the parent folder of each configured supervisor-owned model.
-// Setup learns them from these choices and scans no other place.
-func libraryRoots(profiles []control.WorkloadProfile) []string {
+// libraryRoots are the folders that hold the local models of the user: the
+// models folder that the user chose in setup, then the parent folder of each
+// configured supervisor-owned model. Setup learns them from these choices
+// and scans no other place.
+func libraryRoots(chosen string, profiles []control.WorkloadProfile) []string {
 	roots := []string{}
 	seen := map[string]bool{}
-	for _, profile := range profiles {
-		if profile.NativeModel == nil || profile.NativeModel.Owned == nil {
-			continue
-		}
-		root := libraryRoot(profile.NativeModel.Owned.ModelPath)
+	add := func(root string) {
 		if root != "" && !seen[root] && len(roots) < maxLibraryFolders {
 			seen[root] = true
 			roots = append(roots, root)
+		}
+	}
+	add(chosen)
+	for _, profile := range profiles {
+		if profile.NativeModel != nil && profile.NativeModel.Owned != nil {
+			add(libraryRoot(profile.NativeModel.Owned.ModelPath))
 		}
 	}
 	return roots
@@ -125,16 +129,16 @@ func libraryCandidates(paths []string) []ModelCandidate {
 
 // offerLibraryModels is best-effort: a model can still be chosen by its
 // folder when the listing fails.
-func offerLibraryModels(ctx context.Context, result *Discovery) {
-	if err := addLibraryModels(ctx, result); err != nil {
+func offerLibraryModels(ctx context.Context, home string, result *Discovery) {
+	if err := addLibraryModels(ctx, readModelLibrary(home), result); err != nil {
 		result.Errors = append(result.Errors, "Model folders could not be listed. Choose a model folder.")
 	}
 }
 
 // addLibraryModels offers the library models to each new supervisor-owned
 // vLLM launch, after the models it already lists.
-func addLibraryModels(ctx context.Context, result *Discovery) error {
-	roots := libraryRoots(result.Request.Catalog.Profiles)
+func addLibraryModels(ctx context.Context, chosen string, result *Discovery) error {
+	roots := libraryRoots(chosen, result.Request.Catalog.Profiles)
 	if len(roots) == 0 {
 		return nil
 	}
@@ -165,4 +169,98 @@ func mergeModels(models, more []ModelCandidate) []ModelCandidate {
 		}
 	}
 	return merged
+}
+
+// modelLibraryFile holds the models folder that the user chose in setup.
+const modelLibraryFile = ".config/llm-workload-supervisor/model-library.json"
+
+// MaxModelLibraryRequestBytes bounds a model-library request.
+const MaxModelLibraryRequestBytes = 16384
+
+// ModelLibraryRequest names the folder that holds the models of the user.
+// Executable is optional: the vLLM of the launch, for architecture advice.
+type ModelLibraryRequest struct {
+	Version    int    `json:"version"`
+	Folder     string `json:"folder"`
+	Executable string `json:"executable,omitempty"`
+}
+
+// ModelLibrary is the stored models folder and the model folders in it.
+type ModelLibrary struct {
+	Version int              `json:"version"`
+	Folder  string           `json:"folder"`
+	Models  []ModelCandidate `json:"models"`
+}
+
+type storedModelLibrary struct {
+	Version int    `json:"version"`
+	Folder  string `json:"folder"`
+}
+
+// usableLibrary reports a folder that setup can list: an absolute clean
+// path, not the root, to a real folder that is not a link.
+func usableLibrary(folder string) bool {
+	if len(folder) > 4096 || !filepath.IsAbs(folder) || filepath.Clean(folder) != folder || folder == "/" || !validModelID(folder) {
+		return false
+	}
+	info, err := os.Lstat(folder)
+	return err == nil && info.IsDir()
+}
+
+// SetModelLibrary lists the model folders in the folder that the user
+// chose, and stores the folder so that discovery lists them again. It reads
+// folder entries and file types only, as libraryModels does. It changes
+// nothing in the folder.
+func SetModelLibrary(ctx context.Context, home string, request ModelLibraryRequest) (ModelLibrary, error) {
+	if request.Version != 1 {
+		return ModelLibrary{}, errors.New("unsupported model library request version")
+	}
+	if !usableLibrary(request.Folder) {
+		return ModelLibrary{}, errors.New("choose an existing folder; a link is not accepted")
+	}
+	models, err := libraryModels(ctx, []string{request.Folder})
+	if err != nil {
+		return ModelLibrary{}, err
+	}
+	adviseLibraryModels(ctx, request.Executable, models)
+	root := filepath.Join(home, filepath.Dir(modelLibraryFile))
+	if err := mkdirTrusted(root); err != nil {
+		return ModelLibrary{}, err
+	}
+	if err := writeJSON(filepath.Join(home, modelLibraryFile), storedModelLibrary{Version: 1, Folder: request.Folder}); err != nil {
+		return ModelLibrary{}, err
+	}
+	return ModelLibrary{Version: 1, Folder: request.Folder, Models: models}, nil
+}
+
+// adviseLibraryModels adds the architecture advice of one vLLM executable.
+func adviseLibraryModels(ctx context.Context, executable string, models []ModelCandidate) {
+	if !filepath.IsAbs(executable) || filepath.Clean(executable) != executable {
+		return
+	}
+	advice := architectureAdvice{registries: map[string]*vllmArchitectures{}, configs: map[string][]string{}}
+	registry := advice.registry(executable)
+	if registry == nil {
+		return
+	}
+	for i := range models {
+		if ctx.Err() != nil {
+			return
+		}
+		advice.advise(registry, &models[i])
+	}
+}
+
+// readModelLibrary returns the stored models folder, or "" when there is
+// none or setup cannot use it. A stored folder never stops discovery.
+func readModelLibrary(home string) string {
+	data, err := privateRead(filepath.Join(home, modelLibraryFile))
+	if err != nil {
+		return ""
+	}
+	var stored storedModelLibrary
+	if json.Unmarshal(data, &stored) != nil || stored.Version != 1 || !usableLibrary(stored.Folder) {
+		return ""
+	}
+	return stored.Folder
 }

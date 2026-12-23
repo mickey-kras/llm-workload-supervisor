@@ -48,7 +48,7 @@ export function modelSource(app, {libraries = [], gpuMemoryMiB = 0} = {}) {
             'Replace ORG/MODEL with the name on the model page.',
             folder
                 ? `The command puts it beside your other models, in ${folder}. Then select Check again, and choose the new model.`
-                : 'Use one folder for all your models. Then select Choose another model, and choose the new folder.',
+                : 'Use one folder for all your models. Then select Choose another model and Choose your models folder, and choose that folder.',
             fitText(gpuMemoryMiB),
         ].filter(Boolean).join(' '),
         command: `hf download ORG/MODEL --local-dir ${target}`,
@@ -61,4 +61,26 @@ export function adviceOf(discovery) {
         libraries: Array.isArray(discovery?.modelLibraries) ? discovery.modelLibraries : [],
         gpuMemoryMiB: discovery?.gpuMemoryMiB ?? 0,
     };
+}
+
+// withLibrary puts the models folder that the user chose first in the
+// advice, so the download command names it.
+export function withLibrary(advice, folder) {
+    return {...advice, libraries: [folder, ...advice.libraries.filter(item => item !== folder)]};
+}
+
+// mergeLibraryModels adds the models of the models folder after the models
+// that the installation already lists.
+export function mergeLibraryModels(models, found) {
+    const listed = new Set(models.map(item => item.id));
+    return [...models, ...found.filter(item => !listed.has(item.id))];
+}
+
+// libraryStatus says what setup found in the models folder. Only a vLLM
+// that Supervisor starts can use another model from the folder.
+export function libraryStatus({folder, models}, managed) {
+    if (!models.length) return `No model folder is in ${folder}. A model folder holds a config.json file. Choose the folder that holds your model folders.`;
+    const found = models.length === 1 ? '1 model' : `${models.length} models`;
+    if (!managed) return `Setup found ${found} in ${folder}. This installation keeps the model of its service. The list is for a vLLM that Supervisor starts.`;
+    return `Setup found ${found} in ${folder}. Choose one in the Model list.`;
 }

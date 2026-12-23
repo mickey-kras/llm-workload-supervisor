@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
@@ -41,7 +42,7 @@ func TestLibraryRootsAreTheParentsOfConfiguredModels(t *testing.T) {
 		ownedProfile("relative/d"), ownedProfile("/models/../e"), ownedProfile("/f"),
 		{NativeModel: &control.NativeModel{Runtime: "vllm"}}, {},
 	}
-	if got, want := libraryRoots(profiles), []string{"/models/serve", "/models/candidates"}; !reflect.DeepEqual(got, want) {
+	if got, want := libraryRoots("/models/chosen", profiles), []string{"/models/chosen", "/models/serve", "/models/candidates"}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("roots = %v, want %v", got, want)
 	}
 }
@@ -100,7 +101,7 @@ func TestLibraryStopsWhenCancelled(t *testing.T) {
 	}
 	result := Discovery{}
 	result.Request.Catalog.Profiles = []control.WorkloadProfile{ownedProfile(filepath.Join(root, "Model"))}
-	offerLibraryModels(ctx, &result)
+	offerLibraryModels(ctx, t.TempDir(), &result)
 	if len(result.Errors) != 1 {
 		t.Fatalf("errors = %v", result.Errors)
 	}
@@ -115,7 +116,7 @@ func TestDiscoveryOffersLibraryModelsToNewOwnedLaunches(t *testing.T) {
 	comfy := ApplicationCandidate{App: "comfyui", Binding: &DraftBinding{Owned: &DraftOwnedLaunch{}}, Models: []ModelCandidate{}}
 	result := Discovery{Applications: []ApplicationCandidate{owned, service, comfy}}
 	result.Request.Catalog.Profiles = []control.WorkloadProfile{ownedProfile(configured)}
-	if err := addLibraryModels(context.Background(), &result); err != nil {
+	if err := addLibraryModels(context.Background(), "", &result); err != nil {
 		t.Fatal(err)
 	}
 	if got, want := modelIDs(result.Applications[0].Models), []string{other, configured}; !reflect.DeepEqual(got, want) {
@@ -131,7 +132,7 @@ func TestDiscoveryOffersLibraryModelsToNewOwnedLaunches(t *testing.T) {
 
 func TestDiscoveryWithoutConfiguredModelsScansNothing(t *testing.T) {
 	result := Discovery{Applications: []ApplicationCandidate{{App: "vllm", Binding: &DraftBinding{Owned: &DraftOwnedLaunch{}}, Models: []ModelCandidate{}}}}
-	if err := addLibraryModels(context.Background(), &result); err != nil || len(result.Applications[0].Models) != 0 {
+	if err := addLibraryModels(context.Background(), "", &result); err != nil || len(result.Applications[0].Models) != 0 {
 		t.Fatalf("models = %v, err = %v", result.Applications[0].Models, err)
 	}
 }
@@ -156,7 +157,123 @@ func TestDiscoveryNamesTheModelLibraries(t *testing.T) {
 	root := t.TempDir()
 	result := Discovery{}
 	result.Request.Catalog.Profiles = []control.WorkloadProfile{ownedProfile(libraryModel(t, root, "Configured"))}
-	if err := addLibraryModels(context.Background(), &result); err != nil || !reflect.DeepEqual(result.ModelLibraries, []string{root}) {
+	if err := addLibraryModels(context.Background(), "", &result); err != nil || !reflect.DeepEqual(result.ModelLibraries, []string{root}) {
 		t.Fatalf("libraries = %v, err = %v", result.ModelLibraries, err)
+	}
+}
+
+func TestSetModelLibraryListsAndStoresTheFolder(t *testing.T) {
+	home, root := t.TempDir(), t.TempDir()
+	model := libraryModel(t, root, "Model-A")
+	got, err := SetModelLibrary(context.Background(), home, ModelLibraryRequest{Version: 1, Folder: root, Executable: "/missing/bin/vllm"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Version != 1 || got.Folder != root || !reflect.DeepEqual(modelIDs(got.Models), []string{model}) {
+		t.Fatalf("library = %+v", got)
+	}
+	if stored := readModelLibrary(home); stored != root {
+		t.Fatalf("stored folder = %q, want %q", stored, root)
+	}
+	// Discovery lists the stored folder with no configured model.
+	result := Discovery{Applications: []ApplicationCandidate{{App: "vllm", Binding: &DraftBinding{Owned: &DraftOwnedLaunch{}}, Models: []ModelCandidate{}}}}
+	offerLibraryModels(context.Background(), home, &result)
+	if !reflect.DeepEqual(result.ModelLibraries, []string{root}) || !reflect.DeepEqual(modelIDs(result.Applications[0].Models), []string{model}) {
+		t.Fatalf("libraries = %v, models = %v", result.ModelLibraries, result.Applications[0].Models)
+	}
+}
+
+func TestSetModelLibraryAcceptsAFolderWithoutModels(t *testing.T) {
+	home, root := t.TempDir(), t.TempDir()
+	got, err := SetModelLibrary(context.Background(), home, ModelLibraryRequest{Version: 1, Folder: root})
+	if err != nil || len(got.Models) != 0 || got.Models == nil {
+		t.Fatalf("library = %+v, err = %v", got, err)
+	}
+}
+
+func TestSetModelLibraryRefusesUnusableRequests(t *testing.T) {
+	root := t.TempDir()
+	link := filepath.Join(root, "link")
+	if err := os.Symlink(t.TempDir(), link); err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(root, "file")
+	if err := os.WriteFile(file, nil, 0600); err != nil {
+		t.Fatal(err)
+	}
+	for name, request := range map[string]ModelLibraryRequest{
+		"version":  {Version: 2, Folder: root},
+		"relative": {Version: 1, Folder: "models"},
+		"unclean":  {Version: 1, Folder: root + "/"},
+		"root":     {Version: 1, Folder: "/"},
+		"newline":  {Version: 1, Folder: root + "\n"},
+		"long":     {Version: 1, Folder: "/" + strings.Repeat("a", 4096)},
+		"missing":  {Version: 1, Folder: filepath.Join(root, "missing")},
+		"link":     {Version: 1, Folder: link},
+		"file":     {Version: 1, Folder: file},
+	} {
+		home := t.TempDir()
+		if _, err := SetModelLibrary(context.Background(), home, request); err == nil {
+			t.Errorf("%s: request was accepted", name)
+		}
+		if stored := readModelLibrary(home); stored != "" {
+			t.Errorf("%s: stored %q", name, stored)
+		}
+	}
+}
+
+func TestSetModelLibraryStopsOnCancelAndOnAnUntrustedHome(t *testing.T) {
+	root := t.TempDir()
+	libraryModel(t, root, "Model")
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if _, err := SetModelLibrary(ctx, t.TempDir(), ModelLibraryRequest{Version: 1, Folder: root}); err == nil {
+		t.Fatal("a cancelled listing was stored")
+	}
+	home := t.TempDir()
+	if err := os.WriteFile(filepath.Join(home, ".config"), nil, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := SetModelLibrary(context.Background(), home, ModelLibraryRequest{Version: 1, Folder: root}); err == nil {
+		t.Fatal("the folder was stored below a file")
+	}
+}
+
+func TestStoredModelLibraryIsIgnoredWhenUnusable(t *testing.T) {
+	root := t.TempDir()
+	for name, content := range map[string]string{
+		"invalid": "{",
+		"version": `{"version":2,"folder":"` + root + `"}`,
+		"missing": `{"version":1,"folder":"` + filepath.Join(root, "gone") + `"}`,
+	} {
+		home := t.TempDir()
+		config := filepath.Join(home, filepath.Dir(modelLibraryFile))
+		if err := os.MkdirAll(config, 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(home, modelLibraryFile), []byte(content), 0600); err != nil {
+			t.Fatal(err)
+		}
+		if stored := readModelLibrary(home); stored != "" {
+			t.Errorf("%s: stored folder = %q", name, stored)
+		}
+	}
+}
+
+func TestLibraryModelsGetArchitectureAdvice(t *testing.T) {
+	root := t.TempDir()
+	newer := architectureModel(t, root, "Newer", `{"architectures": ["Qwen9ForCausalLM"]}`)
+	got, err := SetModelLibrary(context.Background(), t.TempDir(), ModelLibraryRequest{Version: 1, Folder: root, Executable: fakeVLLM(t, fakeRegistry(""))})
+	if err != nil || len(got.Models) != 1 || got.Models[0].ID != newer || got.Models[0].ArchitectureSupport != architectureUnlisted {
+		t.Fatalf("library = %+v, err = %v", got, err)
+	}
+	models := []ModelCandidate{{ID: newer, Locality: "local"}}
+	adviseLibraryModels(context.Background(), "relative/vllm", models)
+	adviseLibraryModels(context.Background(), "/missing/bin/vllm", models)
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	adviseLibraryModels(ctx, fakeVLLM(t, fakeRegistry("")), models)
+	if models[0].Architecture != "" {
+		t.Fatalf("advice without a registry or after a cancel: %+v", models[0])
 	}
 }
