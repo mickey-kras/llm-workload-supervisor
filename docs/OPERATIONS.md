@@ -23,13 +23,17 @@ When you already chose a model, the command puts the new model into its own fold
 
 Discovery reads the GPU memory with `nvidia-smi --query-gpu=memory.total`. When it has the memory, the section also gives the largest model size. This size is about 75% of the memory of the largest GPU. The rest is for the context.
 
-After the download, select `Check again`: setup lists the new folder beside the models that you chose. When you chose no model yet, select `Choose another model…` and choose the new folder.
+After the download, select `Check again`: setup lists the new folder beside the models that you chose.
+
+To list your models on a first setup, select `Choose another model…`, then `Choose your models folder…`. Choose the folder that holds one folder for each model. Setup lists each model folder in it for a vLLM that Supervisor starts. A model folder is a folder with a regular `config.json` file. Setup reads folder entries and file types only, and changes nothing in the folder. Setup does not follow a link.
+
+Setup stores the folder in `~/.config/llm-workload-supervisor/model-library.json`, and the next discovery lists its models again. Setup scans no folder that you did not choose. To choose another folder, use the button again. To make setup forget the folder, delete the file.
 
 Setup rejects unsupported Shell versions or sessions. A new system-wide extension can need logout and login for discovery. Then enable **LLM Workload Supervisor** in GNOME Extensions. Setup enables future-login reconciliation without `--now`: a oneshot, not a UI daemon.
 
 The OS home of the effective account fixes `~/.config/llm-workload-supervisor/operator.json`. Ambient HOME and XDG overrides cannot choose runtime configuration. SQLite holds the accepted catalog and opaque revision. Setup owns `catalog.json` for setup and backup only. Ordinary controls ignore mirror edits.
 
-Setup exposes `discover`, `probe`, `correct-gpu`, `prepare`, `fingerprint`, `render-owned`, `drafts`, `save-drafts`, `verify-bindings`, `validate`, `apply`, `reconcile`, `idle-policy-tick`, `remove-integration`, `model-status`, `model-check`. Request and response commands use strict versioned stdin and stdout JSON. The desktop supplies requests and shows concrete previews.
+Setup exposes `discover`, `probe`, `correct-gpu`, `prepare`, `fingerprint`, `render-owned`, `drafts`, `save-drafts`, `verify-bindings`, `validate`, `apply`, `reconcile`, `idle-policy-tick`, `remove-integration`, `model-status`, `model-check`, `sandbox-check`, `model-library`. Request and response commands use strict versioned stdin and stdout JSON. The desktop supplies requests and shows concrete previews.
 
 ### Manage workloads in setup
 

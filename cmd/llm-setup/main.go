@@ -24,6 +24,7 @@ const (
 	cmdModelStatus    = "model-status"
 	cmdModelCheck     = "model-check"
 	cmdSandboxCheck   = "sandbox-check"
+	cmdModelLibrary   = "model-library"
 )
 
 type setupActions struct {
@@ -71,7 +72,7 @@ func (a setupActions) run(args []string, input io.Reader, output io.Writer) erro
 		return err
 	}
 	if len(args) != 1 {
-		return errors.New("usage: llm-setup -version|temporary-status|temporary-cleanup|discover|probe|prepare|correct-gpu|fingerprint|render-owned|drafts|save-drafts|verify-bindings|validate|apply|reconcile|idle-policy-tick|remove-integration|model-status|model-check|sandbox-check")
+		return errors.New("usage: llm-setup -version|temporary-status|temporary-cleanup|discover|probe|prepare|correct-gpu|fingerprint|render-owned|drafts|save-drafts|verify-bindings|validate|apply|reconcile|idle-policy-tick|remove-integration|model-status|model-check|sandbox-check|model-library")
 	}
 	ctx, cancel := actionContext(args[0])
 	defer cancel()
@@ -80,7 +81,7 @@ func (a setupActions) run(args []string, input io.Reader, output io.Writer) erro
 		return err
 	}
 	switch args[0] {
-	case "temporary-status", "temporary-cleanup", "correct-gpu", "discover", "fingerprint", "probe", "prepare", "reconcile", "idle-policy-tick", "drafts", "save-drafts", "remove-integration", cmdVerifyBindings, "validate", "apply", "render-owned", cmdModelStatus, cmdModelCheck, cmdSandboxCheck:
+	case "temporary-status", "temporary-cleanup", "correct-gpu", "discover", "fingerprint", "probe", "prepare", "reconcile", "idle-policy-tick", "drafts", "save-drafts", "remove-integration", cmdVerifyBindings, "validate", "apply", "render-owned", cmdModelStatus, cmdModelCheck, cmdSandboxCheck, cmdModelLibrary:
 		if a.euid() == 0 {
 			return errors.New("run guided setup as the desktop account, not root")
 		}
@@ -124,6 +125,8 @@ func (a setupActions) runAction(ctx context.Context, home, action string, input 
 		return runModelCheck(ctx, home, input, output)
 	case cmdSandboxCheck:
 		return json.NewEncoder(output).Encode(a.sandboxCheck(ctx))
+	case cmdModelLibrary:
+		return runModelLibrary(ctx, home, input, output)
 	case "drafts":
 		return runDrafts(home, output)
 	case "save-drafts":
@@ -193,6 +196,17 @@ func runSaveDrafts(home string, input io.Reader, output io.Writer) error {
 		return err
 	}
 	result, err := setup.SaveDrafts(home, request)
+	if err != nil {
+		return err
+	}
+	return json.NewEncoder(output).Encode(result)
+}
+func runModelLibrary(ctx context.Context, home string, input io.Reader, output io.Writer) error {
+	var request setup.ModelLibraryRequest
+	if err := strictjson.DecodeLimited(input, setup.MaxModelLibraryRequestBytes, &request); err != nil {
+		return err
+	}
+	result, err := setup.SetModelLibrary(ctx, home, request)
 	if err != nil {
 		return err
 	}

@@ -6,7 +6,7 @@ import {ApplicationDraft, applications, candidateChoice, candidateIdentity, prof
 import {PlainLimitError, UnitLimitsForm, checkFormLimits, withFormLimits} from './limits-ui.mjs';
 import {ServingOptionsForm, checkFormServing, withFormServing} from './serving-ui.mjs';
 import {architectureWarning, choiceLabel} from './model-architecture.mjs';
-import {adviceOf, modelSource} from './model-source.mjs';
+import {adviceOf, libraryStatus, mergeLibraryModels, modelSource, withLibrary} from './model-source.mjs';
 
 // Backend error detail stays available but collapsed behind the actionable summary.
 export function addErrorReporter({Adw, Gtk, parent, status}) {
@@ -218,6 +218,24 @@ class DraftEditor {
         const {text, command} = modelSource(this.initial.app, this.modelAdvice);
         this.sourceText.label = text; this.sourceCommand.label = command;
     }
+    // useModelLibrary lists the model folders in the folder that the user
+    // chose. Setup stores the folder, so a later discovery lists them too.
+    async useModelLibrary(folder) {
+        const executable = this.draft.snapshot().binding?.owned?.executable;
+        this.status.label = `Looking for models in ${folder}…`;
+        try {
+            const library = JSON.parse(await this.command(['/usr/bin/llm-setup', 'model-library'], JSON.stringify({version: 1, folder, ...(executable ? {executable} : {})})));
+            this.modelAdvice = withLibrary(this.modelAdvice, library.folder); this.showModelSource();
+            const managed = Boolean(this.draft.snapshot().binding?.owned);
+            if (managed && this.lastCandidate) {
+                this.lastCandidate = {...this.lastCandidate, models: mergeLibraryModels(this.lastCandidate.models ?? [], library.models)};
+                this.showModels(this.lastCandidate);
+            }
+            this.status.label = libraryStatus(library, managed);
+        } catch (error) {
+            this.reportError('Setup could not read the models folder. Choose another folder.', error);
+        }
+    }
     // addSetUpLater gives the model card a way to leave this application for
     // later without going back to the first step.
     addSetUpLater() {
@@ -313,6 +331,7 @@ class DraftEditor {
     modelPrompt(candidate, chosen, selection) {
         if (chosen && !selection) return `Saved model unavailable: ${chosen}`;
         if (this.models.length) return 'Choose a model...';
+        if (candidate.binding?.owned) return 'Choose your models folder to list models';
         if (candidate.inventoryStatus === 'available') return 'No models reported by this application';
         if (candidate.inventoryStatus === 'unsupported') return 'Models could not be listed. Choose a model location.';
         return 'Check this installation to list models';
@@ -375,7 +394,7 @@ class DraftEditor {
             else this.updateDiscovery(discovery);
             return discovery.applications?.find(candidate => candidate.app === input.app && candidate.unit === input.binding.unit) ?? null;
         }});
-        addFilePickers({Gtk: this.Gtk, window: this.window, group: this.settings.selection, advancedGroup: this.settings.selection, draft: this.draft, reference: this.reference, endpoint: this.endpoint, status: this.status, changed: this.changed, clearBinding: () => this.clearBinding(), clearModels: () => this.clearModels(), clearOwnedReference: () => this.clearOwnedReference(), setSync: value => this.syncing = value, selectedReference: (path, kind) => this.selectOwnedReference(path, kind), selectedExecutable: path => this.selectExecutable(path), modelGroup: this.modelParent ? this.modelGroup : null, selectionChanged: () => this.resetSelection()});
+        addFilePickers({Gtk: this.Gtk, window: this.window, group: this.settings.selection, advancedGroup: this.settings.selection, draft: this.draft, reference: this.reference, endpoint: this.endpoint, status: this.status, changed: this.changed, clearBinding: () => this.clearBinding(), clearModels: () => this.clearModels(), clearOwnedReference: () => this.clearOwnedReference(), setSync: value => this.syncing = value, selectedReference: (path, kind) => this.selectOwnedReference(path, kind), selectedExecutable: path => this.selectExecutable(path), modelGroup: this.modelParent ? this.modelGroup : null, selectionChanged: () => this.resetSelection(), chooseLibrary: folder => this.useModelLibrary(folder)});
         this.addSetUpLater();
         if (this.draft.needsModel) this.ownedFields = addOwnedEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, command: this.command, bind: this.bind, changed: value => { this.showArchitecture(); this.changed(value); }, taken: this.taken, status: this.status, isSyncing: () => this.syncing, edited: () => { this.installationEvidence = null; this.settings.invalidate(); }, reportError: this.reportError, parent: this.parent, removed: this.removed});
         this.bindingFields = addBindingEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, status: this.status, parent: this.parent, removed: this.removed, bind: this.bind, command: this.command, changed: this.changed, taken: this.taken, reportError: this.reportError, isSyncing: () => this.syncing, edited: key => {

@@ -25,8 +25,9 @@ type Discovery struct {
 	// GPUMemoryMiB is the total memory of the largest GPU, or 0 when it is
 	// not known. Setup uses it only for advice on model size.
 	GPUMemoryMiB uint64 `json:"gpuMemoryMiB,omitempty"`
-	// ModelLibraries are the folders that hold the models already chosen,
-	// as libraryRoots finds them. Setup suggests them as download folders.
+	// ModelLibraries are the models folder that the user chose and the
+	// folders that hold the models already chosen, as libraryRoots finds
+	// them. Setup suggests them as download folders.
 	ModelLibraries []string               `json:"modelLibraries,omitempty"`
 	Errors         []string               `json:"errors,omitempty"`
 	Request        Request                `json:"request"`
@@ -89,7 +90,7 @@ func (b Backend) Discover(parent context.Context, home string) (Discovery, error
 	}
 	result.Units = []string{}
 	b.discoverApplications(ctx, &result, units, home)
-	offerLibraryModels(ctx, &result)
+	offerLibraryModels(ctx, home, &result)
 	addModelArchitectures(ctx, &result)
 	b.discoverTrainers(ctx, &result)
 	b.discoverGPUInventory(ctx, &result)

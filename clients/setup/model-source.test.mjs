@@ -55,7 +55,7 @@ test('the advice names a safe library folder and quotes it for the shell', () =>
     assert.equal(modelSource('vllm', {libraries: ["/m/it's"]}).command, "hf download ORG/MODEL --local-dir '/m/it'\\''s'/MODEL");
     for (const bad of ['relative/models', '/m/\u202emodels', `/${'a'.repeat(4096)}`, 7])
         assert.equal(modelSource('vllm', {libraries: [bad]}).command, 'hf download ORG/MODEL --local-dir /path/to/models/MODEL', String(bad));
-    assert.match(modelSource('vllm').text, /Use one folder for all your models\. Then select Choose another model, and choose the new folder\./);
+    assert.match(modelSource('vllm').text, /Use one folder for all your models\. Then select Choose another model and Choose your models folder, and choose that folder\./);
     assert.equal(modelSource('comfyui'), null);
 });
 
