@@ -19,9 +19,15 @@ Applications and environments must already exist. Setup never installs or update
 
 The vLLM model card has a `Where to get a model` button. It opens a section, and the section opens by itself when the installation lists no model. The section downloads a model from Hugging Face in the safetensors format. It also shows an `hf download` command to copy.
 
-To download a model in setup, enter its name from the model page in the form `ORG/MODEL`, and select `Download`. Setup needs your models folder first. See `Choose your models folder…` below. The model goes into its own folder in the models folder. The section shows the size on disk during the download. `Stop download` stops it. The files so far stay in the folder, and `Download` continues with them. Setup also stops the download when you close setup. After the download, setup lists the model and chooses it for a vLLM that Supervisor starts.
+To download a model in setup, enter its name from the model page in the form `ORG/MODEL`, and select `Download`. Setup needs your models folder first. See `Choose your models folder…` below. The model goes into its own folder in the models folder. The section shows the size on disk during the download.
 
-Setup runs `llm-setup model-download` as the desktop account. This action runs the `hf` command of Hugging Face with the model name and the folder. It looks for `hf` beside the vLLM executable first, then in `~/.local/bin`, `/usr/local/bin` and `/usr/bin`. When there is no `hf` command, the action says how to install it. The `hf` command uses the token and the cache of your account, and it contacts Hugging Face. No other setup action contacts a remote host. A download runs no code of the model. A downloaded model is not a checked model: the model check runs before the first start.
+`Stop download` stops the download. The files so far stay in the folder, and `Download` continues with them. Setup also stops the download when you close setup or remove the application from setup. After the download, setup lists the model and chooses it for a vLLM that Supervisor starts.
+
+Setup downloads only into a new folder, or into a folder where it started the same model before. Setup records these folders in `~/.config/llm-workload-supervisor/model-downloads.json`. It refuses a folder that exists for another reason, such as a model of the same name from another organization. Move or rename that folder first.
+
+Setup runs `llm-setup model-download` as the desktop account. This action runs the `hf` command of Hugging Face with the model name and the folder. It looks for `hf` beside the vLLM executable first, then in `~/.local/bin`, `/usr/local/bin` and `/usr/bin`. When there is no `hf` command, the action says how to install it.
+
+The `hf` command uses the token and the cache of your account, and it contacts Hugging Face. No other setup action contacts a remote host. A download runs no code of the model. A downloaded model is not a checked model: the model check runs before the first start.
 
 When you already chose a model, the command to copy puts the new model into its own folder beside it.
 

@@ -73,6 +73,16 @@ test('closing setup stops a running download', async () => {
     }
 });
 
+test('removing the application stops its download', async () => {
+    const ui = await modelsStep(managed([llama, qwen]), {deferAction: 'model-download'});
+    ui.edit(name(ui), 'text', 'org/model');
+    const done = ui.by('Download').emit('clicked');
+    await settle();
+    await ui.by('Remove this application').emit('clicked');
+    await done;
+    assert.equal(downloads(ui)[0].killed, true);
+});
+
 test('a failed download names the model and keeps the reason in the details', async () => {
     const ui = await modelsStep(managed([llama, qwen]), {fail: 'model-download', stderr: {'model-download': 'the hf command did not finish: Repository Not Found'}});
     ui.edit(name(ui), 'text', 'org/missing');

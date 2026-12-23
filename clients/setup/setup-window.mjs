@@ -269,7 +269,7 @@ class SetupWindow {
                 if (this.drafts.find(item => item.id === initial.id)?.label !== value.label) this.editedLabels.delete(editor?.replacing ?? replacing);
                 this.invalidate(); this.drafts = this.drafts.map(item => item.id === initial.id ? value : item); this.draftGeneration++; this.saveDrafts.sensitive = !this.pending;
             },
-            removed: (finished = false) => { if (!finished) { this.invalidate(); if (this.applicationSettings?.editor === editor) this.closeApplicationSettings(); } editor.group.visible = false; editor.modelGroup.visible = false; this.drafts = this.drafts.filter(item => item.id !== initial.id); this.draftEditors = this.draftEditors.filter(item => item !== editor); dropModelStatus(this, editor); this.draftGeneration++; this.saveDrafts.sensitive = !this.pending; },
+            removed: (finished = false) => { editor.stopDownload(); if (!finished) { this.invalidate(); if (this.applicationSettings?.editor === editor) this.closeApplicationSettings(); } editor.group.visible = false; editor.modelGroup.visible = false; this.drafts = this.drafts.filter(item => item.id !== initial.id); this.draftEditors = this.draftEditors.filter(item => item !== editor); dropModelStatus(this, editor); this.draftGeneration++; this.saveDrafts.sensitive = !this.pending; },
             taken: () => this.profiles.map(profile => profile.id)});
         editor.group.visible = reveal; editor.replacing = replacing; this.draftEditors.push(editor);
         editor.setHostUsage(this.hostProtection.usage);

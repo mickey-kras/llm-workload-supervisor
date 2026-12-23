@@ -188,3 +188,74 @@ func TestDownloadModelFailsWhenTheFolderCannotBeStored(t *testing.T) {
 		t.Fatal("the folder was stored below a file")
 	}
 }
+
+func TestDownloadModelKeepsTheFolderOfAnotherRepository(t *testing.T) {
+	home, root := t.TempDir(), t.TempDir()
+	executable := fakeHF(t, writeModel)
+	first := ModelDownloadRequest{Version: 1, Model: "org-a/Model", Folder: root, Executable: executable}
+	if _, err := DownloadModel(context.Background(), home, first, nil); err != nil {
+		t.Fatal(err)
+	}
+	other := first
+	other.Model = "org-b/Model"
+	if _, err := DownloadModel(context.Background(), home, other, nil); err == nil || !strings.Contains(err.Error(), "setup did not start a download of org-b/Model into it") {
+		t.Fatalf("err = %v", err)
+	}
+	arguments, _ := os.ReadFile(filepath.Join(root, "Model", "arguments"))
+	if !strings.Contains(string(arguments), "org-a/Model") {
+		t.Fatalf("the folder of the first repository changed: %q", arguments)
+	}
+	// A folder that setup did not download is not a download target.
+	if err := os.Mkdir(filepath.Join(root, "Mine"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	mine := first
+	mine.Model = "org-a/Mine"
+	if _, err := DownloadModel(context.Background(), home, mine, nil); err == nil {
+		t.Fatal("a download went into a folder of the user")
+	}
+	if entries, _ := os.ReadDir(filepath.Join(root, "Mine")); len(entries) != 0 {
+		t.Fatalf("the folder of the user changed: %v", entries)
+	}
+}
+
+func TestModelDownloadRecordIsBounded(t *testing.T) {
+	home, gone := t.TempDir(), t.TempDir()
+	kept := t.TempDir()
+	downloads := map[string]string{kept: "org/kept"}
+	for i := 1; i < maxModelDownloads; i++ {
+		downloads[filepath.Join(gone, strconv.Itoa(i))] = "org/gone"
+	}
+	if err := mkdirTrusted(filepath.Join(home, filepath.Dir(modelDownloadsFile))); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeJSON(filepath.Join(home, modelDownloadsFile), storedModelDownloads{Version: 1, Downloads: downloads}); err != nil {
+		t.Fatal(err)
+	}
+	if err := recordModelDownload(home, "/models/new", "org/new"); err != nil {
+		t.Fatal(err)
+	}
+	if got := readModelDownloads(home); len(got) != 2 || got[kept] != "org/kept" || got["/models/new"] != "org/new" {
+		t.Fatalf("record = %v", got)
+	}
+	full := map[string]string{}
+	for i := 0; i < maxModelDownloads; i++ {
+		dir := filepath.Join(kept, strconv.Itoa(i))
+		if err := os.Mkdir(dir, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		full[dir] = "org/kept"
+	}
+	if err := writeJSON(filepath.Join(home, modelDownloadsFile), storedModelDownloads{Version: 1, Downloads: full}); err != nil {
+		t.Fatal(err)
+	}
+	if err := recordModelDownload(home, "/models/new", "org/new"); err == nil {
+		t.Fatal("a full record took one more folder")
+	}
+	if err := os.WriteFile(filepath.Join(home, modelDownloadsFile), []byte("{"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got := readModelDownloads(home); len(got) != 0 {
+		t.Fatalf("record of a broken file = %v", got)
+	}
+}

@@ -3,6 +3,7 @@ package setup
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -107,19 +108,71 @@ func downloadTool(home, executable string) string {
 
 // downloadTarget is the folder of the model in the models folder. A folder
 // from an earlier download is accepted, so that hf can continue it.
-func downloadTarget(folder, name string) (string, error) {
+func downloadTarget(home, folder, name, model string) (string, error) {
 	if !usableLibrary(folder) {
 		return "", errors.New("choose an existing models folder; a link is not accepted")
 	}
 	target := filepath.Join(folder, name)
-	info, err := os.Lstat(target)
+	_, err := os.Lstat(target)
 	if errors.Is(err, os.ErrNotExist) {
 		return target, nil
 	}
-	if err != nil || !info.IsDir() {
+	// Two repositories can have the same model name. Only the repository
+	// that setup started in this folder can continue in it.
+	if err != nil || readModelDownloads(home)[target] != model {
+		return "", fmt.Errorf("%s exists, and setup did not start a download of %s into it. Move or rename it, then select Download again", target, model)
+	}
+	if info, err := os.Lstat(target); err != nil || !info.IsDir() {
 		return "", fmt.Errorf("%s exists and is not a folder", target)
 	}
 	return target, nil
+}
+
+// modelDownloadsFile records the repository of each folder that setup
+// downloads into, so a later download continues only its own repository.
+const modelDownloadsFile = ".config/llm-workload-supervisor/model-downloads.json"
+
+// maxModelDownloads bounds the recorded folders.
+const maxModelDownloads = 256
+
+type storedModelDownloads struct {
+	Version   int               `json:"version"`
+	Downloads map[string]string `json:"downloads"`
+}
+
+// readModelDownloads returns the recorded repository of each folder. A
+// file that cannot be read records nothing.
+func readModelDownloads(home string) map[string]string {
+	data, err := privateRead(filepath.Join(home, modelDownloadsFile))
+	if err != nil {
+		return map[string]string{}
+	}
+	var stored storedModelDownloads
+	if json.Unmarshal(data, &stored) != nil || stored.Version != 1 || stored.Downloads == nil || len(stored.Downloads) > maxModelDownloads {
+		return map[string]string{}
+	}
+	return stored.Downloads
+}
+
+// recordModelDownload records model as the repository of target before the
+// download starts. A full record drops the folders that no longer exist.
+func recordModelDownload(home, target, model string) error {
+	downloads := readModelDownloads(home)
+	if len(downloads) >= maxModelDownloads {
+		for folder := range downloads {
+			if _, err := os.Lstat(folder); err != nil {
+				delete(downloads, folder)
+			}
+		}
+	}
+	if _, known := downloads[target]; !known && len(downloads) >= maxModelDownloads {
+		return errors.New("setup records too many downloads; download this model with the hf command")
+	}
+	downloads[target] = model
+	if err := mkdirTrusted(filepath.Join(home, filepath.Dir(modelDownloadsFile))); err != nil {
+		return err
+	}
+	return writeJSON(filepath.Join(home, modelDownloadsFile), storedModelDownloads{Version: 1, Downloads: downloads})
 }
 
 // downloadedSize counts the regular files below a folder and their bytes.
@@ -238,13 +291,16 @@ func DownloadModel(ctx context.Context, home string, request ModelDownloadReques
 	if name == "" {
 		return ModelDownload{}, errors.New("enter the model name from its Hugging Face page, in the form ORG/MODEL")
 	}
-	target, err := downloadTarget(request.Folder, name)
+	target, err := downloadTarget(home, request.Folder, name, request.Model)
 	if err != nil {
 		return ModelDownload{}, err
 	}
 	tool := downloadTool(home, request.Executable)
 	if tool == "" {
 		return ModelDownload{}, errors.New("the hf command of Hugging Face is not installed. Install it with: pip install -U huggingface_hub")
+	}
+	if err := recordModelDownload(home, target, request.Model); err != nil {
+		return ModelDownload{}, err
 	}
 	stderr := &tailBuffer{}
 	if err := runDownload(ctx, downloadCommand(ctx, home, tool, request.Model, target, stderr), target, stderr, progress); err != nil {
