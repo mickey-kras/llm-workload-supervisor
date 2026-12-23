@@ -248,6 +248,7 @@ func SetModelLibrary(ctx context.Context, home string, request ModelLibraryReque
 		return ModelLibrary{}, err
 	}
 	adviseLibraryModels(ctx, request.Executable, models)
+	markTokenizerCompat(ctx, models)
 	root := filepath.Join(home, filepath.Dir(modelLibraryFile))
 	if err := mkdirTrusted(root); err != nil {
 		return ModelLibrary{}, err

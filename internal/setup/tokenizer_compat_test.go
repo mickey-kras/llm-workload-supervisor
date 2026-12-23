@@ -269,3 +269,27 @@ func TestCandidatesNameTheCompatibleTokenizer(t *testing.T) {
 		t.Fatal("a canceled listing read a folder")
 	}
 }
+
+func TestModelLibraryNamesTheCompatibleTokenizer(t *testing.T) {
+	root := t.TempDir()
+	plain, compat := filepath.Join(root, "Plain"), filepath.Join(root, "Qwen4")
+	for _, dir := range []string{plain, filepath.Join(compat, modelcheck.CompatDirectory)} {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, file := range []string{filepath.Join(plain, "config.json"), filepath.Join(compat, "config.json"), filepath.Join(compat, modelcheck.CompatDirectory, "chat_template.jinja")} {
+		if err := os.WriteFile(file, []byte("{}"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err := SetModelLibrary(context.Background(), t.TempDir(), ModelLibraryRequest{Version: 1, Folder: root})
+	if err != nil || len(got.Models) != 2 {
+		t.Fatalf("library = %+v, err = %v", got, err)
+	}
+	for _, model := range got.Models {
+		if model.TokenizerCompat != (model.ID == compat) {
+			t.Errorf("%s: tokenizerCompat = %v", model.ID, model.TokenizerCompat)
+		}
+	}
+}
