@@ -219,44 +219,49 @@ func TestDownloadModelKeepsTheFolderOfAnotherRepository(t *testing.T) {
 	}
 }
 
-func TestModelDownloadRecordIsBounded(t *testing.T) {
-	home, gone := t.TempDir(), t.TempDir()
-	kept := t.TempDir()
-	downloads := map[string]string{kept: "org/kept"}
-	for i := 1; i < maxModelDownloads; i++ {
-		downloads[filepath.Join(gone, strconv.Itoa(i))] = "org/gone"
-	}
-	if err := mkdirTrusted(filepath.Join(home, filepath.Dir(modelDownloadsFile))); err != nil {
-		t.Fatal(err)
-	}
-	if err := writeJSON(filepath.Join(home, modelDownloadsFile), storedModelDownloads{Version: 1, Downloads: downloads}); err != nil {
-		t.Fatal(err)
-	}
-	if err := recordModelDownload(home, "/models/new", "org/new"); err != nil {
-		t.Fatal(err)
-	}
-	if got := readModelDownloads(home); len(got) != 2 || got[kept] != "org/kept" || got["/models/new"] != "org/new" {
-		t.Fatalf("record = %v", got)
-	}
-	full := map[string]string{}
-	for i := 0; i < maxModelDownloads; i++ {
-		dir := filepath.Join(kept, strconv.Itoa(i))
-		if err := os.Mkdir(dir, 0o755); err != nil {
+func TestModelDownloadRecordsAreOneFileForEachFolder(t *testing.T) {
+	home := t.TempDir()
+	for target, model := range map[string]string{"/models/a": "org/a", "/models/b": "org/b"} {
+		if err := recordModelDownload(home, target, model); err != nil {
 			t.Fatal(err)
 		}
-		full[dir] = "org/kept"
 	}
-	if err := writeJSON(filepath.Join(home, modelDownloadsFile), storedModelDownloads{Version: 1, Downloads: full}); err != nil {
+	if a, b := downloadedModel(home, "/models/a"), downloadedModel(home, "/models/b"); a != "org/a" || b != "org/b" {
+		t.Fatalf("records = %q, %q", a, b)
+	}
+	if entries, _ := os.ReadDir(filepath.Join(home, modelDownloadsFolder)); len(entries) != 2 {
+		t.Fatalf("record files = %v", entries)
+	}
+	if got := downloadedModel(home, "/models/none"); got != "" {
+		t.Fatalf("record of an unknown folder = %q", got)
+	}
+	// A record names its folder: a copied or broken record counts for nothing.
+	data, _ := os.ReadFile(modelDownloadRecord(home, "/models/a"))
+	if err := os.WriteFile(modelDownloadRecord(home, "/models/c"), data, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := recordModelDownload(home, "/models/new", "org/new"); err == nil {
-		t.Fatal("a full record took one more folder")
-	}
-	if err := os.WriteFile(filepath.Join(home, modelDownloadsFile), []byte("{"), 0o600); err != nil {
+	if err := os.WriteFile(modelDownloadRecord(home, "/models/b"), []byte("{"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if got := readModelDownloads(home); len(got) != 0 {
-		t.Fatalf("record of a broken file = %v", got)
+	if c, b := downloadedModel(home, "/models/c"), downloadedModel(home, "/models/b"); c != "" || b != "" {
+		t.Fatalf("records = %q, %q", c, b)
+	}
+}
+
+func TestDownloadLeavesCodePickleAndOtherWeightFormatsOnTheServer(t *testing.T) {
+	root := t.TempDir()
+	executable := fakeHF(t, `mkdir -p "$6" && printf '%s' "$*" > "$6/all"`)
+	if _, err := DownloadModel(context.Background(), t.TempDir(), ModelDownloadRequest{Version: 1, Model: "org/model", Folder: root, Executable: executable}, nil); err != nil {
+		t.Fatal(err)
+	}
+	all, _ := os.ReadFile(filepath.Join(root, "model", "all"))
+	for _, pattern := range []string{"*.py", "*.bin", "*.pt", "*.pth", "*.pkl", "*.ckpt", "*.gguf", "*.onnx"} {
+		if !strings.Contains(string(all), " --exclude "+pattern) {
+			t.Errorf("no exclude of %s in %q", pattern, all)
+		}
+	}
+	if strings.Contains(string(all), "safetensors") || strings.Contains(string(all), "--include") {
+		t.Fatalf("arguments = %q", all)
 	}
 }
 

@@ -3,6 +3,8 @@ package setup
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -128,7 +130,7 @@ func downloadTarget(home, folder, name, model string) (string, error) {
 	}
 	// Two repositories can have the same model name. Only the repository
 	// that setup started in this folder can continue in it.
-	if readModelDownloads(home)[target] != model {
+	if downloadedModel(home, target) != model {
 		return "", fmt.Errorf("%s exists, and setup did not start a download of %s into it. Move or rename it, then select Download again", target, model)
 	}
 	if info, err := os.Lstat(target); err != nil || !info.IsDir() {
@@ -137,51 +139,44 @@ func downloadTarget(home, folder, name, model string) (string, error) {
 	return target, nil
 }
 
-// modelDownloadsFile records the repository of each folder that setup
+// modelDownloadsFolder holds one record for each folder that setup
 // downloads into, so a later download continues only its own repository.
-const modelDownloadsFile = ".config/llm-workload-supervisor/model-downloads.json"
+// Each folder has its own file: two downloads that start together do not
+// write the same file.
+const modelDownloadsFolder = ".config/llm-workload-supervisor/model-downloads"
 
-// maxModelDownloads bounds the recorded folders.
-const maxModelDownloads = 256
-
-type storedModelDownloads struct {
-	Version   int               `json:"version"`
-	Downloads map[string]string `json:"downloads"`
+type storedModelDownload struct {
+	Version int    `json:"version"`
+	Folder  string `json:"folder"`
+	Model   string `json:"model"`
 }
 
-// readModelDownloads returns the recorded repository of each folder. A
-// file that cannot be read records nothing.
-func readModelDownloads(home string) map[string]string {
-	data, err := privateRead(filepath.Join(home, modelDownloadsFile))
+func modelDownloadRecord(home, target string) string {
+	sum := sha256.Sum256([]byte(target))
+	return filepath.Join(home, modelDownloadsFolder, hex.EncodeToString(sum[:])+".json")
+}
+
+// downloadedModel returns the repository that setup recorded for target,
+// or "". A record that cannot be read records nothing.
+func downloadedModel(home, target string) string {
+	data, err := privateRead(modelDownloadRecord(home, target))
 	if err != nil {
-		return map[string]string{}
+		return ""
 	}
-	var stored storedModelDownloads
-	if json.Unmarshal(data, &stored) != nil || stored.Version != 1 || stored.Downloads == nil || len(stored.Downloads) > maxModelDownloads {
-		return map[string]string{}
+	var stored storedModelDownload
+	if json.Unmarshal(data, &stored) != nil || stored.Version != 1 || stored.Folder != target {
+		return ""
 	}
-	return stored.Downloads
+	return stored.Model
 }
 
 // recordModelDownload records model as the repository of target before the
-// download starts. A full record drops the folders that no longer exist.
+// download starts.
 func recordModelDownload(home, target, model string) error {
-	downloads := readModelDownloads(home)
-	if len(downloads) >= maxModelDownloads {
-		for folder := range downloads {
-			if _, err := os.Lstat(folder); err != nil {
-				delete(downloads, folder)
-			}
-		}
-	}
-	if _, known := downloads[target]; !known && len(downloads) >= maxModelDownloads {
-		return errors.New("setup records too many downloads; download this model with the hf command")
-	}
-	downloads[target] = model
-	if err := mkdirTrusted(filepath.Join(home, filepath.Dir(modelDownloadsFile))); err != nil {
+	if err := mkdirTrusted(filepath.Join(home, modelDownloadsFolder)); err != nil {
 		return err
 	}
-	return writeJSON(filepath.Join(home, modelDownloadsFile), storedModelDownloads{Version: 1, Downloads: downloads})
+	return writeJSON(modelDownloadRecord(home, target), storedModelDownload{Version: 1, Folder: target, Model: model})
 }
 
 // downloadedSize counts the regular files below a folder and their bytes.
@@ -242,10 +237,23 @@ func (t *tailBuffer) lastLine() string {
 	return ""
 }
 
+// downloadExcluded are the files of a repository that a download leaves
+// on the server. The model checks refuse code and pickle files, and vLLM
+// reads none of the other weight formats. A pattern also matches a file in
+// a folder of the repository.
+var downloadExcluded = []string{
+	"*.py", "*.bin", "*.pt", "*.pth", "*.pkl", "*.ckpt",
+	"*.gguf", "*.onnx", "*.onnx_data", "*.h5", "*.msgpack", "*.ot", "*.tflite",
+}
+
 // downloadCommand prepares hf in its own process group. The group stops
 // when setup stops it, and hf stops when setup dies.
 func downloadCommand(ctx context.Context, home, tool, model, target string, stderr *tailBuffer) *exec.Cmd {
-	command := exec.CommandContext(ctx, tool, "download", model, "--repo-type", "model", "--local-dir", target)
+	arguments := []string{"download", model, "--repo-type", "model", "--local-dir", target}
+	for _, pattern := range downloadExcluded {
+		arguments = append(arguments, "--exclude", pattern)
+	}
+	command := exec.CommandContext(ctx, tool, arguments...)
 	command.Env = []string{"HOME=" + home, "PATH=/usr/local/bin:/usr/bin:/bin", "HF_HUB_DISABLE_TELEMETRY=1"}
 	for _, name := range downloadEnvironment {
 		if value, set := os.LookupEnv(name); set {
