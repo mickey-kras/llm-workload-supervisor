@@ -5,6 +5,7 @@ import {addOwnedEditor, addBindingEditor} from './launch-ui.mjs';
 import {ApplicationDraft, applications, candidateChoice, candidateIdentity, profileIDFromModel} from './onboarding.mjs';
 import {PlainLimitError, UnitLimitsForm, checkFormLimits, withFormLimits} from './limits-ui.mjs';
 import {ServingOptionsForm, checkFormServing, withFormServing} from './serving-ui.mjs';
+import {architectureWarning, choiceLabel} from './model-architecture.mjs';
 import {adviceOf, modelSource} from './model-source.mjs';
 
 // Backend error detail stays available but collapsed behind the actionable summary.
@@ -180,6 +181,11 @@ class DraftEditor {
                 const list = new this.Gtk.ListBox({selection_mode: this.Gtk.SelectionMode.NONE}); list.add_css_class('boxed-list');
                 list.append(this.model); this.modelGroup.add(list);
             } else this.modelGroup.add(this.model);
+            // The architecture note warns, before any check, about a model
+            // that the vLLM of this launch cannot load.
+            this.architectureNote = new this.Gtk.Label({wrap: true, xalign: 0, visible: false});
+            this.architectureNote.add_css_class('setup-guidance'); this.architectureNote.add_css_class('warning');
+            this.modelGroup.add(this.architectureNote);
         }
         this.models = [];
         this.buildModelSource();
@@ -228,6 +234,7 @@ class DraftEditor {
         if (this.model) { this.model.model = this.Gtk.StringList.new(['Check an instance to list models']); this.model.selected = 0; }
         this.syncing = false;
         this.draft.edit({model: undefined});
+        this.showArchitecture();
     }
     clearOwnedReference() {
         if (this.ownedFields.modelPath) this.ownedFields.modelPath.text = '';
@@ -257,6 +264,7 @@ class DraftEditor {
             if (this.bindingFields.model) this.bindingFields.model.text = selected.id;
             this.syncing = false;
             if (this.ownedFields.modelPath) this.ownedFields.modelPath.text = selected.id.startsWith('/') ? selected.id : '';
+            this.showArchitecture();
             this.changed(this.draft.snapshot());
         });
     }
@@ -272,12 +280,35 @@ class DraftEditor {
         const selection = listed(chosen) || listed(this.draft.snapshot().binding?.owned?.modelPath);
         const prompt = this.modelPrompt(candidate, chosen, selection);
         this.syncing = true;
-        this.model.model = this.Gtk.StringList.new([prompt, ...this.models.map(item => item.label || item.id)]);
+        this.advisedExecutable = candidate.binding?.owned?.executable; this.adviceApplies = this.adviceIsCurrent();
+        this.model.model = this.Gtk.StringList.new([prompt, ...this.modelLabels()]);
         this.model.selected = selection || (candidate.recognized && this.models.length === 1 && !chosen ? 1 : 0);
         this.syncing = false;
         if (candidate.recognized && !chosen && this.models.length === 1) this.draft.edit({model: this.models[0].id});
         if (this.source && !this.models.length) this.openModelSource(true);
         this.model.visible = !(candidate.recognized && candidate.configurationStatus === 'ready' && this.draft.snapshot().model);
+        this.showArchitecture();
+    }
+    // showArchitecture shows the architecture warning of the chosen model:
+    // the model of the draft, or the model folder of a managed launch.
+    showArchitecture() {
+        if (!this.architectureNote) return;
+        const input = this.draft.snapshot();
+        const chosen = input.model || input.binding?.owned?.modelPath;
+        const applies = this.adviceIsCurrent();
+        if (this.models.length && applies !== this.adviceApplies) { this.adviceApplies = applies; this.relabelModels(); }
+        const text = applies ? architectureWarning(this.models.find(item => item.id === chosen)) : '';
+        this.architectureNote.label = text; this.architectureNote.visible = Boolean(text);
+    }
+    // The advice of discovery is about one vLLM. It does not apply while the
+    // launch names another executable.
+    adviceIsCurrent() { return this.draft.snapshot().binding?.owned?.executable === this.advisedExecutable; }
+    modelLabels() { return this.models.map(item => (this.adviceApplies ? choiceLabel(item) : item.label || item.id)); }
+    relabelModels() {
+        const {selected} = this.model;
+        this.syncing = true;
+        this.model.model = this.Gtk.StringList.new([this.model.model.get_string(0), ...this.modelLabels()]); this.model.selected = selected;
+        this.syncing = false;
     }
     modelPrompt(candidate, chosen, selection) {
         if (chosen && !selection) return `Saved model unavailable: ${chosen}`;
@@ -346,7 +377,7 @@ class DraftEditor {
         }});
         addFilePickers({Gtk: this.Gtk, window: this.window, group: this.settings.selection, advancedGroup: this.settings.selection, draft: this.draft, reference: this.reference, endpoint: this.endpoint, status: this.status, changed: this.changed, clearBinding: () => this.clearBinding(), clearModels: () => this.clearModels(), clearOwnedReference: () => this.clearOwnedReference(), setSync: value => this.syncing = value, selectedReference: (path, kind) => this.selectOwnedReference(path, kind), selectedExecutable: path => this.selectExecutable(path), modelGroup: this.modelParent ? this.modelGroup : null, selectionChanged: () => this.resetSelection()});
         this.addSetUpLater();
-        if (this.draft.needsModel) this.ownedFields = addOwnedEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, command: this.command, bind: this.bind, changed: this.changed, taken: this.taken, status: this.status, isSyncing: () => this.syncing, edited: () => { this.installationEvidence = null; this.settings.invalidate(); }, reportError: this.reportError, parent: this.parent, removed: this.removed});
+        if (this.draft.needsModel) this.ownedFields = addOwnedEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, command: this.command, bind: this.bind, changed: value => { this.showArchitecture(); this.changed(value); }, taken: this.taken, status: this.status, isSyncing: () => this.syncing, edited: () => { this.installationEvidence = null; this.settings.invalidate(); }, reportError: this.reportError, parent: this.parent, removed: this.removed});
         this.bindingFields = addBindingEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, status: this.status, parent: this.parent, removed: this.removed, bind: this.bind, command: this.command, changed: this.changed, taken: this.taken, reportError: this.reportError, isSyncing: () => this.syncing, edited: key => {
                 this.bindingEdits.add(key); this.installationEvidence = null; this.settings.invalidate();
                 this.syncing = true; this.health.text = this.draft.snapshot().binding?.healthURL ?? ''; this.syncing = false;
