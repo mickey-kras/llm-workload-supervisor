@@ -19,7 +19,7 @@ const choices = ui => {
     const list = ui.by('Model').model;
     return Array.from({length: list.get_n_items()}, (_, index) => list.get_string(index));
 };
-const status = (ui, text) => ui.widgets.find(widget => widget.label === text);
+const status = (ui, text) => ui.widgets.find(widget => widget.label === text && ui.visible(widget));
 
 async function modelsStep(candidate, options = {}) {
     const ui = await launch({deferAction: 'unused', filePath: '/models', ...options,
@@ -48,6 +48,17 @@ test('the models folder lists its models for a vLLM that Supervisor starts', asy
     assert.equal(ui.by('Model directory').text, '/models/Llama');
     await ui.by('Continue').emit('clicked');
     assert.notEqual(heading(ui).label, 'Choose models', 'a model from the folder completes the step');
+});
+
+test('a folder with one model chooses it with its folder for the launch', async () => {
+    const ui = await modelsStep(managed([]), {responses: {'model-library': {version: 1, folder: '/models', models: [llama]}}});
+    await chooseFolder(ui);
+    assert.equal(ui.by('Model').selected, 1);
+    assert.equal(ui.by('Model directory').text, '/models/Llama', 'the launch has the folder of the model');
+    assert.ok(status(ui, 'Setup found 1 model in /models. Choose one in the Model list.'));
+    await ui.by('Continue').emit('clicked');
+    const render = ui.calls.find(item => item.argv[1] === 'render-owned');
+    assert.equal(JSON.parse(render.input).binding?.owned?.modelPath ?? JSON.parse(render.input).draft?.binding?.owned?.modelPath, '/models/Llama');
 });
 
 test('a second choice of the folder keeps the listed models once', async () => {

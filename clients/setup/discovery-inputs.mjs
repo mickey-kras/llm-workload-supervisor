@@ -58,7 +58,7 @@ export function addRefreshButton({Gtk, group, draft, status, command, show, repo
 
 // addLibraryPicker adds the choice of the folder that holds the models.
 // The draft does not change: a model from the list becomes the choice.
-function addLibraryPicker({Gtk, window, group, status, chooseLibrary}) {
+function addLibraryPicker({Gtk, window, group, say, chooseLibrary}) {
     const title = 'Choose your models folder…';
     const choose = new Gtk.Button({label: title, tooltip_text: 'The folder that holds one folder for each model'}); group.add(choose);
     choose.connect('clicked', () => {
@@ -68,13 +68,13 @@ function addLibraryPicker({Gtk, window, group, status, chooseLibrary}) {
                 const path = source.select_folder_finish(result)?.get_path();
                 if (path) chooseLibrary(path);
             } catch (error) {
-                if (!error.matches?.(Gtk.DialogError, Gtk.DialogError.DISMISSED)) status.label = `File selection failed: ${error.message}`;
+                if (!error.matches?.(Gtk.DialogError, Gtk.DialogError.DISMISSED)) say(`File selection failed: ${error.message}`);
             }
         });
     });
 }
 
-export function addFilePickers({Gtk, window, group, advancedGroup = group, draft, reference, endpoint, status, changed, clearBinding, clearModels, clearOwnedReference, setSync, selectedReference, selectedExecutable, modelGroup, selectionChanged, chooseLibrary}) {
+export function addFilePickers({Gtk, window, group, advancedGroup = group, draft, reference, endpoint, status, changed, clearBinding, clearModels, clearOwnedReference, setSync, selectedReference, selectedExecutable, modelGroup, selectionChanged, chooseLibrary, sayLibrary}) {
     if (draft.needsModel) {
         const executable = new Gtk.Button({label: 'Choose installed executable…'}); group.add(executable);
         executable.connect('clicked', () => {
@@ -125,7 +125,7 @@ export function addFilePickers({Gtk, window, group, advancedGroup = group, draft
         modelGroup.add(chooser); modelGroup.add(choices);
         chooserGroup = {add: child => choices.append(child)};
     }
-    addLibraryPicker({Gtk, window, group: chooserGroup, status, chooseLibrary});
+    addLibraryPicker({Gtk, window, group: chooserGroup, say: sayLibrary, chooseLibrary});
     for (const [label, method, kind] of [['Choose model folder...', 'select_folder', 'model-directory']]) {
         const choose = new Gtk.Button({label}); chooserGroup.add(choose);
         choose.connect('clicked', () => {
