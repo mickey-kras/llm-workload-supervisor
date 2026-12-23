@@ -263,6 +263,11 @@ func errorCode(err error) Code {
 	if errors.As(err, &code) {
 		return Code(code)
 	}
+	if errors.Is(err, supervisor.ErrModelRefused) {
+		// Only the refusal before any change has this code. A refusal in
+		// the start step keeps the usual transition failure.
+		return ModelCheckRequired
+	}
 	if errors.Is(err, supervisor.ErrGPURefused) {
 		// Only the refusal before any change is a GPU code. A check that
 		// fails inside a started transition keeps the usual code.

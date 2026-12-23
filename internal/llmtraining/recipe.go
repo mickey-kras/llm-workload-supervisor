@@ -16,7 +16,7 @@ import (
 )
 
 // SourceRevision identifies the inspected configuration API, not a supported runtime.
-const SourceRevision = "1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1"
+const SourceRevision = "e7207a8ebb77e0652eee29ed2cc65bc7be14f22d"
 
 var digestPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
 var revisionPattern = regexp.MustCompile(`^[0-9a-f]{40}$`)

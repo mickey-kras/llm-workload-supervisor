@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/modelcheck"
 	gpuruntime "github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/store"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/supervisor"
@@ -20,7 +21,9 @@ func TestTypedErrors(t *testing.T) {
 		e error
 		c Code
 	}{{context.DeadlineExceeded, Timeout}, {store.ErrWrongOwner, WrongOwner}, {supervisor.ErrSupervisorOwned, WrongOwner}, {store.ErrVersionConflict, StaleState}, {store.ErrConfigurationConflict, StaleState}, {unix.EAGAIN, Busy}, {supervisor.ErrTransitionRunning, Busy}, {store.ErrUnstableState, RecoveryRequired}, {errors.New("secret path"), Unavailable}, {refused, IncompatibleConfiguration}, {limits, Unavailable}, {errors.Join(supervisor.ErrVerifyTimeout, limits), Timeout}, {errors.Join(supervisor.ErrRecoveryRequired, limits), RecoveryRequired},
-		{fmt.Errorf("%w %q", supervisor.ErrInvalidTarget, "idle"), InvalidRequest}, {supervisor.ErrTrainerTarget, InvalidRequest}} {
+		{fmt.Errorf("%w %q", supervisor.ErrInvalidTarget, "idle"), InvalidRequest}, {supervisor.ErrTrainerTarget, InvalidRequest},
+		// Only the model check refusal before any change has its own code.
+		{fmt.Errorf("%w: %w", supervisor.ErrModelRefused, modelcheck.ErrLaunchRefused), ModelCheckRequired}, {fmt.Errorf("speech: %w", modelcheck.ErrLaunchRefused), Unavailable}} {
 		if c := errorCode(x.e); c != x.c {
 			t.Fatal(x, c)
 		}

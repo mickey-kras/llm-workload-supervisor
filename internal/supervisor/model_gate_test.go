@@ -101,7 +101,7 @@ func checkModelGate(t *testing.T, tc modelGateCase) {
 		}
 		return
 	}
-	if !errors.Is(err, modelcheck.ErrLaunchRefused) || !strings.Contains(err.Error(), tc.refused) || !strings.HasPrefix(err.Error(), "speech (speech.service): ") {
+	if !errors.Is(err, modelcheck.ErrLaunchRefused) || !errors.Is(err, ErrModelRefused) || !strings.Contains(err.Error(), tc.refused) || !strings.Contains(err.Error(), "speech (speech.service): ") {
 		t.Fatalf("switch error = %v; want a refusal that names %q", err, tc.refused)
 	}
 	after, err := s.State(ctx)
@@ -130,6 +130,9 @@ func TestModelCheckGateOtherWorkloadsAndReadErrors(t *testing.T) {
 	}
 	if err := c.refuseModelCheck(ctx, "speech", true); err != nil {
 		t.Fatalf("a verify-only recovery must skip the gate: %v", err)
+	}
+	if err := c.refuseModelCheckFirst(ctx, "speech", false); err == nil || errors.Is(err, ErrModelRefused) {
+		t.Fatalf("read error = %v; an unreadable result is not a refusal before any change", err)
 	}
 }
 

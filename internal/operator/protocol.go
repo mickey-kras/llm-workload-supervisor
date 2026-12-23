@@ -54,6 +54,10 @@ const (
 	// NotPermitted refuses to close a process that does not run as the
 	// desktop user.
 	NotPermitted Code = "not_permitted"
+	// ModelCheckRequired refuses a start before any change: the stored model
+	// check result of the target does not allow its launch, or there is no
+	// result. Running llm-setup model-check for the target can allow it.
+	ModelCheckRequired Code = "model_check_required"
 )
 
 type Expected struct {

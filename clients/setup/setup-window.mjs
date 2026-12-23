@@ -18,6 +18,7 @@ import {hostRequest} from './host-protection.mjs';
 import {createHostProtection} from './host-page.mjs';
 import {FinishChecks, blockedWorkloads} from './finish-checks.mjs';
 import {Progress, joinLabels} from './progress.mjs';
+import {adviceOf} from './model-source.mjs';
 import {cancelModelChecks, clearSummaryStatus, dropModelStatus, loadModelStatus, modelStatusLine, refreshModelStatus, showModelStatus} from './model-status.mjs';
 
 // The caller supplies transport; fixture callers never invoke the production subprocess.
@@ -234,7 +235,7 @@ class SetupWindow {
         if (this.drafts.some(draft => draft.id === initial.id)) { this.status.label = 'This workload already has an open selection. Finish or remove that selection first.'; return this.draftEditors.find(editor => editor.id === initial.id); }
         this.drafts.push(initial);
         let editor;
-        editor = addDraftEditor({Adw, Gtk, Gio, window: this.window, parent: this.draftRows, initial, detected: this.discovered, discovered: discovery => this.updateDiscovery(discovery), gpuUUIDs: this.gpuUUIDs, gpuInventoryStatus: this.gpuInventoryStatus, discoveryErrors: this.discoveryErrors, command: this.command, modelParent: this.modelPage, reportProblem: this.reportError, navigateSettings: state => this.navigateApplicationSettings(editor, state), saveSelections: () => this.saveDraftSelections(), openSettings: origin => this.openApplicationSettings(editor, origin), setUpLater: () => this.setUpLater(initial.app),
+        editor = addDraftEditor({Adw, Gtk, Gio, window: this.window, parent: this.draftRows, initial, detected: this.discovered, discovered: discovery => this.updateDiscovery(discovery), gpuUUIDs: this.gpuUUIDs, gpuInventoryStatus: this.gpuInventoryStatus, discoveryErrors: this.discoveryErrors, modelAdvice: this.modelAdvice, command: this.command, modelParent: this.modelPage, reportProblem: this.reportError, navigateSettings: state => this.navigateApplicationSettings(editor, state), saveSelections: () => this.saveDraftSelections(), openSettings: origin => this.openApplicationSettings(editor, origin), setUpLater: () => this.setUpLater(initial.app),
             bind: async (profile, current, finish = false) => {
                 replacing ??= this.profiles.find(existing => existing.id === initial.id) ?? null;
                 if (replacing && !this.profiles.includes(replacing)) throw new Error('The original workload was removed. Reopen Manage workloads before editing it.');
@@ -413,6 +414,7 @@ class SetupWindow {
         this.gpuUUIDs = discovery.gpuUUIDs ?? [];
         this.gpuInventoryStatus = discovery.gpuInventoryStatus;
         this.discoveryErrors = discovery.errors ?? [];
+        this.modelAdvice = adviceOf(discovery);
         for (const editor of this.draftEditors) editor.updateDiscovery(discovery);
         this.hostProtection.setDiscovery(discovery);
         for (const [appID, card] of this.applicationCards) {
@@ -613,7 +615,7 @@ class SetupWindow {
                 throw new Error('This package requires a GNOME Shell 50 desktop session.');
             const discovery = JSON.parse(await this.command(['/usr/bin/llm-setup', 'discover']));
             this.hostProtection.setDiscovery(discovery, true);
-            this.request = discovery.request; this.units = discovery.units; this.pending = Boolean(discovery.pending); this.discovered = discovery.applications ?? []; this.gpuUUIDs = discovery.gpuUUIDs ?? []; this.gpuInventoryStatus = discovery.gpuInventoryStatus; this.discoveryErrors = discovery.errors ?? [];
+            this.request = discovery.request; this.units = discovery.units; this.pending = Boolean(discovery.pending); this.discovered = discovery.applications ?? []; this.gpuUUIDs = discovery.gpuUUIDs ?? []; this.gpuInventoryStatus = discovery.gpuInventoryStatus; this.modelAdvice = adviceOf(discovery); this.discoveryErrors = discovery.errors ?? [];
             let draftWarning = '';
             if (!this.pending) {
                 const saved = JSON.parse(await this.command(['/usr/bin/llm-setup', 'drafts']));

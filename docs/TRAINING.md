@@ -176,13 +176,13 @@ Before backend selection, compare Axolotl, TRL with PEFT and Unsloth with [equal
 
 ### Inspected upstream API
 
-Configuration mapping targets the Axolotl source `1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1`, not an approved environment lock:
+Configuration mapping targets the Axolotl source `e7207a8ebb77e0652eee29ed2cc65bc7be14f22d`, not an approved environment lock:
 
-- [Local JSON and YAML loading](https://github.com/axolotl-ai-cloud/axolotl/blob/1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1/src/axolotl/cli/config.py)
-- [Local dataset loading](https://github.com/axolotl-ai-cloud/axolotl/blob/1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1/src/axolotl/utils/data/shared.py)
-- [Completion text strategy](https://github.com/axolotl-ai-cloud/axolotl/blob/1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1/src/axolotl/prompt_strategies/completion.py)
-- [Model and NF4 loading](https://github.com/axolotl-ai-cloud/axolotl/blob/1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1/src/axolotl/loaders/model.py)
-- [Reporting and upload configuration](https://github.com/axolotl-ai-cloud/axolotl/blob/1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1/src/axolotl/core/builders/base.py)
+- [Local JSON and YAML loading](https://github.com/axolotl-ai-cloud/axolotl/blob/e7207a8ebb77e0652eee29ed2cc65bc7be14f22d/src/axolotl/cli/config.py)
+- [Local dataset loading](https://github.com/axolotl-ai-cloud/axolotl/blob/e7207a8ebb77e0652eee29ed2cc65bc7be14f22d/src/axolotl/utils/data/shared.py)
+- [Completion text strategy](https://github.com/axolotl-ai-cloud/axolotl/blob/e7207a8ebb77e0652eee29ed2cc65bc7be14f22d/src/axolotl/prompt_strategies/completion.py)
+- [Model and NF4 loading](https://github.com/axolotl-ai-cloud/axolotl/blob/e7207a8ebb77e0652eee29ed2cc65bc7be14f22d/src/axolotl/loaders/model.py)
+- [Reporting and upload configuration](https://github.com/axolotl-ai-cloud/axolotl/blob/e7207a8ebb77e0652eee29ed2cc65bc7be14f22d/src/axolotl/core/builders/base.py)
 
 ## LLM training qualification
 
@@ -190,7 +190,7 @@ Keep host identities, paths, datasets, generated text and raw evidence private. 
 
 ### Environment and backend decision
 
-[Dependency input](../training/axolotl/requirements.in) supplies the local SFT and LoRA worker subset, Torch 2.14.0 and build tools. It omits Gradio, Trackio, s3fs, gcsfs, adlfs, ocifs, lm_eval and openenv-core, and overrides python-dotenv. CI permits exactly these nine deviations (eight absent distributions, one override). Floors: fsspec >=2026.6.0, Pillow >=13, python-dotenv >=1.2.2, filelock >=4.3.0 and opentelemetry-api >=1.45.2.
+[Dependency input](../training/axolotl/requirements.in) supplies the local SFT and LoRA worker subset, Torch 2.14.0 and build tools. It omits Gradio, Trackio, s3fs, gcsfs, adlfs, ocifs, lm_eval and openenv-core. CI permits exactly these eight deviations, all absent distributions. Floors: fsspec >=2026.6.0, Pillow >=13, python-dotenv >=1.2.2, filelock >=4.3.0, opentelemetry-api >=1.45.2 and transformers >=5.25.0.
 
 The input also adds torchvision 0.29.0, the release for Torch 2.14.0, because the video processor of the presets needs it. Axolotl does not declare torchvision, so this addition is not a deviation.
 
@@ -205,7 +205,7 @@ For a dedicated environment, use an absolute `PYTHON` path and install the lock 
 ```sh
 uv pip sync --python "${PYTHON:?}" --require-hashes training/axolotl/requirements.txt
 uv pip install --python "$PYTHON" --no-deps --no-build-isolation \
-  'axolotl @ git+https://github.com/axolotl-ai-cloud/axolotl.git@1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1'
+  'axolotl @ git+https://github.com/axolotl-ai-cloud/axolotl.git@e7207a8ebb77e0652eee29ed2cc65bc7be14f22d'
 "$PYTHON" -I -S -B training/axolotl/check_environment.py
 sudo unshare --net -- timeout 300 "$PYTHON" training/axolotl/smoke.py
 ```
@@ -214,7 +214,7 @@ Installation needs pinned-artifact access. CPU smoke exercises actual setup, tra
 
 The smoke runs on the CPU and blocks flash-linear-attention, so transformers uses its Torch path for the linear-attention layers. The smoke does not test the flash-linear-attention kernels. The reload checks that the saved adapter keys match the base modules. The smoke runs in an offline namespace with a 300-second limit, because a run with a cold file cache can take more than 120 seconds. This tests dependency updates, not GPU suitability or production CUDA reload and generation.
 
-`pip check` reports nine intentional deviations. Use the exact checker. Never ignore other failures or edit installed metadata.
+`pip check` reports eight intentional deviations. Use the exact checker. Never ignore other failures or edit installed metadata.
 
 Regenerate only for explicit dependency updates with uv 0.13.4:
 
@@ -229,13 +229,13 @@ Dependabot updates the lock with pip-compile. Thus the lock has the pip-compile 
 
 After a manual compile, put the `setuptools` pin below that comment again. Without the comment, Dependabot deletes the pin and the Axolotl build fails.
 
-Install the noneditable Axolotl 0.21.0 at the pinned commit with `--no-deps`. Preserve genuine VCS `direct_url.json`. Inventoried regular `bin/python3` and `lib/pythonX.Y/site-packages` are necessary, not a symlinked virtualenv. Separately record interpreter, stdlib and shared-library hashes and provenance.
+Install the noneditable Axolotl 0.22.0 at the pinned commit with `--no-deps`. Preserve genuine VCS `direct_url.json`. Inventoried regular `bin/python3` and `lib/pythonX.Y/site-packages` are necessary, not a symlinked virtualenv. Separately record interpreter, stdlib and shared-library hashes and provenance.
 
 Source review dated 2026-10-22 identifies constraints, not a performance winner:
 
 | Candidate source | Verified integration constraint | Remaining evidence |
 | --- | --- | --- |
-| [Axolotl 1f1eb05](https://github.com/axolotl-ai-cloud/axolotl/blob/1f1eb05a391c43e65c1c5ee7ec6ea1b8a841d5d1/pyproject.toml) | Python >=3.12. Transformers 5.20.1, Datasets 5.0.1, PEFT 0.21.2, TRL 1.14.1. Existing supervised worker targets this source | Complete installed closure, both recipes, resource measurements |
+| [Axolotl 0.22.0 e7207a8](https://github.com/axolotl-ai-cloud/axolotl/blob/e7207a8ebb77e0652eee29ed2cc65bc7be14f22d/pyproject.toml) | Python >=3.12. Transformers 5.27.0, Datasets 5.2.0, PEFT 0.22.0, TRL 1.19.0. Existing supervised worker targets this source | Complete installed closure, both recipes, resource measurements |
 | [TRL 1.14.1 fd74bbc](https://github.com/huggingface/trl/blob/fd74bbc7b5f852a70d4cc94377e0a8f94392fda1/pyproject.toml) with PEFT | Python >=3.10. Datasets >=4.7.0 and Transformers >=4.56.2. Independent reference adapter still needs qualification | Equal tokenization, loss, optimizer steps, export and fresh reload |
 | [Unsloth 356721b](https://github.com/unslothai/unsloth/blob/356721b31ebef3c1c0fcb8d53572c5be3d6eba89/pyproject.toml) | Its training extra caps Transformers at 5.17.0 and Datasets below 5.0.0. Cannot share this Axolotl environment | Separate resolved closure, equal recipe and measured comparison |
 

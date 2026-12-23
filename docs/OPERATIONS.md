@@ -17,6 +17,14 @@ Install a verified release `.deb` with the distribution package manager. Open **
 
 Applications, environments and models must already exist. Setup never installs, updates or downloads them. Other installation controls remain future work. ComfyUI workflows choose their models.
 
+The vLLM model card has a `Where to get a model` button. It opens a section, and the section opens by itself when the installation lists no model. It tells you to download a model from Hugging Face in the safetensors format, and shows an `hf download` command to copy.
+
+When you already chose a model, the command puts the new model into its own folder beside it.
+
+Discovery reads the GPU memory with `nvidia-smi --query-gpu=memory.total`. When it has the memory, the section also gives the largest model size. This size is about 75% of the memory of the largest GPU. The rest is for the context.
+
+After the download, select `Check again`: setup lists the new folder beside the models that you chose. When you chose no model yet, select `Choose another model…` and choose the new folder.
+
 Setup rejects unsupported Shell versions or sessions. A new system-wide extension can need logout and login for discovery. Then enable **LLM Workload Supervisor** in GNOME Extensions. Setup enables future-login reconciliation without `--now`: a oneshot, not a UI daemon.
 
 The OS home of the effective account fixes `~/.config/llm-workload-supervisor/operator.json`. Ambient HOME and XDG overrides cannot choose runtime configuration. SQLite holds the accepted catalog and opaque revision. Setup owns `catalog.json` for setup and backup only. Ordinary controls ignore mirror edits.
@@ -539,7 +547,9 @@ Versions are canonical nonzero unsigned 64-bit decimal strings, never JavaScript
 
 Backend and client reject unknown request and response fields. Evolve peers together. Incompatible shapes need protocol-version changes. New actions can have separate shapes. Older backends return `invalid_request`.
 
-Status and mutations share the nonblocking controller gate: `busy` queues nothing. Error codes: `invalid_request`, `unsupported_version`, `incompatible_configuration`, `stale_state`, `wrong_owner`, `busy`, `recovery_required`, `timeout`, `unavailable`, `deferred`, `gpu_in_use`, `gpu_check_failed`, `not_permitted`. Errors omit status except deferred activation.
+Status and mutations share the nonblocking controller gate: `busy` queues nothing. Error codes: `invalid_request`, `unsupported_version`, `incompatible_configuration`, `stale_state`, `wrong_owner`, `busy`, `recovery_required`, `timeout`, `unavailable`, `deferred`, `gpu_in_use`, `gpu_check_failed`, `not_permitted`, `model_check_required`. Errors omit status except deferred activation.
+
+`model_check_required` refuses a start before any change: the stored model check result of the target does not allow its launch, or there is no result. The current workload keeps running. GPU Control then offers the `Check model` action. It runs `llm-setup model-check` for that workload. A refusal in the start step, after the unload, keeps the usual transition failure.
 
 `gpu_in_use` and `gpu_check_failed` add `gpuCheck`. See [other programs on the GPU](#other-programs-on-the-gpu). Invalid envelopes can have empty correlation IDs. Errors expose neither profile paths nor runtime output.
 
@@ -713,6 +723,7 @@ Lost response means uncertain outcome: fetch fresh status before deciding. SIGKI
 | Stop and Return | Confirms stopping work and Supervisor Idle |
 | User selection | Immediate. Active workload is a no-op. Menus use configured labels |
 | GPU in use | A refused start shows the target, then each process with name, PID, user and GPU memory, and **Retry**. A failed check shows its failure, never a free GPU |
+| Model check needed | A start that the model check refuses shows the target and the `Check model` action. The check shows the file that it reads and the `Stop check` action. After a check that allows the launch, **Retry** starts the workload. A result that blocks the launch has no Retry: **Manage workloads** shows its details. The lock screen does not offer the `Check model` action |
 | Close it | Only for a `closable` process. Confirms, then requests SIGTERM and shows the check again |
 | Auto-idle after inactivity | One global [idle policy](#operator-settings), not a setting per workload. Off by default. Switching it on sets 60 minutes |
 | Idle timeout | Shows only with the policy on. Offers 15, 30, 60, 120 or 240 minutes. No free-text entry |
@@ -735,6 +746,7 @@ Run `npm test --prefix clients/gnome` for contract, model and mock lifecycle tes
 - Third-workload selection, active no-op and repeated pending clicks.
 - Auto-idle on, a different timeout and off. Check each policy with `llm-mode show-settings`.
 - A start refused by another program on the GPU: **Close it** for a process of the desktop account, no Close for other accounts, and **Retry**.
+- A start refused by its model check: the `Check model` action, its progress and the `Stop check` action. After a check that allows the launch, **Retry**.
 - Stale and faulted observations.
 - Disable/re-enable and Shell restart during admitted work.
 
