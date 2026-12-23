@@ -100,8 +100,8 @@ key, so the checks refuse the model. Such a model can also have a
 `tokenizer-compat` folder with a plain tokenizer that needs no code.
 
 A managed launch can use that tokenizer. The option is `tokenizerCompat` in
-the launch, and it is off by default. In setup, the check box "Use the
-compatible tokenizer (no custom code)" sets it. The check box shows only for
+the launch, and it is off by default. In setup, the
+`Use the compatible tokenizer (no custom code)` check box sets it. The check box shows only for
 a model folder that has a usable `tokenizer-compat` folder. Setup does not
 change the model folder.
 

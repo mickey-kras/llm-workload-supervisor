@@ -198,7 +198,7 @@ GPU memory use is 0.50 to 0.95, shown as the exact rendered value (default 0.90)
 
 A check box sets the `hf` tokenizer mode (`--tokenizer-mode hf`). Keep it off, unless vLLM picks a mode that refuses the pinned chat template.
 
-On the models page, the check box "Use the compatible tokenizer (no custom code)" shows for a model folder that has a `tokenizer-compat` folder. It is off by default. Turn it on for a model whose own tokenizer needs Python code, such as Qwen4. The launch then uses `--tokenizer-mode hf`. Run the model checks again after you change this choice, because a stored result applies to one choice only.
+On the models page, the `Use the compatible tokenizer (no custom code)` check box shows for a model folder that has a `tokenizer-compat` folder. It is off by default. Turn it on for a model such as Qwen4, because the tokenizer of that model runs Python code. The launch then uses `--tokenizer-mode hf`. Run the model checks again after you change this choice, because a stored result applies to one choice only.
 
 A hybrid model has state layers, such as Mamba or linear attention layers. Qwen3.8 and Qwen4 are examples. vLLM keeps one state block for each running sequence. Its default of 256 sequences can need more blocks than fit on the GPU, and the engine then fails at start. Setup reads `config.json` of the model. For a hybrid model with an empty field, setup renders 64 sequences, and the review shows the limit. A value that you set stays.
 
