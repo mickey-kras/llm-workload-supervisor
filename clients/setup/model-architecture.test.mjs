@@ -16,8 +16,12 @@ const removed = {id: '/models/Mamba', label: 'Mamba', locality: 'local', archite
 const unlistedText = 'This vLLM does not list Qwen9ForCausalLM, the architecture of this model. The model can fail to load. Update vLLM, or choose another model.';
 const removedText = 'vLLM removed support for MambaForCausalLM, the architecture of this model, in version 0.34.0. The model does not load in this vLLM. Choose another model.';
 
-async function models(list) {
-    const ui = await launch({deferAction: 'unused', responses: {discover: {request: structuredClone(request), units: [], applications: [vllm(list)]}, fingerprint: {sha256: 'fresh'}}});
+const managed = models => ({app: 'vllm', label: 'vLLM', sourceKind: 'owned', reference: '/opt/vllm/bin/vllm', referenceKind: 'application', installed: true, recognized: true,
+    configurationStatus: 'model-required', instanceStatus: 'installed', inventoryStatus: 'available', models,
+    binding: {instance: 'local', owned: {executable: '/opt/vllm/bin/vllm', port: 9000}}});
+
+async function models(list, candidate = vllm) {
+    const ui = await launch({deferAction: 'unused', responses: {discover: {request: structuredClone(request), units: [], applications: [candidate(list)]}, fingerprint: {sha256: 'fresh'}}});
     ui.edit(ui.by('Use vLLM'), 'active', true);
     await ui.by('Continue').emit('clicked');
     assert.equal(heading(ui).label, 'Choose models');
@@ -43,6 +47,23 @@ test('the model list marks the models that this vLLM cannot load, and the choice
     ui.edit(ui.by('Model'), 'selected', 2);
     await ui.by('Continue').emit('clicked');
     assert.notEqual(heading(ui).label, 'Choose models', 'the warning does not block the choice');
+});
+
+test('the warning follows the launch fields of a managed launch', async () => {
+    const ui = await models([listed, newer], managed);
+    ui.edit(ui.by('Model'), 'selected', 2);
+    assert.equal(note(ui).label, unlistedText);
+    ui.edit(ui.by('Model directory'), 'text', listed.id);
+    assert.equal(ui.visible(note(ui)), false, 'a listed model folder clears the warning');
+    ui.edit(ui.by('Model directory'), 'text', newer.id);
+    assert.equal(note(ui).label, unlistedText);
+    assert.equal(ui.visible(note(ui)), true);
+    ui.edit(ui.by('Installed executable'), 'text', '/opt/new/bin/vllm');
+    assert.equal(ui.visible(note(ui)), false, 'the advice is about another vLLM');
+    assert.deepEqual(choices(ui), ['Choose a model...', 'Llama', 'Qwen9']);
+    ui.edit(ui.by('Installed executable'), 'text', '/opt/vllm/bin/vllm');
+    assert.equal(ui.visible(note(ui)), true);
+    assert.deepEqual(choices(ui), ['Choose a model...', 'Llama', 'Qwen9 (not listed by this vLLM)']);
 });
 
 test('advice comes only from checked discovery fields', () => {
