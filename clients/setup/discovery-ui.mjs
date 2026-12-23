@@ -229,10 +229,13 @@ class DraftEditor {
             const managed = Boolean(this.draft.snapshot().binding?.owned);
             if (managed && this.model) {
                 // An executable that the user chose has no discovery
-                // candidate: the draft and the listed models stand in.
-                const base = this.lastCandidate ?? {binding: this.draft.snapshot().binding, models: this.models};
+                // candidate of its own, and an earlier candidate can be of
+                // a service: the draft and the listed models then stand in.
+                const own = this.lastCandidate?.binding?.owned ? this.lastCandidate : null;
+                const base = own ?? {binding: this.draft.snapshot().binding, models: this.lastCandidate ? [] : this.models};
                 const shown = {...base, models: mergeLibraryModels(base.models ?? [], library.models)};
-                if (this.lastCandidate) this.lastCandidate = shown;
+                if (own) this.lastCandidate = shown;
+                this.chosenLibrary = library.folder;
                 this.showModels(shown);
                 this.changed(this.draft.snapshot());
             }
@@ -241,6 +244,13 @@ class DraftEditor {
             this.sayLibrary('Setup could not read the models folder. Choose another folder.');
             this.reportError('Setup could not read the models folder. Choose another folder.', error);
         }
+    }
+    // relistLibrary lists the models folder of this session again after
+    // Check again, because a check of one executable lists no folder. A
+    // model that the user downloaded since then shows too.
+    relistLibrary() {
+        if (this.chosenLibrary && this.draft.snapshot().binding?.owned) return this.useModelLibrary(this.chosenLibrary);
+        return null;
     }
     // sayLibrary shows the result of the models folder on the status line
     // of the settings page and, on the models step, in the model card.
@@ -415,7 +425,7 @@ class DraftEditor {
                 this.ownedFields.selectLaunch();
             },
             setProbeGuidance: guidance => this.probeGuidance = guidance, clearOwnedReference: () => this.clearOwnedReference(), selectOwnedReference: (path, kind) => this.selectOwnedReference(path, kind)});
-        this.refresh = addRefreshButton({Gtk: this.Gtk, group: {add: child => this.settings.pages.get('configuration').append(child)}, draft: this.draft, status: this.status, command: this.command, show: (candidate) => this.show(candidate), reportError: this.reportError, guidance: () => this.probeGuidance, checking: busy => this.settings.checking(busy), inspectService: async input => {
+        this.refresh = addRefreshButton({Gtk: this.Gtk, group: {add: child => this.settings.pages.get('configuration').append(child)}, draft: this.draft, status: this.status, command: this.command, show: (candidate) => { this.show(candidate); this.relistLibrary(); }, reportError: this.reportError, guidance: () => this.probeGuidance, checking: busy => this.settings.checking(busy), inspectService: async input => {
             const discovery = JSON.parse(await this.command(['/usr/bin/llm-setup', 'discover']));
             if (this.discovered) this.discovered(discovery);
             else this.updateDiscovery(discovery);

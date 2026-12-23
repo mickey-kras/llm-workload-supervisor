@@ -76,6 +76,33 @@ test('an executable chosen by hand lists the models of the folder too', async ()
     assert.deepEqual(choices(ui), ['Choose a model...', 'Llama', 'Qwen9 (not listed by this vLLM)'], 'a second choice lists each model once');
 });
 
+test('an executable chosen in place of a service lists the folder, not the model of the service', async () => {
+    const paths = ['/installed/vllm', '/models'];
+    const ui = await launch({deferAction: 'unused', filePath: () => paths.shift(),
+        responses: {discover: {request: structuredClone(request), units: [], applications: [service]}, fingerprint: {sha256: 'fresh'}, 'model-library': {version: 1, folder: '/models', models: [llama, qwen]}}});
+    await ui.click('Settings for vLLM'); await ui.click('Change installation…'); await ui.click('Choose installed executable…');
+    await ui.by('Choose your models folder…').emit('clicked');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(choices(ui), ['Choose a model...', 'Llama', 'Qwen9 (not listed by this vLLM)']);
+    assert.equal(ui.by('Model').visible, true);
+});
+
+test('Check again lists the models folder of this session again', async () => {
+    const paths = ['/installed/vllm', '/models'];
+    const found = [[llama], [llama, qwen]];
+    const ui = await launch({deferAction: 'unused', filePath: () => paths.shift(),
+        responses: {discover: {request: structuredClone(request), units: [], applications: []}, 'model-library': () => ({version: 1, folder: '/models', models: found.shift()}),
+            probe: {...managed([]), reference: '/installed/vllm', binding: {instance: 'local', owned: {executable: '/installed/vllm', port: 9000}}}}});
+    await ui.click('Settings for vLLM'); await ui.click('Change installation…'); await ui.click('Choose installed executable…');
+    await ui.by('Choose your models folder…').emit('clicked');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(choices(ui).slice(1), ['Llama']);
+    await ui.by('Check again').emit('clicked');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(ui.calls.filter(item => item.argv[1] === 'model-library').length, 2);
+    assert.deepEqual(choices(ui).slice(1), ['Llama', 'Qwen9 (not listed by this vLLM)'], 'a model downloaded since then shows');
+});
+
 test('a second choice of the folder keeps the listed models once', async () => {
     const ui = await modelsStep(managed([mamba, llama]), {responses: {'model-library': {version: 1, folder: '/models', models: [llama, qwen]}}});
     await chooseFolder(ui);
