@@ -12,7 +12,9 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"runtime"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -246,20 +248,54 @@ var downloadExcluded = []string{
 	"*.gguf", "*.onnx", "*.onnx_data", "*.h5", "*.msgpack", "*.ot", "*.tflite",
 }
 
-// downloadCommand prepares hf in its own process group. The group stops
-// when setup stops it, and hf stops when setup dies.
-func downloadCommand(ctx context.Context, home, tool, model, target string, stderr *tailBuffer) *exec.Cmd {
-	arguments := []string{"download", model, "--repo-type", "model", "--local-dir", target}
+func downloadEnv(home string) []string {
+	env := []string{"HOME=" + home, "PATH=/usr/local/bin:/usr/bin:/bin", "HF_HUB_DISABLE_TELEMETRY=1"}
+	for _, name := range downloadEnvironment {
+		if value, set := os.LookupEnv(name); set {
+			env = append(env, name+"="+value)
+		}
+	}
+	return env
+}
+
+// downloadVersionTimeout bounds the hf version command.
+const downloadVersionTimeout = 30 * time.Second
+
+var downloadVersionPattern = regexp.MustCompile(`(?:^|[^0-9.])([0-9]{1,4})\.[0-9]{1,4}`)
+
+// excludeArguments returns the --exclude arguments for the hf command tool.
+// Releases of huggingface_hub before 1.0 take all patterns after one
+// --exclude, and keep only the last of repeated options. Later releases
+// take one pattern for each --exclude. Thus setup reads the version first,
+// and refuses a tool whose version it cannot read.
+func excludeArguments(ctx context.Context, home, tool string) ([]string, error) {
+	ctx, cancel := context.WithTimeout(ctx, downloadVersionTimeout)
+	defer cancel()
+	output := &tailBuffer{}
+	command := exec.CommandContext(ctx, tool, "version")
+	command.Env, command.Stdout, command.Stderr = downloadEnv(home), output, output
+	command.WaitDelay = 5 * time.Second
+	_ = command.Run()
+	found := downloadVersionPattern.FindSubmatch(output.data)
+	if found == nil {
+		return nil, errors.New("setup cannot read the version of the hf command. Update it with: pip install -U huggingface_hub")
+	}
+	if major, _ := strconv.Atoi(string(found[1])); major < 1 {
+		return append([]string{"--exclude"}, downloadExcluded...), nil
+	}
+	arguments := make([]string, 0, 2*len(downloadExcluded))
 	for _, pattern := range downloadExcluded {
 		arguments = append(arguments, "--exclude", pattern)
 	}
+	return arguments, nil
+}
+
+// downloadCommand prepares hf in its own process group. The group stops
+// when setup stops it, and hf stops when setup dies.
+func downloadCommand(ctx context.Context, home, tool, model, target string, excluded []string, stderr *tailBuffer) *exec.Cmd {
+	arguments := append([]string{"download", model, "--repo-type", "model", "--local-dir", target}, excluded...)
 	command := exec.CommandContext(ctx, tool, arguments...)
-	command.Env = []string{"HOME=" + home, "PATH=/usr/local/bin:/usr/bin:/bin", "HF_HUB_DISABLE_TELEMETRY=1"}
-	for _, name := range downloadEnvironment {
-		if value, set := os.LookupEnv(name); set {
-			command.Env = append(command.Env, name+"="+value)
-		}
-	}
+	command.Env = downloadEnv(home)
 	command.Dir = filepath.Dir(target)
 	command.Stderr = stderr
 	command.SysProcAttr = &syscall.SysProcAttr{Setpgid: true, Pdeathsig: syscall.SIGKILL}
@@ -312,12 +348,16 @@ func DownloadModel(ctx context.Context, home string, request ModelDownloadReques
 	if tool == "" {
 		return ModelDownload{}, errors.New("the hf command of Hugging Face is not installed. Install it with: pip install -U huggingface_hub")
 	}
+	excluded, err := excludeArguments(ctx, home, tool)
+	if err != nil {
+		return ModelDownload{}, err
+	}
 	target, err := downloadTarget(home, request.Folder, name, request.Model)
 	if err != nil {
 		return ModelDownload{}, err
 	}
 	stderr := &tailBuffer{}
-	if err := runDownload(ctx, downloadCommand(ctx, home, tool, request.Model, target, stderr), target, stderr, progress); err != nil {
+	if err := runDownload(ctx, downloadCommand(ctx, home, tool, request.Model, target, excluded, stderr), target, stderr, progress); err != nil {
 		return ModelDownload{}, err
 	}
 	library, err := SetModelLibrary(ctx, home, ModelLibraryRequest{Version: 1, Folder: request.Folder, Executable: request.Executable})

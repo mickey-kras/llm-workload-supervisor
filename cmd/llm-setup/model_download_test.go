@@ -17,7 +17,7 @@ func TestModelDownloadActionWritesProgressThenTheResult(t *testing.T) {
 	if err := os.MkdirAll(bin, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	script := "#!/bin/sh\nmkdir -p \"$6\" && printf '{}' > \"$6/config.json\" && sleep 1.3\n"
+	script := "#!/bin/sh\nif [ \"$1\" = version ]; then echo 1.4.0; exit 0; fi\nmkdir -p \"$6\" && printf '{}' > \"$6/config.json\" && sleep 1.3\n"
 	if err := os.WriteFile(filepath.Join(bin, "hf"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}

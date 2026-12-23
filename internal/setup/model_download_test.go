@@ -19,11 +19,17 @@ func fakeHF(t *testing.T, body string) string {
 	if err := os.MkdirAll(bin, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(bin, "hf"), []byte("#!/bin/sh\n"+body+"\n"), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(bin, "hf"), []byte("#!/bin/sh\n"+fakeHFVersion+body+"\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	return filepath.Join(bin, "vllm")
 }
+
+// fakeHFVersion answers hf version as a release with one pattern for
+// each --exclude does.
+const fakeHFVersion = `if [ "$1" = version ] && [ -z "$HF_FAKE_VERSION" ]; then echo 1.4.0; exit 0; fi
+if [ "$1" = version ]; then echo "$HF_FAKE_VERSION"; exit 0; fi
+`
 
 const writeModel = `mkdir -p "$6" && printf '{}' > "$6/config.json" && printf 'weights' > "$6/model.safetensors" && printf '%s %s %s %s %s\n' "$1" "$2" "$3" "$4" "$5" > "$6/arguments"`
 
@@ -249,19 +255,39 @@ func TestModelDownloadRecordsAreOneFileForEachFolder(t *testing.T) {
 }
 
 func TestDownloadLeavesCodePickleAndOtherWeightFormatsOnTheServer(t *testing.T) {
-	root := t.TempDir()
 	executable := fakeHF(t, `mkdir -p "$6" && printf '%s' "$*" > "$6/all"`)
-	if _, err := DownloadModel(context.Background(), t.TempDir(), ModelDownloadRequest{Version: 1, Model: "org/model", Folder: root, Executable: executable}, nil); err != nil {
-		t.Fatal(err)
+	download := func(t *testing.T) (string, error) {
+		root := t.TempDir()
+		_, err := DownloadModel(context.Background(), t.TempDir(), ModelDownloadRequest{Version: 1, Model: "org/model", Folder: root, Executable: executable}, nil)
+		all, _ := os.ReadFile(filepath.Join(root, "model", "all"))
+		return string(all), err
 	}
-	all, _ := os.ReadFile(filepath.Join(root, "model", "all"))
-	for _, pattern := range []string{"*.py", "*.bin", "*.pt", "*.pth", "*.pkl", "*.ckpt", "*.gguf", "*.onnx"} {
-		if !strings.Contains(string(all), " --exclude "+pattern) {
-			t.Errorf("no exclude of %s in %q", pattern, all)
+	// A release from 1.0 takes one pattern for each --exclude.
+	all, err := download(t)
+	if err != nil || strings.Count(all, " --exclude ") != len(downloadExcluded) || !strings.Contains(all, " --exclude *.py --exclude *.bin ") {
+		t.Fatalf("arguments = %q, %v", all, err)
+	}
+	// An earlier release keeps only the last of repeated options.
+	downloadEnvironment = append(downloadEnvironment, "HF_FAKE_VERSION")
+	t.Cleanup(func() { downloadEnvironment = downloadEnvironment[:len(downloadEnvironment)-1] })
+	t.Setenv("HF_FAKE_VERSION", "huggingface_hub version: 0.36.0")
+	all, err = download(t)
+	if err != nil || strings.Count(all, "--exclude") != 1 || !strings.HasSuffix(all, " --exclude "+strings.Join(downloadExcluded, " ")) {
+		t.Fatalf("arguments = %q, %v", all, err)
+	}
+	for _, text := range []string{all, strings.Join(downloadExcluded, " ")} {
+		if strings.Contains(text, "safetensors") || strings.Contains(text, "--include") {
+			t.Fatalf("arguments = %q", text)
 		}
 	}
-	if strings.Contains(string(all), "safetensors") || strings.Contains(string(all), "--include") {
-		t.Fatalf("arguments = %q", all)
+	// A tool without a version downloads nothing and reserves no folder.
+	t.Setenv("HF_FAKE_VERSION", "no version here")
+	root := t.TempDir()
+	if _, err := DownloadModel(context.Background(), t.TempDir(), ModelDownloadRequest{Version: 1, Model: "org/model", Folder: root, Executable: executable}, nil); err == nil || !strings.Contains(err.Error(), "cannot read the version of the hf command") {
+		t.Fatalf("err = %v", err)
+	}
+	if entries, _ := os.ReadDir(root); len(entries) != 0 {
+		t.Fatalf("a refused tool left %v", entries)
 	}
 }
 

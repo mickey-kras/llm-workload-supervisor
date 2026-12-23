@@ -25,7 +25,7 @@ To download a model in setup, enter its name from the model page in the form `OR
 
 Setup downloads only into a new folder, or into a folder where it started the same model before. Setup records each of these folders in a file in `~/.config/llm-workload-supervisor/model-downloads`. It refuses a folder that exists for another reason, such as a model of the same name from another organization. Move or rename that folder first.
 
-Setup runs `llm-setup model-download` as the desktop account. This action runs the `hf` command of Hugging Face with the model name and the folder. It looks for `hf` beside the vLLM executable first, then in `~/.local/bin`, `/usr/local/bin` and `/usr/bin`. When there is no `hf` command, the action says how to install it.
+Setup runs `llm-setup model-download` as the desktop account. This action runs the `hf` command of Hugging Face with the model name and the folder. It looks for `hf` beside the vLLM executable first, then in `~/.local/bin`, `/usr/local/bin` and `/usr/bin`. When there is no `hf` command, the action says how to install it. It reads the version of the `hf` command first, because the form of the options changed in release 1.0.
 
 A download leaves Python files, pickle files and other weight formats on the server, such as `.bin`, `.pt`, `.gguf` and `.onnx` files. The model checks refuse code and pickle files, and vLLM reads none of the other formats. A repository that has more folders can still fail the file check. The check names the folder to move.
 
