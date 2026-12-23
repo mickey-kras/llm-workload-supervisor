@@ -36,7 +36,7 @@ func (c Checker) Run(ctx context.Context, r Request) (Record, error) {
 	if !modelPattern.MatchString(r.Model) || !cleanAbsolute(r.Root) {
 		return Record{}, errors.New("model check needs a model ID and a clean absolute root")
 	}
-	files, stats, leftOut, reason, err := InventoryWithStats(withTracker(ctx, c.Progress), r.Root)
+	listing, err := InventoryWithStats(withTracker(ctx, c.Progress), r.Root)
 	if err := Stopped(ctx); err != nil {
 		return Record{}, err
 	}
@@ -44,17 +44,18 @@ func (c Checker) Run(ctx context.Context, r Request) (Record, error) {
 		return Record{}, fmt.Errorf("model files cannot be inventoried: %w", err)
 	}
 	record := Record{
-		Version: RecordVersion, Model: r.Model, Root: r.Root, Files: files, FileStats: stats, LeftOut: leftOut,
-		Checker: c.Version, Configuration: CurrentConfiguration(), CheckedAt: c.now(),
+		Version: RecordVersion, Model: r.Model, Root: r.Root, Files: listing.Files, FileStats: listing.Stats, LeftOut: listing.LeftOut,
+		ProblemFiles: listing.ProblemFiles,
+		Checker:      c.Version, Configuration: CurrentConfiguration(), CheckedAt: c.now(),
 	}
-	allow := outcome(CheckAllowlist, reason, err)
+	allow := outcome(CheckAllowlist, listing.Reason, err)
 	if allow.Outcome == OutcomePassed {
-		reason, err := checkAllowlist(ctx, r.Root, files)
-		allow = outcome(CheckAllowlist, reason, err)
+		names, reason, err := checkAllowlist(ctx, r.Root, listing.Files)
+		allow, record.ProblemFiles = outcome(CheckAllowlist, reason, err), names
 	}
 	results := []Check{allow}
 	if allow.Outcome == OutcomePassed {
-		result, reason, err := checkTemplate(ctx, r.Root, files)
+		result, reason, err := checkTemplate(ctx, r.Root, listing.Files)
 		check := outcome(CheckTemplate, reason, err)
 		if check.Outcome == OutcomePassed {
 			record.ChatTemplateSHA256, record.TemplateFile = result.pin, result.file

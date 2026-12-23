@@ -120,7 +120,10 @@ type Record struct {
 	// LeftOut names, in name order, the top-level files that no loader
 	// reads, such as README.md or a quantizer report. The check does not
 	// hash them and the model view of a launch does not show them.
-	LeftOut            []string `json:"leftOut,omitempty"`
+	LeftOut []string `json:"leftOut,omitempty"`
+	// ProblemFiles names, in name order, the top-level entries that the
+	// file allowlist refused. A result of an earlier release has none.
+	ProblemFiles       []string `json:"problemFiles,omitempty"`
 	Status             Status   `json:"status"`
 	Coverage           Coverage `json:"coverage"`
 	Checks             []Check  `json:"checks"`
@@ -160,6 +163,9 @@ func (r Record) Validate() error {
 	}
 	if !validLeftOut(r.LeftOut, r.Files) {
 		return fmt.Errorf("model check record needs valid left-out names in name order, at most %d", MaxModelFiles)
+	}
+	if !validProblemFiles(r.ProblemFiles, r.Checks[0]) {
+		return errors.New("model check record has problem files that do not follow from the file allowlist check")
 	}
 	if !r.validTemplate() {
 		return errors.New("model check record has template fields that do not follow from the template check")
@@ -201,6 +207,23 @@ func validLeftOut(names []string, files map[string]string) bool {
 			return false
 		}
 		if _, checked := files[name]; checked {
+			return false
+		}
+	}
+	return true
+}
+
+// validProblemFiles needs distinct names in name order, and only for a file
+// allowlist check that did not pass. An empty list is nil, as in validLeftOut.
+func validProblemFiles(names []string, allowlist Check) bool {
+	if names == nil {
+		return true
+	}
+	if len(names) == 0 || len(names) > MaxModelFiles+1 || allowlist.Outcome == OutcomePassed {
+		return false
+	}
+	for i, name := range names {
+		if !displayableName(name) || (i > 0 && names[i-1] >= name) {
 			return false
 		}
 	}

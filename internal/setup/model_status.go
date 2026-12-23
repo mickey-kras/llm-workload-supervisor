@@ -50,7 +50,8 @@ const (
 )
 
 // ModelStatusEntry is the read-only check status of one workload. It holds
-// no path, file name or template text: the desktop shows it as is.
+// no path or template text, and names files only in LeftOut and
+// ProblemFiles: the desktop shows it as is.
 // Identity is the SHA-256 of the model directory path or the model ID of
 // the accepted launch, see ModelIdentity. It is not a digest of the files.
 // TemplateSHA256 is the chat template pin of the accepted launch. The
@@ -70,7 +71,10 @@ type ModelStatusEntry struct {
 	// LeftOut names the top-level files of the model directory that the
 	// check left out: no loader reads them and the model view of the launch
 	// does not show them. The setup client lists them; they never block.
-	LeftOut        []string `json:"leftOut,omitempty"`
+	LeftOut []string `json:"leftOut,omitempty"`
+	// ProblemFiles names the top-level entries of the model directory that
+	// the file allowlist refused, so the operator can correct them.
+	ProblemFiles   []string `json:"problemFiles,omitempty"`
 	Identity       string   `json:"identity,omitempty"`
 	TemplateSHA256 string   `json:"templateSHA256,omitempty"`
 	// CheckAvailable marks an LLM workload with a model directory, which
@@ -222,7 +226,7 @@ func describeRecord(entry *ModelStatusEntry, record modelcheck.Record, root, pin
 	}
 	checkedAt := record.CheckedAt
 	entry.Coverage, entry.Checker, entry.CheckedAt, entry.Checks = record.Coverage, record.Checker, &checkedAt, record.Checks
-	entry.LeftOut = record.LeftOut
+	entry.LeftOut, entry.ProblemFiles = record.LeftOut, record.ProblemFiles
 	entry.LaunchBlocked = record.AllowLaunch(root, pin, view) != nil
 }
 

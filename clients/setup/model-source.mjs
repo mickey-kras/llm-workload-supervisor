@@ -7,13 +7,23 @@ const WEIGHT_SHARE = 0.75;
 const MAX_FOLDER = 4096;
 const UNSAFE = /[\p{Cc}\u202a-\u202e\u2066-\u2069]/u;
 
+// A single quote inside a single-quoted POSIX shell word.
+const QUOTED_QUOTE = String.raw`'\''`;
+
 // shellQuote quotes a folder for a POSIX shell.
 function shellQuote(text) {
-    return /^[\w./-]+$/.test(text) ? text : `'${text.replaceAll("'", "'\\''")}'`;
+    return /^[\w./-]+$/.test(text) ? text : `'${text.replaceAll("'", QUOTED_QUOTE)}'`;
 }
 
 function usableFolder(folder) {
     return typeof folder === 'string' && folder.startsWith('/') && folder.length <= MAX_FOLDER && !UNSAFE.test(folder);
+}
+
+// withoutTrailingSlashes uses a plain scan, which stays linear.
+function withoutTrailingSlashes(folder) {
+    let end = folder.length;
+    while (end > 0 && folder[end - 1] === '/') end--;
+    return folder.slice(0, end);
 }
 
 // fitText is the size advice for the largest GPU, or '' when its memory is
@@ -30,7 +40,7 @@ export function fitText(gpuMemoryMiB) {
 // ComfyUI workflows do.
 export function modelSource(app, {libraries = [], gpuMemoryMiB = 0} = {}) {
     if (app !== 'vllm') return null;
-    const folder = libraries.find(usableFolder)?.replace(/\/+$/, '');
+    const folder = withoutTrailingSlashes(libraries.find(usableFolder) ?? '');
     const target = folder ? `${shellQuote(folder)}/MODEL` : '/path/to/models/MODEL';
     return {
         text: [

@@ -141,35 +141,37 @@ func bindableName(name string) bool {
 // checkAllowlist checks the inventoried files in name order. It reads each
 // JSON file and rejects duplicate keys and remote code keys at any depth.
 // digests are the inventory SHA-256 values, so the bytes that it reads must
-// still match them.
-func checkAllowlist(ctx context.Context, root string, digests map[string]string) (string, error) {
+// still match them. It also returns the names of the files that have the
+// problem: every file with a rejected name, or the one JSON file.
+func checkAllowlist(ctx context.Context, root string, digests map[string]string) ([]string, string, error) {
 	names := sortedNames(digests)
 	weights := false
 	for _, name := range names {
 		if reason := allowed(name); reason != "" {
-			return reason, nil
+			same := slices.DeleteFunc(names, func(other string) bool { return allowed(other) != reason })
+			return displayableNames(same...), reason, nil
 		}
 		weights = weights || strings.HasSuffix(name, ".safetensors")
 	}
 	if !weights {
-		return ReasonNoWeights, nil
+		return nil, ReasonNoWeights, nil
 	}
 	if digests["config.json"] == "" {
-		return ReasonNoConfiguration, nil
+		return nil, ReasonNoConfiguration, nil
 	}
 	for _, name := range names {
 		if !strings.HasSuffix(name, ".json") {
 			continue
 		}
 		if err := ctx.Err(); err != nil {
-			return "", err
+			return nil, "", err
 		}
 		reason, err := checkJSON(ctx, filepath.Join(root, name), digests)
 		if err != nil || reason != "" {
-			return reason, err
+			return displayableNames(name), reason, err
 		}
 	}
-	return "", nil
+	return nil, "", nil
 }
 
 func checkJSON(ctx context.Context, file string, digests map[string]string) (string, error) {

@@ -8,7 +8,7 @@ import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
 import {roundedCard} from './presentation.mjs';
 import {CheckRunner, blockedNote} from './model-check-run.mjs';
-import {blockingReason, failureCause, reasonText} from './model-reasons.mjs';
+import {blockingReason, checkReason, failureCause, fileNames} from './model-reasons.mjs';
 import {mergeReport, readReport} from './model-report.mjs';
 
 // The status is read-only: it shows the stored check results of llm-setup
@@ -79,7 +79,7 @@ export function modelStatusDetails(entry, failedAction = '') {
     if (entry?.reason && entry.checks?.length) lines.push('Last stored result. It does not apply now:');
     for (const check of entry?.checks ?? []) {
         const line = `${checkNames[check.name] ?? check.name}: ${outcomes[check.outcome] ?? check.outcome}`;
-        lines.push(check.reason ? `${line}. ${reasonText(check.reason)}` : line);
+        lines.push(check.reason ? `${line}. ${checkReason(entry, check)}` : line);
     }
     const leftOut = leftOutLine(entry?.leftOut);
     if (leftOut) lines.push(leftOut);
@@ -87,16 +87,11 @@ export function modelStatusDetails(entry, failedAction = '') {
     return [...lines, defensiveNote].join('\n');
 }
 
-// maxLeftOutNames bounds the left-out file names that the details show.
-const maxLeftOutNames = 8;
-
 // leftOutLine names the files that the check left out: vLLM does not need
 // them and cannot see them, so they never block a launch.
 export function leftOutLine(names) {
     if (!Array.isArray(names) || names.length === 0) return '';
-    const shown = names.slice(0, maxLeftOutNames).join(', ');
-    const more = names.length > maxLeftOutNames ? ` and ${names.length - maxLeftOutNames} more` : '';
-    return `Left out, not needed by vLLM: ${shown}${more}. vLLM does not see these files.`;
+    return `Left out, not needed by vLLM: ${fileNames(names)}. vLLM does not see these files.`;
 }
 
 function checkDate(at) {

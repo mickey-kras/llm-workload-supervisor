@@ -38,71 +38,117 @@ const toolMetadata = ".cache"
 // the inventory could not complete. Canceling ctx stops it, even partway
 // through a large file.
 func Inventory(ctx context.Context, root string) (map[string]string, string, error) {
-	files, _, reason, err := inventory(ctx, root, nil)
-	return files, reason, err
+	listing, err := InventoryWithStats(ctx, root)
+	return listing.Files, listing.Reason, err
 }
 
-// InventoryWithStats is like Inventory but also returns the identity of each
-// hashed file, for the launch gate, and the names of the left-out files.
-func InventoryWithStats(ctx context.Context, root string) (map[string]string, map[string]FileStat, []string, string, error) {
-	stats := map[string]FileStat{}
-	files, leftOut, reason, err := inventory(ctx, root, stats)
-	return files, stats, leftOut, reason, err
-}
-
-// inventory also records the identity of each file in stats when stats is
-// not nil. A top-level regular file that no loader reads and that the model
-// view leaves out is not hashed: inventory returns its name in leftOut,
+// Listing is the inventory of a model directory. Files holds the SHA-256 of
+// each hashed file, and Stats its identity for the launch gate. LeftOut
+// names, in name order, the top-level regular files that no loader reads
+// and that the model view leaves out; they are not hashed. Reason describes
+// a problem with the files, and ProblemFiles names the entries that have it,
 // in name order.
-func inventory(ctx context.Context, root string, stats map[string]FileStat) (map[string]string, []string, string, error) {
+type Listing struct {
+	Files        map[string]string
+	Stats        map[string]FileStat
+	LeftOut      []string
+	Reason       string
+	ProblemFiles []string
+}
+
+// InventoryWithStats is like Inventory but returns the whole listing.
+func InventoryWithStats(ctx context.Context, root string) (Listing, error) {
 	if !cleanAbsolute(root) {
-		return nil, nil, "", errors.New("model root must be a clean absolute path")
+		return Listing{}, errors.New("model root must be a clean absolute path")
 	}
 	if err := noParentLinks(root); err != nil {
-		return nil, nil, "", err
+		return Listing{}, err
 	}
 	entries, err := readDirectory(root, MaxModelFiles+1)
 	if errors.Is(err, errTooManyEntries) {
-		return map[string]string{}, nil, ReasonTooManyFiles, nil
+		return Listing{Files: map[string]string{}, Stats: map[string]FileStat{}, Reason: ReasonTooManyFiles}, nil
 	}
 	if err != nil {
-		return nil, nil, "", err
+		return Listing{}, err
 	}
 	if t := trackerOf(ctx); t != nil {
 		t.plan(entries)
 	}
-	files := map[string]string{}
-	var leftOut []string
+	listing := Listing{Files: map[string]string{}, Stats: map[string]FileStat{}}
 	for _, entry := range entries {
 		if err := ctx.Err(); err != nil {
-			return nil, nil, "", err
+			return Listing{}, err
 		}
-		reason, err := addEntry(ctx, root, entry, files, stats, &leftOut)
+		reason, err := listing.add(ctx, root, entry)
 		if err != nil || reason != "" {
-			return files, leftOut, reason, err
+			listing.Reason, listing.ProblemFiles = reason, sameProblem(entries, entry, reason)
+			return listing, err
 		}
 	}
-	if len(files) > MaxModelFiles {
-		return files, leftOut, ReasonTooManyFiles, nil
+	if len(listing.Files) > MaxModelFiles {
+		listing.Reason = ReasonTooManyFiles
+		return listing, nil
 	}
-	reason, err := checkShardIndexes(ctx, root, files)
-	return files, leftOut, reason, err
+	name, reason, err := checkShardIndexes(ctx, root, listing.Files)
+	listing.Reason, listing.ProblemFiles = reason, displayableNames(name)
+	return listing, err
 }
 
-func addEntry(ctx context.Context, root string, entry os.DirEntry, files map[string]string, stats map[string]FileStat, leftOut *[]string) (string, error) {
+// entryReason checks the type and the name of one top-level entry, without
+// reading it.
+func entryReason(entry os.DirEntry) string {
 	name := entry.Name()
 	switch {
 	case entry.IsDir() && name == toolMetadata:
-		return checkToolMetadata(filepath.Join(root, name))
+		return ""
 	case entry.IsDir():
-		return ReasonNestedFile, nil
+		return ReasonNestedFile
 	case !entry.Type().IsRegular():
-		return ReasonLinkOrNonRegular, nil
-	case LeftOut(name):
-		*leftOut = append(*leftOut, name)
+		return ReasonLinkOrNonRegular
+	case allowed(name) == "" && !LeftOut(name) && !bindableName(name):
+		return ReasonUnbindableName
+	}
+	return ""
+}
+
+// sameProblem names each entry whose type or name has the problem reason,
+// so the operator can correct them together. A problem that needs a read
+// names only the entry that stopped the inventory.
+func sameProblem(entries []os.DirEntry, stopped os.DirEntry, reason string) []string {
+	if reason == "" || entryReason(stopped) != reason {
+		return displayableNames(stopped.Name())
+	}
+	var names []string
+	for _, entry := range entries {
+		if entryReason(entry) == reason {
+			names = append(names, entry.Name())
+		}
+	}
+	return displayableNames(names...)
+}
+
+// displayableNames keeps the names that a result can show, or nil.
+func displayableNames(names ...string) []string {
+	var shown []string
+	for _, name := range names {
+		if displayableName(name) {
+			shown = append(shown, name)
+		}
+	}
+	return shown
+}
+
+func (l *Listing) add(ctx context.Context, root string, entry os.DirEntry) (string, error) {
+	name := entry.Name()
+	if entry.IsDir() && name == toolMetadata {
+		return checkToolMetadata(filepath.Join(root, name))
+	}
+	if reason := entryReason(entry); reason != "" {
+		return reason, nil
+	}
+	if LeftOut(name) {
+		l.LeftOut = append(l.LeftOut, name)
 		return "", nil
-	case allowed(name) == "" && !bindableName(name):
-		return ReasonUnbindableName, nil
 	}
 	if t := trackerOf(ctx); t != nil {
 		t.start(name)
@@ -114,10 +160,7 @@ func addEntry(ctx context.Context, root string, entry os.DirEntry, files map[str
 	if err != nil {
 		return "", errUnreadable
 	}
-	files[name] = digest
-	if stats != nil {
-		stats[name] = stat
-	}
+	l.Files[name], l.Stats[name] = digest, stat
 	return "", nil
 }
 
@@ -168,7 +211,8 @@ func metadataLevel(directory string, accepts func(os.DirEntry) bool) (string, st
 	return next, "", nil
 }
 
-func checkShardIndexes(ctx context.Context, root string, files map[string]string) (string, error) {
+// checkShardIndexes also returns the name of the index that has the problem.
+func checkShardIndexes(ctx context.Context, root string, files map[string]string) (string, string, error) {
 	for _, name := range sortedNames(files) {
 		if !strings.HasSuffix(name, ".safetensors.index.json") {
 			continue
@@ -176,18 +220,18 @@ func checkShardIndexes(ctx context.Context, root string, files map[string]string
 		err := verifyShardIndex(ctx, root, files, name, MaxJSONFileBytes)
 		switch {
 		case ctx.Err() != nil:
-			return "", ctx.Err()
+			return "", "", ctx.Err()
 		case errors.Is(err, errShardIndexTooLarge):
-			return ReasonShardTooLarge, nil
+			return name, ReasonShardTooLarge, nil
 		case errors.Is(err, errShardIndexChanged):
-			return "", errChanged
+			return name, "", errChanged
 		case errors.Is(err, errShardIndexUnreadable):
-			return "", errUnreadable
+			return name, "", errUnreadable
 		case err != nil:
-			return ReasonInvalidShard, nil
+			return name, ReasonInvalidShard, nil
 		}
 	}
-	return "", nil
+	return "", "", nil
 }
 
 // noParentLinks applies one link rule to the root: no part of its path can

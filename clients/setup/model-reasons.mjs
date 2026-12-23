@@ -1,11 +1,11 @@
 // Plain text for the reason codes of the model checks. A reason code never
-// holds a path or file content, and the text does not either.
+// holds a path or file content, and its text does not either.
 const reasonTexts = {
     'code-or-pickle-file': 'The model folder has a code or pickle file.',
     'unlisted-file': 'The model folder has a file that the allowlist does not accept, such as a file with an unprintable name or an unexpected file in .cache.',
     'unbindable-file-name': 'A model file has a name that setup cannot pass to vLLM, such as a name with a space or a colon. Rename the file, then run the checks again.',
     'nested-file': 'The model folder has a subfolder.',
-    'adapter-redirect': 'A configuration file points to an adapter.',
+    'adapter-redirect': 'The model folder has the configuration file of an adapter.',
     'model-redirect': 'A configuration file points to another model.',
     'file-path-redirect': 'A configuration file points to another file.',
     'remote-code-mapping': 'A configuration file maps remote code.',
@@ -44,9 +44,31 @@ export const failureCause = error => failureCauses.find(([part]) => error?.messa
 // reasonText returns the text for a reason code, or a fallback naming the code.
 export const reasonText = reason => reasonTexts[reason] ?? `Reason code: ${reason}`;
 
+// maxShownNames bounds the file names that one line shows.
+const maxShownNames = 8;
+
+// fileNames lists the first names, and how many more there are.
+export function fileNames(names) {
+    const more = names.length > maxShownNames ? ` and ${names.length - maxShownNames} more` : '';
+    return `${names.slice(0, maxShownNames).join(', ')}${more}`;
+}
+
+// Files with these reasons do not belong to a safetensors model, so the fix
+// is to move them. Setup never changes the model folder itself.
+const movable = new Set(['code-or-pickle-file', 'nested-file', 'adapter-redirect']);
+
+// checkReason returns the text for the reason of a check of entry. For the
+// file allowlist it also names the files that have the problem.
+export function checkReason(entry, check) {
+    const names = check.name === 'file-allowlist' && Array.isArray(entry.problemFiles) ? entry.problemFiles : [];
+    if (!names.length) return reasonText(check.reason);
+    const fix = movable.has(check.reason) ? ' Move it out of the model folder, then run the checks again.' : '';
+    return `${reasonText(check.reason)} Found: ${fileNames(names)}.${names.length > 1 ? fix.replace(' it ', ' them ') : fix}`;
+}
+
 // blockingReason returns the reason text of the first check that did not
 // pass and has a reason, or ''.
 export function blockingReason(entry) {
     const check = entry?.checks?.find(item => item.reason && item.outcome !== 'passed');
-    return check ? reasonText(check.reason) : '';
+    return check ? checkReason(entry, check) : '';
 }

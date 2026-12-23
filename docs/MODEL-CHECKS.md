@@ -242,10 +242,13 @@ as bounded strict JSON of at most 4 MiB. A result holds these items:
   template size limit.
 - The check time.
 
-Reason codes never hold paths or file content. The result format has
-version 3. A result with another positive version is `not_scanned`. A
-result without a positive version is not valid. Thus a result of version 2
-reads as `not_scanned` until you check the model again.
+Reason codes never hold paths or file content. When the file allowlist
+refuses files, the result also lists their names (`problemFiles`). It lists
+each file that has the same problem, but not a name that it cannot show.
+
+The result format has version 3. A result with another positive version is
+`not_scanned`. A result without a positive version is not valid. Thus a
+result of version 2 reads as `not_scanned` until you check the model again.
 
 The supervisor calculates the status again from a new inventory of the files
 on disk. The status is `not_scanned` when one of these differs from the
@@ -353,7 +356,11 @@ The note tells the operator what to do:
 - For other causes, it asks you to run the checks again.
 
 The card and "Scan details" show the cause of a result in plain words, for
-each reason code. For an unknown reason code, they show the code.
+each reason code. For an unknown reason code, they show the code. For a
+problem of the file allowlist, they also name the files. For a code file, a
+subfolder or an adapter configuration, they tell you to move it out of the
+model folder. Setup does not change the model folder. The shared diagnostic
+report does not contain these names.
 
 ## Running checks
 
