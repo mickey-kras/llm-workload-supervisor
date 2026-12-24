@@ -50,7 +50,7 @@ axolotl-contribs-mit==0.0.6
 axolotl-cut-cross-entropy[transformers]==0.3.3
 posthog==6.7.11
 mistral-common==1.13.0
-bitsandbytes==0.50.2 ; sys_platform != 'darwin'
+bitsandbytes==0.51.0 ; sys_platform != 'darwin'
 triton>=3.4.0 ; sys_platform != 'darwin'
 xformers>=0.0.33.post2,<0.0.36 ; sys_platform != 'darwin' and platform_machine != 'aarch64'
 liger-kernel==0.8.5 ; sys_platform != 'darwin'
