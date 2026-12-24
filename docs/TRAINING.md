@@ -190,7 +190,7 @@ Keep host identities, paths, datasets, generated text and raw evidence private. 
 
 ### Environment and backend decision
 
-[Dependency input](../training/axolotl/requirements.in) supplies the local SFT and LoRA worker subset, Torch 2.14.0 and build tools. It omits Gradio, Trackio, s3fs, gcsfs, adlfs, ocifs, lm_eval and openenv-core. CI permits exactly nine deviations: these eight absent distributions, and typing-extensions 4.16.0 where Axolotl pins 4.15.0. Floors: fsspec >=2026.6.0, Pillow >=13, python-dotenv >=1.2.2, filelock >=4.3.0, opentelemetry-api >=1.45.2 and transformers >=5.25.0.
+[Dependency input](../training/axolotl/requirements.in) supplies the local SFT and LoRA worker subset, Torch 2.14.0 and build tools. It omits Gradio, Trackio, s3fs, gcsfs, adlfs, ocifs, lm_eval and openenv-core. CI permits exactly nine deviations: these eight absent distributions and one version difference. The lock has typing-extensions 4.16.0, but Axolotl pins the 4.15.0 release. Floors: fsspec >=2026.6.0, Pillow >=13, python-dotenv >=1.2.2, filelock >=4.3.0, opentelemetry-api >=1.45.2 and transformers >=5.25.0.
 
 The input also adds torchvision 0.29.0, the release for Torch 2.14.0, because the video processor of the presets needs it. Axolotl does not declare torchvision, so this addition is not a deviation.
 
