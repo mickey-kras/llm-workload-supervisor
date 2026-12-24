@@ -4533,7 +4533,7 @@
       "relation": "calls",
       "source": "clients_setup_launch_ui_addbindingeditor",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L149",
+      "source_location": "L159",
       "target": "clients_setup_onboarding_profileidfrommodel",
       "weight": 1.0
     },
@@ -4545,7 +4545,7 @@
       "relation": "calls",
       "source": "clients_setup_launch_ui_addbindingeditor",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L159",
+      "source_location": "L169",
       "target": "clients_setup_limits_ui_checklimits",
       "weight": 1.0
     },
@@ -4557,7 +4557,7 @@
       "relation": "calls",
       "source": "clients_setup_launch_ui_addbindingeditor",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L162",
+      "source_location": "L172",
       "target": "clients_setup_onboarding_recordfingerprint",
       "weight": 1.0
     },
@@ -4569,7 +4569,7 @@
       "relation": "calls",
       "source": "clients_setup_launch_ui_addownededitor",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L103",
+      "source_location": "L113",
       "target": "clients_setup_limits_ui_checklimits",
       "weight": 1.0
     },
@@ -4581,7 +4581,7 @@
       "relation": "calls",
       "source": "clients_setup_launch_ui_addownededitor",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L107",
+      "source_location": "L117",
       "target": "clients_setup_onboarding_profileidfrommodel",
       "weight": 1.0
     },
@@ -4593,7 +4593,7 @@
       "relation": "calls",
       "source": "clients_setup_launch_ui_addownededitor",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L80",
+      "source_location": "L90",
       "target": "clients_setup_launch_ui_addownededitor_save",
       "weight": 1.0
     },
@@ -4605,8 +4605,32 @@
       "relation": "calls",
       "source": "clients_setup_launch_ui_addownededitor",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L85",
+      "source_location": "L95",
       "target": "clients_setup_launch_ui_keepcachefield",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_launch_ui_addownededitor_save",
+      "source_file": "clients/setup/launch-ui.mjs",
+      "source_location": "L76",
+      "target": "clients_setup_launch_ui_ownedvalues",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_launch_ui_addownededitor_save",
+      "source_file": "clients/setup/launch-ui.mjs",
+      "source_location": "L80",
+      "target": "clients_setup_launch_ui_addownededitor_keepcompatchoice",
       "weight": 1.0
     },
     {
@@ -15705,7 +15729,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L197",
+      "source_location": "L202",
       "target": "internal_modelcheck_compat_test_compatmodelfiles",
       "weight": 1.0
     },
@@ -15717,7 +15741,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L198",
+      "source_location": "L203",
       "target": "internal_modelcheck_compat_test_runcompat",
       "weight": 1.0
     },
@@ -15729,7 +15753,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L232",
+      "source_location": "L237",
       "target": "internal_modelcheck_compat_test_currentchecker",
       "weight": 1.0
     },
@@ -15741,7 +15765,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L235",
+      "source_location": "L240",
       "target": "internal_modelcheck_compat_test_compatdir",
       "weight": 1.0
     },
@@ -15753,7 +15777,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatavailable",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L340",
+      "source_location": "L345",
       "target": "internal_modelcheck_compat_test_compatmodelfiles",
       "weight": 1.0
     },
@@ -15765,31 +15789,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatavailable",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L368",
-      "target": "internal_modelcheck_compat_test_compatdir",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_modelcheck_compat_test_testcompatibletokenizerfolderunreadable",
-      "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L377",
-      "target": "internal_modelcheck_compat_test_compatmodelfiles",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_modelcheck_compat_test_testcompatibletokenizerfolderunreadable",
-      "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L378",
+      "source_location": "L373",
       "target": "internal_modelcheck_compat_test_compatdir",
       "weight": 1.0
     },
@@ -15802,6 +15802,30 @@
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerfolderunreadable",
       "source_file": "internal/modelcheck/compat_test.go",
       "source_location": "L382",
+      "target": "internal_modelcheck_compat_test_compatmodelfiles",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizerfolderunreadable",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L383",
+      "target": "internal_modelcheck_compat_test_compatdir",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizerfolderunreadable",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L387",
       "target": "internal_modelcheck_compat_test_runcompat",
       "weight": 1.0
     },
@@ -15813,7 +15837,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerrefusals",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L132",
+      "source_location": "L137",
       "target": "internal_modelcheck_compat_test_compatdir",
       "weight": 1.0
     },
@@ -15825,7 +15849,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerrefusals",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L165",
+      "source_location": "L170",
       "target": "internal_modelcheck_compat_test_compatmodelfiles",
       "weight": 1.0
     },
@@ -15837,7 +15861,31 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerrefusals",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L167",
+      "source_location": "L172",
+      "target": "internal_modelcheck_compat_test_runcompat",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizerresultkeepsitschoice",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L90",
+      "target": "internal_modelcheck_compat_test_compatmodelfiles",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizerresultkeepsitschoice",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L90",
       "target": "internal_modelcheck_compat_test_runcompat",
       "weight": 1.0
     },
@@ -15849,7 +15897,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizertemplate",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L181",
+      "source_location": "L186",
       "target": "internal_modelcheck_compat_test_compatmodelfiles",
       "weight": 1.0
     },
@@ -15861,7 +15909,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizertemplate",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L184",
+      "source_location": "L189",
       "target": "internal_modelcheck_compat_test_runcompat",
       "weight": 1.0
     },
@@ -15873,7 +15921,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizertemplate",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L188",
+      "source_location": "L193",
       "target": "internal_modelcheck_compat_test_compatdir",
       "weight": 1.0
     },
@@ -15885,7 +15933,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testrecordvalidatescompatleftoutnames",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L272",
+      "source_location": "L277",
       "target": "internal_modelcheck_compat_test_compatmodelfiles",
       "weight": 1.0
     },
@@ -15897,7 +15945,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testrecordvalidatescompatleftoutnames",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L272",
+      "source_location": "L277",
       "target": "internal_modelcheck_compat_test_runcompat",
       "weight": 1.0
     },
@@ -15909,7 +15957,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testrunreportsfilesofthecompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L395",
+      "source_location": "L400",
       "target": "internal_modelcheck_compat_test_compatmodelfiles",
       "weight": 1.0
     },
@@ -15945,7 +15993,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L252",
+      "source_location": "L257",
       "target": "internal_modelcheck_compat_test_compatmodelfiles",
       "weight": 1.0
     },
@@ -15957,7 +16005,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L253",
+      "source_location": "L258",
       "target": "internal_modelcheck_compat_test_runcompat",
       "weight": 1.0
     },
@@ -15969,7 +16017,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L261",
+      "source_location": "L266",
       "target": "internal_modelcheck_compat_test_currentchecker",
       "weight": 1.0
     },
@@ -15981,7 +16029,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L265",
+      "source_location": "L270",
       "target": "internal_modelcheck_compat_test_compatdir",
       "weight": 1.0
     },
@@ -15993,7 +16041,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testviewnameswithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L302",
+      "source_location": "L307",
       "target": "internal_modelcheck_compat_test_compatmodelfiles",
       "weight": 1.0
     },
@@ -16005,7 +16053,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testviewnameswithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L303",
+      "source_location": "L308",
       "target": "internal_modelcheck_compat_test_runcompat",
       "weight": 1.0
     },
@@ -16017,7 +16065,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testviewnameswithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L309",
+      "source_location": "L314",
       "target": "internal_modelcheck_compat_test_compatdir",
       "weight": 1.0
     },
@@ -39381,8 +39429,32 @@
       "relation": "calls",
       "source": "internal_supervisor_tokenizer_compat_gate_test_testmodelcheckgateneedsthesametokenizerchoice",
       "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
-      "source_location": "L41",
+      "source_location": "L40",
       "target": "internal_supervisor_tokenizer_compat_gate_test_compatcatalog",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_supervisor_tokenizer_compat_gate_test_testmodelcheckgateneedsthesametokenizerchoice",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L44",
+      "target": "internal_supervisor_tokenizer_compat_gate_test_storecompatresult",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_supervisor_tokenizer_compat_gate_test_testmodelcheckgateneedsthesametokenizerchoice",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L50",
+      "target": "internal_supervisor_tokenizer_compat_gate_test_refusedbeforestart",
       "weight": 1.0
     },
     {
@@ -118874,7 +118946,7 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L196",
+      "source_location": "L201",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -118886,7 +118958,7 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_test_testcompatavailable",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L339",
+      "source_location": "L344",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -118898,7 +118970,7 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerfolderunreadable",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L376",
+      "source_location": "L381",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -118910,7 +118982,19 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerrefusals",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L105",
+      "source_location": "L110",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizerresultkeepsitschoice",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L89",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -118922,7 +119006,7 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizertemplate",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L180",
+      "source_location": "L185",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -118934,7 +119018,7 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_test_testrecordvalidatescompatleftoutnames",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L271",
+      "source_location": "L276",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -118946,7 +119030,7 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_test_testrunreportsfilesofthecompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L394",
+      "source_location": "L399",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -118970,7 +119054,7 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L251",
+      "source_location": "L256",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -118982,7 +119066,7 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_test_testviewnameswithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L301",
+      "source_location": "L306",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -155880,6 +155964,30 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_supervisor_tokenizer_compat_gate_test_storecompatresult",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L65",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_supervisor_tokenizer_compat_gate_test_storecompatresult",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L65",
+      "target": "supervisor_compatresults",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_supervisor_tokenizer_compat_gate_test_testmodelcheckgateneedsthesametokenizerchoice",
       "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
       "source_location": "L29",
@@ -170340,6 +170448,42 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "supervisor_compatresults_modelcheck",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L59",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "supervisor_compatresults_putmodelcheck",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L60",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "supervisor_compatresults_putmodelcheck",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L60",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_modelcheck_record",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "supervisor_controller_aborttrainingpreparation",
       "source_file": "internal/supervisor/training.go",
       "source_location": "L203",
@@ -184668,6 +184812,18 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "relation": "references",
+      "source": "supervisor_compatresults_modelcheck",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L59",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_modelcheck_record",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
       "source": "supervisor_controller_acquiretransitiongate",
       "source_file": "internal/supervisor/transitions.go",
       "source_location": "L204",
@@ -188229,7 +188385,7 @@
       "relation": "contains",
       "source": "clients_setup_launch_ui",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L123",
+      "source_location": "L133",
       "target": "clients_setup_launch_ui_addbindingeditor",
       "weight": 1.0
     },
@@ -188262,7 +188418,18 @@
       "relation": "contains",
       "source": "clients_setup_launch_ui",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L38",
+      "source_location": "L40",
+      "target": "clients_setup_launch_ui_ownedvalues",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_launch_ui",
+      "source_file": "clients/setup/launch-ui.mjs",
+      "source_location": "L50",
       "target": "clients_setup_launch_ui_addownededitor",
       "weight": 1.0
     },
@@ -188273,7 +188440,7 @@
       "relation": "contains",
       "source": "clients_setup_launch_ui_addownededitor",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L42",
+      "source_location": "L54",
       "target": "clients_setup_launch_ui_addownededitor_fields",
       "weight": 1.0
     },
@@ -188284,7 +188451,18 @@
       "relation": "contains",
       "source": "clients_setup_launch_ui_addownededitor",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L51",
+      "source_location": "L66",
+      "target": "clients_setup_launch_ui_addownededitor_keepcompatchoice",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_launch_ui_addownededitor",
+      "source_file": "clients/setup/launch-ui.mjs",
+      "source_location": "L74",
       "target": "clients_setup_launch_ui_addownededitor_save",
       "weight": 1.0
     },
@@ -202177,7 +202355,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat_test",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L105",
+      "source_location": "L110",
       "target": "internal_modelcheck_compat_test_testcompatibletokenizerrefusals",
       "weight": 1.0
     },
@@ -202188,19 +202366,8 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat_test",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L180",
+      "source_location": "L185",
       "target": "internal_modelcheck_compat_test_testcompatibletokenizertemplate",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_modelcheck_compat_test",
-      "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L196",
-      "target": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "weight": 1.0
     },
     {
@@ -202221,7 +202388,18 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat_test",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L251",
+      "source_location": "L201",
+      "target": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_compat_test",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L256",
       "target": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "weight": 1.0
     },
@@ -202232,7 +202410,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat_test",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L271",
+      "source_location": "L276",
       "target": "internal_modelcheck_compat_test_testrecordvalidatescompatleftoutnames",
       "weight": 1.0
     },
@@ -202243,7 +202421,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat_test",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L301",
+      "source_location": "L306",
       "target": "internal_modelcheck_compat_test_testviewnameswithcompatibletokenizer",
       "weight": 1.0
     },
@@ -202254,7 +202432,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat_test",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L339",
+      "source_location": "L344",
       "target": "internal_modelcheck_compat_test_testcompatavailable",
       "weight": 1.0
     },
@@ -202265,7 +202443,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat_test",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L376",
+      "source_location": "L381",
       "target": "internal_modelcheck_compat_test_testcompatibletokenizerfolderunreadable",
       "weight": 1.0
     },
@@ -202276,7 +202454,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat_test",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L394",
+      "source_location": "L399",
       "target": "internal_modelcheck_compat_test_testrunreportsfilesofthecompatibletokenizer",
       "weight": 1.0
     },
@@ -202322,6 +202500,17 @@
       "source_file": "internal/modelcheck/compat_test.go",
       "source_location": "L62",
       "target": "internal_modelcheck_compat_test_testrunwithcompatibletokenizer",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_compat_test",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L89",
+      "target": "internal_modelcheck_compat_test_testcompatibletokenizerresultkeepsitschoice",
       "weight": 1.0
     },
     {
@@ -237628,6 +237817,39 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "contains",
+      "source": "internal_supervisor_tokenizer_compat_gate_test",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L58",
+      "target": "supervisor_compatresults",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_supervisor_tokenizer_compat_gate_test",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L65",
+      "target": "internal_supervisor_tokenizer_compat_gate_test_storecompatresult",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_supervisor_tokenizer_compat_gate_test",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L86",
+      "target": "internal_supervisor_tokenizer_compat_gate_test_refusedbeforestart",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
       "source": "internal_supervisor_training",
       "source_file": "internal/supervisor/training.go",
       "source_location": "L13",
@@ -244175,7 +244397,7 @@
       "relation": "method",
       "source": "clients_setup_launch_ui_addownededitor_fields",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L75",
+      "source_location": "L85",
       "target": "clients_setup_launch_ui_addownededitor_fields_selectlaunch",
       "weight": 1.0
     },
@@ -256354,6 +256576,28 @@
       "source_file": "internal/supervisor/catalog.go",
       "source_location": "L33",
       "target": "supervisor_coldreleaseruntime_releasedforsetup",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "supervisor_compatresults",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L59",
+      "target": "supervisor_compatresults_modelcheck",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "supervisor_compatresults",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L60",
+      "target": "supervisor_compatresults_putmodelcheck",
       "weight": 1.0
     },
     {
@@ -271747,7 +271991,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L197",
+      "source_location": "L202",
       "target": "internal_modelcheck_check_test_writemodel",
       "weight": 1.0
     },
@@ -271759,20 +272003,8 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L199",
+      "source_location": "L204",
       "target": "internal_modelcheck_files_sortednames",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
-      "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L209",
-      "target": "internal_operator_gpu_test_refused",
       "weight": 1.0
     },
     {
@@ -271784,6 +272016,18 @@
       "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
       "source_location": "L214",
+      "target": "internal_operator_gpu_test_refused",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L219",
       "target": "internal_modelcheck_launch_test_launchrecord",
       "weight": 1.0
     },
@@ -271795,7 +272039,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L218",
+      "source_location": "L223",
       "target": "internal_modelcheck_check_test_write",
       "weight": 1.0
     },
@@ -271807,7 +272051,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L229",
+      "source_location": "L234",
       "target": "internal_modelcheck_status_recheckstatus",
       "weight": 1.0
     },
@@ -271819,7 +272063,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testallowlaunchwithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L232",
+      "source_location": "L237",
       "target": "internal_modelcheck_record_current",
       "weight": 1.0
     },
@@ -271831,7 +272075,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatavailable",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L340",
+      "source_location": "L345",
       "target": "internal_modelcheck_check_test_writemodel",
       "weight": 1.0
     },
@@ -271843,7 +272087,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatavailable",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L341",
+      "source_location": "L346",
       "target": "internal_modelcheck_compat_compatavailable",
       "weight": 1.0
     },
@@ -271855,7 +272099,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatavailable",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L344",
+      "source_location": "L349",
       "target": "internal_modelcheck_check_test_modelfiles",
       "weight": 1.0
     },
@@ -271867,7 +272111,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatavailable",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L354",
+      "source_location": "L359",
       "target": "internal_modelcheck_compat_compatfilenames",
       "weight": 1.0
     },
@@ -271879,7 +272123,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatavailable",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L358",
+      "source_location": "L363",
       "target": "internal_modelcheck_check_test_write",
       "weight": 1.0
     },
@@ -271891,7 +272135,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerfolderunreadable",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L377",
+      "source_location": "L382",
       "target": "internal_modelcheck_check_test_writemodel",
       "weight": 1.0
     },
@@ -271903,7 +272147,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerfolderunreadable",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L389",
+      "source_location": "L394",
       "target": "internal_modelcheck_compat_compatentries",
       "weight": 1.0
     },
@@ -271915,7 +272159,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerrefusals",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L114",
+      "source_location": "L119",
       "target": "internal_modelcheck_check_test_write",
       "weight": 1.0
     },
@@ -271927,7 +272171,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerrefusals",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L141",
+      "source_location": "L146",
       "target": "internal_runtime_limit_checks_test_remove",
       "weight": 1.0
     },
@@ -271939,7 +272183,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerrefusals",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L165",
+      "source_location": "L170",
       "target": "internal_modelcheck_check_test_writemodel",
       "weight": 1.0
     },
@@ -271951,7 +272195,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerrefusals",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L171",
+      "source_location": "L176",
       "target": "internal_modelcheck_files_sortednames",
       "weight": 1.0
     },
@@ -271963,7 +272207,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testcompatibletokenizerrefusals",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L171",
+      "source_location": "L176",
       "target": "internal_modelcheck_template_pintemplate",
       "weight": 1.0
     },
@@ -271973,9 +272217,21 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_modelcheck_compat_test_testcompatibletokenizertemplate",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizerresultkeepsitschoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L183",
+      "source_location": "L102",
+      "target": "internal_modelcheck_launch_test_launchrecord",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizerresultkeepsitschoice",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L90",
       "target": "internal_modelcheck_check_test_writemodel",
       "weight": 1.0
     },
@@ -271985,10 +272241,34 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_modelcheck_compat_test_testcompatibletokenizertemplate",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizerresultkeepsitschoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L185",
+      "source_location": "L92",
       "target": "internal_modelcheck_template_pintemplate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizerresultkeepsitschoice",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L95",
+      "target": "internal_modelcheck_record_marshalrecord",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizerresultkeepsitschoice",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L99",
+      "target": "internal_modelcheck_record_readrecord",
       "weight": 1.0
     },
     {
@@ -272000,6 +272280,30 @@
       "source": "internal_modelcheck_compat_test_testcompatibletokenizertemplate",
       "source_file": "internal/modelcheck/compat_test.go",
       "source_location": "L188",
+      "target": "internal_modelcheck_check_test_writemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizertemplate",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L190",
+      "target": "internal_modelcheck_template_pintemplate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_compat_test_testcompatibletokenizertemplate",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L193",
       "target": "internal_modelcheck_check_test_write",
       "weight": 1.0
     },
@@ -272011,7 +272315,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testrecordvalidatescompatleftoutnames",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L272",
+      "source_location": "L277",
       "target": "internal_modelcheck_check_test_writemodel",
       "weight": 1.0
     },
@@ -272023,7 +272327,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testrunreportsfilesofthecompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L395",
+      "source_location": "L400",
       "target": "internal_modelcheck_check_test_writemodel",
       "weight": 1.0
     },
@@ -272035,7 +272339,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testrunreportsfilesofthecompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L398",
+      "source_location": "L403",
       "target": "internal_modelcheck_check_test_testchecker",
       "weight": 1.0
     },
@@ -272047,7 +272351,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testrunreportsfilesofthecompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L405",
+      "source_location": "L410",
       "target": "internal_modelcheck_files_sortednames",
       "weight": 1.0
     },
@@ -272117,57 +272421,9 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_modelcheck_compat_test_testrunwithcompatibletokenizer",
-      "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L87",
-      "target": "internal_modelcheck_template_pintemplate",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_modelcheck_compat_test_testrunwithcompatibletokenizer",
-      "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L90",
-      "target": "internal_modelcheck_record_marshalrecord",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_modelcheck_compat_test_testrunwithcompatibletokenizer",
-      "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L94",
-      "target": "internal_modelcheck_record_readrecord",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_modelcheck_compat_test_testrunwithcompatibletokenizer",
-      "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L97",
-      "target": "internal_modelcheck_launch_test_launchrecord",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
       "source": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L252",
+      "source_location": "L257",
       "target": "internal_modelcheck_check_test_writemodel",
       "weight": 1.0
     },
@@ -272179,7 +272435,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L255",
+      "source_location": "L260",
       "target": "internal_modelcheck_status_storedstatus",
       "weight": 1.0
     },
@@ -272191,7 +272447,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L261",
+      "source_location": "L266",
       "target": "internal_modelcheck_check_test_modelfiles",
       "weight": 1.0
     },
@@ -272203,7 +272459,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L261",
+      "source_location": "L266",
       "target": "internal_modelcheck_check_test_run",
       "weight": 1.0
     },
@@ -272215,7 +272471,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L265",
+      "source_location": "L270",
       "target": "internal_modelcheck_check_test_write",
       "weight": 1.0
     },
@@ -272227,7 +272483,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_teststoredstatusneedsthesametokenizerchoice",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L266",
+      "source_location": "L271",
       "target": "internal_modelcheck_status_recheckstatus",
       "weight": 1.0
     },
@@ -272239,7 +272495,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testviewnameswithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L302",
+      "source_location": "L307",
       "target": "internal_modelcheck_check_test_writemodel",
       "weight": 1.0
     },
@@ -272251,7 +272507,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testviewnameswithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L304",
+      "source_location": "L309",
       "target": "internal_modelcheck_files_viewnames",
       "weight": 1.0
     },
@@ -272263,7 +272519,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testviewnameswithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L305",
+      "source_location": "L310",
       "target": "internal_modelcheck_files_sortednames",
       "weight": 1.0
     },
@@ -272275,7 +272531,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_test_testviewnameswithcompatibletokenizer",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L309",
+      "source_location": "L314",
       "target": "internal_modelcheck_check_test_write",
       "weight": 1.0
     },
@@ -311729,9 +311985,33 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_supervisor_tokenizer_compat_gate_test_storecompatresult",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L68",
+      "target": "supervisor_compatresults_modelcheck",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_supervisor_tokenizer_compat_gate_test_storecompatresult",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L79",
+      "target": "supervisor_compatresults_putmodelcheck",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_supervisor_tokenizer_compat_gate_test_testmodelcheckgateneedsthesametokenizerchoice",
       "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
-      "source_location": "L41",
+      "source_location": "L40",
       "target": "internal_supervisor_resource_limits_test_limitedcontroller",
       "weight": 1.0
     },
@@ -320559,6 +320839,30 @@
       "_origin": "ast",
       "confidence": "INFERRED",
       "confidence_score": 0.85,
+      "context": "call",
+      "relation": "dispatches_to",
+      "source": "supervisor_compatresults_modelcheck",
+      "source_file": "internal/store/model_checks.go",
+      "source_location": "L21",
+      "target": "store_store_modelcheck",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "dispatches_to",
+      "source": "supervisor_compatresults_putmodelcheck",
+      "source_file": "internal/store/model_checks.go",
+      "source_location": "L21",
+      "target": "store_store_putmodelcheck",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
       "context": "collection",
       "relation": "indirect_call",
       "source": "clients_gnome_tests_check_model_test",
@@ -321229,10 +321533,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "202b356f378e6f06a758637556ce347acb13a4452597b63aae9945ceac02e296",
+    "content_sha256": "a7ce78143d707a31e912f59e100fbfeeea4dddc8dd10d5acec405a07f70ec2fa",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "5eb7229852437f3b17dfaf0ade21187cd1558e4cdb32383ca9023eaba9a2cec9",
+    "source_sha256": "f84382ca2c6cc389798c11988fbe2c182a704aaf7989e484d53eb7811996a374",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -327273,6 +327577,22 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "supervisor_compatresults",
+      "label": "compatResults",
+      "metadata": {
+        "kind": "interface",
+        "language": "go"
+      },
+      "norm_label": "compatresults",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L58"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "supervisor_crashchild",
       "label": "crashChild",
       "norm_label": "crashchild",
@@ -331577,7 +331897,7 @@
       "label": "addBindingEditor()",
       "norm_label": "addbindingeditor()",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L123"
+      "source_location": "L133"
     },
     {
       "_callable": true,
@@ -331588,7 +331908,18 @@
       "label": "addOwnedEditor()",
       "norm_label": "addownededitor()",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L38"
+      "source_location": "L50"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_launch_ui_addownededitor_keepcompatchoice",
+      "label": "keepCompatChoice()",
+      "norm_label": "keepcompatchoice()",
+      "source_file": "clients/setup/launch-ui.mjs",
+      "source_location": "L66"
     },
     {
       "_callable": true,
@@ -331599,7 +331930,7 @@
       "label": "save()",
       "norm_label": "save()",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L51"
+      "source_location": "L74"
     },
     {
       "_callable": true,
@@ -331622,6 +331953,17 @@
       "norm_label": "keepcachefield()",
       "source_file": "clients/setup/launch-ui.mjs",
       "source_location": "L10"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_launch_ui_ownedvalues",
+      "label": "ownedValues()",
+      "norm_label": "ownedvalues()",
+      "source_file": "clients/setup/launch-ui.mjs",
+      "source_location": "L40"
     },
     {
       "_callable": true,
@@ -343325,7 +343667,7 @@
       "label": "TestAllowLaunchWithCompatibleTokenizer()",
       "norm_label": "testallowlaunchwithcompatibletokenizer()",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L196"
+      "source_location": "L201"
     },
     {
       "_callable": true,
@@ -343336,7 +343678,7 @@
       "label": "TestCompatAvailable()",
       "norm_label": "testcompatavailable()",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L339"
+      "source_location": "L344"
     },
     {
       "_callable": true,
@@ -343347,7 +343689,7 @@
       "label": "TestCompatibleTokenizerFolderUnreadable()",
       "norm_label": "testcompatibletokenizerfolderunreadable()",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L376"
+      "source_location": "L381"
     },
     {
       "_callable": true,
@@ -343358,7 +343700,18 @@
       "label": "TestCompatibleTokenizerRefusals()",
       "norm_label": "testcompatibletokenizerrefusals()",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L105"
+      "source_location": "L110"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_compat_test_testcompatibletokenizerresultkeepsitschoice",
+      "label": "TestCompatibleTokenizerResultKeepsItsChoice()",
+      "norm_label": "testcompatibletokenizerresultkeepsitschoice()",
+      "source_file": "internal/modelcheck/compat_test.go",
+      "source_location": "L89"
     },
     {
       "_callable": true,
@@ -343369,7 +343722,7 @@
       "label": "TestCompatibleTokenizerTemplate()",
       "norm_label": "testcompatibletokenizertemplate()",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L180"
+      "source_location": "L185"
     },
     {
       "_callable": true,
@@ -343380,7 +343733,7 @@
       "label": "TestRecordValidatesCompatLeftOutNames()",
       "norm_label": "testrecordvalidatescompatleftoutnames()",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L271"
+      "source_location": "L276"
     },
     {
       "_callable": true,
@@ -343391,7 +343744,7 @@
       "label": "TestRunReportsFilesOfTheCompatibleTokenizer()",
       "norm_label": "testrunreportsfilesofthecompatibletokenizer()",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L394"
+      "source_location": "L399"
     },
     {
       "_callable": true,
@@ -343413,7 +343766,7 @@
       "label": "TestStoredStatusNeedsTheSameTokenizerChoice()",
       "norm_label": "teststoredstatusneedsthesametokenizerchoice()",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L251"
+      "source_location": "L256"
     },
     {
       "_callable": true,
@@ -343424,7 +343777,7 @@
       "label": "TestViewNamesWithCompatibleTokenizer()",
       "norm_label": "testviewnameswithcompatibletokenizer()",
       "source_file": "internal/modelcheck/compat_test.go",
-      "source_location": "L301"
+      "source_location": "L306"
     },
     {
       "_callable": true,
@@ -374748,6 +375101,28 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_supervisor_tokenizer_compat_gate_test_refusedbeforestart",
+      "label": "refusedBeforeStart()",
+      "norm_label": "refusedbeforestart()",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L86"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_supervisor_tokenizer_compat_gate_test_storecompatresult",
+      "label": "storeCompatResult()",
+      "norm_label": "storecompatresult()",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L65"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_supervisor_tokenizer_compat_gate_test_testmodelcheckgateneedsthesametokenizerchoice",
       "label": "TestModelCheckGateNeedsTheSameTokenizerChoice()",
       "norm_label": "testmodelcheckgateneedsthesametokenizerchoice()",
@@ -394122,7 +394497,7 @@
       "label": "fields",
       "norm_label": "fields",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L42"
+      "source_location": "L54"
     },
     {
       "_origin": "ast",
@@ -394132,7 +394507,7 @@
       "label": ".selectLaunch()",
       "norm_label": ".selectlaunch()",
       "source_file": "clients/setup/launch-ui.mjs",
-      "source_location": "L75"
+      "source_location": "L85"
     },
     {
       "_origin": "ast",
@@ -402683,6 +403058,26 @@
       "norm_label": ".releasedforsetup()",
       "source_file": "internal/supervisor/catalog.go",
       "source_location": "L33"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "supervisor_compatresults_modelcheck",
+      "label": ".ModelCheck()",
+      "norm_label": ".modelcheck()",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L59"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "supervisor_compatresults_putmodelcheck",
+      "label": ".PutModelCheck()",
+      "norm_label": ".putmodelcheck()",
+      "source_file": "internal/supervisor/tokenizer_compat_gate_test.go",
+      "source_location": "L60"
     },
     {
       "_origin": "ast",
