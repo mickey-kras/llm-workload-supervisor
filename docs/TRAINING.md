@@ -190,7 +190,7 @@ Keep host identities, paths, datasets, generated text and raw evidence private. 
 
 ### Environment and backend decision
 
-[Dependency input](../training/axolotl/requirements.in) supplies the local SFT and LoRA worker subset, Torch 2.14.0 and build tools. It omits Gradio, Trackio, s3fs, gcsfs, adlfs, ocifs, lm_eval and openenv-core. CI permits exactly these eight deviations, all absent distributions. Floors: fsspec >=2026.6.0, Pillow >=13, python-dotenv >=1.2.2, filelock >=4.3.0, opentelemetry-api >=1.45.2 and transformers >=5.25.0.
+[Dependency input](../training/axolotl/requirements.in) supplies the local SFT and LoRA worker subset, Torch 2.14.0 and build tools. It omits Gradio, Trackio, s3fs, gcsfs, adlfs, ocifs, lm_eval and openenv-core. CI permits exactly nine deviations: these eight absent distributions and one version difference. The lock has typing-extensions 4.16.0, but Axolotl pins the 4.15.0 release. Floors: fsspec >=2026.6.0, Pillow >=13, python-dotenv >=1.2.2, filelock >=4.3.0, opentelemetry-api >=1.45.2 and transformers >=5.25.0.
 
 The input also adds torchvision 0.29.0, the release for Torch 2.14.0, because the video processor of the presets needs it. Axolotl does not declare torchvision, so this addition is not a deviation.
 
@@ -214,7 +214,7 @@ Installation needs pinned-artifact access. CPU smoke exercises actual setup, tra
 
 The smoke runs on the CPU and blocks flash-linear-attention, so transformers uses its Torch path for the linear-attention layers. The smoke does not test the flash-linear-attention kernels. The reload checks that the saved adapter keys match the base modules. The smoke runs in an offline namespace with a 300-second limit, because a run with a cold file cache can take more than 120 seconds. This tests dependency updates, not GPU suitability or production CUDA reload and generation.
 
-`pip check` reports eight intentional deviations. Use the exact checker. Never ignore other failures or edit installed metadata.
+`pip check` reports nine intentional deviations. Use the exact checker. Never ignore other failures or edit installed metadata.
 
 Regenerate only for explicit dependency updates with uv 0.13.4:
 
