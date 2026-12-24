@@ -84,6 +84,11 @@ func TestRunWithCompatibleTokenizer(t *testing.T) {
 			t.Fatalf("%s is not the file of the compatible tokenizer", name)
 		}
 	}
+}
+
+func TestCompatibleTokenizerResultKeepsItsChoice(t *testing.T) {
+	record := runCompat(t, writeModel(t, compatModelFiles()))
+	wantOut := []string{"encoding_qwen4.py", "processing_qwen4.py", "processor_config.json", "qwen4_detector.py", "tokenization_qwen4.py", "tokenizer.json", "tokenizer_config.json"}
 	if record.ChatTemplateSHA256 != PinTemplate(compatTemplateText) || record.TemplateFile != "chat_template.jinja" {
 		t.Fatalf("template = %s in %s", record.ChatTemplateSHA256, record.TemplateFile)
 	}

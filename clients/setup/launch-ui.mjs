@@ -35,6 +35,18 @@ export function compatTokenizerField(Gtk) {
 // box that is off stores nothing.
 const ownedChoices = new Set(['keepCache', 'tokenizerCompat']);
 
+// ownedValues reads the owned launch from its fields. An empty field
+// stores nothing.
+function ownedValues(fields) {
+    const owned = {};
+    for (const [key, field] of Object.entries(fields).filter(([, field]) => typeof field !== 'function')) {
+        if (key === 'instance' || field.text === '') continue;
+        if (ownedChoices.has(key)) owned[key] = true;
+        else owned[key] = ['port', 'maxModelLen'].includes(key) ? Number(field.text) : field.text;
+    }
+    return owned;
+}
+
 export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, checkLimits, command, bind, changed, taken, status, reportError, parent, removed, isSyncing, edited, compatTokenizer}) {
     const launch = new Adw.PreferencesGroup({title: 'Supervisor-managed launch',
         description: 'Create a service for this model using the installed application. Applications and model files are preserved.'});
@@ -48,26 +60,24 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
     const options = [['maxModelLen', 'Maximum model length'], ['alias', 'Served model name']];
     let resetting = false;
     let compatModel;
-    function save(markEdited = true) {
-        if (isSyncing() || resetting) return;
-        const owned = {};
-        for (const [key, field] of Object.entries(fields).filter(([, field]) => typeof field !== 'function')) {
-            if (key === 'instance' || field.text === '') continue;
-            if (ownedChoices.has(key)) owned[key] = true;
-            else owned[key] = ['port', 'maxModelLen'].includes(key) ? Number(field.text) : field.text;
-        }
-        const previous = draft.snapshot();
-        if (!owned.modelPath && previous.referenceKind === expectedModelReference && previous.reference) owned.modelPath = previous.reference;
-        const changedModelPath = previous.binding?.owned?.modelPath !== owned.modelPath;
-        // The compatible tokenizer is a choice for one model folder. A
-        // picker clears the launch before it sets the new folder, so the
-        // folder of the choice is kept here.
+    // The compatible tokenizer is a choice for one model folder. A picker
+    // clears the launch before it sets the new folder, so the folder of the
+    // choice is kept here.
+    function keepCompatChoice(owned) {
         if (!owned.tokenizerCompat) compatModel = undefined;
         else if (compatModel === undefined) compatModel = owned.modelPath;
         else if (compatModel !== owned.modelPath) {
             delete owned.tokenizerCompat; compatModel = undefined;
             resetting = true; fields.tokenizerCompat.text = ''; resetting = false;
         }
+    }
+    function save(markEdited = true) {
+        if (isSyncing() || resetting) return;
+        const owned = ownedValues(fields);
+        const previous = draft.snapshot();
+        if (!owned.modelPath && previous.referenceKind === expectedModelReference && previous.reference) owned.modelPath = previous.reference;
+        const changedModelPath = previous.binding?.owned?.modelPath !== owned.modelPath;
+        keepCompatChoice(owned);
         draft.edit({binding: {instance: fields.instance.text, owned}, ...(changedModelPath ? {model: undefined} : {})});
         if (markEdited) edited();
         changed(draft.snapshot());

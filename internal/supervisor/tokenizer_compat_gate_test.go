@@ -37,36 +37,52 @@ func TestModelCheckGateNeedsTheSameTokenizerChoice(t *testing.T) {
 		"only the result":                    {false, true, "the result uses the compatible tokenizer"},
 	} {
 		t.Run(name, func(t *testing.T) {
-			ctx := context.Background()
 			c, r, s := limitedController(t, compatCatalog(tc.launch))
-			if _, err := c.Reconcile(ctx); err != nil {
+			if _, err := c.Reconcile(context.Background()); err != nil {
 				t.Fatal(err)
 			}
-			record, err := s.ModelCheck(ctx, "vision")
-			if err != nil {
-				t.Fatal(err)
-			}
-			digest := record.Files["model.safetensors"]
-			record.Files = map[string]string{"chat_template.jinja": digest, "model.safetensors": digest}
-			record.FileStats = map[string]modelcheck.FileStat{"chat_template.jinja": {Size: 1, Inode: 2}, "model.safetensors": {Size: 1, Inode: 1}}
-			record.TokenizerCompat = tc.result
-			if tc.result {
-				record.CompatLeftOut = []string{"tokenization_qwen4.py", "tokenizer_config.json"}
-			}
-			if err := s.PutModelCheck(ctx, record); err != nil {
-				t.Fatal(err)
-			}
+			storeCompatResult(t, s, tc.result)
 			r.calls = nil
-			state, err := c.Switch(ctx, "vision", "test")
-			if tc.refused == "" {
-				if err != nil || state.ActiveWorkload != "vision" {
-					t.Fatalf("switch = %+v, %v; want a launch", state, err)
-				}
-				return
+			state, err := c.Switch(context.Background(), "vision", "test")
+			if tc.refused == "" && (err != nil || state.ActiveWorkload != "vision") {
+				t.Fatalf("switch = %+v, %v; want a launch", state, err)
 			}
-			if !errors.Is(err, modelcheck.ErrLaunchRefused) || !strings.Contains(err.Error(), tc.refused) || slices.Contains(r.calls, "start vision") {
+			if tc.refused != "" && !refusedBeforeStart(err, r.calls, tc.refused) {
 				t.Fatalf("switch = %v, calls %v; want a refusal with %q", err, r.calls, tc.refused)
 			}
 		})
 	}
+}
+
+// compatResults reads and stores the model check result of a workload.
+type compatResults interface {
+	ModelCheck(ctx context.Context, model string) (modelcheck.Record, error)
+	PutModelCheck(ctx context.Context, record modelcheck.Record) error
+}
+
+// storeCompatResult stores the result of vision as a check with or without
+// the compatible tokenizer.
+func storeCompatResult(t *testing.T, s compatResults, compat bool) {
+	t.Helper()
+	ctx := context.Background()
+	record, err := s.ModelCheck(ctx, "vision")
+	if err != nil {
+		t.Fatal(err)
+	}
+	digest := record.Files["model.safetensors"]
+	record.Files = map[string]string{"chat_template.jinja": digest, "model.safetensors": digest}
+	record.FileStats = map[string]modelcheck.FileStat{"chat_template.jinja": {Size: 1, Inode: 2}, "model.safetensors": {Size: 1, Inode: 1}}
+	record.TokenizerCompat = compat
+	if compat {
+		record.CompatLeftOut = []string{"tokenization_qwen4.py", "tokenizer_config.json"}
+	}
+	if err := s.PutModelCheck(ctx, record); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// refusedBeforeStart reports a launch that the model check gate refused
+// with the text, before the unit started.
+func refusedBeforeStart(err error, calls []string, text string) bool {
+	return errors.Is(err, modelcheck.ErrLaunchRefused) && strings.Contains(err.Error(), text) && !slices.Contains(calls, "start vision")
 }
