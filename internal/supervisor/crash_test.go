@@ -26,7 +26,7 @@ import (
 // The child is this test binary re-executed (the os/exec helper-process
 // pattern), coordinated through files like the store chaos harness.
 
-const envCrashHelper = "GPU_SUPERVISOR_CRASH_HELPER"
+const envCrashHelper = "LLM_WORKLOAD_SUPERVISOR_CRASH_HELPER"
 
 // blockingStartRuntime models the dangerous window: the runtime start effect
 // has been invoked but never returned, exactly where a crash strands a

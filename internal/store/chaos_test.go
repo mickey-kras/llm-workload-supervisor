@@ -38,7 +38,7 @@ import (
 // checkpoints appear, so the exact instruction under kill varies run to run
 // while every assertion holds for every possible kill point.
 
-const envChaosHelper = "GPU_SUPERVISOR_STORE_CHAOS_HELPER"
+const envChaosHelper = "LLM_WORKLOAD_SUPERVISOR_STORE_CHAOS_HELPER"
 
 func TestStoreSurvivesSIGKILLDuringTransitionLoop(t *testing.T) {
 	// Different checkpoints move the kill across the transition lifecycle:

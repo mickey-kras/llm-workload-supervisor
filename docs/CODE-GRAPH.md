@@ -31,14 +31,14 @@ The graph does not include CI tools, dependencies, build output or generated doc
 Install the pinned tools once with Python 3.12:
 
 ```sh
-python3.12 -m venv ~/.local/share/gpu-workload-supervisor-graphify
-~/.local/share/gpu-workload-supervisor-graphify/bin/python -m pip install --require-hashes -r .github/graphify/requirements.txt
+python3.12 -m venv ~/.local/share/llm-workload-supervisor-graphify
+~/.local/share/llm-workload-supervisor-graphify/bin/python -m pip install --require-hashes -r .github/graphify/requirements.txt
 ```
 
 Use focused queries:
 
 ```sh
-~/.local/share/gpu-workload-supervisor-graphify/bin/graphify query 'How does the proxy start a workload?' --graph graphify-out/graph.json --budget 2000
+~/.local/share/llm-workload-supervisor-graphify/bin/graphify query 'How does the proxy start a workload?' --graph graphify-out/graph.json --budget 2000
 ```
 
 Look at the source when the graph shows no edge or an unclear edge. A graph does not prove behavior.
@@ -48,7 +48,7 @@ Look at the source when the graph shows no edge or an unclear edge. A graph does
 Rebuild the graph and compare it with the committed file:
 
 ```sh
-GRAPHIFY_BACKEND=none PYTHONHASHSEED=0 ~/.local/share/gpu-workload-supervisor-graphify/bin/python .github/graphify/snapshot.py --check
+GRAPHIFY_BACKEND=none PYTHONHASHSEED=0 ~/.local/share/llm-workload-supervisor-graphify/bin/python .github/graphify/snapshot.py --check
 ```
 
 The check fails on a work branch after source changes. This result is correct. Do not commit the rebuilt graph.
