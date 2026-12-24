@@ -37,6 +37,8 @@ OMITTED = {
     "lm-eval": "==0.4.11", "openenv-core": ">=0.1.0",
 }
 EXPECTED = {("axolotl", name, spec, "missing") for name, spec in OMITTED.items()}
+# The lock is ahead of this exact Axolotl pin.
+EXPECTED.add(("axolotl", "typing-extensions", "==4.15.0", "version"))
 
 
 def deviations(distributions):
