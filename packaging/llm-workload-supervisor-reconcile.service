@@ -1,5 +1,5 @@
 [Unit]
-Description=Reconcile configured GPU workloads at user login
+Description=Reconcile configured LLM and image workloads at user login
 ConditionPathExists=%h/.config/llm-workload-supervisor/operator.json
 After=graphical-session-pre.target
 

@@ -1,5 +1,5 @@
 [Unit]
-Description=GPU workload supervisor inactivity policy tick
+Description=LLM Workload Supervisor inactivity policy tick
 ConditionPathExists=%h/.config/llm-workload-supervisor/operator.json
 
 [Service]
