@@ -68,6 +68,7 @@ func run() error {
 	jobIDHeader := flags.String("job-id-header", "", "optional job ID header")
 	fenceIDHeader := flags.String("fence-id-header", workloadproxy.DefaultFenceIDHeader, "lease incarnation header")
 	fenceEpochHeader := flags.String("fence-epoch-header", workloadproxy.DefaultFenceEpochHeader, "lease epoch header")
+	requireSupervisorLease := flags.Bool("require-supervisor-lease", false, "reject execution while the user owns the GPU")
 	completionPath := flags.String("completion-path", workloadproxy.DefaultCompletionPath, "local terminal work endpoint path")
 	ingressMode := flags.String("ingress-mode", workloadproxy.IngressTrusted, "local ingress trust mode: trusted (same-user clients only) or adapter")
 	executionCredentialFile := flags.String("execution-credential-file", "", "private absolute credential file for adapter execution ingress")
@@ -135,7 +136,8 @@ func run() error {
 		CompletionPath: *completionPath, RequestIDHeader: *requestIDHeader,
 		JobIDHeader: *jobIDHeader, FenceIDHeader: *fenceIDHeader,
 		FenceEpochHeader: *fenceEpochHeader, ResponseHeaderTimeout: *responseHeaderTimeout,
-		DemandWaitTimeout: *demandWaitTimeout,
+		DemandWaitTimeout:      *demandWaitTimeout,
+		RequireSupervisorLease: *requireSupervisorLease,
 	}
 	if err := configureIngress(&proxyConfig, *ingressMode, *executionCredentialFile, *completionCredentialFile); err != nil {
 		return err

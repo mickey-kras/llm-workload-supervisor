@@ -359,6 +359,8 @@ Canonical paths are absolute, with no repeated slashes, dot segments or trailing
 
 ### Trusted adapter ingress
 
+For changing prompts, see the [gateway fixture](GATEWAY.md). Use `-require-supervisor-lease` to refuse execution under User ownership. The default keeps the existing User path.
+
 Enable `-ingress-mode adapter -execution-credential-file /PRIVATE/execution.key -completion-credential-file /PRIVATE/completion.key`. Each absolute clean path must identify a private regular file owned by the proxy UID under trusted directories. No symlinks or group or other permissions.
 
 Generate independent 32-byte random credentials as 64 lowercase hex characters. The parser accepts one final newline. Startup reads once with a bound and rejects missing, malformed, equal or unsafe files, or credential files in `trusted` mode.

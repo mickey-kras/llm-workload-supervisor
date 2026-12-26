@@ -74,6 +74,9 @@ type Config struct {
 	// DemandWaitTimeout bounds how long a requester request waits for its
 	// workload to become ready. Zero uses DefaultDemandWaitTimeout.
 	DemandWaitTimeout time.Duration
+	// RequireSupervisorLease prevents a broker request from falling through
+	// to unregistered execution after a handoff to the user.
+	RequireSupervisorLease bool
 }
 
 type Handler struct {
@@ -100,6 +103,7 @@ type Handler struct {
 	jobIDHeader          string
 	fenceIDHeader        string
 	fenceEpochHeader     string
+	requireLease         bool
 }
 
 type registrationTransport struct {
@@ -179,6 +183,7 @@ func NewWithContext(ctx context.Context, stateStore StateStore, config Config) (
 		completionPath: completionPath, requestIDHeader: config.RequestIDHeader,
 		jobIDHeader: config.JobIDHeader, fenceIDHeader: config.FenceIDHeader,
 		fenceEpochHeader: config.FenceEpochHeader,
+		requireLease:     config.RequireSupervisorLease,
 	}
 	reverseProxy.ModifyResponse = func(response *http.Response) error {
 		response.Header.Del(DefaultRegistrationTokenHeader)
@@ -435,6 +440,10 @@ func (h *Handler) execute(response http.ResponseWriter, request *http.Request) {
 		return
 	}
 	if state.Owner == control.OwnerUser {
+		if h.requireLease {
+			writeError(response, http.StatusConflict, "lease_rejected")
+			return
+		}
 		h.executeUser(response, request)
 		return
 	}

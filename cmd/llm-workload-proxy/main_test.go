@@ -44,6 +44,8 @@ func TestProxyFlagValidation(t *testing.T) {
 		{"public listener", "listen address must be loopback", []string{"-listen", "0.0.0.0:8090"}},
 		{"malformed listener", "invalid listen address", []string{"-listen", "not-an-address"}},
 		{"missing upstream", "upstream is required", nil},
+		{"require supervisor lease", "upstream is required", []string{"-require-supervisor-lease"}},
+		{"invalid lease policy", "invalid boolean value", []string{"-require-supervisor-lease=invalid"}},
 		{"malformed upstream", "parse upstream", []string{"-upstream", "http://%"}},
 		{"relative upstream", "absolute upstream URL is required", []string{"-upstream", "/path", "-workload", "media", "-execute-route", "POST:/execute"}},
 		{"public upstream", "upstream host must be loopback", []string{"-upstream", "http://192.0.2.1:8080", "-workload", "media", "-execute-route", "POST:/execute"}},
