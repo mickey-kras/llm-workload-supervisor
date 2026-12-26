@@ -471,24 +471,6 @@ func (b Backend) Reconcile(ctx context.Context, home string) error {
 	return errors.Join(reconcileErr, pruneErr)
 }
 
-// PolicyTick runs the limit stop and the inactivity policy once against the
-// persisted operator profile. It backs the idle user timer and fails when
-// operator.json is unreadable rather than falling back to default paths.
-func PolicyTick(ctx context.Context, home string) error {
-	return SystemBackend().PolicyTick(ctx, home)
-}
-
-func (b Backend) PolicyTick(ctx context.Context, home string) error {
-	controller, _, cleanup, err := b.activatedController(ctx, home)
-	if err != nil {
-		return err
-	}
-	defer cleanup()
-	// The limit stop can stop a unit whose limits fail. The inactivity
-	// policy can cold-stop an inactive workload to Idle.
-	return controller.TickWithLimits(ctx, os.Stderr)
-}
-
 // activatedController loads the persisted operator.json profile, validates
 // activation, and builds a controller against the profile's state path and
 // runtime configuration. The returned cleanup releases the store and gate.
@@ -504,7 +486,7 @@ func (b Backend) activatedController(ctx context.Context, home string) (*supervi
 	if profile.Version != 1 || profile.ActivatedRelease == "" {
 		return nil, nil, nil, errors.New("an activated managed profile is required")
 	}
-	gate, err := lock.TryAcquire(profile.StatePath + ".lock")
+	gate, err := waitForGate(ctx, profile.StatePath)
 	if err != nil {
 		return nil, nil, nil, err
 	}
