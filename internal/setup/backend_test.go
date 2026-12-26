@@ -395,8 +395,8 @@ func TestBackgroundRunsWaitForTheOperationGate(t *testing.T) {
 		return !stale
 	}
 
-	gate := hold()
-	time.AfterFunc(50*time.Millisecond, func() { gate.Close() })
+	short := hold()
+	time.AfterFunc(50*time.Millisecond, func() { short.Close() })
 	if err := backend.PolicyTick(ctx, home); err != nil || !ran() {
 		t.Fatalf("a short hold stopped the tick: %v", err)
 	}
@@ -404,8 +404,8 @@ func TestBackgroundRunsWaitForTheOperationGate(t *testing.T) {
 	previous := gateWait
 	gateWait = 30 * time.Millisecond
 	defer func() { gateWait = previous }()
-	gate = hold()
-	defer gate.Close()
+	long := hold()
+	defer long.Close()
 	if err := backend.PolicyTick(ctx, home); err != nil || ran() {
 		t.Fatalf("a long hold must skip the tick without a failure: %v", err)
 	}
