@@ -199,7 +199,7 @@ function createDonePage() {
     const page = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 12, visible: false});
     page.append(new Gtk.Image({icon_name: 'emblem-ok-symbolic', pixel_size: 48, halign: Gtk.Align.START}));
     doneSteps.forEach((step, index) => page.append(new Gtk.Label({label: `${index + 1}. ${step}`, wrap: true, xalign: 0})));
-    const note = new Gtk.Label({label: 'No workload was started. You can change workloads later with Manage workloads… in GPU Control.', wrap: true, xalign: 0});
+    const note = new Gtk.Label({label: 'No workload was started. You can change workloads later with Manage workloads… in LLM Workload Control.', wrap: true, xalign: 0});
     note.add_css_class('dim-label');
     page.append(note);
     return page;
