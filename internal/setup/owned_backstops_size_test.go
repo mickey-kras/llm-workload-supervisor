@@ -492,7 +492,7 @@ func inputCatalog(c control.Catalog) control.Catalog {
 	for i := range c.Profiles {
 		if o := c.Profiles[i].NativeModel; o != nil && o.Owned != nil {
 			o.Owned.Conflicts = ""
-			o.Owned.ArtifactSandbox = false
+			o.Owned.ArtifactSandbox, o.Owned.SandboxLauncher = false, false
 		}
 	}
 	return c

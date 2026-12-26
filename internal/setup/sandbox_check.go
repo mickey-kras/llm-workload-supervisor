@@ -10,20 +10,21 @@ import (
 	"time"
 
 	gpuruntime "github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/sandboxlaunch"
 )
 
 // Sandbox check states.
 const (
-	// SandboxReady: the systemd user manager can create the sandbox.
+	// SandboxReady: the launcher can create the sandbox.
 	SandboxReady = "ready"
-	// SandboxNeedsPermission: the host refuses the user namespace and the
-	// AppArmor profile is not loaded. The file can be on disk without being
-	// loaded, for example when apparmor_parser failed, so the helper runs
-	// again in that case.
+	// SandboxNeedsPermission: the host refuses the namespaces of the
+	// launcher. The AppArmor profile can be on disk without being loaded,
+	// for example when apparmor_parser failed, so the helper runs again.
 	SandboxNeedsPermission = "needs-permission"
-	// SandboxNeedsRestart: the kernel has loaded the profile, but the running
-	// user manager started before it was loaded.
-	SandboxNeedsRestart = "needs-restart"
+	// SandboxNeedsUpdate: the profile of an earlier release is loaded. It
+	// applies to each program of the login session and stops strict snaps
+	// from using the session bus. The helper replaces it.
+	SandboxNeedsUpdate = "needs-update"
 	// SandboxUnknown: the check could not run or failed for another reason.
 	SandboxUnknown = "unknown"
 )
@@ -31,7 +32,9 @@ const (
 const (
 	sandboxProbeExecutable = "/usr/bin/systemd-run"
 	// SandboxProfileName is the name of the packaged AppArmor profile.
-	SandboxProfileName = "llm-workload-supervisor-systemd-user"
+	SandboxProfileName = "llm-workload-supervisor-sandbox-launch"
+	// earlierSandboxProfileName attached to the systemd user manager.
+	earlierSandboxProfileName = "llm-workload-supervisor-systemd-user"
 	// loadedProfilesDir lists one directory per profile that the kernel has
 	// loaded. Any user can read it.
 	loadedProfilesDir   = "/sys/kernel/security/apparmor/policy/profiles"
@@ -39,13 +42,10 @@ const (
 	sandboxDetailLimit  = 2048
 )
 
-// sandboxProbeArgs start a throwaway unit with the mount and user namespace
-// properties of the model view sandbox. The unit runs /usr/bin/true only.
+// sandboxProbeArgs check the launcher in a throwaway unit, as a workload runs
+// it. The check makes the namespaces and one temporary mount in them.
 var sandboxProbeArgs = []string{
-	"--user", "--wait", "--collect", "--quiet",
-	"-p", "PrivateUsers=yes", "-p", "ProtectSystem=strict", "-p", "ProtectHome=read-only",
-	"-p", "MountFlags=private", "-p", "TemporaryFileSystem=/mnt:ro",
-	"--", "/usr/bin/true",
+	"--user", "--wait", "--collect", "--quiet", "--", sandboxlaunch.Path, "--check",
 }
 
 // SandboxCheck is the result of the sandbox check.
@@ -55,21 +55,20 @@ type SandboxCheck struct {
 	Detail        string `json:"detail,omitempty"`
 }
 
-// CheckSandbox runs a throwaway unit with the sandbox properties. It changes
+// CheckSandbox runs a throwaway unit with the sandbox launcher. It changes
 // nothing on the host.
-func CheckSandbox(ctx context.Context, run gpuruntime.CommandFunc, profileLoaded func() bool) SandboxCheck {
-	result := SandboxCheck{ProfileLoaded: profileLoaded()}
+func CheckSandbox(ctx context.Context, run gpuruntime.CommandFunc, profileLoaded func(name string) bool) SandboxCheck {
+	result := SandboxCheck{ProfileLoaded: profileLoaded(SandboxProfileName)}
 	ctx, cancel := context.WithTimeout(ctx, sandboxProbeTimeout)
 	defer cancel()
 	output, err := run(ctx, sandboxProbeExecutable, sandboxProbeArgs...)
 	switch {
+	case profileLoaded(earlierSandboxProfileName):
+		result.Status = SandboxNeedsUpdate
 	case err == nil:
 		result.Status = SandboxReady
 	case namespaceRefused(output, err):
 		result.Status = SandboxNeedsPermission
-		if result.ProfileLoaded {
-			result.Status = SandboxNeedsRestart
-		}
 	default:
 		result.Status = SandboxUnknown
 		result.Detail = sandboxDetail(output, err)
@@ -77,7 +76,7 @@ func CheckSandbox(ctx context.Context, run gpuruntime.CommandFunc, profileLoaded
 	return result
 }
 
-// namespaceRefused reports the systemd exit status 226/NAMESPACE, which
+// namespaceRefused reports the exit status 226/NAMESPACE, which
 // systemd-run --wait returns as its own exit code.
 func namespaceRefused(output []byte, err error) bool {
 	var exit *exec.ExitError
@@ -99,19 +98,19 @@ func sandboxDetail(output []byte, err error) string {
 }
 
 // ProfileLoadedIn reports whether dir, a kernel list of loaded AppArmor
-// profiles, holds the packaged profile. Each entry is named "<name>.<n>"
-// and holds a file with the exact name.
-func ProfileLoadedIn(dir string) bool {
+// profiles, holds the profile. Each entry is named "<name>.<n>" and holds a
+// file with the exact name.
+func ProfileLoadedIn(dir, profile string) bool {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return false
 	}
 	for _, entry := range entries {
-		if !strings.HasPrefix(entry.Name(), SandboxProfileName+".") {
+		if !strings.HasPrefix(entry.Name(), profile+".") {
 			continue
 		}
 		name, err := os.ReadFile(filepath.Join(dir, entry.Name(), "name"))
-		if err == nil && strings.TrimSpace(string(name)) == SandboxProfileName {
+		if err == nil && strings.TrimSpace(string(name)) == profile {
 			return true
 		}
 	}
@@ -120,5 +119,5 @@ func ProfileLoadedIn(dir string) bool {
 
 // SandboxCheckNow runs CheckSandbox with the system command runner.
 func SandboxCheckNow(ctx context.Context) SandboxCheck {
-	return CheckSandbox(ctx, boundedCommand, func() bool { return ProfileLoadedIn(loadedProfilesDir) })
+	return CheckSandbox(ctx, boundedCommand, func(name string) bool { return ProfileLoadedIn(loadedProfilesDir, name) })
 }

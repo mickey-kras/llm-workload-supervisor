@@ -98,7 +98,7 @@ Neither tool checks the complete official dictionary. Passing gates does not cer
 ## Source and binary releases
 
 The workflow publishes tested source, amd64 and arm64 Linux archives, Debian packages for both architectures, archive checksums and a CycloneDX source SBOM.
-Archives contain seven executables:
+Archives contain eight executables:
 
 | Executable | Purpose |
 | --- | --- |
@@ -109,6 +109,7 @@ Archives contain seven executables:
 | `llm-training-runner` | Experimental finite-job LLM runner. No enabled preset |
 | `llm-training-candidate` | Unqualified input preparation. No training |
 | `llm-training-import` | Unqualified PEFT import preparation |
+| `llm-sandbox-launch` | Sandbox of a managed vLLM service |
 
 Debian packages add the GNOME extension and setup application. Check the downloaded build provenance with `gh attestation verify`.
 

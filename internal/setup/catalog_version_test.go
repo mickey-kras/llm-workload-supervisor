@@ -137,7 +137,7 @@ func acceptLimitedCatalog(t *testing.T, home string, r Request) control.Workload
 	}
 	limited := snap.Catalog.Clone()
 	limited.Version = control.CatalogVersionLimits
-	limited.Profiles[0].NativeModel.Owned.ArtifactSandbox = false
+	limited.Profiles[0].NativeModel.Owned.ArtifactSandbox, limited.Profiles[0].NativeModel.Owned.SandboxLauncher = false, false
 	limited.Profiles[0].NativeModel.Owned.Limits = control.ResourceLimits{Version: 1, TasksMax: 4096}
 	refingerprint(t, &limited.Profiles[0])
 	raw, err := gpuruntime.RenderOwnedUnit(limited.Profiles[0])

@@ -119,6 +119,11 @@ type OwnedLaunch struct {
 	// ArtifactSandbox is setup-derived. Its absence preserves the previous
 	// unit fingerprint so setup can prove and replace the installed file.
 	ArtifactSandbox bool `json:"artifactSandbox,omitempty"`
+	// SandboxLauncher is setup-derived for a launch with ArtifactSandbox.
+	// The packaged launcher then builds the sandbox in the unit, in place of
+	// the systemd user manager. Absent keeps the exact earlier unit bytes and
+	// fingerprint, so setup can prove and replace the installed file.
+	SandboxLauncher bool `json:"sandboxLauncher,omitempty"`
 	// ModelFiles is setup-derived: the checked top-level model files, in
 	// name order and separated by one space, that the artifact sandbox
 	// binds into the model view of the unit. vLLM serves the view and
@@ -222,6 +227,9 @@ func (o OwnedLaunch) needsModelView() error {
 }
 
 func (n NativeModel) validateModelView() error {
+	if n.Owned.SandboxLauncher && !n.Owned.ArtifactSandbox {
+		return errors.New("owned sandboxLauncher needs the artifact sandbox")
+	}
 	files := n.Owned.ViewFiles()
 	if files == nil {
 		return n.Owned.needsModelView()

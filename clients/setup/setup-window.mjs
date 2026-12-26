@@ -27,15 +27,15 @@ export const sandboxHelper = '/usr/libexec/llm-workload-supervisor/allow-sandbox
 
 const sandboxMessages = {
     'needs-permission': {title: 'Allow the vLLM sandbox', action: 'Allow the vLLM sandbox',
-        body: 'This computer limits the user namespaces that the vLLM sandbox needs. Allowing it loads a small AppArmor profile that lets the systemd user manager create them. The profile applies to every account on this computer. Your administrator password is required.'},
-    'needs-restart': {title: 'Turn on the vLLM sandbox', action: 'Turn on the sandbox',
-        body: 'The sandbox permission is loaded, but your user services started before it. Setup restarts the user service manager. Running services keep running.'},
+        body: 'This computer limits the user namespaces that the vLLM sandbox needs. Allowing it loads a small AppArmor profile for the sandbox launcher only. Your administrator password is required.'},
+    'needs-update': {title: 'Update the sandbox permission', action: 'Update the permission',
+        body: 'An earlier release gave the sandbox permission to each program of your login session. This can stop snap applications from working correctly. The update gives it to the sandbox launcher only. Your administrator password is required. Then finish setup, because workloads from the earlier release cannot start until you do.'},
     unknown: {title: 'The vLLM sandbox was not checked', action: 'Check again',
         body: 'Setup could not check that vLLM can start in its sandbox. You can finish setup now. If vLLM fails to start, check again here.'},
 };
 
 function usesSandbox(items) { return items.some(profile => profile.nativeModel?.owned?.artifactSandbox === true); }
-function sandboxBlocks(check) { return ['needs-permission', 'needs-restart'].includes(check?.status); }
+function sandboxBlocks(check) { return ['needs-permission', 'needs-update'].includes(check?.status); }
 
 // prepareEditor records which editor refused, so the error can name its
 // application.
@@ -545,23 +545,21 @@ class SetupWindow {
         this.apply.sensitive = this.ready && !sandboxBlocks(check);
     }
 
-    // allowSandbox installs the profile through pkexec when it is missing,
-    // re-executes the user manager so it runs under the profile, then checks
-    // again. Running services keep running.
+    // allowSandbox installs the profile through pkexec, then checks again.
+    // The profile applies to the next start of the launcher.
     async allowSandbox() {
-        const status = this.sandbox?.status;
+        const blocked = sandboxBlocks(this.sandbox);
         this.sandboxCard.action.sensitive = false; this.apply.sensitive = false;
         this.reportError.clear();
         try {
-            if (status === 'needs-permission') await this.command(['/usr/bin/pkexec', sandboxHelper]);
-            await this.command(['/usr/bin/systemctl', '--user', 'daemon-reexec']);
+            if (blocked) await this.command(['/usr/bin/pkexec', sandboxHelper]);
         } catch (error) {
             this.reportError('The vLLM sandbox was not allowed. Enter the administrator password when asked, or follow the AppArmor steps in OPERATIONS.md in a terminal.', error);
             this.sandboxCard.action.sensitive = true;
             return;
         }
         await this.checkSandbox();
-        if (sandboxBlocks(this.sandbox)) this.reportError('The vLLM sandbox still does not work. Log out and log back in, then open setup again.', new Error(this.sandbox.detail || this.sandbox.status));
+        if (sandboxBlocks(this.sandbox)) this.reportError('The vLLM sandbox still does not work. Follow the AppArmor steps in OPERATIONS.md, then check again.', new Error(this.sandbox.detail || this.sandbox.status));
     }
 
     async activateConfiguration() {

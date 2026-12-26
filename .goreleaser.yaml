@@ -61,6 +61,13 @@ builds:
     env: *static-env
     goos: *release-goos
     goarch: *release-goarch
+  - id: llm-sandbox-launch
+    main: ./cmd/llm-sandbox-launch
+    binary: llm-sandbox-launch
+    ldflags: *release-ldflags
+    env: *static-env
+    goos: *release-goos
+    goarch: *release-goarch
 
 nfpms:
   # No ids filter: the package carries every build above.
@@ -81,6 +88,8 @@ nfpms:
       - gnome-shell (>= 50)
       - gnome-shell (<< 51)
       - systemd
+      # The sandbox launcher uses unshare.
+      - util-linux
     # pkexec runs the sandbox helper when the user allows the vLLM sandbox.
     recommends:
       - pkexec
@@ -153,8 +162,8 @@ nfpms:
         dst: /usr/lib/systemd/user/llm-workload-supervisor-idle.service
       - src: packaging/llm-workload-supervisor-idle.timer
         dst: /usr/lib/systemd/user/llm-workload-supervisor-idle.timer
-      - src: packaging/apparmor/llm-workload-supervisor-systemd-user
-        dst: /usr/share/llm-workload-supervisor/apparmor/llm-workload-supervisor-systemd-user
+      - src: packaging/apparmor/llm-workload-supervisor-sandbox-launch
+        dst: /usr/share/llm-workload-supervisor/apparmor/llm-workload-supervisor-sandbox-launch
       # Setup runs this through pkexec only when the user allows the sandbox.
       - src: packaging/libexec/allow-sandbox
         dst: /usr/libexec/llm-workload-supervisor/allow-sandbox
@@ -175,7 +184,7 @@ archives:
       - LICENSE
       - README.md
       - THIRD_PARTY_NOTICES/**/*
-      - packaging/apparmor/llm-workload-supervisor-systemd-user
+      - packaging/apparmor/llm-workload-supervisor-sandbox-launch
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
 
 checksum:

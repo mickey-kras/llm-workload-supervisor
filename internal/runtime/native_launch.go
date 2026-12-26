@@ -46,6 +46,9 @@ func qualifyParsedLaunch(unit parsedLaunchUnit, n control.NativeModel, validate 
 	if err := unit.validatePreCommands(validate); err != nil {
 		return err
 	}
+	if err := unit.validateSandboxLauncher(validate); err != nil {
+		return err
+	}
 	return qualifyParsedMainCommand(unit, n, validate)
 }
 
@@ -88,6 +91,8 @@ type parsedLaunchUnit struct {
 	// It exists only in the service's namespace; the qualification checks
 	// the model directory and chat template that the view shows.
 	modelView string
+	// launcherPrefix is the sandbox launcher before execStart, or empty.
+	launcherPrefix string
 }
 
 func parseLaunchUnit(raw []byte) (parsedLaunchUnit, error) {
