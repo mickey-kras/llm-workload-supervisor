@@ -13,6 +13,7 @@ Start with desktop setup or host deployment. Complete host and adapter qualifica
 | Switch workloads or recover | [Operation and recovery](OPERATIONS.md#operate-and-recover-workloads) |
 | Upgrade, restore or roll back | [Backup and restore](OPERATIONS.md#make-a-backup-restore-and-roll-back-state) |
 | Check a vLLM tool call | [Tool calling](TOOL-CALLING.md) |
+| Connect a coding client | [OpenCode](OPENCODE.md) |
 | Prepare and qualify training | [Training](TRAINING.md) |
 
 ## Understand and integrate

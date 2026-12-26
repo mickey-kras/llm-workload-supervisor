@@ -1,0 +1,60 @@
+{
+  "model": "supervised/coder",
+  "providers": {
+    "supervised": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8787/v1",
+        "apiKey": "{env:LWS_GATEWAY_TOKEN}",
+        "headerTimeout": 300000,
+        "chunkTimeout": 60000,
+        "timeout": 600000
+      },
+      "models": {
+        "coder": {
+          "modelID": "local-coder",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": { "context": 32768, "output": 4096 }
+        }
+      }
+    }
+  },
+  "agents": {
+    "title": { "model": "supervised/coder" },
+    "summary": { "model": "supervised/coder" },
+    "compaction": { "model": "supervised/coder" }
+  },
+  "warming": false,
+  "compaction": {
+    "background": false
+  },
+  "plugins": [
+    "-opencode.provider.vllm",
+    "-opencode.provider.lmstudio",
+    "-opencode.provider.ollama"
+  ],
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "supervised", "effect": "allow" },
+    { "action": "mcp.use", "resource": "*", "effect": "deny" },
+    { "action": "plugin.use", "resource": "*", "effect": "deny" },
+    { "action": "skill.use", "resource": "*", "effect": "deny" },
+    { "action": "websearch.use", "resource": "*", "effect": "deny" },
+    { "action": "tool.use", "resource": "*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:answer.go", "effect": "allow" },
+    { "action": "tool.use", "resource": "read:answer.go", "effect": "allow" },
+    { "action": "tool.use", "resource": "read:answer_test.go", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:go test ./...", "effect": "allow" }
+  ],
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "deny" },
+    { "action": "edit", "resource": "answer.go", "effect": "allow" },
+    { "action": "read", "resource": "answer.go", "effect": "allow" },
+    { "action": "read", "resource": "answer_test.go", "effect": "allow" },
+    { "action": "shell", "resource": "go test ./...", "effect": "allow" }
+  ]
+}
