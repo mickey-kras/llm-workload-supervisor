@@ -59,6 +59,7 @@ func TestRenderOwnedUnitServingRoundTripQualifies(t *testing.T) {
 		{Version: 1, GPUMemoryPercent: 50, MaxNumSeqs: 1, MaxNumBatchedTokens: 256},
 		{Version: 1, GPUMemoryPercent: 95, KVCacheDType: "auto", MaxNumSeqs: 64, MaxNumBatchedTokens: 65536, DisablePrefixCaching: true},
 		{Version: 1, MaxNumSeqs: 64, TokenizerMode: control.TokenizerModeHF},
+		{Version: 1, TokenizerMode: control.TokenizerModeHF, ReasoningParser: "qwen4"},
 	} {
 		p := ownedRenderProfile("vllm", "vision", &control.OwnedLaunch{ModelPath: modelDir, Port: 9100, Alias: "selected", Serving: serving})
 		bound := newHardenedFixture(t).bind(*p.NativeModel)
@@ -90,6 +91,7 @@ func TestServingOptionsBindFingerprint(t *testing.T) {
 		{Version: 1, MaxNumBatchedTokens: 4096},
 		{Version: 1, DisablePrefixCaching: true},
 		{Version: 1, TokenizerMode: control.TokenizerModeHF},
+		{Version: 1, ReasoningParser: "muse_glimmer"},
 	} {
 		skewed := p
 		owned := *p.NativeModel.Owned
@@ -120,6 +122,7 @@ func TestServingFlagBounds(t *testing.T) {
 		"--max-num-batched-tokens 256",
 		"--max-num-batched-tokens 65536",
 		"--tokenizer-mode hf",
+		"--reasoning-parser muse_glimmer",
 		"--gpu-memory-utilization 0.90 --kv-cache-dtype auto --enable-chunked-prefill --enable-prefix-caching --prefix-caching-hash-algo sha256 --max-num-seqs 8 --max-num-batched-tokens 4096",
 	} {
 		if err := qualifyFixtureLaunch([]byte(good+" "+options+"\n"), n); err != nil {
@@ -143,6 +146,10 @@ func TestServingFlagBounds(t *testing.T) {
 		"--max-num-batched-tokens 255",
 		"--max-num-batched-tokens 65537",
 		"--max-num-batched-tokens 4k",
+		"--reasoning-parser custom",
+		"--reasoning-parser",
+		"--reasoning-parser qwen4 --reasoning-parser qwen4",
+		"--reasoning-parser-plugin /models/parser.py",
 		"--tokenizer-mode auto",
 		"--tokenizer-mode qwen4",
 		"--tokenizer-mode HF",
