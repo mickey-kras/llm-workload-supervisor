@@ -588,6 +588,8 @@ Before each start, the supervisor lists the compute processes on the target GPU 
 
 The check reads `/proc/PID/cgroup` of each process. It ignores a process in the cgroup of a catalog unit or below it. Any other process blocks the start. So a running supervised workload never blocks a switch, and the check never stops it.
 
+The setup window does not use the GPU, so it can stay open during a start. GTK draws it with the `cairo` renderer. To use a different renderer, set `GSK_RENDERER` before you open setup. A renderer that uses the target GPU can block a start.
+
 The supervisor reports external programs and asks. It never stops them as part of a start. A process that the check cannot read, for example in another PID namespace, also blocks the start. Its user is then unknown.
 
 A failed query, a query that runs longer than 15 seconds, output that the check cannot parse or a missing `nvidia-smi` path blocks the start too. A failed check never reads as a free GPU.
