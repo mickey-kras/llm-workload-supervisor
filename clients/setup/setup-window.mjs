@@ -425,7 +425,7 @@ class SetupWindow {
         this.hostProtection.setDiscovery(discovery);
         for (const [appID, card] of this.applicationCards) {
             const candidates = this.discovered.filter(candidate => candidate.app === appID);
-            card.detection.label = this.detectionMessage(candidates.filter(candidate => candidate.recognized), candidates);
+            card.detection.label = this.detectionMessage(candidates.filter(candidate => candidate.recognized), candidates, appID);
         }
     }
 
@@ -433,13 +433,23 @@ class SetupWindow {
         for (const [appID, card] of this.applicationCards) {
             const candidates = this.discovered.filter(candidate => candidate.app === appID);
             const known = candidates.filter(candidate => candidate.recognized);
-            card.detection.label = this.detectionMessage(known, candidates);
+            card.detection.label = this.detectionMessage(known, candidates, appID);
             card.select.sensitive = !this.pending; card.gear.sensitive = !this.pending;
             card.select.active = this.drafts.some(draft => draft.app === appID) || this.profiles.some(profile => this.runtimeOf(profile) === appID);
         }
     }
 
-    detectionMessage(known, candidates) {
+    // configuredMessage counts the managed workloads of an application, or
+    // returns null when setup did not detect the installation of each one.
+    configuredMessage(known, appID) {
+        const executables = this.profiles.filter(profile => this.runtimeOf(profile) === appID).map(profile => profile.nativeModel?.owned?.executable);
+        if (!executables.length || !executables.every(path => path && known.some(candidate => candidate.binding?.owned?.executable === path))) return null;
+        return `Installed · ${executables.length === 1 ? '1 workload' : `${executables.length} workloads`} set up`;
+    }
+
+    detectionMessage(known, candidates, appID) {
+        const configured = this.configuredMessage(known, appID);
+        if (configured) return configured;
         const states = {'unreachable': 'Address unreachable · Installation unverified', 'inspection-failed': 'Inspection failed · Open settings', 'discovery-error': 'Detection failed · Open settings', 'missing': 'Location missing · Open settings', 'invalid': 'Configuration unreadable · Open settings', 'unsupported': 'Unsupported · Open settings'};
         if (known.length > 1) return 'Choose an installation in settings.';
         const selected = known[0] ?? candidates.find(candidate => candidate.sourceKind === 'configuration' || candidate.unit) ?? candidates.find(candidate => candidate.installed) ?? candidates[0];

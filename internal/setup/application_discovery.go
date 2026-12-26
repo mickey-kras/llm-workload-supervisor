@@ -58,7 +58,7 @@ func (b Backend) discoverInstalledExecutables(ctx context.Context, result *Disco
 	if b.discoverExecutables == nil || ctx.Err() != nil {
 		return
 	}
-	for _, found := range b.discoverExecutables(ctx, home) {
+	for _, found := range b.discoverExecutables(ctx, home, configuredExecutablePaths(result.Request.Catalog)) {
 		// Prefer an already recognized service binding to a second launch of the
 		// same application. Endpoint observations never establish installation.
 		hasService := false

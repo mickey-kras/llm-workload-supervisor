@@ -8,6 +8,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	gpuruntime "github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
 )
 
@@ -82,7 +83,7 @@ func TestExecutableDiscoveryKeepsEndpointObservationSeparateAndPrefersRecognized
 		if hasService {
 			result.Applications = append(result.Applications, ApplicationCandidate{App: "vllm", Unit: "existing.service", Recognized: true})
 		}
-		b := Backend{discoverExecutables: func(context.Context, string) []ApplicationCandidate {
+		b := Backend{discoverExecutables: func(context.Context, string, []ProbeRequest) []ApplicationCandidate {
 			request := ProbeRequest{App: "vllm", Reference: "/usr/bin/vllm", ReferenceKind: "application"}
 			found := probeSelectedExecutable(request, candidate(request), func(string, string) error { return nil })
 			return []ApplicationCandidate{found}
@@ -260,7 +261,7 @@ func TestExecutableDiscoveryUsesExplicitAccountHomeDespiteAmbientHOME(t *testing
 	if _, err := SaveDrafts(home, DraftRequest{Version: 1, Drafts: []Draft{{ID: "custom", Label: "Custom", App: "vllm", Reference: selected, ReferenceKind: "application"}}}); err != nil {
 		t.Fatal(err)
 	}
-	found := installedExecutables(context.Background(), home)
+	found := installedExecutables(context.Background(), home, nil)
 	expected := map[string]bool{filepath.Join(home, ".local/bin/vllm"): false, selected: false}
 	for _, candidate := range found {
 		if strings.HasPrefix(candidate.Reference, alternate+string(os.PathSeparator)) {
@@ -276,7 +277,7 @@ func TestExecutableDiscoveryUsesExplicitAccountHomeDespiteAmbientHOME(t *testing
 		}
 	}
 	t.Setenv("HOME", "")
-	if got := installedExecutables(context.Background(), home); len(got) != len(found) {
+	if got := installedExecutables(context.Background(), home, nil); len(got) != len(found) {
 		t.Fatalf("unset HOME changed explicit account discovery: %d != %d", len(got), len(found))
 	}
 }
@@ -332,5 +333,37 @@ func TestGPUMemoryIsTheLargestTotalOrNothing(t *testing.T) {
 	})
 	if failed != 0 {
 		t.Fatal("a failed query must give no memory")
+	}
+}
+
+func TestConfiguredExecutableIsDiscoveredOutsideTheFixedLocations(t *testing.T) {
+	home := t.TempDir()
+	executable := filepath.Join(home, "AI/vllm-nightly/.venv/bin/vllm")
+	catalog := control.Catalog{Profiles: []control.WorkloadProfile{
+		{ID: "images"},
+		{ID: "adopted", NativeModel: &control.NativeModel{Runtime: "vllm"}},
+		{ID: "chat", NativeModel: &control.NativeModel{Runtime: "vllm", Owned: &control.OwnedLaunch{Executable: executable}}},
+		{ID: "code", NativeModel: &control.NativeModel{Runtime: "vllm", Owned: &control.OwnedLaunch{Executable: executable}}},
+	}}
+	inspect := func() []ApplicationCandidate {
+		result := Discovery{Request: Request{Catalog: catalog}}
+		b := Backend{discoverExecutables: func(ctx context.Context, home string, configured []ProbeRequest) []ApplicationCandidate {
+			return inspectInstalledExecutables(ctx, append(configured, relevantExecutablePaths(home)...), os.Lstat, func(string, string) error { return nil }, filepath.EvalSymlinks)
+		}}
+		b.discoverInstalledExecutables(context.Background(), &result, home)
+		return result.Applications
+	}
+	if found := inspect(); len(found) != 0 {
+		t.Fatalf("a missing executable is not an installation: %+v", found)
+	}
+	if err := os.MkdirAll(filepath.Dir(executable), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(executable, []byte("not executed"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	found := inspect()
+	if len(found) != 1 || !found[0].Recognized || found[0].Binding == nil || found[0].Binding.Owned == nil || found[0].Binding.Owned.Executable != executable {
+		t.Fatalf("want the configured installation once, got %+v", found)
 	}
 }

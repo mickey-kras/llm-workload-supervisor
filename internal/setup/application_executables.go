@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	gpuruntime "github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
 )
 
@@ -34,8 +35,11 @@ func executableDiscoveryPaths(path string) []ProbeRequest {
 	return requests
 }
 
-func installedExecutables(ctx context.Context, home string) []ApplicationCandidate {
-	requests := executableDiscoveryPaths(os.Getenv("PATH"))
+// installedExecutables inspects the configured executables first, so an
+// installation with more than one path keeps the path of its workload.
+func installedExecutables(ctx context.Context, home string, configured []ProbeRequest) []ApplicationCandidate {
+	requests := append([]ProbeRequest{}, configured...)
+	requests = append(requests, executableDiscoveryPaths(os.Getenv("PATH"))...)
 	requests = append(requests, relevantExecutablePaths(home)...)
 	return inspectInstalledExecutables(ctx, requests, os.Lstat, gpuruntime.ValidateSelectedNativeExecutable, filepath.EvalSymlinks)
 }
@@ -91,6 +95,19 @@ func relevantExecutablePaths(home string) []ProbeRequest {
 		name := app
 		for _, dir := range []string{filepath.Join("/opt", app), filepath.Join("/opt", app, "bin")} {
 			paths = append(paths, ProbeRequest{App: app, Reference: filepath.Join(dir, name), ReferenceKind: "application"})
+		}
+	}
+	return paths
+}
+
+// configuredExecutablePaths returns the executable of each managed launch in
+// the accepted catalog. Its installation can be in any folder, so the fixed
+// locations do not always include it.
+func configuredExecutablePaths(catalog control.Catalog) []ProbeRequest {
+	var paths []ProbeRequest
+	for _, profile := range catalog.Profiles {
+		if n := profile.NativeModel; n != nil && n.Owned != nil {
+			paths = append(paths, ProbeRequest{App: n.Runtime, Reference: n.Owned.Executable, ReferenceKind: "application"})
 		}
 	}
 	return paths
