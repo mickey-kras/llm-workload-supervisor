@@ -144,7 +144,7 @@ func TestGatewayBuffersAndDoesNotReplay(t *testing.T) {
 				case "upstream error":
 					http.Error(w, "private", 500)
 				case "redirect":
-					http.Redirect(w, r, chatRoute, 307)
+					http.Redirect(w, r, chatRoute, http.StatusTemporaryRedirect)
 				default:
 					_, _ = io.WriteString(w, rejected)
 				}

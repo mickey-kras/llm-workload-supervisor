@@ -62,12 +62,13 @@ func (b broker) lease(ctx context.Context) *operator.FenceResponse {
 	}
 	active := s.ActiveWorkload == "coding" && s.Admission == control.AdmissionOpen
 	idle := s.ActiveWorkload == control.WorkloadIdle && s.Admission == control.AdmissionClosed
-	if !active && !(idle && b.coldStart) {
+	if !active && (!idle || !b.coldStart) {
 		return nil
 	}
 	req := operator.Request{Action: "activate-workload", Expected: &s.Expected, Target: "coding"}
 	result := b.call(ctx, req)
-	if !(result.Code == operator.OK || active && result.Code == operator.Deferred) {
+	committed := active && result.Code == operator.Deferred
+	if result.Code != operator.OK && !committed {
 		return nil
 	}
 	next, f := result.Status, result.LeaseFence

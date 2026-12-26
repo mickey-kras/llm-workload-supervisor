@@ -10,7 +10,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -201,7 +200,11 @@ func TestAnswer(t *testing.T) {
 	}
 	config = bytes.ReplaceAll(config, []byte(clientURL), []byte(url))
 	configPath := filepath.Join(home, "opencode.json")
-	env := []string{"HOME=" + home, "PATH=" + filepath.Join(runtime.GOROOT(), "bin") + ":/usr/bin:/bin",
+	goBin, err := exec.LookPath("go")
+	if err != nil || !filepath.IsAbs(goBin) {
+		t.Fatal("an absolute Go executable is required")
+	}
+	env := []string{"HOME=" + home, "PATH=" + filepath.Dir(goBin) + ":/usr/bin:/bin",
 		"GOTOOLCHAIN=local", "GOPROXY=off", "GOENV=off", "GOWORK=off", "GOCACHE=" + filepath.Join(home, "go-cache")}
 	ctx, cancel := context.WithTimeout(t.Context(), 9*time.Minute)
 	defer cancel()
@@ -214,7 +217,6 @@ func TestAnswer(t *testing.T) {
 	if command("git", "init", "--quiet").Run() != nil {
 		t.Fatal("could not initialize disposable Git repository")
 	}
-	goBin := filepath.Join(runtime.GOROOT(), "bin", "go")
 	if edit {
 		// Shell tools inherit OpenCode's environment. Only this synthetic test
 		// may resolve its throwaway credential outside the disposable repo.
