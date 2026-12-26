@@ -378,6 +378,9 @@ func (f *serverFlags) parse(args []string) (serverFlags, error) {
 	if seen[control.FlagEnablePrefixCaching] && seen[control.FlagNoPrefixCaching] {
 		return *f, fmt.Errorf("%w: conflicting options %s and %s", ErrLaunchUnsupported, control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching)
 	}
+	if seen[control.FlagToolCallParser] && seen[control.FlagReasoningParser] {
+		return *f, fmt.Errorf("%w: the reasoning parser is incompatible with qwen3_coder", ErrLaunchUnsupported)
+	}
 	if seen[control.FlagEnableAutoToolChoice] != seen[control.FlagToolCallParser] {
 		return *f, fmt.Errorf("%w: %s and %s must be set together", ErrLaunchUnsupported, control.FlagEnableAutoToolChoice, control.FlagToolCallParser)
 	}
@@ -389,7 +392,7 @@ func diagnosticServerFlag(key string) string {
 	case "--host", "--port", flagServedModelName, flagMaxModelLen, flagLoadFormat, flagChatTemplate,
 		control.FlagGPUMemoryUtilization, control.FlagKVCacheDType, control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching,
 		control.FlagPrefixCachingHash, control.FlagEnableChunkedPrefill, control.FlagMaxNumSeqs, control.FlagMaxNumBatchedTokens,
-		control.FlagTokenizerMode, control.FlagEnableAutoToolChoice, control.FlagToolCallParser:
+		control.FlagTokenizerMode, control.FlagEnableAutoToolChoice, control.FlagToolCallParser, control.FlagReasoningParser:
 		return key
 	}
 	return "(unqualified option)"
@@ -453,6 +456,10 @@ func (f *serverFlags) applyServing(key, value string) error {
 			return ErrLaunchUnsupported
 		}
 		f.toolCallParser = value
+	case control.FlagReasoningParser:
+		if !control.ValidReasoningParser(value) {
+			return ErrLaunchUnsupported
+		}
 	default:
 		return ErrLaunchUnsupported
 	}

@@ -59,6 +59,8 @@ export function checkServing(serving) {
         return 'Chunked prefill budget must be 256 to 65536 tokens.';
     if (serving.tokenizerMode !== undefined && serving.tokenizerMode !== 'hf')
         return 'Tokenizer mode must be hf or unset.';
+    if (serving.toolCallParser && serving.reasoningParser)
+        return 'The selected model uses a different parser. Disable automatic tool choice.';
     if (serving.toolCallParser !== undefined && serving.toolCallParser !== qwenToolParser)
         return `Tool call parser must be ${qwenToolParser} or unset.`;
     return null;
@@ -245,6 +247,7 @@ export function servingSummary(profile) {
     if (serving.maxNumBatchedTokens) parts.push(`${serving.maxNumBatchedTokens} batched tokens`);
     if (serving.tokenizerMode) parts.push(`tokenizer ${serving.tokenizerMode}`);
     if (serving.toolCallParser) parts.push(`automatic tool choice (${serving.toolCallParser})`);
+    if (serving.reasoningParser) parts.push('reasoning kept out of answers');
     return parts.join(' · ');
 }
 

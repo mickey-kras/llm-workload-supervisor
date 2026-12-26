@@ -175,6 +175,13 @@ A managed launch can have a `serving` object in its owned launch. Without the ob
 | `--max-num-batched-tokens` | Not set | `maxNumBatchedTokens`: 256 to 65536. This is the chunked prefill budget |
 | `--tokenizer-mode` | Not set | `tokenizerMode`: `hf` only |
 | `--enable-auto-tool-choice` and `--tool-call-parser` | Off | `toolCallParser` accepts only `qwen3_coder` |
+| `--reasoning-parser` | The parser of the model, if we tested one | `reasoningParser`. Setup sets it. Rendered last |
+
+Some models write their reasoning before the answer. Without a reasoning parser, vLLM puts that reasoning in the answer. Setup reads the model architecture and selects a parser that is part of vLLM. The parser moves the reasoning to a different field of the response.
+
+Setup uses `muse_glimmer` for Muse Glimmer and `qwen4` for Qwen4 MoE. A different model gets no reasoning parser. Neither reasoning parser applies to the tool model. The supervisor refuses parser plugins, because a plugin is Python code.
+
+A workload from an earlier release keeps its launch. To add the parser, open the settings of the workload, select **Use installation** and finish setup.
 
 **Automatic tool choice** is optional. In Launch details, enable the serving options and select **Enable automatic tool choice for Qwen3.8-27B NVFP4**. To edit a draft, add `"toolCallParser": "qwen3_coder"` to the version 1 `serving` object. Keep the other options. Review both flags before you apply.
 

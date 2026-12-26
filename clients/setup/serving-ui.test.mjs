@@ -123,6 +123,8 @@ test('servingSummary describes the pin, or is null without one', () => {
         'KV cache auto · GPU memory 0.85 · chunked prefill · prefix caching off (diagnosis) · up to 16 sequences · 4096 batched tokens');
     assert.equal(servingUI.servingSummary({nativeModel: {owned: {serving: {version: 1, maxNumSeqs: 64, tokenizerMode: 'hf'}}}}),
         'KV cache auto · GPU memory 0.90 · chunked prefill · prefix caching (sha256) · up to 64 sequences · tokenizer hf');
+    assert.equal(servingUI.servingSummary({nativeModel: {owned: {serving: {version: 1, reasoningParser: 'qwen4'}}}}),
+        'KV cache auto · GPU memory 0.90 · chunked prefill · prefix caching (sha256) · reasoning kept out of answers');
 });
 
 test('the tokenizer mode check box sets hf and clearing it removes the field', () => {
@@ -146,6 +148,8 @@ test('tool choice follows the selected installation and rejects an unknown store
     assert.equal(form.toolCallParser.active, false);
     form.sync({version: 1, toolCallParser: 'qwen3_coder'});
     assert.equal(form.toolCallParser.active, true);
+    form.sync({version: 1, reasoningParser: 'qwen4', toolCallParser: 'qwen3_coder'});
+    assert.match(form.value(true).error, /different parser/);
     for (const toolCallParser of ['other', '/tmp/parser.py', 'qwen3_coder --extra', true, null]) {
         form.sync({version: 1, toolCallParser});
         assert.match(form.value().error, /Tool call parser must be qwen3_coder or unset/);

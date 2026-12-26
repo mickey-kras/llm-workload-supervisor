@@ -37,6 +37,9 @@ const (
 	FlagTokenizerMode        = "--tokenizer-mode"
 	FlagEnableAutoToolChoice = "--enable-auto-tool-choice"
 	FlagToolCallParser       = "--tool-call-parser"
+	// FlagReasoningParser selects the built-in vLLM parser that moves the
+	// reasoning of a model out of the answer text.
+	FlagReasoningParser = "--reasoning-parser"
 )
 
 // Bounds and defaults of the serving options. GPU memory utilization is a
@@ -71,6 +74,30 @@ const (
 	ToolCallParserQwen3Coder = "qwen3_coder"
 )
 
+// reasoningParsers are the built-in vLLM reasoning parsers, by model
+// architecture. Each one is tested with a model on a real host. A parser
+// plugin is Python code, so no option selects one.
+var reasoningParsers = map[string]string{
+	"MuseGlimmerForConditionalGeneration": "muse_glimmer",
+	"Qwen4MoeForConditionalGeneration":    "qwen4",
+}
+
+// ReasoningParserFor returns the parser of a model architecture, or an empty
+// string when no tested parser exists.
+func ReasoningParserFor(architecture string) string {
+	return reasoningParsers[architecture]
+}
+
+// ValidReasoningParser reports whether a tested built-in parser has the name.
+func ValidReasoningParser(name string) bool {
+	for _, parser := range reasoningParsers {
+		if parser == name {
+			return true
+		}
+	}
+	return false
+}
+
 // ServingOptions are the bounded vLLM KV cache and batching settings of one
 // owned launch. Absent keeps the exact legacy unit bytes and fingerprints.
 // Present renders every default explicitly, so a vLLM update cannot change
@@ -96,6 +123,9 @@ type ServingOptions struct {
 	TokenizerMode string `json:"tokenizerMode,omitempty"`
 	// ToolCallParser selects both required arguments. Empty disables tool choice.
 	ToolCallParser string `json:"toolCallParser,omitempty"`
+	// ReasoningParser is empty, which renders nothing, or a tested built-in
+	// parser. Setup sets it from the model architecture.
+	ReasoningParser string `json:"reasoningParser,omitempty"`
 }
 
 // UnmarshalJSON decodes the serving options strictly in every decoder and
@@ -140,8 +170,11 @@ func (s ServingOptions) Validate() error {
 	if s.TokenizerMode != "" && s.TokenizerMode != TokenizerModeHF {
 		return errors.New("tokenizer mode must be hf or unset")
 	}
-	if s.ToolCallParser != "" && s.ToolCallParser != ToolCallParserQwen3Coder {
-		return errors.New("tool call parser must be qwen3_coder or unset")
+	if s.ToolCallParser != "" && (s.ToolCallParser != ToolCallParserQwen3Coder || s.ReasoningParser != "") {
+		return errors.New("tool choice requires qwen3_coder without a reasoning parser")
+	}
+	if s.ReasoningParser != "" && !ValidReasoningParser(s.ReasoningParser) {
+		return errors.New("reasoning parser must be a tested built-in parser or unset")
 	}
 	return nil
 }
@@ -207,6 +240,9 @@ func (s ServingOptions) Args() []string {
 	}
 	if s.ToolCallParser != "" {
 		args = append(args, FlagEnableAutoToolChoice, FlagToolCallParser, s.ToolCallParser)
+	}
+	if s.ReasoningParser != "" {
+		args = append(args, FlagReasoningParser, s.ReasoningParser)
 	}
 	return args
 }
