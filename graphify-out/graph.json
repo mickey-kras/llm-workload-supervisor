@@ -56988,6 +56988,18 @@
       "confidence_score": 1.0,
       "context": "import",
       "relation": "imports",
+      "source": "clients_setup_renderer_test",
+      "source_file": "clients/setup/renderer.test.mjs",
+      "source_location": "L3",
+      "target": "clients_setup_harness_launch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports",
       "source": "clients_setup_review_independent_ui_test",
       "source_file": "clients/setup/review_independent_ui.test.mjs",
       "source_location": "L3",
@@ -61288,6 +61300,42 @@
       "source_file": "clients/setup/recovery.test.mjs",
       "source_location": "L4",
       "target": "clients_setup_onboarding",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "clients_setup_renderer_test",
+      "source_file": "clients/setup/renderer.test.mjs",
+      "source_location": "L1",
+      "target": "ref_node_test",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "clients_setup_renderer_test",
+      "source_file": "clients/setup/renderer.test.mjs",
+      "source_location": "L2",
+      "target": "ref_node_assert",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "clients_setup_renderer_test",
+      "source_file": "clients/setup/renderer.test.mjs",
+      "source_location": "L3",
+      "target": "clients_setup_harness",
       "weight": 1.0
     },
     {
@@ -191874,7 +191922,7 @@
       "relation": "contains",
       "source": "clients_setup_setup",
       "source_file": "clients/setup/setup.js",
-      "source_location": "L71",
+      "source_location": "L76",
       "target": "clients_setup_setup_app",
       "weight": 1.0
     },
@@ -196054,7 +196102,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L855",
+      "source_location": "L857",
       "target": "docs_operations_placement",
       "weight": 1.0
     },
@@ -196065,7 +196113,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L859",
+      "source_location": "L861",
       "target": "docs_operations_before_enablement",
       "weight": 1.0
     },
@@ -196076,7 +196124,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L865",
+      "source_location": "L867",
       "target": "docs_operations_activation",
       "weight": 1.0
     },
@@ -196087,7 +196135,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L869",
+      "source_location": "L871",
       "target": "docs_operations_idle_transition",
       "weight": 1.0
     },
@@ -196098,7 +196146,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L882",
+      "source_location": "L884",
       "target": "docs_operations_idle_inputs",
       "weight": 1.0
     },
@@ -196109,7 +196157,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L888",
+      "source_location": "L890",
       "target": "docs_operations_ownership_transfer_with_an_armed_idle_deadline",
       "weight": 1.0
     },
@@ -196120,7 +196168,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L892",
+      "source_location": "L894",
       "target": "docs_operations_activity_definition",
       "weight": 1.0
     },
@@ -196131,7 +196179,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L896",
+      "source_location": "L898",
       "target": "docs_operations_settings",
       "weight": 1.0
     },
@@ -196142,7 +196190,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L902",
+      "source_location": "L904",
       "target": "docs_operations_status_interface",
       "weight": 1.0
     },
@@ -196153,7 +196201,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L906",
+      "source_location": "L908",
       "target": "docs_operations_boundaries",
       "weight": 1.0
     },
@@ -196164,7 +196212,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L910",
+      "source_location": "L912",
       "target": "docs_operations_acceptance",
       "weight": 1.0
     },
@@ -196208,7 +196256,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L786",
+      "source_location": "L788",
       "target": "docs_operations_optional_requester_ingress",
       "weight": 1.0
     },
@@ -196230,7 +196278,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L851",
+      "source_location": "L853",
       "target": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "weight": 1.0
     },
@@ -196362,7 +196410,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L614",
+      "source_location": "L616",
       "target": "docs_operations_limit_checks",
       "weight": 1.0
     },
@@ -196373,7 +196421,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L660",
+      "source_location": "L662",
       "target": "docs_operations_operator_settings",
       "weight": 1.0
     },
@@ -196384,7 +196432,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L682",
+      "source_location": "L684",
       "target": "docs_operations_demand_activation",
       "weight": 1.0
     },
@@ -196395,7 +196443,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L714",
+      "source_location": "L716",
       "target": "docs_operations_inactivity_policy_tick",
       "weight": 1.0
     },
@@ -196406,7 +196454,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L726",
+      "source_location": "L728",
       "target": "docs_operations_lifetimes_and_limits",
       "weight": 1.0
     },
@@ -196417,7 +196465,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L744",
+      "source_location": "L746",
       "target": "docs_operations_client_for_the_gnome_shell_extension",
       "weight": 1.0
     },
@@ -196472,7 +196520,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L790",
+      "source_location": "L792",
       "target": "docs_operations_configuration",
       "weight": 1.0
     },
@@ -196483,7 +196531,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L817",
+      "source_location": "L819",
       "target": "docs_operations_requests_and_cancellation",
       "weight": 1.0
     },
@@ -196494,7 +196542,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L845",
+      "source_location": "L847",
       "target": "docs_operations_durable_evidence",
       "weight": 1.0
     },
@@ -321920,7 +321968,7 @@
       "relation": "indirect_call",
       "source": "clients_setup_setup",
       "source_file": "clients/setup/setup.js",
-      "source_location": "L72",
+      "source_location": "L77",
       "target": "clients_setup_setup_command",
       "weight": 1.0
     },
@@ -322100,7 +322148,7 @@
       "relation": "references",
       "source": "docs_operations_status_interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L904",
+      "source_location": "L906",
       "target": "internal_control_state_go_control_state",
       "weight": 1.0
     },
@@ -322112,7 +322160,7 @@
       "relation": "references",
       "source": "docs_operations_other_programs_on_the_gpu",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L599",
+      "source_location": "L601",
       "target": "internal_operator_gpu_gpucheck",
       "weight": 1.0
     },
@@ -322136,7 +322184,7 @@
       "relation": "references",
       "source": "docs_operations_limit_checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L622",
+      "source_location": "L624",
       "target": "runtime_hostcap",
       "weight": 1.0
     },
@@ -322262,10 +322310,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "6e1b3887562949c87cc6ebb50bd9e0484df0e90ac85b512000527aa77fa8ccb3",
+    "content_sha256": "cc8e57cc9ce2eb50baccb8270b88dcc12d33b057572d191ce82b2507cab95ec2",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "c8e0fec57d4a78905f5bc8af92e57f4a14059605ec49705c67ce0b3e026aa852",
+    "source_sha256": "2b2e3bb89c1407b46e47d756990586fc0665da9dbfd270466471e7f4720de31a",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -396367,6 +396415,16 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "clients_setup_renderer_test",
+      "label": "renderer.test.mjs",
+      "norm_label": "renderer.test.mjs",
+      "source_file": "clients/setup/renderer.test.mjs",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "clients_setup_review",
       "label": "review.mjs",
       "norm_label": "review.mjs",
@@ -396581,7 +396639,7 @@
       "label": "app",
       "norm_label": "app",
       "source_file": "clients/setup/setup.js",
-      "source_location": "L71"
+      "source_location": "L76"
     },
     {
       "_origin": "ast",
@@ -405698,7 +405756,7 @@
       "node_kind": "heading",
       "norm_label": "acceptance",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L910"
+      "source_location": "L912"
     },
     {
       "_origin": "ast",
@@ -405709,7 +405767,7 @@
       "node_kind": "heading",
       "norm_label": "activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L865"
+      "source_location": "L867"
     },
     {
       "_origin": "ast",
@@ -405720,7 +405778,7 @@
       "node_kind": "heading",
       "norm_label": "activity definition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L892"
+      "source_location": "L894"
     },
     {
       "_origin": "ast",
@@ -405742,7 +405800,7 @@
       "node_kind": "heading",
       "norm_label": "before enablement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L859"
+      "source_location": "L861"
     },
     {
       "_origin": "ast",
@@ -405764,7 +405822,7 @@
       "node_kind": "heading",
       "norm_label": "boundaries",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L906"
+      "source_location": "L908"
     },
     {
       "_origin": "ast",
@@ -405797,7 +405855,7 @@
       "node_kind": "heading",
       "norm_label": "client for the gnome shell extension",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L744"
+      "source_location": "L746"
     },
     {
       "_origin": "ast",
@@ -405808,7 +405866,7 @@
       "node_kind": "heading",
       "norm_label": "configuration",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L790"
+      "source_location": "L792"
     },
     {
       "_origin": "ast",
@@ -405830,7 +405888,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L682"
+      "source_location": "L684"
     },
     {
       "_origin": "ast",
@@ -405841,7 +405899,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation and inactivity idle plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L851"
+      "source_location": "L853"
     },
     {
       "_origin": "ast",
@@ -405863,7 +405921,7 @@
       "node_kind": "heading",
       "norm_label": "durable evidence",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L845"
+      "source_location": "L847"
     },
     {
       "_origin": "ast",
@@ -405874,7 +405932,7 @@
       "node_kind": "heading",
       "norm_label": "idle inputs",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L882"
+      "source_location": "L884"
     },
     {
       "_origin": "ast",
@@ -405885,7 +405943,7 @@
       "node_kind": "heading",
       "norm_label": "idle transition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L869"
+      "source_location": "L871"
     },
     {
       "_origin": "ast",
@@ -405896,7 +405954,7 @@
       "node_kind": "heading",
       "norm_label": "inactivity policy tick",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L714"
+      "source_location": "L716"
     },
     {
       "_origin": "ast",
@@ -405951,7 +406009,7 @@
       "node_kind": "heading",
       "norm_label": "lifetimes and limits",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L726"
+      "source_location": "L728"
     },
     {
       "_origin": "ast",
@@ -405962,7 +406020,7 @@
       "node_kind": "heading",
       "norm_label": "limit checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L614"
+      "source_location": "L616"
     },
     {
       "_origin": "ast",
@@ -406039,7 +406097,7 @@
       "node_kind": "heading",
       "norm_label": "operator settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L660"
+      "source_location": "L662"
     },
     {
       "_origin": "ast",
@@ -406050,7 +406108,7 @@
       "node_kind": "heading",
       "norm_label": "optional requester ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L786"
+      "source_location": "L788"
     },
     {
       "_origin": "ast",
@@ -406083,7 +406141,7 @@
       "node_kind": "heading",
       "norm_label": "ownership transfer with an armed idle deadline",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L888"
+      "source_location": "L890"
     },
     {
       "_origin": "ast",
@@ -406094,7 +406152,7 @@
       "node_kind": "heading",
       "norm_label": "placement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L855"
+      "source_location": "L857"
     },
     {
       "_origin": "ast",
@@ -406149,7 +406207,7 @@
       "node_kind": "heading",
       "norm_label": "requests and cancellation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L817"
+      "source_location": "L819"
     },
     {
       "_origin": "ast",
@@ -406215,7 +406273,7 @@
       "node_kind": "heading",
       "norm_label": "settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L896"
+      "source_location": "L898"
     },
     {
       "_origin": "ast",
@@ -406237,7 +406295,7 @@
       "node_kind": "heading",
       "norm_label": "status interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L902"
+      "source_location": "L904"
     },
     {
       "_origin": "ast",
