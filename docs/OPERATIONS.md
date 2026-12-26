@@ -49,7 +49,7 @@ Setup exposes `discover`, `probe`, `correct-gpu`, `prepare`, `fingerprint`, `ren
 
 ### Manage workloads in setup
 
-Open **Manage workloads** from GPU Control in GNOME Quick Settings or the packaged application list.
+Open **Manage workloads** from LLM Workload Control or the packaged application list. LLM Workload Control is the **Workloads** tile in GNOME Quick Settings.
 
 1. Select application cards. Select **Continue**. Setup shows ComfyUI and vLLM once each and selects an unambiguous recognized installation.
 2. Choose one model per application, except ComfyUI. Discovery refresh reads metadata without startup. To leave an application for later, select `Set up <application> later` on its card. Select **Continue**.
@@ -578,7 +578,7 @@ Backend and client reject unknown request and response fields. Evolve peers toge
 
 Status and mutations share the nonblocking controller gate: `busy` queues nothing. Error codes: `invalid_request`, `unsupported_version`, `incompatible_configuration`, `stale_state`, `wrong_owner`, `busy`, `recovery_required`, `timeout`, `unavailable`, `deferred`, `gpu_in_use`, `gpu_check_failed`, `not_permitted`, `model_check_required`. Errors omit status except deferred activation.
 
-`model_check_required` refuses a start before any change: the stored model check result of the target does not allow its launch, or there is no result. The current workload keeps running. GPU Control then offers the `Check model` action. It runs `llm-setup model-check` for that workload. A refusal in the start step, after the unload, keeps the usual transition failure.
+`model_check_required` refuses a start before any change: the stored model check result of the target does not allow its launch, or there is no result. The current workload keeps running. LLM Workload Control then offers the `Check model` action. It runs `llm-setup model-check` for that workload. A refusal in the start step, after the unload, keeps the usual transition failure.
 
 `gpu_in_use` and `gpu_check_failed` add `gpuCheck`. See [other programs on the GPU](#other-programs-on-the-gpu). Invalid envelopes can have empty correlation IDs. Errors expose neither profile paths nor runtime output.
 
