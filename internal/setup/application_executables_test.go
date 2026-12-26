@@ -370,16 +370,16 @@ func TestConfiguredExecutableIsDiscoveredOutsideTheFixedLocations(t *testing.T) 
 
 func TestEachConfiguredPathOfOneInstallationIsKept(t *testing.T) {
 	home := t.TempDir()
-	real, alias := filepath.Join(home, "AI/vllm/bin/vllm"), filepath.Join(home, "alias/vllm")
-	for _, path := range []string{real, alias} {
+	target, alias := filepath.Join(home, "AI/vllm/bin/vllm"), filepath.Join(home, "alias/vllm")
+	for _, path := range []string{target, alias} {
 		if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if err := os.WriteFile(real, []byte("not executed"), 0o700); err != nil {
+	if err := os.WriteFile(target, []byte("not executed"), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.Symlink(real, alias); err != nil {
+	if err := os.Symlink(target, alias); err != nil {
 		t.Fatal(err)
 	}
 	request := func(path string) ProbeRequest {
@@ -390,9 +390,9 @@ func TestEachConfiguredPathOfOneInstallationIsKept(t *testing.T) {
 		configured []ProbeRequest
 		want       []string
 	}{
-		{"both paths", []ProbeRequest{request(alias), request(real)}, []string{alias, real}},
+		{"both paths", []ProbeRequest{request(alias), request(target)}, []string{alias, target}},
 		{"alias only", []ProbeRequest{request(alias)}, []string{alias}},
-		{"none", nil, []string{real}},
+		{"none", nil, []string{target}},
 	} {
 		found := inspectWithConfigured(context.Background(), tc.configured, relevantExecutablePaths(home), os.Lstat, func(string, string) error { return nil }, filepath.EvalSymlinks)
 		var got []string
