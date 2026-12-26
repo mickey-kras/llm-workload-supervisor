@@ -348,7 +348,7 @@ func TestConfiguredExecutableIsDiscoveredOutsideTheFixedLocations(t *testing.T) 
 	inspect := func() []ApplicationCandidate {
 		result := Discovery{Request: Request{Catalog: catalog}}
 		b := Backend{discoverExecutables: func(ctx context.Context, home string, configured []ProbeRequest) []ApplicationCandidate {
-			return inspectInstalledExecutables(ctx, append(configured, relevantExecutablePaths(home)...), os.Lstat, func(string, string) error { return nil }, filepath.EvalSymlinks)
+			return inspectWithConfigured(ctx, configured, relevantExecutablePaths(home), os.Lstat, func(string, string) error { return nil }, filepath.EvalSymlinks)
 		}}
 		b.discoverInstalledExecutables(context.Background(), &result, home)
 		return result.Applications
@@ -365,5 +365,42 @@ func TestConfiguredExecutableIsDiscoveredOutsideTheFixedLocations(t *testing.T) 
 	found := inspect()
 	if len(found) != 1 || !found[0].Recognized || found[0].Binding == nil || found[0].Binding.Owned == nil || found[0].Binding.Owned.Executable != executable {
 		t.Fatalf("want the configured installation once, got %+v", found)
+	}
+}
+
+func TestEachConfiguredPathOfOneInstallationIsKept(t *testing.T) {
+	home := t.TempDir()
+	real, alias := filepath.Join(home, "AI/vllm/bin/vllm"), filepath.Join(home, "alias/vllm")
+	for _, path := range []string{real, alias} {
+		if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(real, []byte("not executed"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(real, alias); err != nil {
+		t.Fatal(err)
+	}
+	request := func(path string) ProbeRequest {
+		return ProbeRequest{App: "vllm", Reference: path, ReferenceKind: "application"}
+	}
+	for _, tc := range []struct {
+		name       string
+		configured []ProbeRequest
+		want       []string
+	}{
+		{"both paths", []ProbeRequest{request(alias), request(real)}, []string{alias, real}},
+		{"alias only", []ProbeRequest{request(alias)}, []string{alias}},
+		{"none", nil, []string{real}},
+	} {
+		found := inspectWithConfigured(context.Background(), tc.configured, relevantExecutablePaths(home), os.Lstat, func(string, string) error { return nil }, filepath.EvalSymlinks)
+		var got []string
+		for _, candidate := range found {
+			got = append(got, candidate.Reference)
+		}
+		if strings.Join(got, " ") != strings.Join(tc.want, " ") {
+			t.Fatalf("%s: found %q, want %q", tc.name, got, tc.want)
+		}
 	}
 }

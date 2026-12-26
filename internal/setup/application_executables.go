@@ -35,13 +35,33 @@ func executableDiscoveryPaths(path string) []ProbeRequest {
 	return requests
 }
 
-// installedExecutables inspects the configured executables first, so an
-// installation with more than one path keeps the path of its workload.
 func installedExecutables(ctx context.Context, home string, configured []ProbeRequest) []ApplicationCandidate {
-	requests := append([]ProbeRequest{}, configured...)
-	requests = append(requests, executableDiscoveryPaths(os.Getenv("PATH"))...)
+	requests := executableDiscoveryPaths(os.Getenv("PATH"))
 	requests = append(requests, relevantExecutablePaths(home)...)
-	return inspectInstalledExecutables(ctx, requests, os.Lstat, gpuruntime.ValidateSelectedNativeExecutable, filepath.EvalSymlinks)
+	return inspectWithConfigured(ctx, configured, requests, os.Lstat, gpuruntime.ValidateSelectedNativeExecutable, filepath.EvalSymlinks)
+}
+
+// inspectWithConfigured keeps each configured path, because setup matches a
+// managed workload to its installation by path. Two workloads can use
+// different paths of one installation. A path of requests that resolves to a
+// configured installation adds nothing.
+func inspectWithConfigured(ctx context.Context, configured, requests []ProbeRequest, stat func(string) (os.FileInfo, error), validate func(string, string) error, resolve func(string) (string, error)) []ApplicationCandidate {
+	found := inspectInstalledExecutables(ctx, configured, stat, validate, func(path string) (string, error) { return path, nil })
+	known := map[string]bool{}
+	for _, candidate := range found {
+		known[candidate.Reference] = true
+		if target, err := resolve(candidate.Reference); err == nil {
+			known[target] = true
+		}
+	}
+	for _, candidate := range inspectInstalledExecutables(ctx, requests, stat, validate, resolve) {
+		target, err := resolve(candidate.Reference)
+		if known[candidate.Reference] || (err == nil && known[target]) {
+			continue
+		}
+		found = append(found, candidate)
+	}
+	return found
 }
 
 func inspectInstalledExecutables(ctx context.Context, requests []ProbeRequest, stat func(string) (os.FileInfo, error), validate func(string, string) error, resolve func(string) (string, error)) []ApplicationCandidate {
