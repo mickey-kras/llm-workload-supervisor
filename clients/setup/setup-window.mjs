@@ -11,7 +11,7 @@ import {createShell, createSettings, createApplicationCards, createFooter} from 
 import {ReviewedConfiguration, draftsVersion, hasLimits, lowestCatalogVersion} from './review.mjs';
 import {createProfileEditor} from './profile-ui.mjs';
 import {addDraftEditor, modelMissing} from './discovery-ui.mjs';
-import {applications, candidateDiagnostics, recordFingerprint} from './onboarding.mjs';
+import {configuredMessage, applications, candidateDiagnostics, recordFingerprint} from './onboarding.mjs';
 import {labelledLimitCheck, limitSummary, refuseAdoptedLimits} from './limits-ui.mjs';
 import {servingSummary, servingSummaries} from './serving-ui.mjs';
 import {hostRequest} from './host-protection.mjs';
@@ -439,16 +439,8 @@ class SetupWindow {
         }
     }
 
-    // configuredMessage counts the managed workloads of an application, or
-    // returns null when setup did not detect the installation of each one.
-    configuredMessage(known, appID) {
-        const executables = this.profiles.filter(profile => this.runtimeOf(profile) === appID).map(profile => profile.nativeModel?.owned?.executable);
-        if (!executables.length || !executables.every(path => path && known.some(candidate => candidate.binding?.owned?.executable === path))) return null;
-        return `Installed · ${executables.length === 1 ? '1 workload' : `${executables.length} workloads`} set up`;
-    }
-
     detectionMessage(known, candidates, appID) {
-        const configured = this.configuredMessage(known, appID);
+        const configured = configuredMessage(known, this.profiles.filter(profile => this.runtimeOf(profile) === appID));
         if (configured) return configured;
         const states = {'unreachable': 'Address unreachable · Installation unverified', 'inspection-failed': 'Inspection failed · Open settings', 'discovery-error': 'Detection failed · Open settings', 'missing': 'Location missing · Open settings', 'invalid': 'Configuration unreadable · Open settings', 'unsupported': 'Unsupported · Open settings'};
         if (known.length > 1) return 'Choose an installation in settings.';

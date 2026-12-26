@@ -100,6 +100,14 @@ export function candidateMessage(candidate) {
     return states[candidate?.instanceStatus] ?? 'Choose an application instance or provide its location.';
 }
 
+// configuredMessage counts the managed workloads of an application, or
+// returns null when setup did not detect the installation of each one.
+export function configuredMessage(known, profiles) {
+    const executables = profiles.map(profile => profile.nativeModel?.owned?.executable);
+    if (!executables.length || !executables.every(path => path && known.some(candidate => candidate.binding?.owned?.executable === path))) return null;
+    return `Installed · ${executables.length === 1 ? '1 workload' : `${executables.length} workloads`} set up`;
+}
+
 export function candidateReady(candidate) {
     return Boolean(candidate?.recognized && candidate.binding && ['ready', 'model-required'].includes(candidate.configurationStatus) &&
         !['invalid', 'missing', 'unsupported', 'inspection-failed', 'discovery-error', 'ambiguous'].includes(candidate.instanceStatus));
