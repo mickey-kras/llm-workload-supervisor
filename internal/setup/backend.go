@@ -174,7 +174,7 @@ type Backend struct {
 	makeRuntime         func(Request) (supervisor.Runtime, error)
 	runCommand          gpuruntime.CommandFunc
 	probeApplication    func(ctx context.Context, request ProbeRequest) (ApplicationCandidate, error)
-	discoverExecutables func(context.Context, string) []ApplicationCandidate
+	discoverExecutables func(context.Context, string, []ProbeRequest) []ApplicationCandidate
 	inspectAutomatic    func(string, string) (gpuruntime.AutomaticLaunch, error)
 	// qualifyOwned renders and qualifies an owned profile against the host
 	// before anything becomes durable; nil selects the runtime default.

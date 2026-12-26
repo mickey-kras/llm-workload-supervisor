@@ -58,9 +58,15 @@ func (b Backend) discoverInstalledExecutables(ctx context.Context, result *Disco
 	if b.discoverExecutables == nil || ctx.Err() != nil {
 		return
 	}
-	for _, found := range b.discoverExecutables(ctx, home) {
+	configured := configuredExecutablePaths(result.Request.Catalog)
+	managed := map[string]bool{}
+	for _, request := range configured {
+		managed[request.Reference] = true
+	}
+	for _, found := range b.discoverExecutables(ctx, home, configured) {
 		// Prefer an already recognized service binding to a second launch of the
 		// same application. Endpoint observations never establish installation.
+		// The installation of a managed workload always stays.
 		hasService := false
 		for _, existing := range result.Applications {
 			if existing.App == found.App && existing.Unit != "" && existing.Recognized {
@@ -68,7 +74,7 @@ func (b Backend) discoverInstalledExecutables(ctx context.Context, result *Disco
 				break
 			}
 		}
-		if !hasService {
+		if !hasService || managed[found.Reference] {
 			result.Applications = append(result.Applications, found)
 		}
 	}

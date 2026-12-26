@@ -274,7 +274,7 @@ See [development](MAINTENANCE.md#development) for package and setup CI. Automate
 
 #### Installed applications that need correction
 
-Detection checks known executables in standard directories, at most 32 clean absolute PATH directories, saved selections, `~/.local/bin` and `/opt/vllm` (including `bin`). vLLM also checks `~/AI/vllm` and `~/AI/vllm-supervisor`, including `bin`/`.venv/bin`. It never runs programs or recursively scans home. Elsewhere, select an executable or folder. Folder checks cover only known filenames directly and in `bin`. Unreachable defaults do not mean absent applications.
+Detection checks known executables in standard directories, at most 32 clean absolute PATH directories, saved selections, `~/.local/bin` and `/opt/vllm` (including `bin`). vLLM also checks `~/AI/vllm` and `~/AI/vllm-supervisor`, including `bin`/`.venv/bin`. It also checks the executable of each managed launch in the accepted catalog. It never runs programs or recursively scans home. Elsewhere, select an executable or folder. Folder checks cover only known filenames directly and in `bin`. Unreachable defaults do not mean absent applications.
 
 For blockers, open application settings and **View details**. Executables, interpreters, scripts and search directories and data paths must exist, belong to you or root and lack world-write permission. Group write requires your membership. This single-admin policy does not isolate your group members. Checks include symlink targets and all traversed ancestors.
 
