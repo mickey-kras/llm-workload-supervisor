@@ -62,6 +62,30 @@ func TestServingOptionsRenderTokenizerModeLast(t *testing.T) {
 	}
 }
 
+func TestToolChoiceCatalogRoundTrip(t *testing.T) {
+	s := ServingOptions{Version: 1, TokenizerMode: TokenizerModeHF}
+	before := s.Args()
+	s.ToolCallParser = ToolCallParserQwen3Coder
+	want := append(slices.Clone(before), "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder")
+	c := Catalog{Version: CatalogVersionServing, Profiles: []WorkloadProfile{servingProfile(s)}}
+	raw, err := json.Marshal(c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := DecodeCatalogBytes(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	decoded := got.Profiles[0].NativeModel.Owned.Serving
+	if decoded != s || !slices.Equal(decoded.Args(), want) {
+		t.Fatalf("tool choice changed on round trip: %+v, %q", decoded, decoded.Args())
+	}
+	decoded.ToolCallParser = ""
+	if !slices.Equal(decoded.Args(), before) {
+		t.Fatal("removing tool choice changed earlier options")
+	}
+}
+
 func TestServingOptionsBounds(t *testing.T) {
 	for _, tc := range []struct {
 		name string
@@ -88,6 +112,9 @@ func TestServingOptionsBounds(t *testing.T) {
 		{"tokenizer mode auto", ServingOptions{Version: 1, TokenizerMode: "auto"}, false},
 		{"tokenizer mode model code", ServingOptions{Version: 1, TokenizerMode: "qwen4"}, false},
 		{"tokenizer mode custom", ServingOptions{Version: 1, TokenizerMode: "custom"}, false},
+		{"unknown parser", ServingOptions{Version: 1, ToolCallParser: "auto"}, false},
+		{"parser plugin", ServingOptions{Version: 1, ToolCallParser: "/tmp/plugin.py"}, false},
+		{"parser arguments", ServingOptions{Version: 1, ToolCallParser: "qwen3_coder --plugin"}, false},
 	} {
 		err := tc.s.Validate()
 		if (err == nil) != tc.ok {
@@ -137,7 +164,8 @@ func TestServingOptionsStrictDecode(t *testing.T) {
 	if err != nil || decoded.Profiles[0].NativeModel.Owned.Serving != c.Profiles[0].NativeModel.Owned.Serving {
 		t.Fatalf("round trip = %+v, %v", decoded, err)
 	}
-	for _, bad := range []string{`{}`, `null`, `{"version":1,"unknown":1}`, `{"version":1,"version":1}`} {
+	for _, bad := range []string{`{}`, `null`, `{"version":1,"unknown":1}`, `{"version":1,"version":1}`,
+		`{"version":1,"toolCallParser":"","toolCallParser":"qwen3_coder"}`, `{"version":1,"enableAutoToolChoice":true}`} {
 		text := strings.Replace(string(raw), `"serving":{"version":1,"gpuMemoryPercent":80,"maxNumSeqs":4}`, `"serving":`+bad, 1)
 		if text == string(raw) {
 			t.Fatal("fixture did not change")

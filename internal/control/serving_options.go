@@ -34,7 +34,9 @@ const (
 	FlagMaxNumBatchedTokens  = "--max-num-batched-tokens"
 	// FlagTokenizerMode selects the vLLM tokenizer and chat renderer. It is
 	// verified against vLLM 0.36.0rc1.
-	FlagTokenizerMode = "--tokenizer-mode"
+	FlagTokenizerMode        = "--tokenizer-mode"
+	FlagEnableAutoToolChoice = "--enable-auto-tool-choice"
+	FlagToolCallParser       = "--tool-call-parser"
 )
 
 // Bounds and defaults of the serving options. GPU memory utilization is a
@@ -65,6 +67,8 @@ const (
 	// that encoder is Python code from the checkpoint. "hf" keeps the code-free
 	// tokenizer files and the pinned template.
 	TokenizerModeHF = "hf"
+	// ToolCallParserQwen3Coder is the built-in parser for the approved Qwen model.
+	ToolCallParserQwen3Coder = "qwen3_coder"
 )
 
 // ServingOptions are the bounded vLLM KV cache and batching settings of one
@@ -90,6 +94,8 @@ type ServingOptions struct {
 	// choice, or "hf", which renders --tokenizer-mode hf. Other modes load
 	// tokenizer or chat encoder code of the checkpoint, so they are refused.
 	TokenizerMode string `json:"tokenizerMode,omitempty"`
+	// ToolCallParser selects both required arguments. Empty disables tool choice.
+	ToolCallParser string `json:"toolCallParser,omitempty"`
 }
 
 // UnmarshalJSON decodes the serving options strictly in every decoder and
@@ -133,6 +139,9 @@ func (s ServingOptions) Validate() error {
 	}
 	if s.TokenizerMode != "" && s.TokenizerMode != TokenizerModeHF {
 		return errors.New("tokenizer mode must be hf or unset")
+	}
+	if s.ToolCallParser != "" && s.ToolCallParser != ToolCallParserQwen3Coder {
+		return errors.New("tool call parser must be qwen3_coder or unset")
 	}
 	return nil
 }
@@ -192,10 +201,12 @@ func (s ServingOptions) Args() []string {
 	if s.MaxNumBatchedTokens != 0 {
 		args = append(args, FlagMaxNumBatchedTokens, strconv.FormatUint(uint64(s.MaxNumBatchedTokens), 10))
 	}
-	// The tokenizer mode renders last, so options without it keep their
-	// exact earlier bytes and fingerprint.
+	// Append opt-in settings to preserve earlier bytes and fingerprints.
 	if s.TokenizerMode != "" {
 		args = append(args, FlagTokenizerMode, s.TokenizerMode)
+	}
+	if s.ToolCallParser != "" {
+		args = append(args, FlagEnableAutoToolChoice, FlagToolCallParser, s.ToolCallParser)
 	}
 	return args
 }
