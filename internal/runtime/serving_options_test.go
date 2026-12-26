@@ -91,6 +91,7 @@ func TestServingOptionsBindFingerprint(t *testing.T) {
 		{Version: 1, MaxNumBatchedTokens: 4096},
 		{Version: 1, DisablePrefixCaching: true},
 		{Version: 1, TokenizerMode: control.TokenizerModeHF},
+		{Version: 1, ToolCallParser: control.ToolCallParserQwen3Coder},
 		{Version: 1, ReasoningParser: "muse_glimmer"},
 	} {
 		skewed := p
@@ -102,6 +103,106 @@ func TestServingOptionsBindFingerprint(t *testing.T) {
 		if err := verifyOwnedSpec(skewed); !errors.Is(err, ErrOwnedRender) {
 			t.Fatalf("serving %+v skew = %v", changed, err)
 		}
+	}
+}
+
+const (
+	toolChoiceArgs   = "--enable-auto-tool-choice --tool-call-parser qwen3_coder"
+	toolChoiceConfig = `{"architectures":["Qwen3_5ForConditionalGeneration"],"model_type":"qwen3_5","quantization_config":{"quant_algo":"MIXED_PRECISION","quantized_layers":{"mlp":{"quant_algo":"NVFP4"},"attention":{"quant_algo":"FP8"}}}}`
+)
+
+func TestToolChoiceLaunchGrammar(t *testing.T) {
+	parse := func(options string) (serverFlags, error) {
+		return parseServerCommand(strings.Fields("/bin/vllm serve /model "+options), "vllm")
+	}
+	for _, args := range []string{toolChoiceArgs, "--tool-call-parser qwen3_coder --max-num-seqs 1 --enable-auto-tool-choice"} {
+		if flags, err := parse(args); err != nil || flags.toolCallParser != control.ToolCallParserQwen3Coder {
+			t.Fatalf("parser for %q = %q, %v", args, flags.toolCallParser, err)
+		}
+	}
+	for _, args := range []string{
+		"--enable-auto-tool-choice",
+		"--tool-call-parser qwen3_coder",
+		"--enable-auto-tool-choice --tool-call-parser",
+		"--enable-auto-tool-choice --tool-call-parser unknown",
+		"--enable-auto-tool-choice --tool-call-parser /private/parser.py",
+		"--enable-auto-tool-choice --tool-call-parser=qwen3_coder",
+		toolChoiceArgs + " --enable-auto-tool-choice",
+		toolChoiceArgs + " --reasoning-parser qwen4",
+		"--reasoning-parser muse_glimmer " + toolChoiceArgs,
+		toolChoiceArgs + " --tool-call-parser qwen3_coder",
+		toolChoiceArgs + " --tool-parser-plugin /private/parser.py",
+	} {
+		if _, err := parse(args); !errors.Is(err, ErrLaunchUnsupported) || strings.Contains(err.Error(), "/private") {
+			t.Errorf("bad options %q: %v", args, err)
+		}
+	}
+}
+
+func TestOwnedToolChoiceBinding(t *testing.T) {
+	t.Setenv("XDG_RUNTIME_DIR", t.TempDir())
+	m, _ := newOwnedFixtureWith(t, "http://127.0.0.1:9114", func(o *control.OwnedLaunch) {
+		o.ArtifactSandbox, o.ModelFiles = true, compatViewFiles
+		o.Serving.ToolCallParser = control.ToolCallParserQwen3Coder
+		if err := os.WriteFile(filepath.Join(o.ModelPath, "config.json"), []byte(toolChoiceConfig), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	})
+	p := m.config.Catalog.Profiles[0]
+	if err := m.verifyNativeBinding(context.Background(), p); err != nil {
+		t.Fatal(err)
+	}
+	n := p.NativeModel
+	launch, err := readVerifiedNativeLaunch(*n, fixtureExecutableValidator)
+	if err != nil {
+		t.Fatal(err)
+	}
+	launch.execStart = strings.Replace(launch.execStart, " "+toolChoiceArgs, "", 1)
+	if err := qualifyParsedLaunch(launch, *n, fixtureExecutableValidator); !errors.Is(err, ErrLaunchChanged) {
+		t.Fatalf("missing recorded tool choice: %v", err)
+	}
+	n.Owned.Serving.ToolCallParser = ""
+	if _, err := readVerifiedNativeLaunch(*n, fixtureExecutableValidator); !errors.Is(err, ErrLaunchUnsupported) {
+		t.Fatalf("tool choice changed since rendering: %v", err)
+	}
+}
+
+func TestAdoptedToolChoiceChecksModelBeforeLaunch(t *testing.T) {
+	n := writeAdoptedServingLaunch(t, " "+toolChoiceArgs)
+	dir, err := servingModelDirectory(n)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, config := range []string{
+		"{}",
+		`{"architectures":["Qwen3_5ForConditionalGeneration"]}`,
+		strings.Replace(toolChoiceConfig, "Qwen3_5ForConditionalGeneration", "Other", 1),
+		strings.Replace(toolChoiceConfig, "NVFP4", "FP8", 1),
+		strings.Replace(toolChoiceConfig, "NVFP4", "not-NVFP4", 1),
+		strings.Replace(toolChoiceConfig, "{", `{"architectures":["Other"],`, 1),
+		toolChoiceConfig,
+	} {
+		if err := os.WriteFile(filepath.Join(dir, "config.json"), []byte(config), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		_, err := inspectAutomaticLaunchSourcesWithValidator(n.LaunchFile, n.Runtime, nil, fixtureExecutableValidator)
+		startErr := verifyNativeLaunchWithValidator(n, fixtureExecutableValidator)
+		if config == toolChoiceConfig {
+			if err != nil || startErr != nil {
+				t.Fatalf("valid tool choice: adoption %v, launch %v", err, startErr)
+			}
+		} else if !errors.Is(err, ErrLaunchUnsupported) || !errors.Is(startErr, ErrLaunchUnsupported) {
+			t.Errorf("incompatible model %s: adoption %v, launch %v", config, err, startErr)
+		}
+	}
+	if err := os.Remove(filepath.Join(dir, "config.json")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(filepath.Join(dir, "config.json"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := verifyNativeLaunchWithValidator(n, fixtureExecutableValidator); !errors.Is(err, ErrModelUnavailable) {
+		t.Fatalf("non-regular model metadata: %v", err)
 	}
 }
 

@@ -12,11 +12,12 @@ const owned = {id: 'vllm-qwen', label: 'Qwen', adapter: 'systemd', bootPolicy: '
     nativeModel: {runtime: 'vllm', instance: 'local', model: 'qwen', endpoint: 'http://127.0.0.1:8000',
         launchFile: '/home/user/.config/systemd/user/lws-owned-vllm-qwen.service', launchSHA256: 'digest', owned: {port: 8000, modelPath: '/models/qwen'}}};
 const rendered = ({draft}) => ({profile: {...owned, nativeModel: {...owned.nativeModel, owned: draft.binding.owned}}});
+const toolsLabel = 'Enable automatic tool choice for Qwen3.8-27B NVFP4 (qwen3_coder)';
 
-function start(profiles = [owned], responses = {}) {
-    return launch({deferAction: 'unused', responses: {
+function start(profiles = [owned], deferAction = 'unused') {
+    return launch({deferAction, responses: {
         discover: {request: {profile: {statePath: '/state.db', gpuIndex: 0}, catalog: {version: 2, profiles}}, units: []},
-        'render-owned': rendered, ...responses}});
+        'render-owned': rendered}});
 }
 
 async function openLaunchDetails(ui) {
@@ -140,6 +141,21 @@ test('the tokenizer mode check box sets hf and clearing it removes the field', (
     assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1}));
 });
 
+test('tool choice follows the selected installation and rejects an unknown stored parser', () => {
+    const {form} = formFixture({version: 1, toolCallParser: 'qwen3_coder'});
+    assert.equal(form.toolCallParser.active, true);
+    form.sync({version: 1});
+    assert.equal(form.toolCallParser.active, false);
+    form.sync({version: 1, toolCallParser: 'qwen3_coder'});
+    assert.equal(form.toolCallParser.active, true);
+    form.sync({version: 1, reasoningParser: 'qwen4', toolCallParser: 'qwen3_coder'});
+    assert.match(form.value(true).error, /different parser/);
+    for (const toolCallParser of ['other', '/tmp/parser.py', 'qwen3_coder --extra', true, null]) {
+        form.sync({version: 1, toolCallParser});
+        assert.match(form.value().error, /Tool call parser must be qwen3_coder or unset/);
+    }
+});
+
 test('withFormServing pins the value into the draft input and cancels a pending render', () => {
     const draft = {input: {binding: {owned: {port: 8000}}}, generation: 0, cancel() { this.generation++; }};
     const form = {state: 'null', value: () => ({version: 1, gpuMemoryPercent: 85})};
@@ -205,6 +221,68 @@ test('edited options reach validate with the exact bounded values', async () => 
         {version: 1, gpuMemoryPercent: 85, maxNumSeqs: 16, maxNumBatchedTokens: 4096, disablePrefixCaching: true});
 });
 
+test('automatic tool choice is opt-in and survives preview, validation and application', async () => {
+    const ui = await start();
+    await openLaunchDetails(ui);
+    const choice = ui.by(toolsLabel);
+    assert.equal(choice.active, false);
+    assert.equal(choice.sensitive, false);
+    ui.by('Pin the KV cache and batching defaults').active = true;
+    assert.equal(choice.sensitive, true);
+    choice.active = true;
+    const expected = {version: 1, toolCallParser: 'qwen3_coder'};
+    const request = await review(ui);
+    const draft = JSON.parse(ui.calls.findLast(call => call.argv[1] === 'render-owned').input).draft;
+    assert.deepEqual(draft.binding.owned.serving, expected);
+    assert.equal(request.catalog.version, 6);
+    assert.deepEqual(request.catalog.profiles[0].nativeModel.owned.serving, expected);
+    assert.ok(visibleText(ui).includes('automatic tool choice (qwen3_coder)'));
+    await ui.click('Finish setup');
+    const applied = JSON.parse(ui.calls.findLast(call => call.argv[1] === 'apply').input);
+    assert.deepEqual(applied.catalog.profiles[0].nativeModel.owned.serving, expected);
+});
+
+test('opting out of tool choice cancels an in-flight launch preview', async () => {
+    const ui = await start([owned], 'render-owned');
+    await openLaunchDetails(ui);
+    ui.by('Pin the KV cache and batching defaults').active = true;
+    ui.by(toolsLabel).active = true;
+    const preview = ui.by('Preview managed launch and add for review').emit('clicked');
+    ui.by(toolsLabel).active = false;
+    ui.finish(); await preview;
+    assert.ok(ui.widgets.some(widget => widget.label?.includes('Draft changed during preview')));
+    assert.ok(!ui.calls.some(call => ['verify-bindings', 'validate', 'apply'].includes(call.argv[1])));
+});
+
+test('clearing automatic tool choice removes only the parser from a saved profile', async () => {
+    const profile = structuredClone(owned);
+    profile.nativeModel.owned.serving = {version: 1, maxNumSeqs: 8, tokenizerMode: 'hf', toolCallParser: 'qwen3_coder'};
+    const ui = await start([profile]);
+    await openLaunchDetails(ui);
+    assert.equal(ui.by(toolsLabel).active, true);
+    ui.by(toolsLabel).active = false;
+    const request = await review(ui);
+    assert.deepEqual(request.catalog.profiles[0].nativeModel.owned.serving, {version: 1, maxNumSeqs: 8, tokenizerMode: 'hf'});
+    assert.ok(!visibleText(ui).includes('automatic tool choice'));
+});
+
+test('a different model or executable needs a new tool choice', async () => {
+    const ui = await start();
+    await openLaunchDetails(ui);
+    ui.by('Pin the KV cache and batching defaults').active = true;
+    const choice = ui.by(toolsLabel);
+    choice.active = true;
+    ui.by('Maximum model length').text = '32768';
+    assert.equal(choice.active, true);
+    ui.by('Model directory').text = '/models/another';
+    assert.equal(choice.active, false);
+    choice.active = true;
+    ui.by('Installed executable').text = '/other/bin/vllm';
+    assert.equal(choice.active, false);
+    const request = await review(ui);
+    assert.deepEqual(request.catalog.profiles[0].nativeModel.owned.serving, {version: 1});
+});
+
 test('an unedited optional field keeps the vLLM default and renders nothing', async () => {
     const ui = await start();
     await openLaunchDetails(ui);
@@ -248,6 +326,7 @@ test('turning the pin off after editing restores the legacy byte form', async ()
     const ui = await start();
     await openLaunchDetails(ui);
     ui.by('Pin the KV cache and batching defaults').active = true;
+    ui.by(toolsLabel).active = true;
     ui.edit(ui.by('GPU memory utilization'), 'text', '0.85');
     ui.by('Pin the KV cache and batching defaults').active = false;
     const request = await review(ui);

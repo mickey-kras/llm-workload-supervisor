@@ -19,6 +19,7 @@ import (
 	"syscall"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/vllmkey"
 )
 
@@ -52,6 +53,12 @@ func qualifyHardenedServing(flags serverFlags, unit parsedLaunchUnit, n control.
 	if flags.loadFormat != "safetensors" {
 		problems.add(fmt.Errorf("%w: vLLM requires --load-format safetensors", ErrLaunchUnsupported))
 	}
+	if n.Owned != nil && flags.toolCallParser != n.Owned.Serving.ToolCallParser {
+		problems.add(fmt.Errorf("%w: the tool call parser differs from the recorded selection", ErrLaunchChanged))
+	}
+	if flags.toolCallParser != "" {
+		problems.add(checkToolCallModel(flags.model))
+	}
 	switch {
 	case flags.chatTemplate == "":
 		problems.add(fmt.Errorf("%w: vLLM requires --chat-template with a template file", ErrLaunchUnsupported))
@@ -74,6 +81,48 @@ func qualifyHardenedServing(flags serverFlags, unit parsedLaunchUnit, n control.
 		problems.add(checkKeyFile(n.EnvironmentFile))
 	}
 	return problems.err()
+}
+
+// The served alias is arbitrary. Check the actual model's architecture and
+// quantization after mapping a managed model view back to its source.
+func checkToolCallModel(dir string) error {
+	raw, err := readModelMetadata(filepath.Join(dir, "config.json"))
+	if err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	var architectures []string
+	if strictjson.DecodeLimited(bytes.NewReader(raw), maxModelMetaBytes, &fields) != nil ||
+		json.Unmarshal(fields["architectures"], &architectures) != nil ||
+		!slices.Equal(architectures, []string{"Qwen3_5ForConditionalGeneration"}) {
+		return fmt.Errorf("%w: qwen3_coder requires the Qwen3_5ForConditionalGeneration architecture", ErrLaunchUnsupported)
+	}
+	if !toolChoiceNVFP4(fields["quantization_config"]) {
+		return fmt.Errorf("%w: qwen3_coder requires an NVFP4 build", ErrLaunchUnsupported)
+	}
+	return nil
+}
+
+// The conservative version check below looks for substrings. Enabling tools
+// needs a declared NVFP4 algorithm, including ModelOpt mixed-precision layers.
+func toolChoiceNVFP4(raw json.RawMessage) bool {
+	var quant struct {
+		Algorithm string `json:"quant_algo"`
+		Layers    map[string]struct {
+			Algorithm string `json:"quant_algo"`
+		} `json:"quantized_layers"`
+	}
+	if json.Unmarshal(raw, &quant) != nil {
+		return false
+	}
+	if quant.Algorithm == "MIXED_PRECISION" {
+		for _, layer := range quant.Layers {
+			if layer.Algorithm == "NVFP4" {
+				return true
+			}
+		}
+	}
+	return quant.Algorithm == "NVFP4"
 }
 
 func checkKeyFile(path string) error {

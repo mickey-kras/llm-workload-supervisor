@@ -74,6 +74,9 @@ type Config struct {
 	// DemandWaitTimeout bounds how long a requester request waits for its
 	// workload to become ready. Zero uses DefaultDemandWaitTimeout.
 	DemandWaitTimeout time.Duration
+	// RequireSupervisorLease prevents a broker request from falling through
+	// to unregistered execution after a handoff to the user.
+	RequireSupervisorLease bool
 }
 
 type Handler struct {
@@ -100,25 +103,7 @@ type Handler struct {
 	jobIDHeader          string
 	fenceIDHeader        string
 	fenceEpochHeader     string
-}
-
-type registrationTransport struct {
-	base             http.RoundTripper
-	token            string
-	requestID        string
-	fence            control.Fence
-	requestIDHeader  string
-	fenceIDHeader    string
-	fenceEpochHeader string
-}
-
-func (t registrationTransport) RoundTrip(request *http.Request) (*http.Response, error) {
-	forwarded := request.Clone(request.Context())
-	forwarded.Header.Set(t.requestIDHeader, t.requestID)
-	forwarded.Header.Set(t.fenceIDHeader, t.fence.Incarnation)
-	forwarded.Header.Set(t.fenceEpochHeader, strconv.FormatUint(t.fence.Epoch, 10))
-	forwarded.Header.Set(DefaultRegistrationTokenHeader, t.token)
-	return t.base.RoundTrip(forwarded)
+	requireLease         bool
 }
 
 type finishRequest struct {
@@ -179,6 +164,7 @@ func NewWithContext(ctx context.Context, stateStore StateStore, config Config) (
 		completionPath: completionPath, requestIDHeader: config.RequestIDHeader,
 		jobIDHeader: config.JobIDHeader, fenceIDHeader: config.FenceIDHeader,
 		fenceEpochHeader: config.FenceEpochHeader,
+		requireLease:     config.RequireSupervisorLease,
 	}
 	reverseProxy.ModifyResponse = func(response *http.Response) error {
 		response.Header.Del(DefaultRegistrationTokenHeader)
@@ -435,6 +421,10 @@ func (h *Handler) execute(response http.ResponseWriter, request *http.Request) {
 		return
 	}
 	if state.Owner == control.OwnerUser {
+		if h.requireLease {
+			writeError(response, http.StatusConflict, "lease_rejected")
+			return
+		}
 		h.executeUser(response, request)
 		return
 	}

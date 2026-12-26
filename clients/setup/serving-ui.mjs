@@ -11,6 +11,7 @@ import {wrappedCheckButton} from './presentation.mjs';
 // them. An unedited field keeps its stored value, so a draft without it
 // keeps its exact bytes.
 export const servingDefaults = Object.freeze({gpuMemoryPercent: 90});
+const qwenToolParser = 'qwen3_coder';
 
 // parseUtilization reads the exact two-digit fraction that vLLM reads, such
 // as 0.90, and returns the whole percentage it stores. The rendered value is
@@ -58,6 +59,10 @@ export function checkServing(serving) {
         return 'Chunked prefill budget must be 256 to 65536 tokens.';
     if (serving.tokenizerMode !== undefined && serving.tokenizerMode !== 'hf')
         return 'Tokenizer mode must be hf or unset.';
+    if (serving.toolCallParser && serving.reasoningParser)
+        return 'The selected model uses a different parser. Disable automatic tool choice.';
+    if (serving.toolCallParser !== undefined && serving.toolCallParser !== qwenToolParser)
+        return `Tool call parser must be ${qwenToolParser} or unset.`;
     return null;
 }
 
@@ -92,6 +97,10 @@ export class ServingOptionsForm {
         // tokenizer files and the pinned chat template.
         this.tokenizerMode = wrappedCheckButton(Gtk, 'Use the Hugging Face tokenizer and the pinned chat template (--tokenizer-mode hf)', {active: initial?.tokenizerMode === 'hf'});
         this.tokenizerMode.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
+        this.toolCallParser = wrappedCheckButton(Gtk, `Enable automatic tool choice for Qwen3.8-27B NVFP4 (${qwenToolParser})`, {active: initial?.toolCallParser === qwenToolParser});
+        this.toolCallParser.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
+        const toolNote = new Gtk.Label({label: 'Requires a checked safetensors model, an approved chat template and a compatible vLLM. The client decides which tools can run.', wrap: true, xalign: 0});
+        toolNote.add_css_class('dim-label');
         this.header.add(this.enable);
         this.fields = new Adw.PreferencesGroup({description: 'With prefix caching on, the launch renders --enable-prefix-caching --prefix-caching-hash-algo sha256. Disabling it for diagnosis renders --no-enable-prefix-caching instead; the two never appear together.'});
         for (const field of servingFields) this.fields.add(this.rows.get(field.key));
@@ -99,6 +108,8 @@ export class ServingOptionsForm {
         this.fields.add(this.dtypeNote);
         this.fields.add(this.prefixCaching);
         this.fields.add(this.tokenizerMode);
+        this.fields.add(this.toolCallParser);
+        this.fields.add(toolNote);
         for (const widget of [this.header, this.fields, this.error]) page.append(widget);
         this.enable.connect('toggled', () => { if (!this.syncing) this.toggled(); });
         this.toggled(false);
@@ -125,6 +136,7 @@ export class ServingOptionsForm {
         this.dtype.sensitive = active;
         this.prefixCaching.sensitive = active;
         this.tokenizerMode.sensitive = active;
+        this.toolCallParser.sensitive = active;
         if (notify) this.changed?.();
     }
     // sync adopts the serving options of a selected candidate. The probe
@@ -147,6 +159,7 @@ export class ServingOptionsForm {
         }
         this.prefixCaching.active = Boolean(value?.disablePrefixCaching);
         this.tokenizerMode.active = value?.tokenizerMode === 'hf';
+        this.toolCallParser.active = value?.toolCallParser === qwenToolParser;
         this.syncing = false;
         this.toggled(false);
         this.state = formState(this.value(true));
@@ -161,6 +174,9 @@ export class ServingOptionsForm {
         if (invalid) return quiet ? invalid : this.fail(invalid.error);
         if (this.prefixCaching.active) serving.disablePrefixCaching = true; else delete serving.disablePrefixCaching;
         if (this.tokenizerMode.active) serving.tokenizerMode = 'hf'; else delete serving.tokenizerMode;
+        // Keep unrecognized stored parsers visible to validation.
+        if (this.toolCallParser.active) serving.toolCallParser = qwenToolParser;
+        else if (serving.toolCallParser === qwenToolParser) delete serving.toolCallParser;
         const problem = checkServing(serving);
         if (!problem) return serving;
         return quiet ? {error: problem} : this.fail(problem);
@@ -230,6 +246,7 @@ export function servingSummary(profile) {
     if (serving.maxNumSeqs) parts.push(`up to ${serving.maxNumSeqs} sequences`);
     if (serving.maxNumBatchedTokens) parts.push(`${serving.maxNumBatchedTokens} batched tokens`);
     if (serving.tokenizerMode) parts.push(`tokenizer ${serving.tokenizerMode}`);
+    if (serving.toolCallParser) parts.push(`automatic tool choice (${serving.toolCallParser})`);
     if (serving.reasoningParser) parts.push('reasoning kept out of answers');
     return parts.join(' · ');
 }
