@@ -708,7 +708,7 @@ Active work waits with orchestration through busy or deferred responses. Orchest
 
 Every 60 seconds, user `llm-workload-supervisor-idle.timer` runs oneshot `llm-setup idle-policy-tick` through `llm-workload-supervisor-idle.service`. The service requires `ConditionPathExists=%h/.config/llm-workload-supervisor/operator.json`. Guided setup enables timer and reconciliation links. Remove-integration removes both.
 
-The tick reads the persisted profile's runtime and state path and committed settings and state. Unreadable profiles fail without fallback paths. Then the tick runs the [limit stop](RESOURCE-LIMITS.md#limit-stop) and the [idle transition](#idle-transition).
+The tick reads the persisted profile's runtime and state path and committed settings and state. Unreadable profiles fail without fallback paths. The tick waits a maximum of 10 seconds for a different supervisor command, such as a status request. If that command continues, the tick writes a line to the journal, exits zero and does nothing. The next tick tries again. When the tick has access, it runs the [limit stop](RESOURCE-LIMITS.md#limit-stop) and the [idle transition](#idle-transition).
 
 `llm-mode -state <path> idle-policy-tick` runs the same tick, the limit stop and the idle transition included. On a latched state, it can stop a unit. Give it the `-nvidia-smi` and `-systemctl` paths of the profile.
 
