@@ -48,7 +48,7 @@ schedulefree==1.4.1
 axolotl-contribs-lgpl==0.0.7
 axolotl-contribs-mit==0.0.6
 axolotl-cut-cross-entropy[transformers]==0.3.3
-posthog==6.7.11
+posthog==8.19.1
 mistral-common==1.13.0
 bitsandbytes==0.50.2 ; sys_platform != 'darwin'
 triton>=3.4.0 ; sys_platform != 'darwin'

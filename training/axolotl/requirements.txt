@@ -200,9 +200,6 @@ axolotl-contribs-mit==0.0.6 \
 axolotl-cut-cross-entropy[transformers]==0.3.3 \
     --hash=sha256:09b5f3c633f8a03784c79af7b71594d8bf7008cb123b89118fbbdca5ea67d90b \
     --hash=sha256:f76743764f224b70a5c761014d18ad7fcfa1d2c20a3869c89c176843563f8ccf
-backoff==2.2.1 \
-    --hash=sha256:03f829f5bb1923180821643f8753b0502c3b682293992485b0eef2807afa5cba \
-    --hash=sha256:63579f9a0628e06278f7e47b7d7d5b6ce20dc65c5e96a6f3ca99a6adca0396e8
 bitsandbytes==0.50.2 ; sys_platform != "darwin" \
     --hash=sha256:4311f52a880b341bada639e4edd1a3c8d786830c9c93cdde29eaa1f062c8f8e5 \
     --hash=sha256:55348a9a4a21bfd99cf8c7b32fe67b4030ae5c2a05738e03c1747f65fa6ec283 \
@@ -1546,9 +1543,9 @@ pillow==13.0.0 \
 platformdirs==4.13.5 \
     --hash=sha256:05831adf87d392760f4b5c3a0a95579ab5a10b18b9b9bd43680dcb47544788a0 \
     --hash=sha256:53d3ec4280b815c1e0b02edad7f9ee8fda1ba9c0865dd9c2e6e63849ce82fc1e
-posthog==6.7.11 \
-    --hash=sha256:31421a88437cef2ce20f60c14ee8d298b2e765a6de0617cb95d1fcef54170749 \
-    --hash=sha256:62db3e97cbd95351fe081c1ea8805393293de6fabad6d2e9024bf940aca4ddbf
+posthog==8.19.1 \
+    --hash=sha256:5645fb10b8595dfec07f7e377adec08fe57a6436848ec4bea7a62658736be953 \
+    --hash=sha256:cdbe5aaef69435bc66ac3f1c7dec77d222d8a1d96b6c18ea83d4b84c8b28cae3
 propcache==0.5.4 \
     --hash=sha256:004e685b315646c410771836e72a44f143bbe624f29653a42687815069a303d5 \
     --hash=sha256:02c0a34f16889cf800f10f0247a564d8ce6eeab6ffcd7c87198f769067eb8432 \
