@@ -8,7 +8,7 @@ function fileAtURI() { return {get_parent: () => ({get_child: () => ({query_exis
 
 // Substitute only GI widgets and subprocesses; run the setup's real event handlers.
 export async function launch({units = [], profiles = [], pending = false, fail = null, version = 'GNOME Shell 50.1', responses = {}, filePath = '/models/selected', fileError = null, deferAction = 'validate', deferOccurrence = null, stderr = {}, progress = {}} = {}) {
-    const widgets = []; const calls = []; const deferred = []; let uuidSequence = 0;
+    const widgets = []; const calls = []; const deferred = []; const environment = []; let uuidSequence = 0;
     const Widget = createWidgetClass(widgets);
     const request = {profile: {statePath: '/state.db', gpuIndex: 2, extra: 'profile'},
         catalog: {version: 1, profiles, extra: {keep: true}}, expectedRevision: 7,
@@ -52,7 +52,7 @@ export async function launch({units = [], profiles = [], pending = false, fail =
         'gi://Pango': {default: {WrapMode: {WORD_CHAR: 2}}},
         'gi://Gdk?version=4.0': {default: {ContentProvider: {new_for_value: value => ({value})}}},
         'gi://GObject': {default: {TYPE_STRING: 'string', Value: class { init(type) { this.type = type; } set_string(text) { this.text = text; } }}},
-        'gi://GLib': {default: {Bytes: class { constructor(data) { this.data = data; } }, ChecksumType: {SHA256: 2}, compute_checksum_for_string: (type, text) => createHash('sha256').update(text).digest('hex'), PRIORITY_DEFAULT_IDLE: 200, SOURCE_REMOVE: false, idle_add(priority, callback) { callback(); return 1; }, getenv: () => 'GNOME', uuid_string_random: () => uuidSequence++ ? `unique-id-${uuidSequence}` : 'unique-id',
+        'gi://GLib': {default: {Bytes: class { constructor(data) { this.data = data; } }, ChecksumType: {SHA256: 2}, compute_checksum_for_string: (type, text) => createHash('sha256').update(text).digest('hex'), PRIORITY_DEFAULT_IDLE: 200, SOURCE_REMOVE: false, idle_add(priority, callback) { callback(); return 1; }, getenv: () => 'GNOME', setenv: (name, value, overwrite) => { environment.push({name, value, overwrite, windows: widgets.length}); return true; }, uuid_string_random: () => uuidSequence++ ? `unique-id-${uuidSequence}` : 'unique-id',
             markup_escape_text: text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
         }},
         'gi://Gio': {default: {FileIcon, File: {new_for_uri: fileAtURI}, SubprocessFlags: {STDIN_PIPE: 1, STDOUT_PIPE: 2, STDERR_PIPE: 4},
@@ -85,7 +85,7 @@ export async function launch({units = [], profiles = [], pending = false, fail =
         await back.emit('clicked');
         await leaveSettings(steps - 1);
     };
-    return {widgets, calls, logs, request, appearance, styleProviders, by, visible, click, leaveSettings, selectApplication(index) {
+    return {widgets, calls, logs, environment, request, appearance, styleProviders, by, visible, click, leaveSettings, selectApplication(index) {
         const label = ['ComfyUI', 'vLLM'][index];
         by(`Use ${label}`).active = true;
         by(`Settings for ${label}`).emit('clicked');
