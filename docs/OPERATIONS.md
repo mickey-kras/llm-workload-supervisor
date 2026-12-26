@@ -174,6 +174,13 @@ A managed launch can have a `serving` object in its owned launch. Without the ob
 | `--max-num-seqs` | Not set, or `64` for a hybrid model | `maxNumSeqs`: 1 to 64 |
 | `--max-num-batched-tokens` | Not set | `maxNumBatchedTokens`: 256 to 65536. This is the chunked prefill budget |
 | `--tokenizer-mode` | Not set | `tokenizerMode`: `hf` only. Rendered after the other options |
+| `--reasoning-parser` | The parser of the model, if we tested one | `reasoningParser`. Setup sets it. Rendered last |
+
+Some models write their reasoning before the answer. Without a reasoning parser, vLLM puts that reasoning in the answer. Setup reads the model architecture and selects a parser that is part of vLLM. The parser moves the reasoning to a different field of the response.
+
+Setup uses `muse_glimmer` for Muse Glimmer and `qwen4` for Qwen4 MoE. A different model gets no parser. The supervisor refuses parser plugins, because a plugin is Python code.
+
+A workload from an earlier release keeps its launch. To add the parser, open the settings of the workload, select **Use installation** and finish setup.
 
 vLLM picks a tokenizer mode for some model architectures. For Qwen4, vLLM picks `qwen4`. This mode needs Python code from the checkpoint and refuses a Jinja chat template. Thus the chat endpoint answers 400.
 

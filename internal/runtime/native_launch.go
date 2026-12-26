@@ -385,7 +385,7 @@ func diagnosticServerFlag(key string) string {
 	case "--host", "--port", flagServedModelName, flagMaxModelLen, flagLoadFormat, flagChatTemplate,
 		control.FlagGPUMemoryUtilization, control.FlagKVCacheDType, control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching,
 		control.FlagPrefixCachingHash, control.FlagEnableChunkedPrefill, control.FlagMaxNumSeqs, control.FlagMaxNumBatchedTokens,
-		control.FlagTokenizerMode:
+		control.FlagTokenizerMode, control.FlagReasoningParser:
 		return key
 	}
 	return "(unqualified option)"
@@ -443,6 +443,10 @@ func (f *serverFlags) applyServing(key, value string) error {
 		return boundedDecimal(value, control.MinBatchedTokens, control.MaxBatchedTokens)
 	case control.FlagTokenizerMode:
 		if value != control.TokenizerModeHF {
+			return ErrLaunchUnsupported
+		}
+	case control.FlagReasoningParser:
+		if !control.ValidReasoningParser(value) {
 			return ErrLaunchUnsupported
 		}
 	default:
