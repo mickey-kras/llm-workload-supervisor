@@ -105,7 +105,8 @@ export function candidateMessage(candidate) {
 export function configuredMessage(known, profiles) {
     const executables = profiles.map(profile => profile.nativeModel?.owned?.executable);
     if (!executables.length || !executables.every(path => path && known.some(candidate => candidate.binding?.owned?.executable === path))) return null;
-    return `Installed · ${executables.length === 1 ? '1 workload' : `${executables.length} workloads`} set up`;
+    const noun = executables.length === 1 ? 'workload' : 'workloads';
+    return `Installed · ${executables.length} ${noun} set up`;
 }
 
 export function candidateReady(candidate) {
