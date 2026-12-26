@@ -68,6 +68,11 @@ function streamCommand(argv, input, cancellable, onProgress) {
     });
 }
 
+// Draw without the GPU. GTK can select the NVIDIA GPU, and the supervisor
+// refuses to start a workload while another process uses that GPU. A value
+// that the user set stays.
+GLib.setenv('GSK_RENDERER', 'cairo', false);
+
 const app = new Adw.Application({application_id: 'io.github.mickey_kras.LLMWorkloadSupervisor.Setup'});
 app.connect('activate', () => createSetupWindow({app, command}));
 app.run([]);
