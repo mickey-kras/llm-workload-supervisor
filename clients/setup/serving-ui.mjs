@@ -230,6 +230,7 @@ export function servingSummary(profile) {
     if (serving.maxNumSeqs) parts.push(`up to ${serving.maxNumSeqs} sequences`);
     if (serving.maxNumBatchedTokens) parts.push(`${serving.maxNumBatchedTokens} batched tokens`);
     if (serving.tokenizerMode) parts.push(`tokenizer ${serving.tokenizerMode}`);
+    if (serving.reasoningParser) parts.push('reasoning kept out of answers');
     return parts.join(' · ');
 }
 

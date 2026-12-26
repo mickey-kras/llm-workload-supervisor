@@ -42,6 +42,18 @@ func TestServingOptionsRenderDefaultsExplicitly(t *testing.T) {
 	}
 }
 
+func TestServingOptionsRenderReasoningParserLast(t *testing.T) {
+	s := ServingOptions{Version: 1, TokenizerMode: TokenizerModeHF}
+	before := s.Args()
+	s.ReasoningParser = ReasoningParserFor("Qwen4MoeForConditionalGeneration")
+	if got, want := s.Args(), append(slices.Clone(before), "--reasoning-parser", "qwen4"); !slices.Equal(got, want) {
+		t.Fatalf("with reasoning parser = %q, want %q", got, want)
+	}
+	if parser := ReasoningParserFor("LlamaForCausalLM"); parser != "" {
+		t.Fatalf("untested architecture got parser %q", parser)
+	}
+}
+
 // The tokenizer mode renders after every earlier option, so options without
 // it keep their exact earlier arguments.
 func TestServingOptionsRenderTokenizerModeLast(t *testing.T) {
@@ -87,6 +99,8 @@ func TestServingOptionsBounds(t *testing.T) {
 		{"tokenizer mode hf", ServingOptions{Version: 1, TokenizerMode: TokenizerModeHF}, true},
 		{"tokenizer mode auto", ServingOptions{Version: 1, TokenizerMode: "auto"}, false},
 		{"tokenizer mode model code", ServingOptions{Version: 1, TokenizerMode: "qwen4"}, false},
+		{"reasoning parser", ServingOptions{Version: 1, ReasoningParser: "muse_glimmer"}, true},
+		{"reasoning parser unknown", ServingOptions{Version: 1, ReasoningParser: "custom"}, false},
 		{"tokenizer mode custom", ServingOptions{Version: 1, TokenizerMode: "custom"}, false},
 	} {
 		err := tc.s.Validate()

@@ -122,6 +122,8 @@ test('servingSummary describes the pin, or is null without one', () => {
         'KV cache auto · GPU memory 0.85 · chunked prefill · prefix caching off (diagnosis) · up to 16 sequences · 4096 batched tokens');
     assert.equal(servingUI.servingSummary({nativeModel: {owned: {serving: {version: 1, maxNumSeqs: 64, tokenizerMode: 'hf'}}}}),
         'KV cache auto · GPU memory 0.90 · chunked prefill · prefix caching (sha256) · up to 64 sequences · tokenizer hf');
+    assert.equal(servingUI.servingSummary({nativeModel: {owned: {serving: {version: 1, reasoningParser: 'qwen4'}}}}),
+        'KV cache auto · GPU memory 0.90 · chunked prefill · prefix caching (sha256) · reasoning kept out of answers');
 });
 
 test('the tokenizer mode check box sets hf and clearing it removes the field', () => {
