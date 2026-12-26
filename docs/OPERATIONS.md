@@ -178,7 +178,9 @@ A managed launch can have a `serving` object in its owned launch. Without the ob
 
 **Automatic tool choice** is optional. In Launch details, enable the serving options and select **Enable automatic tool choice for Qwen3.8-27B NVFP4**. To edit a draft, add `"toolCallParser": "qwen3_coder"` to the version 1 `serving` object. Keep the other options. Review both flags before you apply.
 
-Use the [Qwen3.8-27B NVFP4 checkpoint](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4) with the checked safetensors files and the approved chat template. The supervisor checks the model architecture and quantization. The NVFP4 version floor is vLLM 0.27.0. This floor alone does not prove that a build supports the model. Verify the model and [built-in parser](https://docs.vllm.ai/en/latest/features/tool_calling/) on the installed build. For an adopted unit, set both flags exactly once. A plugin path is invalid.
+Use the [Qwen3.8-27B NVFP4 checkpoint](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4) with the checked safetensors files and the approved chat template. The supervisor checks the model architecture and quantization. The NVFP4 version floor is vLLM 0.27.0. This floor alone does not prove that a build supports the model.
+
+Check the model and [built-in parser](https://docs.vllm.ai/en/latest/features/tool_calling/) on the installed build. For an adopted unit, set both flags exactly once. A plugin path is invalid.
 
 To disable tools, clear the checkbox or remove the field and apply again. For an adopted unit, remove both flags and record the new launch fingerprint. A tool call is a request. Only the client can approve and run it.
 
