@@ -11,7 +11,7 @@ import {createShell, createSettings, createApplicationCards, createFooter} from 
 import {ReviewedConfiguration, draftsVersion, hasLimits, lowestCatalogVersion} from './review.mjs';
 import {createProfileEditor} from './profile-ui.mjs';
 import {addDraftEditor, modelMissing} from './discovery-ui.mjs';
-import {applications, candidateDiagnostics, recordFingerprint} from './onboarding.mjs';
+import {configuredMessage, applications, candidateDiagnostics, recordFingerprint} from './onboarding.mjs';
 import {labelledLimitCheck, limitSummary, refuseAdoptedLimits} from './limits-ui.mjs';
 import {servingSummary, servingSummaries} from './serving-ui.mjs';
 import {hostRequest} from './host-protection.mjs';
@@ -425,7 +425,7 @@ class SetupWindow {
         this.hostProtection.setDiscovery(discovery);
         for (const [appID, card] of this.applicationCards) {
             const candidates = this.discovered.filter(candidate => candidate.app === appID);
-            card.detection.label = this.detectionMessage(candidates.filter(candidate => candidate.recognized), candidates);
+            card.detection.label = this.detectionMessage(candidates.filter(candidate => candidate.recognized), candidates, appID);
         }
     }
 
@@ -433,13 +433,15 @@ class SetupWindow {
         for (const [appID, card] of this.applicationCards) {
             const candidates = this.discovered.filter(candidate => candidate.app === appID);
             const known = candidates.filter(candidate => candidate.recognized);
-            card.detection.label = this.detectionMessage(known, candidates);
+            card.detection.label = this.detectionMessage(known, candidates, appID);
             card.select.sensitive = !this.pending; card.gear.sensitive = !this.pending;
             card.select.active = this.drafts.some(draft => draft.app === appID) || this.profiles.some(profile => this.runtimeOf(profile) === appID);
         }
     }
 
-    detectionMessage(known, candidates) {
+    detectionMessage(known, candidates, appID) {
+        const configured = configuredMessage(known, this.profiles.filter(profile => this.runtimeOf(profile) === appID));
+        if (configured) return configured;
         const states = {'unreachable': 'Address unreachable · Installation unverified', 'inspection-failed': 'Inspection failed · Open settings', 'discovery-error': 'Detection failed · Open settings', 'missing': 'Location missing · Open settings', 'invalid': 'Configuration unreadable · Open settings', 'unsupported': 'Unsupported · Open settings'};
         if (known.length > 1) return 'Choose an installation in settings.';
         const selected = known[0] ?? candidates.find(candidate => candidate.sourceKind === 'configuration' || candidate.unit) ?? candidates.find(candidate => candidate.installed) ?? candidates[0];

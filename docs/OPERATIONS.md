@@ -283,7 +283,7 @@ See [development](MAINTENANCE.md#development) for package and setup CI. Automate
 
 #### Installed applications that need correction
 
-Detection checks known executables in standard directories, at most 32 clean absolute PATH directories, saved selections, `~/.local/bin` and `/opt/vllm` (including `bin`). vLLM also checks `~/AI/vllm` and `~/AI/vllm-supervisor`, including `bin`/`.venv/bin`. It never runs programs or recursively scans home. Elsewhere, select an executable or folder. Folder checks cover only known filenames directly and in `bin`. Unreachable defaults do not mean absent applications.
+Detection checks known executables in standard directories, at most 32 clean absolute PATH directories, saved selections, `~/.local/bin` and `/opt/vllm` (including `bin`). vLLM also checks `~/AI/vllm` and `~/AI/vllm-supervisor`, including `bin`/`.venv/bin`. It also checks the executable of each managed launch in the accepted catalog. It never runs programs or recursively scans home. Elsewhere, select an executable or folder. Folder checks cover only known filenames directly and in `bin`. Unreachable defaults do not mean absent applications.
 
 For blockers, open application settings and **View details**. Executables, interpreters, scripts and search directories and data paths must exist, belong to you or root and lack world-write permission. Group write requires your membership. This single-admin policy does not isolate your group members. Checks include symlink targets and all traversed ancestors.
 
@@ -724,7 +724,7 @@ Active work waits with orchestration through busy or deferred responses. Orchest
 
 Every 60 seconds, user `llm-workload-supervisor-idle.timer` runs oneshot `llm-setup idle-policy-tick` through `llm-workload-supervisor-idle.service`. The service requires `ConditionPathExists=%h/.config/llm-workload-supervisor/operator.json`. Guided setup enables timer and reconciliation links. Remove-integration removes both.
 
-The tick reads the persisted profile's runtime and state path and committed settings and state. Unreadable profiles fail without fallback paths. Then the tick runs the [limit stop](RESOURCE-LIMITS.md#limit-stop) and the [idle transition](#idle-transition).
+The tick reads the persisted profile's runtime and state path and committed settings and state. Unreadable profiles fail without fallback paths. The tick waits a maximum of 10 seconds for a different supervisor command, such as a status request. If that command continues, the tick writes a line to the journal, exits zero and does nothing. The next tick tries again. When the tick has access, it runs the [limit stop](RESOURCE-LIMITS.md#limit-stop) and the [idle transition](#idle-transition).
 
 `llm-mode -state <path> idle-policy-tick` runs the same tick, the limit stop and the idle transition included. On a latched state, it can stop a unit. Give it the `-nvidia-smi` and `-systemctl` paths of the profile.
 
