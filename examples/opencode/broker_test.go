@@ -123,7 +123,15 @@ func TestServeGateway(t *testing.T) {
 		t.Fatal("two distinct private credentials required")
 	}
 	b := broker{operator: localOperator, coldStart: os.Getenv("LWS_ALLOW_COLD_START") == "1"}
-	handler := newGateway(b, "http://127.0.0.1:9180", execution, token, liveRead)
+	allow := liveRead
+	if editPath := os.Getenv("LWS_EDIT_FIXTURE_FILE"); editPath != "" {
+		editKey := privateKey(editPath)
+		if editKey == "" || editKey == token || editKey == execution {
+			t.Fatal("the disposable edit credential must be separate")
+		}
+		path, token, allow = editPath, editKey, fixtureEdit
+	}
+	handler := newGateway(b, "http://127.0.0.1:9180", execution, token, allow)
 	server := &http.Server{Addr: "127.0.0.1:8787", ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, WriteTimeout: 5 * time.Minute, IdleTimeout: time.Minute,
 		Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if privateKey(path) != token {

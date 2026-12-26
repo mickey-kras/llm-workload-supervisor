@@ -150,6 +150,13 @@ func TestOpenCodeLive(t *testing.T) {
 	runClient(t, false, true)
 }
 
+func TestOpenCodeLiveEdit(t *testing.T) {
+	if os.Getenv("LWS_OPENCODE_LIVE") != "1" || os.Getenv("LWS_EDIT_FIXTURE_FILE") == "" {
+		t.Skip("requires a separate disposable edit credential on both peers")
+	}
+	runClient(t, true, true)
+}
+
 func runClient(t *testing.T, edit, live bool) {
 	t.Helper()
 	bin := os.Getenv("LWS_OPENCODE_BIN")
@@ -162,7 +169,7 @@ func runClient(t *testing.T, edit, live bool) {
 	profile, prompt, answer := "read-only.json", "Call read once with only path fixture.txt. Reply with exactly the file contents.", word
 	steps := []clientStep{{"read", `{"path":"fixture.txt"}`, word}}
 	if edit {
-		profile, prompt, answer = "editable.json", "Fix Answer to return 42, run go test ./... and report the result.", "PASS"
+		profile, prompt, answer = "editable.json", "Read answer.go once with only path. Use edit once to replace return 41 with return 42. Run go test ./... with shell using only command. If it passes, reply with only PASS.", "PASS"
 		files = map[string]string{
 			"go.mod":    "module test.local/fixture\n\ngo 1.27.5\n",
 			"answer.go": "package fixture\n\nfunc Answer() int { return 41 }\n",
@@ -192,8 +199,15 @@ func TestAnswer(t *testing.T) {
 	url, token := clientURL, ""
 	if live {
 		token = privateKey(os.Getenv("LWS_CLIENT_FILE"))
-		if edit || token == "" {
-			t.Fatal("live use requires a private client credential and the read-only profile")
+		if token == "" {
+			t.Fatal("live use requires a private client credential")
+		}
+		if edit {
+			disposable := privateKey(os.Getenv("LWS_EDIT_FIXTURE_FILE"))
+			if disposable == "" || disposable == token {
+				t.Fatal("separate edit credential required")
+			}
+			token = disposable
 		}
 	} else {
 		url, token = fixtureGateway(t, scriptedModel(t, steps, answer))
@@ -218,8 +232,8 @@ func TestAnswer(t *testing.T) {
 		t.Fatal("could not initialize disposable Git repository")
 	}
 	if edit {
-		// Shell tools inherit OpenCode's environment. Only this synthetic test
-		// may resolve its throwaway credential outside the disposable repo.
+		// Shell tools inherit OpenCode's environment. Keep the disposable key
+		// in a private temporary file outside the synthetic repository.
 		config = bytes.ReplaceAll(config, []byte(clientCredential), []byte(token))
 		if out, err := command(goBin, "test", "./...").Output(); err == nil || !bytes.Contains(out, []byte("wrong answer")) {
 			t.Fatal("fixture did not fail for the expected reason")

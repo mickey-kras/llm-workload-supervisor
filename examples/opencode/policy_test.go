@@ -214,12 +214,16 @@ func TestLiveGatewayOnlyAllowsFixtureRead(t *testing.T) {
 		t.Fatal("fixture read refused")
 	}
 	call.Function.Arguments = `{"path":"answer.go"}`
-	if liveRead(call) {
-		t.Fatal("unexpected path allowed")
+	if liveRead(call) || !fixtureEdit(call) {
+		t.Fatal("incorrect read policy for the edit fixture")
 	}
 	call.Function.Name = "shell"
 	call.Function.Arguments = `{"command":"go test ./..."}`
-	if liveRead(call) {
-		t.Fatal("live command allowed")
+	if liveRead(call) || !fixtureEdit(call) {
+		t.Fatal("incorrect command policy for the edit fixture")
+	}
+	call.Function.Arguments = `{"command":"go version"}`
+	if fixtureEdit(call) {
+		t.Fatal("unapproved command accepted")
 	}
 }

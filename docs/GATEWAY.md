@@ -42,7 +42,7 @@ export LWS_CLIENT_FILE LWS_EXECUTION_FILE
 LWS_SERVE_GATEWAY=1 go test -count=1 -timeout=0 -v -run '^TestServeGateway$' ./examples/opencode
 ```
 
-The server listens on `127.0.0.1:8787`. Only `POST /v1/chat/completions` is available. Model discovery and management have no public route. Remove the client key file to revoke new requests. Restart with a new key to grant access again.
+The server listens on `127.0.0.1:8787`. Only `POST /v1/chat/completions` is available. Model discovery and management have no public route. Remove the active client key file to revoke new requests. Restart with a new key to grant access again.
 
 By default, select `coding` before the test. Set `LWS_ALLOW_COLD_START=1` on the test server to let the broker start the workload from Idle. The broker reads status for every request. It sends the complete observed precondition with `activate-workload`. For an active target, only a matching, healthy, open generation can supply the committed fence in a deferred response.
 
@@ -52,7 +52,7 @@ With `-require-supervisor-lease`, the proxy blocks execution if ownership change
 
 The gateway requests one JSON response, up to 4 MiB. It checks the model, finish reason, tool name and arguments. It builds a new answer or a complete event stream with a final `[DONE]` marker. A refusal sends no model bytes.
 
-The live server allows only the read of `fixture.txt` and text answers. The test with a model fixture also checks edits and commands. Add a separate content policy before use with private data.
+By default, the live server allows only text answers and a read of `fixture.txt`. Only a separate key for the edit test can select the three approved operations. The gateway accepts one key at a time. Add a separate content policy before use with private data.
 
 Keep the [agent boundary](../SECURITY.md#agents-and-tool-executors). Run the client on a separate host or in an isolated network namespace with a different UID. Use an authenticated, encrypted channel for the gateway port only. A private network such as Tailscale is optional. Do not forward the execution proxy or runtime port.
 

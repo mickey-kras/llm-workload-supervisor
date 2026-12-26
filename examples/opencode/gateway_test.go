@@ -232,13 +232,26 @@ func approvedReply(data []byte, tools []json.RawMessage, allow func(functionCall
 	return choice{}, false
 }
 
-// The live fixture never grants editing or command execution, even if
-// a client requests the editable profile.
+// A client cannot widen the default gateway policy by changing its profile.
 func liveRead(call functionCall) bool {
 	var args struct {
 		Path string `json:"path"`
 	}
 	return call.Function.Name == "read" && strictjson.DecodeLimited(strings.NewReader(call.Function.Arguments), 4096, &args) == nil && args.Path == "fixture.txt"
+}
+
+// Only the three exact operations in the one-line edit exercise.
+func fixtureEdit(call functionCall) bool {
+	switch call.Function.Name {
+	case "read":
+		var args struct {
+			Path string `json:"path"`
+		}
+		return strictjson.DecodeLimited(strings.NewReader(call.Function.Arguments), 4096, &args) == nil && args.Path == "answer.go"
+	case "edit", "shell":
+		return approvedArguments(call)
+	}
+	return false
 }
 
 // These values are for the disposable test repository only.

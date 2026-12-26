@@ -106,25 +106,6 @@ type Handler struct {
 	requireLease         bool
 }
 
-type registrationTransport struct {
-	base             http.RoundTripper
-	token            string
-	requestID        string
-	fence            control.Fence
-	requestIDHeader  string
-	fenceIDHeader    string
-	fenceEpochHeader string
-}
-
-func (t registrationTransport) RoundTrip(request *http.Request) (*http.Response, error) {
-	forwarded := request.Clone(request.Context())
-	forwarded.Header.Set(t.requestIDHeader, t.requestID)
-	forwarded.Header.Set(t.fenceIDHeader, t.fence.Incarnation)
-	forwarded.Header.Set(t.fenceEpochHeader, strconv.FormatUint(t.fence.Epoch, 10))
-	forwarded.Header.Set(DefaultRegistrationTokenHeader, t.token)
-	return t.base.RoundTrip(forwarded)
-}
-
 type finishRequest struct {
 	RequestID         string            `json:"requestId"`
 	RegistrationToken string            `json:"registrationToken"`

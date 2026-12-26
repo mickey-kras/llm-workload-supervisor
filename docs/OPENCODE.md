@@ -43,7 +43,7 @@ go test -count=1 -v -run '^TestOpenCodeCLI$/^edit$' ./examples/opencode
 
 The test first checks that the Go test fails. The client must read `answer.go`, change only `return 41` to `return 42` and run `go test ./...`. The harness checks the complete file contents and repeats the test. Both runs use a scripted model behind the real proxy and SQLite store.
 
-Shell tools can inherit client environment variables. The edit test uses only a temporary synthetic key in a private configuration file outside the repository. It checks that the command receives no key in its environment. Do not give a shell tool a live credential. A separate tool identity and a credential broker are necessary for general use.
+Shell tools can inherit client environment variables. The scripted edit test uses only a temporary synthetic key in a private configuration file outside the repository. It checks that the command receives no key in its environment. Do not give a shell tool a live credential. A separate tool identity and a credential broker are necessary for general use.
 
 ## Check a separate client against Ubuntu
 
@@ -57,6 +57,21 @@ Shell tools can inherit client environment variables. The edit test uses only a 
 export LWS_OPENCODE_BIN LWS_CLIENT_FILE
 LWS_OPENCODE_LIVE=1 go test -count=1 -v -run '^TestOpenCodeLive$' ./examples/opencode
 ```
+
+### Approve the disposable edit test
+
+Use this separate step only after the read test passes. Prepare a new key for this test alone. On both hosts, set `LWS_EDIT_FIXTURE_FILE` to the private copy of this key. Keep the original `LWS_CLIENT_FILE` so each peer can check that the keys differ.
+
+Restart the test gateway with `LWS_EDIT_FIXTURE_FILE` in its environment. This replaces read access with permission to read `answer.go`, make the exact one-line edit and run only `go test ./...`. The client uses the temporary key in a private file outside the disposable repository.
+
+```sh
+export LWS_EDIT_FIXTURE_FILE
+LWS_OPENCODE_LIVE=1 go test -count=1 -v -run '^TestOpenCodeLiveEdit$' ./examples/opencode
+```
+
+Stop the test gateway and remove both copies of the temporary key. Clear `LWS_EDIT_FIXTURE_FILE` before you start the read-only gateway again. Check the four completions, the exact diff and the passing test.
+
+### Host checklist
 
 Record each case below. Keep only versions, elapsed time, counts, status and the decision. Exclude prompts, tool arguments, file contents and keys.
 
