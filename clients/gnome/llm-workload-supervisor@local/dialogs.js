@@ -7,7 +7,7 @@ import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
 export function ownershipDialog(action, label, confirm, onClose) {
     const taking = action === 'take-control';
     return confirmDialog(
-        taking ? 'Take GPU control?' : 'Return GPU control?',
+        taking ? 'Take control of workloads?' : 'Return control of workloads?',
         taking
             ? `Keep ${label} running and take manual control of the GPU.`
             : 'Stop current GPU work and return control to the supervisor in Idle.',

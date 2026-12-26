@@ -1,4 +1,4 @@
-// Pure, shared by GJS and Node: the text of a model check in GPU Control.
+// Pure, shared by GJS and Node: the text of a model check in LLM Workload Control.
 const UNSAFE_TEXT = /[\p{Cc}\u202a-\u202e\u2066-\u2069]/u;
 const MAX_NAME = 255;
 
