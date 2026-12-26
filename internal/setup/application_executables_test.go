@@ -404,3 +404,35 @@ func TestEachConfiguredPathOfOneInstallationIsKept(t *testing.T) {
 		}
 	}
 }
+
+func TestRefusedConfiguredAliasDoesNotHideItsInstallation(t *testing.T) {
+	const alias, target = "/opt/alias/bin/vllm", "/usr/bin/vllm"
+	request := func(path string) ProbeRequest {
+		return ProbeRequest{App: "vllm", Reference: path, ReferenceKind: "application"}
+	}
+	found := inspectWithConfigured(context.Background(), []ProbeRequest{request(alias)}, []ProbeRequest{request(target), request(alias)},
+		func(string) (os.FileInfo, error) { return nil, nil },
+		func(_, path string) error {
+			if path == alias {
+				return errors.New("directory is world-writable")
+			}
+			return nil
+		},
+		func(string) (string, error) { return target, nil })
+	if len(found) != 2 || found[0].Reference != alias || found[0].Recognized || found[1].Reference != target || !found[1].Recognized {
+		t.Fatalf("want the refused alias and the usable installation, got %+v", found)
+	}
+}
+
+func TestRecognizedServiceDoesNotHideTheInstallationOfAManagedWorkload(t *testing.T) {
+	const managed, other = "/srv/vllm/bin/vllm", "/usr/bin/vllm"
+	result := Discovery{Applications: []ApplicationCandidate{{App: "vllm", Unit: "existing.service", Recognized: true}}}
+	result.Request.Catalog.Profiles = []control.WorkloadProfile{{ID: "chat", NativeModel: &control.NativeModel{Runtime: "vllm", Owned: &control.OwnedLaunch{Executable: managed}}}}
+	b := Backend{discoverExecutables: func(context.Context, string, []ProbeRequest) []ApplicationCandidate {
+		return []ApplicationCandidate{{App: "vllm", Reference: managed, Recognized: true}, {App: "vllm", Reference: other, Recognized: true}}
+	}}
+	b.discoverInstalledExecutables(context.Background(), &result, t.TempDir())
+	if len(result.Applications) != 2 || result.Applications[1].Reference != managed {
+		t.Fatalf("want the service and the managed installation, got %+v", result.Applications)
+	}
+}

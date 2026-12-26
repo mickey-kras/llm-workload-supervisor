@@ -44,12 +44,16 @@ func installedExecutables(ctx context.Context, home string, configured []ProbeRe
 // inspectWithConfigured keeps each configured path, because setup matches a
 // managed workload to its installation by path. Two workloads can use
 // different paths of one installation. A path of requests that resolves to a
-// configured installation adds nothing.
+// recognized configured installation adds nothing. A refused configured path
+// hides no other path, so setup can offer that one as the replacement.
 func inspectWithConfigured(ctx context.Context, configured, requests []ProbeRequest, stat func(string) (os.FileInfo, error), validate func(string, string) error, resolve func(string) (string, error)) []ApplicationCandidate {
 	found := inspectInstalledExecutables(ctx, configured, stat, validate, func(path string) (string, error) { return path, nil })
 	known := map[string]bool{}
 	for _, candidate := range found {
 		known[candidate.Reference] = true
+		if !candidate.Recognized {
+			continue
+		}
 		if target, err := resolve(candidate.Reference); err == nil {
 			known[target] = true
 		}
