@@ -6,6 +6,7 @@
     { "name": "llm-setup", "activated": true },
     { "name": "llm-training-runner", "activated": false },
     { "name": "llm-training-candidate", "activated": false },
-    { "name": "llm-training-import", "activated": false }
+    { "name": "llm-training-import", "activated": false },
+    { "name": "llm-sandbox-launch", "activated": false }
   ]
 }

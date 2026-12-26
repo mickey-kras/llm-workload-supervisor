@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/sandboxlaunch"
 )
 
 const execStartPropertyPrefix = "ExecStart="
@@ -209,6 +210,19 @@ func unitProperties(output string) map[string]string {
 var execPath = regexp.MustCompile(`(?:^|[ {])path=([^ ;]+)\s*;`)
 var execArguments = regexp.MustCompile(`argv\[\]=([^;]+)\s*;`)
 
+// sandboxedCommand is the command that the sandbox launcher starts, or fields
+// for a unit that starts its command directly.
+func sandboxedCommand(fields []string) []string {
+	if len(fields) == 0 || fields[0] != sandboxlaunch.Path {
+		return fields
+	}
+	spec, err := sandboxlaunch.Parse(fields[1:])
+	if err != nil {
+		return nil
+	}
+	return spec.Command
+}
+
 func appFromUnit(output string) string {
 	start := unitProperties(output)["ExecStart"]
 	paths := execPath.FindAllStringSubmatch(start, -1)
@@ -220,14 +234,18 @@ func appFromUnit(output string) string {
 		return ""
 	}
 	fields := strings.Fields(arguments[0][1])
-	if len(fields) < 2 || fields[0] != paths[0][1] {
+	if len(fields) == 0 || fields[0] != paths[0][1] {
 		return ""
 	}
-	switch filepath.Base(paths[0][1]) {
+	fields = sandboxedCommand(fields)
+	if len(fields) < 2 || !filepath.IsAbs(fields[0]) {
+		return ""
+	}
+	switch filepath.Base(fields[0]) {
 	case "vllm":
 		return "vllm"
 	}
-	executable := filepath.Base(paths[0][1])
+	executable := filepath.Base(fields[0])
 	if executable != "python" && executable != "python3" && !strings.HasPrefix(executable, "python3.") {
 		return ""
 	}
@@ -251,7 +269,7 @@ func launchModels(app, output string) []ModelCandidate {
 	if len(arguments) != 2 || strings.ContainsAny(arguments[1], "\\\"'\n") {
 		return nil
 	}
-	model, aliases := launchArguments(app, strings.Fields(arguments[1]))
+	model, aliases := launchArguments(app, sandboxedCommand(strings.Fields(arguments[1])))
 	if !validModelID(model) {
 		return nil
 	}

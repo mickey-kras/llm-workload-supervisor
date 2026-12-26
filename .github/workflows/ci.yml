@@ -106,10 +106,12 @@ jobs:
         run: |
           set -euo pipefail
           qualification_uid="$(id -u)"
-          # Ubuntu restricts unprivileged user namespaces. Load the packaged
-          # profile before the user manager starts, as on a deployed host.
-          sudo install -m 0644 packaging/apparmor/llm-workload-supervisor-systemd-user /etc/apparmor.d/
-          sudo apparmor_parser --replace /etc/apparmor.d/llm-workload-supervisor-systemd-user
+          # Ubuntu restricts unprivileged user namespaces. Install the sandbox
+          # launcher and run the packaged helper, as on a deployed host.
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/llm-sandbox-launch" ./cmd/llm-sandbox-launch
+          sudo install -m 0755 "$RUNNER_TEMP/llm-sandbox-launch" /usr/bin/
+          sudo install -D -m 0644 -t /usr/share/llm-workload-supervisor/apparmor packaging/apparmor/llm-workload-supervisor-sandbox-launch
+          sudo sh packaging/libexec/allow-sandbox
           sudo loginctl enable-linger "$(id -un)"
           sudo systemctl restart "user@${qualification_uid}.service"
           export XDG_RUNTIME_DIR="/run/user/${qualification_uid}"

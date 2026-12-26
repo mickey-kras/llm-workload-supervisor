@@ -54,6 +54,12 @@ if ( : > "$key" ); then exit 25; fi
 if ( : > "$0" ); then exit 26; fi
 [ "$(cat "$RUNTIME_DIRECTORY/model/model.safetensors")" = weights ] || exit 27
 if touch "$RUNTIME_DIRECTORY/model/new.safetensors"; then exit 28; fi
+if unshare --user --map-root-user true; then exit 32; fi
+grep -q '^NoNewPrivs:[[:space:]]*1$' /proc/self/status || exit 33
+if grep '^Cap' /proc/self/status | grep -qv '[[:space:]]0*$'; then exit 34; fi
+[ -z "${NOTIFY_SOCKET:-}" ] || exit 35
+if touch /tmp/lws-sandbox-breach; then exit 36; fi
+[ -w /dev/null ] && [ -w /dev/shm ] || exit 37
 awk '
   $5 == "/" {
     seen = 1
@@ -84,7 +90,7 @@ exec /usr/bin/sleep infinity
 		Runtime: "vllm", Instance: "fixture", LaunchFile: launch, ChatTemplate: template,
 		ChatTemplateSHA256: fmt.Sprintf("%x", sha256.Sum256([]byte(templateContents))),
 		EnvironmentFile:    key,
-		Owned:              &control.OwnedLaunch{ModelPath: model, Executable: executable, Port: 9100, ArtifactSandbox: true},
+		Owned:              &control.OwnedLaunch{ModelPath: model, Executable: executable, Port: 9100, ArtifactSandbox: true, SandboxLauncher: true},
 	}}
 	rendered, err := gpuruntime.RenderOwnedUnit(profile)
 	if err != nil {
@@ -113,14 +119,9 @@ exec /usr/bin/sleep infinity
 	writable := filepath.Join(runtimeRoot, runtimeDirectory)
 	ready := filepath.Join(writable, "qualification-ready")
 	waitSandboxReady(t, unit, ready)
-	properties := systemdCommand(t, "show", "--property=PrivateUsers", "--property=ProtectSystem",
-		"--property=ReadOnlyPaths", "--property=ReadWritePaths", "--property=Type", "--property=BindReadOnlyPaths",
-		"--property=RuntimeDirectoryMode", "--property=MountFlags", unit)
-	for _, property := range []string{
-		"Type=exec", "BindReadOnlyPaths=" + model + ":" + writable + "/model:rbind",
-		"PrivateUsers=yes", "ProtectSystem=strict", "MountFlags=private", "ReadOnlyPaths=" + model,
-		"ReadWritePaths=" + writable, "RuntimeDirectoryMode=0700",
-	} {
+	properties := systemdCommand(t, "show", "--property=PrivateUsers", "--property=Type",
+		"--property=RuntimeDirectoryMode", "--property=MainPID", unit)
+	for _, property := range []string{"Type=notify", "PrivateUsers=no", "RuntimeDirectoryMode=0700"} {
 		if !slices.Contains(strings.Split(properties, "\n"), property) {
 			t.Errorf("loaded unit missing %q in:\n%s", property, properties)
 		}

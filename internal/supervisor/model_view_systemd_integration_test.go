@@ -88,7 +88,7 @@ exec /usr/bin/sleep infinity
 		Runtime: "vllm", Instance: "fixture", LaunchFile: launch, ChatTemplate: template,
 		ChatTemplateSHA256: fmt.Sprintf("%x", sha256.Sum256([]byte(templateContents))),
 		EnvironmentFile:    key,
-		Owned: &control.OwnedLaunch{ModelPath: model, Executable: executable, Port: 9100, ArtifactSandbox: true,
+		Owned: &control.OwnedLaunch{ModelPath: model, Executable: executable, Port: 9100, ArtifactSandbox: true, SandboxLauncher: true,
 			ModelFiles: "chat_template.jinja config.json model.safetensors", KeepCache: keepCache},
 	}}
 	rendered, err := gpuruntime.RenderOwnedUnit(profile)
@@ -114,14 +114,10 @@ exec /usr/bin/sleep infinity
 	runtimeDirectory := systemdCommand(t, "show", "--property=RuntimeDirectory", "--value", unit)
 	writable := filepath.Join(runtimeRoot, runtimeDirectory)
 	waitSandboxReady(t, unit, filepath.Join(writable, "qualification-ready"))
-	view := writable + "/model"
+	// The launcher makes the view, so the unit has no path mappings.
 	properties := systemdCommand(t, "show", "--property=InaccessiblePaths", "--property=TemporaryFileSystem",
-		"--property=BindReadOnlyPaths", "--property=ReadOnlyPaths", unit)
-	for _, property := range []string{
-		"InaccessiblePaths=" + model, "TemporaryFileSystem=" + view + ":ro", "ReadOnlyPaths=",
-		"BindReadOnlyPaths=" + model + "/chat_template.jinja:" + view + "/chat_template.jinja:rbind " +
-			model + "/config.json:" + view + "/config.json:rbind " + model + "/model.safetensors:" + view + "/model.safetensors:rbind",
-	} {
+		"--property=BindReadOnlyPaths", "--property=Type", unit)
+	for _, property := range []string{"InaccessiblePaths=", "TemporaryFileSystem=", "BindReadOnlyPaths=", "Type=notify"} {
 		if !slices.Contains(strings.Split(properties, "\n"), property) {
 			t.Errorf("loaded unit missing %q in:\n%s", property, properties)
 		}
