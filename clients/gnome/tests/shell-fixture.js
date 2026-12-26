@@ -22,6 +22,7 @@ class Menu {
 }
 class Toggle extends Item {
     menu = new Menu();
+    constructor(options) { super(); this.title = options?.title; }
     connect(signal, callback) { this.click = callback; }
 }
 class Indicator extends Item {

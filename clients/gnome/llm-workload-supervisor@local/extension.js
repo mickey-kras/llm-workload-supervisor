@@ -21,7 +21,7 @@ import { checkHeader, progressText } from './check-text.js';
 const now = () => GLib.get_monotonic_time() / 1000;
 const messages = {
     unavailable: 'Unavailable — outcome may be uncertain',
-    busy: 'GPU control is busy',
+    busy: 'Workload control is busy',
     stale_state: 'Status is stale — refresh required',
     wrong_owner: 'Ownership changed — refresh required',
     recovery_required: 'Recovery required — use operator tools',
@@ -47,17 +47,19 @@ const Toggle = GObject.registerClass(
     class Toggle extends QuickSettings.QuickMenuToggle {
         constructor(controller) {
             super({
-                title: 'GPU Control',
+                // A Quick Settings tile cuts a longer title. The menu header
+                // has the full name.
+                title: 'Workloads',
                 subtitle: 'Loading…',
                 iconName: 'video-display-symbolic',
                 toggleMode: false,
             });
             this.connect('clicked', () => controller.ownership());
-            this.menu.setHeader('video-display-symbolic', 'GPU Control');
+            this.menu.setHeader('video-display-symbolic', 'LLM Workload Control');
         }
     },
 );
-export default class GPUControl extends Extension {
+export default class WorkloadControl extends Extension {
     enable() {
         this._catalog = null;
         this._detailRows = null;
@@ -257,8 +259,8 @@ export default class GPUControl extends Extension {
             s = v.status;
         this._toggle.checked = v.checked;
         this._toggle.accessible_description = v.mutable
-            ? 'GPU ownership control'
-            : 'GPU mutations unavailable; open menu for Details';
+            ? 'Workload ownership control'
+            : 'Workload changes unavailable; open menu for Details';
         this._toggle.subtitle = this._subtitle(v);
         this._refresh.setSensitive(!v.pending);
         this._renderWorkloads(m, s);
@@ -364,8 +366,9 @@ export default class GPUControl extends Extension {
         if (v.pending) return 'Request pending…';
         if (v.error) return messages[v.error] ?? 'Unavailable';
         if (!v.fresh) return 'Status is stale';
+        // The tile cuts a long subtitle, so the workload comes first.
         const owner = v.checked ? 'Manual' : 'Supervisor';
-        return `${owner} · ${this._label(v.status.activeWorkload)}`;
+        return `${this._label(v.status.activeWorkload)} · ${owner}`;
     }
     _renderWorkloads(m, s) {
         const catalog = JSON.stringify(s?.workloads ?? []);

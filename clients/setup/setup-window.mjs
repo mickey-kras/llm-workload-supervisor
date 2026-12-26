@@ -149,7 +149,7 @@ class SetupWindow {
         this.step = next;
         this.box.spacing = this.step === 2 ? 10 : 14;
         this.heading.label = ['Choose your applications', 'Choose models', 'Ready to finish'][this.step];
-        this.introduction.label = ['Use applications already installed on this computer.', 'The selected model appears as a workload in GPU Control.', 'Supervisor will switch between these workloads.'][this.step];
+        this.introduction.label = ['Use applications already installed on this computer.', 'The selected model appears as a workload in LLM Workload Control.', 'Supervisor will switch between these workloads.'][this.step];
         this.applicationPage.visible = this.step === 0; this.modelPage.visible = this.step === 1; this.finishPage.visible = this.step === 2;
         this.draftRows.visible = this.step === 0;
         this.setupSettings.visible = this.step === 0; this.back.visible = this.step > 0; this.later.visible = this.step === 0; this.status.visible = this.step === 2 || this.pending; this.apply.visible = this.step === 2; this.review.visible = this.step !== 2;
@@ -501,7 +501,7 @@ class SetupWindow {
             for (const draft of this.drafts) labelledLimitCheck(draft.label || draft.id, () => this.draftEditors.find(editor => editor.id === draft.id)?.checkLimits());
             const result = JSON.parse(await this.command(['/usr/bin/llm-setup', 'save-drafts'], JSON.stringify({version: draftsVersion(this.drafts), expectedRevision: this.draftRevision, drafts: this.drafts})));
             this.draftRevision = result.revision; saved = true;
-            this.status.label = 'Selections saved. Saved applications still need a check before they can run. They are not selectable in GPU Control until safe start and stop control is set up and checked.';
+            this.status.label = 'Selections saved. Saved applications still need a check before they can run. They are not selectable in LLM Workload Control until safe start and stop control is set up and checked.';
         } catch (error) { this.reportError(limitSummary(error) ?? 'Selections were not saved. Check the VRAM requirements and resource limits, or reopen Manage workloads to refresh before retrying.', error); }
         finally { this.saveDrafts.sensitive = !this.pending && (!saved || generation !== this.draftGeneration); }
     }
