@@ -210,21 +210,48 @@ func TestOwnedProfileRendersServingOptions(t *testing.T) {
 	}
 }
 
+const toolHelp = servingHelpFixture + `
+  --enable-auto-tool-choice
+  --tool-call-parser {hermes,qwen3_coder}
+`
+
+func TestAutomaticToolChoiceRequiresBothOptions(t *testing.T) {
+	args := control.ServingOptions{Version: 1, ToolCallParser: control.ToolCallParserQwen3Coder}.Args()
+	for _, missing := range []string{control.FlagEnableAutoToolChoice, control.FlagToolCallParser, control.ToolCallParserQwen3Coder} {
+		help := strings.Replace(toolHelp, missing, "unavailable", 1)
+		if err := parseServingHelp([]byte(help)).check(args); err == nil {
+			t.Fatalf("accepted help without %s", missing)
+		}
+	}
+}
+
 // An owned update with serving options is rolled back to the committed unit
 // when apply fails, and a launch whose vLLM lacks an option is refused before
 // any unit changes.
 func TestApplyServingOptionsRollbackAndHelpRefusal(t *testing.T) {
 	backend, home, r := fixture(t)
 	var runs []string
-	backend.runCommand = servingCommand(home, servingHelpFixture, nil, &runs)
+	backend.runCommand = servingCommand(home, toolHelp, nil, &runs)
 	ctx := context.Background()
-	plain, raw := ownedFixtureProfile(t, home, "vision", 9100)
+	const model = "tool-choice"
+	const metadata = `{"architectures":["Qwen3_5ForConditionalGeneration"],"model_type":"qwen3_5","quantization_config":{"quant_algo":"NVFP4"}}`
+	if err := os.WriteFile(filepath.Join(testModelPath(model), "config.json"), []byte(metadata), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	plain, raw := ownedFixtureProfile(t, home, model, 9100)
 	r.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{plain}}
 	if err := backend.Apply(ctx, home, r); err != nil {
 		t.Fatal(err)
 	}
 	unitPath := filepath.Join(ownedUnitDirectory(home), plain.Unit)
-	served, servedRaw := servingFixtureProfile(t, home, control.ServingOptions{Version: 1, MaxNumSeqs: 4})
+	draft := servingDraft(model, 9100, control.ServingOptions{Version: 1, MaxNumSeqs: 4, ToolCallParser: control.ToolCallParserQwen3Coder})
+	served, servedRaw, err := OwnedProfile(draft, "/user.slice/user-1000.slice/user@1000.service", home)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(servedRaw), " --max-num-seqs 4 --enable-auto-tool-choice --tool-call-parser qwen3_coder") || served.NativeModel.LaunchSHA256 == plain.NativeModel.LaunchSHA256 {
+		t.Fatal("tool flags missing from launch identity")
+	}
 	r.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{served}}
 	r.ExpectedRevision = currentRevision(t, r)
 	backend.makeRuntime = func(Request) (supervisor.Runtime, error) { return idleRuntime{err: errors.New("busy")}, nil }
@@ -235,9 +262,9 @@ func TestApplyServingOptionsRollbackAndHelpRefusal(t *testing.T) {
 	if data, err := os.ReadFile(unitPath); err != nil || string(data) != string(raw) {
 		t.Fatalf("committed unit not restored: %v", err)
 	}
-	// The installed vLLM lacks --max-num-seqs: apply refuses and the
+	// The installed vLLM lacks --tool-call-parser: apply refuses and the
 	// committed unit stays.
-	without := strings.Replace(servingHelpFixture, "--max-num-seqs MAX_NUM_SEQS  Maximum", "Maximum", 1)
+	without := strings.Replace(toolHelp, "--tool-call-parser", "--other-parser", 1)
 	backend.runCommand = servingCommand(home, without, nil, &runs)
 	if err := backend.Apply(ctx, home, r); !errors.Is(err, ErrServingOptionUnsupported) {
 		t.Fatalf("unsupported option applied: %v", err)
@@ -245,7 +272,7 @@ func TestApplyServingOptionsRollbackAndHelpRefusal(t *testing.T) {
 	if data, err := os.ReadFile(unitPath); err != nil || string(data) != string(raw) {
 		t.Fatalf("unit changed after refusal: %v", err)
 	}
-	backend.runCommand = servingCommand(home, servingHelpFixture, nil, &runs)
+	backend.runCommand = servingCommand(home, toolHelp, nil, &runs)
 	if err := backend.Apply(ctx, home, r); err != nil {
 		t.Fatalf("supported serving options refused: %v", err)
 	}
@@ -272,7 +299,7 @@ func TestDraftsVersionFollowsServingOptions(t *testing.T) {
 	served.ID, served.Label = "served", "Served"
 	owned := *plain.Binding.Owned
 	owned.Port = 9101
-	owned.Serving = control.ServingOptions{Version: 1, MaxNumSeqs: 8}
+	owned.Serving = control.ServingOptions{Version: 1, MaxNumSeqs: 8, ToolCallParser: control.ToolCallParserQwen3Coder}
 	owned.Limits = control.ResourceLimits{Version: 1, MemoryMaxMiB: 10240}
 	served.Binding = &DraftBinding{Instance: "owned", Owned: &owned}
 	for _, version := range []int{1, 2} {

@@ -34,7 +34,9 @@ const (
 	FlagMaxNumBatchedTokens  = "--max-num-batched-tokens"
 	// FlagTokenizerMode selects the vLLM tokenizer and chat renderer. It is
 	// verified against vLLM 0.36.0rc1.
-	FlagTokenizerMode = "--tokenizer-mode"
+	FlagTokenizerMode        = "--tokenizer-mode"
+	FlagEnableAutoToolChoice = "--enable-auto-tool-choice"
+	FlagToolCallParser       = "--tool-call-parser"
 	// FlagReasoningParser selects the built-in vLLM parser that moves the
 	// reasoning of a model out of the answer text.
 	FlagReasoningParser = "--reasoning-parser"
@@ -68,6 +70,8 @@ const (
 	// that encoder is Python code from the checkpoint. "hf" keeps the code-free
 	// tokenizer files and the pinned template.
 	TokenizerModeHF = "hf"
+	// ToolCallParserQwen3Coder is the built-in parser for the approved Qwen model.
+	ToolCallParserQwen3Coder = "qwen3_coder"
 )
 
 // reasoningParsers are the built-in vLLM reasoning parsers, by model
@@ -117,6 +121,8 @@ type ServingOptions struct {
 	// choice, or "hf", which renders --tokenizer-mode hf. Other modes load
 	// tokenizer or chat encoder code of the checkpoint, so they are refused.
 	TokenizerMode string `json:"tokenizerMode,omitempty"`
+	// ToolCallParser selects both required arguments. Empty disables tool choice.
+	ToolCallParser string `json:"toolCallParser,omitempty"`
 	// ReasoningParser is empty, which renders nothing, or a tested built-in
 	// parser. Setup sets it from the model architecture.
 	ReasoningParser string `json:"reasoningParser,omitempty"`
@@ -163,6 +169,9 @@ func (s ServingOptions) Validate() error {
 	}
 	if s.TokenizerMode != "" && s.TokenizerMode != TokenizerModeHF {
 		return errors.New("tokenizer mode must be hf or unset")
+	}
+	if s.ToolCallParser != "" && (s.ToolCallParser != ToolCallParserQwen3Coder || s.ReasoningParser != "") {
+		return errors.New("tool choice requires qwen3_coder without a reasoning parser")
 	}
 	if s.ReasoningParser != "" && !ValidReasoningParser(s.ReasoningParser) {
 		return errors.New("reasoning parser must be a tested built-in parser or unset")
@@ -225,10 +234,12 @@ func (s ServingOptions) Args() []string {
 	if s.MaxNumBatchedTokens != 0 {
 		args = append(args, FlagMaxNumBatchedTokens, strconv.FormatUint(uint64(s.MaxNumBatchedTokens), 10))
 	}
-	// The tokenizer mode and the reasoning parser render last, so options
-	// without them keep their exact earlier bytes and fingerprint.
+	// Append opt-in settings to preserve earlier bytes and fingerprints.
 	if s.TokenizerMode != "" {
 		args = append(args, FlagTokenizerMode, s.TokenizerMode)
+	}
+	if s.ToolCallParser != "" {
+		args = append(args, FlagEnableAutoToolChoice, FlagToolCallParser, s.ToolCallParser)
 	}
 	if s.ReasoningParser != "" {
 		args = append(args, FlagReasoningParser, s.ReasoningParser)

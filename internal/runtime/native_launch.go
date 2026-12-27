@@ -325,12 +325,13 @@ func (f serverFlags) outsideModelView(view string, n control.NativeModel) (serve
 }
 
 type serverFlags struct {
-	model        string
-	alias        string
-	bindHost     string
-	port         string
-	loadFormat   string
-	chatTemplate string
+	model          string
+	alias          string
+	bindHost       string
+	port           string
+	loadFormat     string
+	chatTemplate   string
+	toolCallParser string
 	// gpuMemoryPercent is an explicit --gpu-memory-utilization in percent;
 	// 0 when the launch does not set it.
 	gpuMemoryPercent uint32
@@ -347,7 +348,7 @@ func parseServerCommand(args []string, runtimeName string) (serverFlags, error) 
 
 func (f *serverFlags) applySwitchFlag(key string) bool {
 	switch key {
-	case control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching, control.FlagEnableChunkedPrefill:
+	case control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching, control.FlagEnableChunkedPrefill, control.FlagEnableAutoToolChoice:
 		return true
 	}
 	return false
@@ -377,6 +378,12 @@ func (f *serverFlags) parse(args []string) (serverFlags, error) {
 	if seen[control.FlagEnablePrefixCaching] && seen[control.FlagNoPrefixCaching] {
 		return *f, fmt.Errorf("%w: conflicting options %s and %s", ErrLaunchUnsupported, control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching)
 	}
+	if seen[control.FlagToolCallParser] && seen[control.FlagReasoningParser] {
+		return *f, fmt.Errorf("%w: the reasoning parser is incompatible with qwen3_coder", ErrLaunchUnsupported)
+	}
+	if seen[control.FlagEnableAutoToolChoice] != seen[control.FlagToolCallParser] {
+		return *f, fmt.Errorf("%w: %s and %s must be set together", ErrLaunchUnsupported, control.FlagEnableAutoToolChoice, control.FlagToolCallParser)
+	}
 	return *f, nil
 }
 
@@ -385,7 +392,7 @@ func diagnosticServerFlag(key string) string {
 	case "--host", "--port", flagServedModelName, flagMaxModelLen, flagLoadFormat, flagChatTemplate,
 		control.FlagGPUMemoryUtilization, control.FlagKVCacheDType, control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching,
 		control.FlagPrefixCachingHash, control.FlagEnableChunkedPrefill, control.FlagMaxNumSeqs, control.FlagMaxNumBatchedTokens,
-		control.FlagTokenizerMode, control.FlagReasoningParser:
+		control.FlagTokenizerMode, control.FlagEnableAutoToolChoice, control.FlagToolCallParser, control.FlagReasoningParser:
 		return key
 	}
 	return "(unqualified option)"
@@ -419,8 +426,7 @@ func (f *serverFlags) apply(key, value string) error {
 	return nil
 }
 
-// applyServing applies the bounded KV cache and batching options. Owned and
-// adopted launches share these bounds.
+// Owned and adopted launches share the same serving option bounds.
 func (f *serverFlags) applyServing(key, value string) error {
 	switch key {
 	case control.FlagGPUMemoryUtilization:
@@ -445,6 +451,11 @@ func (f *serverFlags) applyServing(key, value string) error {
 		if value != control.TokenizerModeHF {
 			return ErrLaunchUnsupported
 		}
+	case control.FlagToolCallParser:
+		if value != control.ToolCallParserQwen3Coder {
+			return ErrLaunchUnsupported
+		}
+		f.toolCallParser = value
 	case control.FlagReasoningParser:
 		if !control.ValidReasoningParser(value) {
 			return ErrLaunchUnsupported
