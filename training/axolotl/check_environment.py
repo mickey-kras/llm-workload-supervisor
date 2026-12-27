@@ -37,8 +37,9 @@ OMITTED = {
     "lm-eval": "==0.4.11", "openenv-core": ">=0.1.0",
 }
 EXPECTED = {("axolotl", name, spec, "missing") for name, spec in OMITTED.items()}
-# The lock is ahead of this exact Axolotl pin.
+# The lock is ahead of these Axolotl pins. lock_problems checks installed versions.
 EXPECTED.add(("axolotl", "typing-extensions", "==4.15.0", "version"))
+EXPECTED.add(("axolotl", "zstandard", "==0.25.0", "version"))
 
 
 def deviations(distributions):
