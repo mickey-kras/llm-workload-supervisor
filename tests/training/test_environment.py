@@ -60,14 +60,22 @@ class SubsetTests(unittest.TestCase):
             worker.verify_subset()
 
     def test_exact_upstream_deviations(self):
-        requires = [name + spec for name, spec in checker.OMITTED.items()] + ["python-dotenv==1.2.4", "typing-extensions==4.15.0"]
-        installed = [distribution("axolotl", requires=requires), distribution("python-dotenv", "1.2.4"),
-                     distribution("typing-extensions", "4.16.0")]
+        requires = [name + spec for name, spec in checker.OMITTED.items()] + [
+            "python-dotenv==1.2.4", "typing-extensions==4.15.0", "zstandard==0.25.0",
+        ]
+        axolotl = distribution("axolotl", requires=requires)
+        dotenv = distribution("python-dotenv", "1.2.4")
+        typing = distribution("typing-extensions", "4.16.0")
+        zstd = distribution("zstandard", "0.26.0")
+        installed = [axolotl, dotenv, typing, zstd]
         self.assertEqual(checker.deviations(installed), checker.EXPECTED)
         for changed in (
             installed + [distribution("trackio", "0.45.1")],
-            [installed[0], distribution("python-dotenv", "1.0.1"), installed[2]],
-            installed[:2] + [distribution("typing-extensions", "4.15.0")],
+            [axolotl, distribution("python-dotenv", "1.0.1"), typing, zstd],
+            [axolotl, dotenv, distribution("typing-extensions", "4.15.0"), zstd],
+            [axolotl, dotenv, typing, distribution("zstandard", "0.25.0")],
+            [axolotl, dotenv, typing],
+            installed + [distribution("other", requires=["zstandard==0.25.0"])],
             installed + [distribution("unexpected", requires=["absent>=2"])],
             [distribution("axolotl", requires=requires[1:])] + installed[1:],
             [distribution("axolotl", requires=requires + ["new-extra>=1"])] + installed[1:],
