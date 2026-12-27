@@ -237,7 +237,11 @@ func appFromUnit(output string) string {
 	if len(fields) == 0 || fields[0] != paths[0][1] {
 		return ""
 	}
-	fields = sandboxedCommand(fields)
+	return appFromCommand(sandboxedCommand(fields))
+}
+
+// appFromCommand names the application that an absolute command starts.
+func appFromCommand(fields []string) string {
 	if len(fields) < 2 || !filepath.IsAbs(fields[0]) {
 		return ""
 	}

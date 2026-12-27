@@ -73,8 +73,12 @@ func (y system) build(s Spec) error {
 			return fmt.Errorf("make %s writable: %w", path, err)
 		}
 	}
-	// Resolve the working directory again, so it cannot stay below a mount
-	// that hides the model directory.
+	return y.reenterDirectory()
+}
+
+// reenterDirectory resolves the working directory again, so it cannot stay
+// below a mount that hides the model directory.
+func (y system) reenterDirectory() error {
 	dir, err := y.getwd()
 	if err != nil {
 		return fmt.Errorf("read the working directory: %w", err)
