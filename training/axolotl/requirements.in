@@ -39,7 +39,7 @@ nvidia-ml-py==12.560.30
 art
 tensorboard
 python-dotenv==1.2.4
-zstandard==0.25.0
+zstandard==0.26.0
 fastcore
 langdetect==1.0.9
 immutabledict==4.2.0
