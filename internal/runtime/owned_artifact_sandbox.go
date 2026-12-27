@@ -48,6 +48,9 @@ func ownedArtifactSandbox(n control.NativeModel) (string, error) {
 		return "", fmt.Errorf("%w: the artifact sandbox requires an owned unit name", ErrLaunchUnsupported)
 	}
 	dir := sandboxDirectory(unit)
+	if n.Owned.SandboxLauncher {
+		return launcherDirectories(*n.Owned, dir), nil
+	}
 	if view := n.Owned.ViewFiles(); view != nil {
 		return modelViewSandbox(*n.Owned, dir, view), nil
 	}
@@ -271,6 +274,9 @@ func (u *parsedLaunchUnit) recordSandboxEnvironment(writable, cache string, kern
 // loadedSandboxProperties returns the systemctl show values of the sandbox
 // and, for a launch with a model view, the directory that vLLM serves.
 func loadedSandboxProperties(o control.OwnedLaunch, dir, writable string, keepCache bool) (map[string]string, string) {
+	if o.SandboxLauncher {
+		return launcherProperties(o, dir, writable)
+	}
 	model, view := o.ModelPath, o.ViewFiles()
 	properties := map[string]string{
 		"Type": "exec", "PrivateUsers": "yes", "ProtectSystem": "strict", "ReadOnlyPaths": model,
@@ -299,12 +305,13 @@ func sandboxContains(parent, path string) bool {
 	return parent == path || strings.HasPrefix(path, strings.TrimSuffix(parent, "/")+"/")
 }
 
-// ErrSandboxNamespace reports that systemd could not create the namespaces of
-// the artifact sandbox, usually because the host restricts unprivileged user
+// ErrSandboxNamespace reports that the host refused the namespaces of the
+// artifact sandbox, usually because it restricts unprivileged user
 // namespaces.
-var ErrSandboxNamespace = errors.New("the host does not let the systemd user manager create the artifact sandbox namespaces; open LLM Workload Setup and click Allow the vLLM sandbox, or install /usr/share/llm-workload-supervisor/apparmor/llm-workload-supervisor-systemd-user in /etc/apparmor.d, load it with `sudo apparmor_parser --replace`, then run `systemctl --user daemon-reexec`")
+var ErrSandboxNamespace = errors.New("the host does not let the service create the artifact sandbox namespaces; open LLM Workload Setup, click Allow the vLLM sandbox if it shows, then finish setup; or run `sudo /usr/libexec/llm-workload-supervisor/allow-sandbox`")
 
-// exitNamespace is the systemd exit status of a failed namespace setup.
+// exitNamespace is the exit status of a failed namespace setup, from systemd
+// and from the sandbox launcher.
 const exitNamespace = "226"
 
 // sandboxStartError names the host fix when the unit failed to set up its

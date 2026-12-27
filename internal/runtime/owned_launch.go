@@ -20,6 +20,10 @@ var ErrOwnedRender = errors.New("owned launch cannot be rendered to the supporte
 const ownedServiceHeader = "\n[Service]\nType=simple\nRestart=no\n"
 
 func ownedLaunchServiceHeader(n control.NativeModel) string {
+	if n.Owned.SandboxLauncher {
+		// Start succeeds only after the launcher reports the sandbox.
+		return "\n[Service]\nType=notify\nRestart=no\n"
+	}
 	if n.Owned.ArtifactSandbox {
 		// Start succeeds only after the sandbox is installed and exec succeeds.
 		return "\n[Service]\nType=exec\nRestart=no\n"
@@ -80,7 +84,11 @@ func RenderOwnedUnit(p control.WorkloadProfile) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	b.WriteString("ExecStart=" + execStart + "\n")
+	launcher, err := sandboxLauncherPrefix(*n)
+	if err != nil {
+		return nil, fmt.Errorf(ownedRenderErrorFormat, ErrOwnedRender, err)
+	}
+	b.WriteString(execStartDirective + launcher + execStart + "\n")
 	return []byte(b.String()), nil
 }
 
@@ -244,6 +252,14 @@ func parseOwnedLaunchUnit(raw []byte, n control.NativeModel) (parsedLaunchUnit, 
 			return parsedLaunchUnit{}, err
 		}
 	}
+	launcher, err := sandboxLauncherPrefix(n)
+	if err != nil {
+		return parsedLaunchUnit{}, err
+	}
+	raw, err = removeSandboxLauncher(raw, launcher)
+	if err != nil {
+		return parsedLaunchUnit{}, err
+	}
 	parsed, err := parseLaunchUnit(raw)
 	if err != nil {
 		return parsed, err
@@ -256,6 +272,7 @@ func parseOwnedLaunchUnit(raw []byte, n control.NativeModel) (parsedLaunchUnit, 
 			return parsedLaunchUnit{}, err
 		}
 	}
+	parsed.launcherPrefix = launcher
 	return parsed, nil
 }
 

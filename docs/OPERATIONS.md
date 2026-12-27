@@ -139,22 +139,23 @@ If the active release has an earlier managed unit, the same Idle switch checks i
 
 An older managed unit cannot start until you run the setup again. Use a separate process to update model files, then repeat the model checks before serving. Adopted services keep their existing filesystem policy.
 
-The systemd user service needs a user namespace for the sandbox. Ubuntu 23.10 and later restrict unprivileged user namespaces, and the managed unit then fails with status `226/NAMESPACE`. The packaged AppArmor profile lets only the systemd user manager create the namespace.
+The program `llm-sandbox-launch` makes this sandbox. The service starts it, and it becomes vLLM when the sandbox is ready. The service then has no capabilities, cannot get new privileges and cannot make a user namespace. All filesystems are read-only except its private directories and the system mounts below `/dev`, `/proc` and `/sys`. If the sandbox fails, the start fails with status `226/NAMESPACE`.
 
-Setup checks the sandbox before it lets you finish a managed vLLM workload. The check starts a temporary unit with the sandbox properties, and changes nothing. If the host refuses the namespace, setup shows **Allow the vLLM sandbox**. That button runs `/usr/libexec/llm-workload-supervisor/allow-sandbox` through `pkexec`, so you must give the administrator password.
+The launcher needs a user namespace. Ubuntu 23.10 and later restrict unprivileged user namespaces. The packaged AppArmor profile gives the permission to the launcher only.
 
-The helper installs and loads the profile. Then setup restarts the user manager with `systemctl --user daemon-reexec` and checks again. Running services keep running. Setup asks the kernel whether it loaded the profile. If it did not, setup offers the button again, even when the file is on disk.
+Setup checks the sandbox before it lets you finish a managed vLLM workload. The check starts the launcher in a temporary unit, and changes nothing. If the host refuses the namespace, setup shows **Allow the vLLM sandbox**. That button runs `/usr/libexec/llm-workload-supervisor/allow-sandbox` through `pkexec`, so you must give the administrator password.
 
-The profile applies to the user manager of every account on the host. Installing the package does not load the profile. To do the same steps in a terminal, install the profile once as root:
+The helper installs and loads the profile. The next start uses it, and you do not have to log out. Then setup checks again. Installing the package does not load the profile. To do the same step in a terminal, run:
 
 ```sh
-sudo install -m 0644 /usr/share/llm-workload-supervisor/apparmor/llm-workload-supervisor-systemd-user /etc/apparmor.d/
-sudo apparmor_parser --replace /etc/apparmor.d/llm-workload-supervisor-systemd-user
+sudo /usr/libexec/llm-workload-supervisor/allow-sandbox
 ```
 
-The release archive has the same file at `packaging/apparmor/llm-workload-supervisor-systemd-user`. The package does not load the profile itself.
+The release archive has the profile at `packaging/apparmor/llm-workload-supervisor-sandbox-launch`. Hosts without the restriction need no profile. To remove the profile, run `sudo apparmor_parser --remove /etc/apparmor.d/llm-workload-supervisor-sandbox-launch`, then delete the file.
 
-Then run `systemctl --user daemon-reexec`, or log out and log in again. The user manager gets the profile only when it starts. Hosts without the restriction need no profile. To remove the profile, run `sudo apparmor_parser --remove /etc/apparmor.d/llm-workload-supervisor-systemd-user`, then delete the file.
+Release 0.1.25 and earlier used a profile for the systemd user manager. Each program of the login session got that profile. It stops the access of strict snap applications to the session bus, and it lets each program make user namespaces.
+
+If the kernel has this earlier profile, setup shows **Update the permission**. The helper then removes the earlier profile and loads the new one. A managed unit from an earlier release cannot start after this step. Finish setup to replace these units.
 
 The supervisor checks the loaded service properties. The host kernel enforces write access. Keep the weights, tokenizer and metadata inside the model directory. A link to a file on a writable filesystem can leave that file outside the read-only mount. Run the model checks before serving.
 

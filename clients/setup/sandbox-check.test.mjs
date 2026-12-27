@@ -26,7 +26,7 @@ async function reachFinish(ui) {
 const argvs = ui => ui.calls.map(call => call.argv.join(' '));
 
 test('a managed vLLM launch waits for the sandbox; one click allows it and Finish setup turns on', async () => {
-    const ui = await launchWith([{status: 'needs-permission', profileInstalled: false}, {status: 'ready', profileInstalled: true}]);
+    const ui = await launchWith([{status: 'needs-permission', profileLoaded: false}, {status: 'ready', profileLoaded: true}]);
     await reachFinish(ui);
     const allow = ui.widgets.find(widget => widget.label === 'Allow the vLLM sandbox' && widget.widgetType === 'Button');
     assert.ok(ui.visible(allow));
@@ -35,19 +35,20 @@ test('a managed vLLM launch waits for the sandbox; one click allows it and Finis
     await allow.emit('clicked');
     const calls = argvs(ui);
     const pkexec = calls.indexOf(`/usr/bin/pkexec ${helper}`);
-    const reexec = calls.indexOf('/usr/bin/systemctl --user daemon-reexec');
-    assert.ok(pkexec >= 0 && reexec > pkexec, calls.join('\n'));
-    assert.equal(calls.lastIndexOf('/usr/bin/llm-setup sandbox-check') > reexec, true, 'setup checks again');
+    assert.ok(pkexec >= 0, calls.join('\n'));
+    assert.equal(calls.lastIndexOf('/usr/bin/llm-setup sandbox-check') > pkexec, true, 'setup checks again');
+    assert.equal(calls.some(argv => argv.includes('daemon-reexec')), false, 'the user manager does not restart');
     assert.equal(ui.visible(allow), false);
     assert.equal(ui.by('Finish setup').sensitive, true);
 });
 
-test('an installed profile needs only a user manager restart, without pkexec', async () => {
-    const ui = await launchWith([{status: 'needs-restart', profileInstalled: true}, {status: 'ready', profileInstalled: true}]);
+test('the permission of an earlier release must be replaced before Finish setup', async () => {
+    const ui = await launchWith([{status: 'needs-update', profileLoaded: false}, {status: 'ready', profileLoaded: true}]);
     await reachFinish(ui);
-    await ui.by('Turn on the sandbox').emit('clicked');
-    assert.equal(argvs(ui).some(argv => argv.startsWith('/usr/bin/pkexec')), false);
-    assert.ok(argvs(ui).includes('/usr/bin/systemctl --user daemon-reexec'));
+    assert.equal(ui.by('Finish setup').sensitive, false);
+    assert.ok(ui.visible(ui.by('Update the sandbox permission')));
+    await ui.by('Update the permission').emit('clicked');
+    assert.ok(argvs(ui).includes(`/usr/bin/pkexec ${helper}`));
     assert.equal(ui.by('Finish setup').sensitive, true);
 });
 
@@ -57,12 +58,11 @@ test('a refused password or a sandbox that still fails keeps Finish setup off an
     await ui.widgets.find(widget => widget.label === 'Allow the vLLM sandbox' && widget.widgetType === 'Button').emit('clicked');
     assert.ok(ui.widgets.some(widget => widget.label?.startsWith('The vLLM sandbox was not allowed.')));
     assert.equal(ui.by('Finish setup').sensitive, false);
-    assert.equal(argvs(ui).includes('/usr/bin/systemctl --user daemon-reexec'), false);
 
-    ui = await launchWith([{status: 'needs-restart'}]);
+    ui = await launchWith([{status: 'needs-permission'}]);
     await reachFinish(ui);
-    await ui.by('Turn on the sandbox').emit('clicked');
-    assert.ok(ui.widgets.some(widget => widget.label === 'The vLLM sandbox still does not work. Log out and log back in, then open setup again.'));
+    await ui.widgets.find(widget => widget.label === 'Allow the vLLM sandbox' && widget.widgetType === 'Button').emit('clicked');
+    assert.ok(ui.widgets.some(widget => widget.label === 'The vLLM sandbox still does not work. Follow the AppArmor steps in OPERATIONS.md, then check again.'));
     assert.equal(ui.by('Finish setup').sensitive, false);
     await ui.by('Finish setup').emit('clicked');
     assert.equal(argvs(ui).some(argv => argv.endsWith(' apply')), false);

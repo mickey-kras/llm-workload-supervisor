@@ -42,7 +42,7 @@ func ownedFixtureProfile(t *testing.T, home, id string, port uint16) (control.Wo
 func preSandboxOwnedFixtureProfile(t *testing.T, home, id string, port uint16) (control.WorkloadProfile, []byte) {
 	t.Helper()
 	profile, _ := ownedFixtureProfile(t, home, id, port)
-	profile.NativeModel.Owned.ArtifactSandbox = false
+	profile.NativeModel.Owned.ArtifactSandbox, profile.NativeModel.Owned.SandboxLauncher = false, false
 	raw, err := gpuruntime.RenderOwnedUnit(profile)
 	if err != nil {
 		t.Fatal(err)
@@ -700,7 +700,7 @@ func TestOwnedProfileDerivesTheModelView(t *testing.T) {
 	if profile.NativeModel.Owned.ModelFiles != want || !profile.HasModelView() {
 		t.Fatalf("model view = %q; want %q", profile.NativeModel.Owned.ModelFiles, want)
 	}
-	if !strings.Contains(string(raw), "\nInaccessiblePaths="+root+"\n") || strings.Contains(string(raw), ".quant_summary.txt") {
+	if !strings.Contains(string(raw), "\nExecStart=/usr/bin/llm-sandbox-launch --model="+root+" ") || strings.Contains(string(raw), ".quant_summary.txt") {
 		t.Fatalf("unit does not hide the model folder behind the view:\n%s", raw)
 	}
 	checker := modelcheck.Checker{Version: modelcheck.CheckerVersion}
@@ -711,7 +711,7 @@ func TestOwnedProfileDerivesTheModelView(t *testing.T) {
 	if err := record.AllowLaunch(root, profile.NativeModel.ChatTemplateSHA256, profile.NativeModel.Owned.ViewFiles(), false); err != nil {
 		t.Fatalf("the gate refuses the view launch: %v (left out %q)", err, record.LeftOut)
 	}
-	if !strings.Contains(string(raw), "\nProtectHome=read-only\n") || strings.Contains(string(raw), "CacheDirectory=") {
+	if !strings.Contains(string(raw), "\nRuntimeDirectory=") || strings.Contains(string(raw), "CacheDirectory=") {
 		t.Fatalf("view unit without keepCache:\n%s", raw)
 	}
 	// The read-only home of the view needs the kernel library directories.

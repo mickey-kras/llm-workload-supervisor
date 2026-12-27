@@ -161,7 +161,7 @@ func checkLoadedLaunch(values map[string]string, launch parsedLaunchUnit) error 
 	if values["NeedDaemonReload"] != "no" {
 		return ErrLaunchChanged
 	}
-	if err := CheckLoadedLaunchCommand(values["ExecStart"], launch.execStart); err != nil {
+	if err := CheckLoadedLaunchCommand(values["ExecStart"], launch.launcherPrefix+launch.execStart); err != nil {
 		return err
 	}
 	return CheckLoadedPreCommands(values["ExecStartPre"], launch.preCommands)
