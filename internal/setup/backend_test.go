@@ -362,6 +362,63 @@ func TestPolicyTickClearsStaleLimitRecord(t *testing.T) {
 	}
 }
 
+// The desktop polls the status and holds the gate for a short time. The tick
+// waits for it, and skips one run when a longer command holds the gate.
+func TestBackgroundRunsWaitForTheOperationGate(t *testing.T) {
+	backend, home, r := fixture(t)
+	ctx := context.Background()
+	if err := backend.Apply(ctx, home, r); err != nil {
+		t.Fatal(err)
+	}
+	s, err := store.Open(ctx, r.Profile.StatePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	hold := func() *lock.File {
+		t.Helper()
+		if _, err := s.MarkLimitFailure(ctx, "vision", true, time.Now()); err != nil {
+			t.Fatal(err)
+		}
+		gate, err := lock.TryAcquire(r.Profile.StatePath + ".lock")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return gate
+	}
+	ran := func() bool {
+		t.Helper()
+		_, stale, err := s.LimitStop(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return !stale
+	}
+
+	short := hold()
+	time.AfterFunc(50*time.Millisecond, func() { short.Close() })
+	if err := backend.PolicyTick(ctx, home); err != nil || !ran() {
+		t.Fatalf("a short hold stopped the tick: %v", err)
+	}
+
+	previous := gateWait
+	gateWait = 30 * time.Millisecond
+	defer func() { gateWait = previous }()
+	long := hold()
+	defer long.Close()
+	if err := backend.PolicyTick(ctx, home); err != nil || ran() {
+		t.Fatalf("a long hold must skip the tick without a failure: %v", err)
+	}
+	if err := backend.Reconcile(ctx, home); !errors.Is(err, errOperationRunning) {
+		t.Fatalf("reconcile hid the running command: %v", err)
+	}
+	canceled, cancel := context.WithCancel(ctx)
+	cancel()
+	if err := backend.PolicyTick(canceled, home); !errors.Is(err, context.Canceled) {
+		t.Fatalf("cancellation = %v", err)
+	}
+}
+
 func TestPolicyTickFailsLoudlyWithoutOperatorProfile(t *testing.T) {
 	backend, home, _ := fixture(t)
 	if err := backend.PolicyTick(context.Background(), home); err == nil {

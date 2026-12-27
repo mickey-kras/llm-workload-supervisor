@@ -49,7 +49,7 @@ Setup exposes `discover`, `probe`, `correct-gpu`, `prepare`, `fingerprint`, `ren
 
 ### Manage workloads in setup
 
-Open **Manage workloads** from GPU Control in GNOME Quick Settings or the packaged application list.
+Open **Manage workloads** from LLM Workload Control or the packaged application list. LLM Workload Control is the **Workloads** tile in GNOME Quick Settings.
 
 1. Select application cards. Select **Continue**. Setup shows ComfyUI and vLLM once each and selects an unambiguous recognized installation.
 2. Choose one model per application, except ComfyUI. Discovery refresh reads metadata without startup. To leave an application for later, select `Set up <application> later` on its card. Select **Continue**.
@@ -173,7 +173,23 @@ A managed launch can have a `serving` object in its owned launch. Without the ob
 | `--prefix-caching-hash-algo` | `sha256`, with prefix caching | None. SHA-256 prevents hash collisions between prefixes |
 | `--max-num-seqs` | Not set, or `64` for a hybrid model | `maxNumSeqs`: 1 to 64 |
 | `--max-num-batched-tokens` | Not set | `maxNumBatchedTokens`: 256 to 65536. This is the chunked prefill budget |
-| `--tokenizer-mode` | Not set | `tokenizerMode`: `hf` only. Rendered after the other options |
+| `--tokenizer-mode` | Not set | `tokenizerMode`: `hf` only |
+| `--enable-auto-tool-choice` and `--tool-call-parser` | Off | `toolCallParser` accepts only `qwen3_coder` |
+| `--reasoning-parser` | The parser of the model, if we tested one | `reasoningParser`. Setup sets it. Rendered last |
+
+Some models write their reasoning before the answer. Without a reasoning parser, vLLM puts that reasoning in the answer. Setup reads the model architecture and selects a parser that is part of vLLM. The parser moves the reasoning to a different field of the response.
+
+Setup uses `muse_glimmer` for Muse Glimmer and `qwen4` for Qwen4 MoE. A different model gets no reasoning parser. Neither reasoning parser applies to the tool model. The supervisor refuses parser plugins, because a plugin is Python code.
+
+A workload from an earlier release keeps its launch. To add the parser, open the settings of the workload, select **Use installation** and finish setup.
+
+**Automatic tool choice** is optional. In Launch details, enable the serving options and select **Enable automatic tool choice for Qwen3.8-27B NVFP4**. To edit a draft, add `"toolCallParser": "qwen3_coder"` to the version 1 `serving` object. Keep the other options. Review both flags before you apply.
+
+Use the [Qwen3.8-27B NVFP4 checkpoint](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4) with the checked safetensors files and the approved chat template. The supervisor checks the model architecture and quantization. The NVFP4 version floor is vLLM 0.27.0. This floor alone does not prove that a build supports the model.
+
+Check the model and [built-in parser](https://docs.vllm.ai/en/latest/features/tool_calling/) on the installed build. For an adopted unit, set both flags exactly once. A plugin path is invalid.
+
+To disable tools, clear the checkbox or remove the field and apply again. For an adopted unit, remove both flags and record the new launch fingerprint. A tool call is a request. Only the client can approve and run it.
 
 vLLM picks a tokenizer mode for some model architectures. For Qwen4, vLLM picks `qwen4`. This mode needs Python code from the checkpoint and refuses a Jinja chat template. Thus the chat endpoint answers 400.
 
@@ -267,7 +283,7 @@ See [development](MAINTENANCE.md#development) for package and setup CI. Automate
 
 #### Installed applications that need correction
 
-Detection checks known executables in standard directories, at most 32 clean absolute PATH directories, saved selections, `~/.local/bin` and `/opt/vllm` (including `bin`). vLLM also checks `~/AI/vllm` and `~/AI/vllm-supervisor`, including `bin`/`.venv/bin`. It never runs programs or recursively scans home. Elsewhere, select an executable or folder. Folder checks cover only known filenames directly and in `bin`. Unreachable defaults do not mean absent applications.
+Detection checks known executables in standard directories, at most 32 clean absolute PATH directories, saved selections, `~/.local/bin` and `/opt/vllm` (including `bin`). vLLM also checks `~/AI/vllm` and `~/AI/vllm-supervisor`, including `bin`/`.venv/bin`. It also checks the executable of each managed launch in the accepted catalog. It never runs programs or recursively scans home. Elsewhere, select an executable or folder. Folder checks cover only known filenames directly and in `bin`. Unreachable defaults do not mean absent applications.
 
 For blockers, open application settings and **View details**. Executables, interpreters, scripts and search directories and data paths must exist, belong to you or root and lack world-write permission. Group write requires your membership. This single-admin policy does not isolate your group members. Checks include symlink targets and all traversed ancestors.
 
@@ -571,7 +587,7 @@ Backend and client reject unknown request and response fields. Evolve peers toge
 
 Status and mutations share the nonblocking controller gate: `busy` queues nothing. Error codes: `invalid_request`, `unsupported_version`, `incompatible_configuration`, `stale_state`, `wrong_owner`, `busy`, `recovery_required`, `timeout`, `unavailable`, `deferred`, `gpu_in_use`, `gpu_check_failed`, `not_permitted`, `model_check_required`. Errors omit status except deferred activation.
 
-`model_check_required` refuses a start before any change: the stored model check result of the target does not allow its launch, or there is no result. The current workload keeps running. GPU Control then offers the `Check model` action. It runs `llm-setup model-check` for that workload. A refusal in the start step, after the unload, keeps the usual transition failure.
+`model_check_required` refuses a start before any change: the stored model check result of the target does not allow its launch, or there is no result. The current workload keeps running. LLM Workload Control then offers the `Check model` action. It runs `llm-setup model-check` for that workload. A refusal in the start step, after the unload, keeps the usual transition failure.
 
 `gpu_in_use` and `gpu_check_failed` add `gpuCheck`. See [other programs on the GPU](#other-programs-on-the-gpu). Invalid envelopes can have empty correlation IDs. Errors expose neither profile paths nor runtime output.
 
@@ -580,6 +596,8 @@ Status and mutations share the nonblocking controller gate: `busy` queues nothin
 Before each start, the supervisor lists the compute processes on the target GPU with `nvidia-smi --query-compute-apps=pid,process_name,used_memory`. The target GPU is the GPU UUID of the workload, or the profile `gpuIndex`. A trainer start runs the same check. The release checks after a stop and after a trainer exit use the same query.
 
 The check reads `/proc/PID/cgroup` of each process. It ignores a process in the cgroup of a catalog unit or below it. Any other process blocks the start. So a running supervised workload never blocks a switch, and the check never stops it.
+
+The setup window does not use the GPU, so it can stay open during a start. GTK draws it with the `cairo` renderer. To use a different renderer, set `GSK_RENDERER` before you open setup. A renderer that uses the target GPU can block a start.
 
 The supervisor reports external programs and asks. It never stops them as part of a start. A process that the check cannot read, for example in another PID namespace, also blocks the start. Its user is then unknown.
 
@@ -708,7 +726,7 @@ Active work waits with orchestration through busy or deferred responses. Orchest
 
 Every 60 seconds, user `llm-workload-supervisor-idle.timer` runs oneshot `llm-setup idle-policy-tick` through `llm-workload-supervisor-idle.service`. The service requires `ConditionPathExists=%h/.config/llm-workload-supervisor/operator.json`. Guided setup enables timer and reconciliation links. Remove-integration removes both.
 
-The tick reads the persisted profile's runtime and state path and committed settings and state. Unreadable profiles fail without fallback paths. Then the tick runs the [limit stop](RESOURCE-LIMITS.md#limit-stop) and the [idle transition](#idle-transition).
+The tick reads the persisted profile's runtime and state path and committed settings and state. Unreadable profiles fail without fallback paths. The tick waits a maximum of 10 seconds for a different supervisor command, such as a status request. If that command continues, the tick writes a line to the journal, exits zero and does nothing. The next tick tries again. When the tick has access, it runs the [limit stop](RESOURCE-LIMITS.md#limit-stop) and the [idle transition](#idle-transition).
 
 `llm-mode -state <path> idle-policy-tick` runs the same tick, the limit stop and the idle transition included. On a latched state, it can stop a unit. Give it the `-nvidia-smi` and `-systemctl` paths of the profile.
 

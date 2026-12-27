@@ -427,10 +427,10 @@ After **Finish setup**, setup runs the same checks for each LLM workload that
 cannot start without a check. It runs one check at a time and shows each
 result on the done page. A check that you stop stores nothing.
 
-When GPU Control cannot start a workload because of its model check, it
+When LLM Workload Control cannot start a workload because of its model check, it
 shows the `Check model` action. This runs `llm-setup model-check` for that workload
 and shows the file that the check reads. After a check that allows the
-launch, select **Retry**. GPU Control starts nothing by itself.
+launch, select **Retry**. LLM Workload Control starts nothing by itself.
 
 Before you start a run, read the warning on the card. Some results block
 the launch of the workload until a new check allows it. These are an error,

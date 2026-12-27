@@ -6,6 +6,8 @@ test('extension renders committed ownership, catalog actions, freshness and setu
     const { extension: e, timers, session, launches, advance } = await shell();
     assert.equal(e._toggle.checked, false);
     assert.match(e._toggle.subtitle, /Unavailable/);
+    // Shell 50 cuts tile titles after about 11 characters.
+    assert.equal(e._toggle.title, 'Workloads');
     assert.equal(e._detailRows[0].label.text, 'No accepted observation');
     e.ownership();
     assert.equal(e._dialog, null);
@@ -21,7 +23,7 @@ test('extension renders committed ownership, catalog actions, freshness and setu
         return { code: 'ok', status: status('user', request.target ?? 'render') };
     };
     await e._call('status');
-    assert.equal(e._toggle.subtitle, 'Manual · Rendering');
+    assert.equal(e._toggle.subtitle, 'Rendering · Manual');
     assert.equal(e._toggle.checked, true);
     assert.equal(e._workloadItems[1].item.ornament, 'dot');
     assert.equal(e._workloadItems[1].item.sensitive, false);
@@ -31,7 +33,7 @@ test('extension renders committed ownership, catalog actions, freshness and setu
     assert.equal(e._toggle.subtitle, 'Request pending…');
     await settle();
     assert.equal(requests.at(-1).action, 'user-switch');
-    assert.equal(e._toggle.subtitle, 'Manual · Idle');
+    assert.equal(e._toggle.subtitle, 'Idle · Manual');
     const rows = e._detailRows;
     e._render();
     assert.equal(e._detailRows, rows);
@@ -66,7 +68,7 @@ test('ownership confirmation commits only fresh decisions and refreshes stale pr
         return { code: 'ok', status: status(owner) };
     };
     await e._call('status');
-    assert.equal(e._toggle.subtitle, 'Supervisor · Rendering');
+    assert.equal(e._toggle.subtitle, 'Rendering · Supervisor');
     e._toggle.click();
     const taking = e._dialog;
     e.ownership();
@@ -323,7 +325,7 @@ test('a refused auto-idle write shows the error, then refreshes status and setti
     e._idle.toggle();
     await settle();
     assert.equal(requests.at(-1).settings.settingsRevision, `s${sent + 2}`);
-    assert.equal(e._toggle.subtitle, 'GPU control is busy');
+    assert.equal(e._toggle.subtitle, 'Workload control is busy');
     e.disable();
 });
 
@@ -333,7 +335,7 @@ test('an operator without the idle policy keeps status and disables the control'
         ? { code: 'invalid_request' }
         : { code: 'ok', status: status() });
     await e._call('status');
-    assert.equal(e._toggle.subtitle, 'Supervisor · Rendering');
+    assert.equal(e._toggle.subtitle, 'Rendering · Supervisor');
     assert.equal(e._model.settings, null);
     assert.equal(e._idle.sensitive, false);
     assert.equal(e._idleTimeout.visible, false);
