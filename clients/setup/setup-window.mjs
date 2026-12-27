@@ -11,7 +11,7 @@ import {createShell, createSettings, createApplicationCards, createFooter} from 
 import {ReviewedConfiguration, draftsVersion, hasLimits, lowestCatalogVersion} from './review.mjs';
 import {createProfileEditor} from './profile-ui.mjs';
 import {addDraftEditor, modelMissing} from './discovery-ui.mjs';
-import {applications, candidateDiagnostics, recordFingerprint} from './onboarding.mjs';
+import {configuredMessage, applications, candidateDiagnostics, recordFingerprint} from './onboarding.mjs';
 import {labelledLimitCheck, limitSummary, refuseAdoptedLimits} from './limits-ui.mjs';
 import {servingSummary, servingSummaries} from './serving-ui.mjs';
 import {hostRequest} from './host-protection.mjs';
@@ -149,7 +149,7 @@ class SetupWindow {
         this.step = next;
         this.box.spacing = this.step === 2 ? 10 : 14;
         this.heading.label = ['Choose your applications', 'Choose models', 'Ready to finish'][this.step];
-        this.introduction.label = ['Use applications already installed on this computer.', 'The selected model appears as a workload in GPU Control.', 'Supervisor will switch between these workloads.'][this.step];
+        this.introduction.label = ['Use applications already installed on this computer.', 'The selected model appears as a workload in LLM Workload Control.', 'Supervisor will switch between these workloads.'][this.step];
         this.applicationPage.visible = this.step === 0; this.modelPage.visible = this.step === 1; this.finishPage.visible = this.step === 2;
         this.draftRows.visible = this.step === 0;
         this.setupSettings.visible = this.step === 0; this.back.visible = this.step > 0; this.later.visible = this.step === 0; this.status.visible = this.step === 2 || this.pending; this.apply.visible = this.step === 2; this.review.visible = this.step !== 2;
@@ -425,7 +425,7 @@ class SetupWindow {
         this.hostProtection.setDiscovery(discovery);
         for (const [appID, card] of this.applicationCards) {
             const candidates = this.discovered.filter(candidate => candidate.app === appID);
-            card.detection.label = this.detectionMessage(candidates.filter(candidate => candidate.recognized), candidates);
+            card.detection.label = this.detectionMessage(candidates.filter(candidate => candidate.recognized), candidates, appID);
         }
     }
 
@@ -433,13 +433,15 @@ class SetupWindow {
         for (const [appID, card] of this.applicationCards) {
             const candidates = this.discovered.filter(candidate => candidate.app === appID);
             const known = candidates.filter(candidate => candidate.recognized);
-            card.detection.label = this.detectionMessage(known, candidates);
+            card.detection.label = this.detectionMessage(known, candidates, appID);
             card.select.sensitive = !this.pending; card.gear.sensitive = !this.pending;
             card.select.active = this.drafts.some(draft => draft.app === appID) || this.profiles.some(profile => this.runtimeOf(profile) === appID);
         }
     }
 
-    detectionMessage(known, candidates) {
+    detectionMessage(known, candidates, appID) {
+        const configured = configuredMessage(known, this.profiles.filter(profile => this.runtimeOf(profile) === appID));
+        if (configured) return configured;
         const states = {'unreachable': 'Address unreachable · Installation unverified', 'inspection-failed': 'Inspection failed · Open settings', 'discovery-error': 'Detection failed · Open settings', 'missing': 'Location missing · Open settings', 'invalid': 'Configuration unreadable · Open settings', 'unsupported': 'Unsupported · Open settings'};
         if (known.length > 1) return 'Choose an installation in settings.';
         const selected = known[0] ?? candidates.find(candidate => candidate.sourceKind === 'configuration' || candidate.unit) ?? candidates.find(candidate => candidate.installed) ?? candidates[0];
@@ -501,7 +503,7 @@ class SetupWindow {
             for (const draft of this.drafts) labelledLimitCheck(draft.label || draft.id, () => this.draftEditors.find(editor => editor.id === draft.id)?.checkLimits());
             const result = JSON.parse(await this.command(['/usr/bin/llm-setup', 'save-drafts'], JSON.stringify({version: draftsVersion(this.drafts), expectedRevision: this.draftRevision, drafts: this.drafts})));
             this.draftRevision = result.revision; saved = true;
-            this.status.label = 'Selections saved. Saved applications still need a check before they can run. They are not selectable in GPU Control until safe start and stop control is set up and checked.';
+            this.status.label = 'Selections saved. Saved applications still need a check before they can run. They are not selectable in LLM Workload Control until safe start and stop control is set up and checked.';
         } catch (error) { this.reportError(limitSummary(error) ?? 'Selections were not saved. Check the VRAM requirements and resource limits, or reopen Manage workloads to refresh before retrying.', error); }
         finally { this.saveDrafts.sensitive = !this.pending && (!saved || generation !== this.draftGeneration); }
     }

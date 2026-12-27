@@ -48,3 +48,12 @@ test('a managed workload whose executable is gone says so, and selects no other 
     assert.ok(shown(ui, 'The installation of this workload was not detected. Check that its executable still exists, or choose another installation.'));
     assert.equal(ui.by('Use installation').sensitive, false);
 });
+
+test('the first screen counts the managed workloads when each installation is detected', async () => {
+    const second = {...profile, id: 'code', unit: 'lws-owned-vllm-code.service', nativeModel: {...profile.nativeModel, instance: 'code', owned: {...profile.nativeModel.owned, executable: '/opt/other/bin/vllm', port: 8001}}};
+    const start = (profiles, applications) => launch({deferAction: 'unused', responses: {discover: {request: {profile: {statePath: '/state.db', gpuIndex: 0}, catalog: {version: 1, profiles}, expectedRevision: 7}, units: [], applications}}});
+    const both = [endpoint, managed(executable), managed('/opt/other/bin/vllm')];
+    assert.ok(shown(await start([profile], both), 'Installed · 1 workload set up'));
+    assert.ok(shown(await start([profile, second], both), 'Installed · 2 workloads set up'));
+    assert.ok(shown(await start([profile, second], [endpoint, managed(executable)]), 'Installed · Choose an existing model'), 'a missing installation is not hidden');
+});

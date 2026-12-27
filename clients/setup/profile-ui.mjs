@@ -10,7 +10,7 @@ export function editableOwnedLaunch(launch) {
 
 export function createProfileEditor({current, Adw, Gtk, GLib, units, field, invalidate, applicationRuntime, removalOnly = false, onRemove, onEdit, onLabelEdit}) {
     const group = new Adw.PreferencesGroup({title: GLib.markup_escape_text(current.label || 'New workload', -1),
-        description: current.nativeModel ? `${current.nativeModel.runtime} · ${current.nativeModel.model}. Applications and model files are preserved.` : 'Start and stop this installation from GPU Control. Applications and files are preserved.'});
+        description: current.nativeModel ? `${current.nativeModel.runtime} · ${current.nativeModel.model}. Applications and model files are preserved.` : 'Start and stop this installation from LLM Workload Control. Applications and files are preserved.'});
     const remove = new Gtk.Button({label: removalOnly ? `Remove unsupported workload: ${current.label || current.id}` : 'Remove from supervisor'});
     remove.connect('clicked', () => { onRemove(group); });
     if (removalOnly) {

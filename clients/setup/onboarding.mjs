@@ -100,6 +100,15 @@ export function candidateMessage(candidate) {
     return states[candidate?.instanceStatus] ?? 'Choose an application instance or provide its location.';
 }
 
+// configuredMessage counts the managed workloads of an application, or
+// returns null when setup did not detect the installation of each one.
+export function configuredMessage(known, profiles) {
+    const executables = profiles.map(profile => profile.nativeModel?.owned?.executable);
+    if (!executables.length || !executables.every(path => path && known.some(candidate => candidate.binding?.owned?.executable === path))) return null;
+    const noun = executables.length === 1 ? 'workload' : 'workloads';
+    return `Installed · ${executables.length} ${noun} set up`;
+}
+
 export function candidateReady(candidate) {
     return Boolean(candidate?.recognized && candidate.binding && ['ready', 'model-required'].includes(candidate.configurationStatus) &&
         !['invalid', 'missing', 'unsupported', 'inspection-failed', 'discovery-error', 'ambiguous'].includes(candidate.instanceStatus));
@@ -257,10 +266,10 @@ function legacyPathFailure(message) {
         /(?:executable|interpreter|application script)(?: trust| target| ancestor| path| alias| component|:).*?(?:not root-owned|group or world writable|group\/world writable|cannot be opened without following links|target unavailable|alias ancestry|alias resolution|alias target unavailable)/.test(message);
 }
 
-// The steps after a successful Finish setup. GPU Control lives in the GNOME
+// The steps after a successful Finish setup. LLM Workload Control lives in the GNOME
 // extension, which the shell finds only after the next login.
 export const doneSteps = [
     'Log out and log back in.',
     'Open Extensions and turn on “LLM Workload Supervisor”.',
-    'Open GPU Control in the top-right Quick Settings menu, then start a workload.',
+    'Open Workloads in the top-right Quick Settings menu, then start a workload.',
 ];

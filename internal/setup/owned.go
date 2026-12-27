@@ -85,6 +85,23 @@ func proposeStateModelServing(owned *control.OwnedLaunch) {
 	owned.Serving.MaxNumSeqs = control.StateModelMaxNumSeqs
 }
 
+// setReasoningParser selects the reasoning parser of the model architecture.
+// Without it, vLLM puts the reasoning of the model in the answer. Setup
+// always derives it, so a changed model cannot keep the parser of the
+// earlier one. A launch without serving options keeps its earlier bytes.
+func setReasoningParser(owned *control.OwnedLaunch) {
+	if owned.Serving.IsZero() {
+		return
+	}
+	owned.Serving.ReasoningParser = ""
+	for _, architecture := range modelArchitectures(owned.ModelPath) {
+		if parser := control.ReasoningParserFor(architecture); parser != "" {
+			owned.Serving.ReasoningParser = parser
+			return
+		}
+	}
+}
+
 // ErrNoCompatTokenizer refuses a launch with the compatible tokenizer for a
 // model folder that has no usable tokenizer-compat folder.
 var ErrNoCompatTokenizer = errors.New("the model folder has no usable tokenizer-compat folder with a chat template; turn off the compatible tokenizer, or choose a model that has one")
@@ -135,6 +152,7 @@ func OwnedProfile(d Draft, managerCgroup, home string) (control.WorkloadProfile,
 	}
 	proposeStateModelServing(&owned)
 	proposeCompatTokenizerMode(&owned)
+	setReasoningParser(&owned)
 	model := ownedProfileModel(owned)
 	id := control.Workload(d.ID)
 	template := filepath.Join(owned.TemplateDirectory(), ownedChatTemplateName)

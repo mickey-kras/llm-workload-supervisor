@@ -45,6 +45,52 @@ func adapterHandler(t *testing.T, stateStore StateStore, upstream string) *Handl
 	return handler
 }
 
+func TestAdapterRequireSupervisorLease(t *testing.T) {
+	for _, tc := range []struct {
+		name                  string
+		required, handoff     bool
+		epoch                 string
+		status, calls, admits int
+	}{
+		{"current lease", true, false, "7", 200, 1, 1},
+		{"missing epoch", true, false, "", 400, 0, 0},
+		{"stale lease", true, false, "6", 409, 0, 0},
+		{"handoff to user", true, true, "7", 409, 0, 0},
+		{"default user execution", false, true, "7", 200, 1, 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			s, config, _, calls := nativeProxyFixture(t)
+			config.IngressMode = IngressAdapter
+			config.ExecutionCredential, config.CompletionCredential = executionCredential, completionCredential
+			config.RequireSupervisorLease = tc.required
+			h, err := NewWithContext(t.Context(), s, config)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer drainNative(t, h)
+			req := httptest.NewRequest("POST", "/v1/completions", nil)
+			req.Header.Set(ExecutionCredentialHeader, executionCredential)
+			addLeaseHeaders(req, s.state.LeaseFence)
+			req.Header.Set(DefaultFenceEpochHeader, tc.epoch)
+			// The gateway sent a lease before the user took ownership.
+			req.Body = &catalogRaceBody{Reader: strings.NewReader(`{"model":"selected"}`), mutate: func() {
+				if tc.handoff {
+					s.state.Owner, s.state.Admission = control.OwnerUser, control.AdmissionClosed
+					s.state.LeaseFence.Epoch++
+				}
+			}}
+			w := httptest.NewRecorder()
+			h.ServeHTTP(w, req)
+			if w.Code != tc.status || *calls != tc.calls || len(s.admitted) != tc.admits {
+				t.Fatalf("status %d, forwarded %d, registered %d", w.Code, *calls, len(s.admitted))
+			}
+			if w.Code == http.StatusConflict && !strings.Contains(w.Body.String(), "lease_rejected") {
+				t.Fatalf("wrong lease error: %s", w.Body.String())
+			}
+		})
+	}
+}
+
 func TestAdapterConfigFailsClosed(t *testing.T) {
 	target, _ := url.Parse("http://127.0.0.1:1")
 	for _, test := range []struct {
