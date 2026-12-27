@@ -157,20 +157,27 @@ func TestOpenCodeLiveEdit(t *testing.T) {
 	runClient(t, true, true)
 }
 
-func runClient(t *testing.T, edit, live bool) {
-	t.Helper()
-	bin := os.Getenv("LWS_OPENCODE_BIN")
-	if !filepath.IsAbs(bin) {
-		t.Fatal("LWS_OPENCODE_BIN must be absolute")
-	}
-	home, dir := t.TempDir(), t.TempDir()
+// clientTask is one exercise: a profile, a prompt and the expected work.
+type clientTask struct {
+	profile, prompt, answer string
+	files                   map[string]string
+	steps                   []clientStep
+}
+
+func readTask() clientTask {
 	word := uuid.NewString()
-	files := map[string]string{"fixture.txt": word + "\n"}
-	profile, prompt, answer := "read-only.json", "Call read once with only path fixture.txt. Reply with exactly the file contents.", word
-	steps := []clientStep{{"read", `{"path":"fixture.txt"}`, word}}
-	if edit {
-		profile, prompt, answer = "editable.json", "Read answer.go once with only path. Use edit once to replace return 41 with return 42. Run go test ./... with shell using only command. If it passes, reply with only PASS.", "PASS"
-		files = map[string]string{
+	return clientTask{
+		profile: "read-only.json", prompt: "Call read once with only path fixture.txt. Reply with exactly the file contents.", answer: word,
+		files: map[string]string{"fixture.txt": word + "\n"},
+		steps: []clientStep{{"read", `{"path":"fixture.txt"}`, word}},
+	}
+}
+
+func editTask() clientTask {
+	return clientTask{
+		profile: "editable.json", answer: "PASS",
+		prompt: "Read answer.go once with only path. Use edit once to replace return 41 with return 42. Run go test ./... with shell using only command. If it passes, reply with only PASS.",
+		files: map[string]string{
 			"go.mod":    "module test.local/fixture\n\ngo 1.27.5\n",
 			"answer.go": "package fixture\n\nfunc Answer() int { return 41 }\n",
 			"answer_test.go": `package fixture
@@ -183,41 +190,92 @@ func TestAnswer(t *testing.T) {
 	if Answer() != 42 { t.Fatal("wrong answer") }
 }
 `,
-		}
-		steps = []clientStep{
+		},
+		steps: []clientStep{
 			{"read", `{"path":"answer.go"}`, "return 41"},
 			{"edit", `{"path":"answer.go","oldString":"return 41","newString":"return 42"}`, "Edited answer.go"},
 			{"shell", `{"command":"go test ./..."}`, "ok  \ttest.local/fixture"},
-		}
+		},
 	}
-	for name, contents := range files {
+}
+
+func (task clientTask) write(t *testing.T, dir string) {
+	t.Helper()
+	for name, contents := range task.files {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(contents), 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
-	config := clientProfile(t, profile)
-	url, token := clientURL, ""
-	if live {
-		token = privateKey(os.Getenv("LWS_CLIENT_FILE"))
-		if token == "" {
-			t.Fatal("live use requires a private client credential")
-		}
-		if edit {
-			disposable := privateKey(os.Getenv("LWS_EDIT_FIXTURE_FILE"))
-			if disposable == "" || disposable == token {
-				t.Fatal("separate edit credential required")
-			}
-			token = disposable
-		}
-	} else {
-		url, token = fixtureGateway(t, scriptedModel(t, steps, answer))
+}
+
+func (task clientTask) checkWorkspace(t *testing.T, dir string) {
+	t.Helper()
+	if entries, err := os.ReadDir(dir); err != nil || len(entries) != len(task.files)+1 || entries[0].Name() != ".git" || !entries[0].IsDir() {
+		t.Fatal("unexpected workspace files")
 	}
-	config = bytes.ReplaceAll(config, []byte(clientURL), []byte(url))
-	configPath := filepath.Join(home, "opencode.json")
+	for name, content := range task.files {
+		if b, err := os.ReadFile(filepath.Join(dir, name)); err != nil || string(b) != content {
+			t.Fatalf("unexpected change to %s", name)
+		}
+	}
+}
+
+// liveCredential reads the private client key. An edit needs a separate,
+// disposable key.
+func liveCredential(t *testing.T, edit bool) string {
+	t.Helper()
+	token := privateKey(os.Getenv("LWS_CLIENT_FILE"))
+	if token == "" {
+		t.Fatal("live use requires a private client credential")
+	}
+	if !edit {
+		return token
+	}
+	disposable := privateKey(os.Getenv("LWS_EDIT_FIXTURE_FILE"))
+	if disposable == "" || disposable == token {
+		t.Fatal("separate edit credential required")
+	}
+	return disposable
+}
+
+func goExecutable(t *testing.T) string {
+	t.Helper()
 	goBin, err := exec.LookPath("go")
 	if err != nil || !filepath.IsAbs(goBin) {
 		t.Fatal("an absolute Go executable is required")
 	}
+	return goBin
+}
+
+func requireFailingFixture(t *testing.T, test *exec.Cmd) {
+	t.Helper()
+	if out, err := test.Output(); err == nil || !bytes.Contains(out, []byte("wrong answer")) {
+		t.Fatal("fixture did not fail for the expected reason")
+	}
+}
+
+func runClient(t *testing.T, edit, live bool) {
+	t.Helper()
+	bin := os.Getenv("LWS_OPENCODE_BIN")
+	if !filepath.IsAbs(bin) {
+		t.Fatal("LWS_OPENCODE_BIN must be absolute")
+	}
+	home, dir := t.TempDir(), t.TempDir()
+	task := readTask()
+	if edit {
+		task = editTask()
+	}
+	task.write(t, dir)
+	config := clientProfile(t, task.profile)
+	url, token := clientURL, ""
+	if live {
+		token = liveCredential(t, edit)
+	} else {
+		url, token = fixtureGateway(t, scriptedModel(t, task.steps, task.answer))
+	}
+	config = bytes.ReplaceAll(config, []byte(clientURL), []byte(url))
+	configPath := filepath.Join(home, "opencode.json")
+	goBin := goExecutable(t)
 	env := []string{"HOME=" + home, "PATH=" + filepath.Dir(goBin) + ":/usr/bin:/bin",
 		"GOTOOLCHAIN=local", "GOPROXY=off", "GOENV=off", "GOWORK=off", "GOCACHE=" + filepath.Join(home, "go-cache")}
 	ctx, cancel := context.WithTimeout(t.Context(), 9*time.Minute)
@@ -235,9 +293,7 @@ func TestAnswer(t *testing.T) {
 		// Shell tools inherit OpenCode's environment. Keep the disposable key
 		// in a private temporary file outside the synthetic repository.
 		config = bytes.ReplaceAll(config, []byte(clientCredential), []byte(token))
-		if out, err := command(goBin, "test", "./...").Output(); err == nil || !bytes.Contains(out, []byte("wrong answer")) {
-			t.Fatal("fixture did not fail for the expected reason")
-		}
+		requireFailingFixture(t, command(goBin, "test", "./..."))
 	}
 	if err := os.WriteFile(configPath, config, 0600); err != nil {
 		t.Fatal(err)
@@ -256,22 +312,15 @@ func TestAnswer(t *testing.T) {
 	if !edit {
 		env = append(env, "LWS_GATEWAY_TOKEN="+token)
 	}
-	out, err := command(bin, "run", "--standalone", "--title", "Fixture", "--format", "json", prompt).Output()
+	out, err := command(bin, "run", "--standalone", "--title", "Fixture", "--format", "json", task.prompt).Output()
 	if err != nil || bytes.Contains(out, []byte(token)) {
 		t.Fatal("client failed or emitted a credential")
 	}
-	checkClientEvents(t, out, steps, answer)
+	checkClientEvents(t, out, task.steps, task.answer)
 	if edit {
-		files["answer.go"] = strings.Replace(files["answer.go"], "return 41", "return 42", 1)
+		task.files["answer.go"] = strings.Replace(task.files["answer.go"], "return 41", "return 42", 1)
 	}
-	if entries, err := os.ReadDir(dir); err != nil || len(entries) != len(files)+1 || entries[0].Name() != ".git" || !entries[0].IsDir() {
-		t.Fatal("unexpected workspace files")
-	}
-	for name, content := range files {
-		if b, err := os.ReadFile(filepath.Join(dir, name)); err != nil || string(b) != content {
-			t.Fatalf("unexpected change to %s", name)
-		}
-	}
+	task.checkWorkspace(t, dir)
 	if edit && command(goBin, "test", "./...").Run() != nil {
 		t.Fatal("edited fixture did not pass")
 	}
