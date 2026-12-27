@@ -26,12 +26,14 @@ func observed(workload control.Workload) operator.Status {
 	return s
 }
 
+type policyCase struct {
+	name                 string
+	source               control.Workload
+	cold, activate, pass bool
+}
+
 func TestBrokerPolicy(t *testing.T) {
-	for _, tc := range []struct {
-		name                 string
-		source               control.Workload
-		cold, activate, pass bool
-	}{
+	for _, tc := range []policyCase{
 		{"idle", "idle", false, false, false},
 		{"cold start", "idle", true, true, true},
 		{"active", "coding", false, true, true},
@@ -45,46 +47,59 @@ func TestBrokerPolicy(t *testing.T) {
 		{"changed binding", "coding", false, true, false},
 		{"deferred idle", "idle", true, true, false},
 	} {
-		t.Run(tc.name, func(t *testing.T) {
-			s := observed(tc.source)
-			switch tc.name {
-			case "user":
-				s.Owner, s.Expected.Owner = control.OwnerUser, control.OwnerUser
-			case "recovery":
-				s.Health = control.HealthError
-			case "closed":
-				s.Admission = control.AdmissionClosed
-			}
-			activated := false
-			b := broker{coldStart: tc.cold, operator: func(_ context.Context, r operator.Request) operator.Response {
-				res := operator.Response{ProtocolVersion: 1, RequestID: r.RequestID, Code: operator.OK, Status: &s}
-				if r.Action == "status" {
-					return res
-				}
-				if activated || r.Action != "activate-workload" || r.Target != "coding" || r.Expected == nil || *r.Expected != s.Expected {
-					t.Fatal("unexpected operator request")
-				}
-				activated = true
-				next := observed("coding")
-				res.Status = &next
-				res.LeaseFence = &operator.FenceResponse{Incarnation: "store", Epoch: "3"}
-				switch tc.name {
-				case "handoff":
-					res.Code = operator.StaleState
-				case "active", "deferred idle":
-					res.Code = operator.Deferred
-				case "stale":
-					res.LeaseFence.Incarnation = "previous"
-				case "changed binding":
-					next.Expected.ConfigurationRevision = "different"
-				}
-				return res
-			}}
-			if got := b.lease(t.Context()); (got != nil) != tc.pass || activated != tc.activate {
-				t.Fatal("unexpected lease or activation")
-			}
-		})
+		t.Run(tc.name, tc.check)
 	}
+}
+
+func (tc policyCase) check(t *testing.T) {
+	s := tc.before()
+	activated := false
+	b := broker{coldStart: tc.cold, operator: func(_ context.Context, r operator.Request) operator.Response {
+		res := operator.Response{ProtocolVersion: 1, RequestID: r.RequestID, Code: operator.OK, Status: &s}
+		if r.Action == "status" {
+			return res
+		}
+		if activated || r.Action != "activate-workload" || r.Target != "coding" || r.Expected == nil || *r.Expected != s.Expected {
+			t.Fatal("unexpected operator request")
+		}
+		activated = true
+		return tc.activated(res)
+	}}
+	if got := b.lease(t.Context()); (got != nil) != tc.pass || activated != tc.activate {
+		t.Fatal("unexpected lease or activation")
+	}
+}
+
+// before is the status that the broker observes first.
+func (tc policyCase) before() operator.Status {
+	s := observed(tc.source)
+	switch tc.name {
+	case "user":
+		s.Owner, s.Expected.Owner = control.OwnerUser, control.OwnerUser
+	case "recovery":
+		s.Health = control.HealthError
+	case "closed":
+		s.Admission = control.AdmissionClosed
+	}
+	return s
+}
+
+// activated completes the operator's response to the activation request.
+func (tc policyCase) activated(res operator.Response) operator.Response {
+	next := observed("coding")
+	res.Status = &next
+	res.LeaseFence = &operator.FenceResponse{Incarnation: "store", Epoch: "3"}
+	switch tc.name {
+	case "handoff":
+		res.Code = operator.StaleState
+	case "active", "deferred idle":
+		res.Code = operator.Deferred
+	case "stale":
+		res.LeaseFence.Incarnation = "previous"
+	case "changed binding":
+		next.Expected.ConfigurationRevision = "different"
+	}
+	return res
 }
 
 func gatewayRequest(ctx context.Context, h http.Handler, path, token, body string) *httptest.ResponseRecorder {
@@ -122,66 +137,80 @@ func TestGatewayRejectsBeforeActivation(t *testing.T) {
 }
 
 func TestGatewayBuffersAndDoesNotReplay(t *testing.T) {
-	const rejected = `{"model":"local-coder","choices":[{"index":0,"message":{"role":"assistant","content":"private","tool_calls":[{"id":"c","type":"function","function":{"name":"lookup_color","arguments":"{\"item\":\"wrong\"}"}}]},"finish_reason":"tool_calls"}]}`
 	for _, mode := range []string{"rejected", "timeout", "cancel", "stale fence", "upstream error", "redirect"} {
-		t.Run(mode, func(t *testing.T) {
-			var dispatches atomic.Int32
-			start := make(chan struct{}, 1)
-			upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				if dispatches.Add(1) != 1 {
-					t.Error("replay")
-					return
-				}
-				_, _ = io.Copy(io.Discard, r.Body)
-				switch mode {
-				case "timeout", "cancel":
-					_, _ = io.WriteString(w, rejected[:80])
-					w.(http.Flusher).Flush()
-					start <- struct{}{}
-					<-r.Context().Done()
-				case "stale fence":
-					w.WriteHeader(http.StatusConflict)
-				case "upstream error":
-					http.Error(w, "private", 500)
-				case "redirect":
-					http.Redirect(w, r, chatRoute, http.StatusTemporaryRedirect)
-				default:
-					_, _ = io.WriteString(w, rejected)
-				}
-			}))
-			defer upstream.Close()
-			status := observed("coding")
-			b := broker{operator: func(_ context.Context, r operator.Request) operator.Response {
-				return operator.Response{ProtocolVersion: 1, RequestID: r.RequestID, Code: operator.OK, Status: &status, LeaseFence: &operator.FenceResponse{Incarnation: "store", Epoch: "6"}}
-			}}
-			h := newGateway(b, upstream.URL, "exec-key", "agent-token", approvedArguments)
-			ctx, cancel := context.WithTimeout(t.Context(), time.Second)
-			defer cancel()
-			if mode == "cancel" {
-				go func() {
-					select {
-					case <-start:
-						cancel()
-					case <-ctx.Done():
-					}
-				}()
+		t.Run(mode, func(t *testing.T) { refusedTurn(t, mode) })
+	}
+}
+
+func refusedTurn(t *testing.T, mode string) {
+	t.Helper()
+	var dispatches atomic.Int32
+	start := make(chan struct{}, 1)
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if dispatches.Add(1) != 1 {
+			t.Error("replay")
+			return
+		}
+		_, _ = io.Copy(io.Discard, r.Body)
+		unapprovedAnswer(w, r, mode, start)
+	}))
+	defer upstream.Close()
+	status := observed("coding")
+	b := broker{operator: func(_ context.Context, r operator.Request) operator.Response {
+		return operator.Response{ProtocolVersion: 1, RequestID: r.RequestID, Code: operator.OK, Status: &status, LeaseFence: &operator.FenceResponse{Incarnation: "store", Epoch: "6"}}
+	}}
+	h := newGateway(b, upstream.URL, "exec-key", "agent-token", approvedArguments)
+	ctx, cancel := context.WithTimeout(t.Context(), time.Second)
+	defer cancel()
+	if mode == "cancel" {
+		go func() {
+			select {
+			case <-start:
+				cancel()
+			case <-ctx.Done():
 			}
-			w := gatewayRequest(ctx, h, chatRoute, "agent-token", testTurn)
-			if w.Code < 400 || w.Header().Get("X-Should-Retry") != "false" || strings.Contains(w.Body.String(), "private") || strings.Contains(w.Body.String(), "data:") {
-				t.Fatal("released an unapproved response")
-			}
-			if mode == "rejected" && w.Code != 422 || mode == "stale fence" && w.Code != 409 {
-				t.Fatal("wrong refusal status")
-			}
-			if mode == "cancel" && ctx.Err() != context.Canceled || mode == "timeout" && ctx.Err() != context.DeadlineExceeded {
-				t.Fatal("lost cancellation or deadline")
-			}
-			// Construct a fresh gateway on the same endpoint. It must wait for a new authenticated turn.
-			restarted := newGateway(b, upstream.URL, "exec-key", "new-token", approvedArguments)
-			if gatewayRequest(t.Context(), restarted, chatRoute, "agent-token", testTurn).Code != 401 || dispatches.Load() != 1 {
-				t.Fatal("restart accepted stale access or repeated work")
-			}
-		})
+		}()
+	}
+	w := gatewayRequest(ctx, h, chatRoute, "agent-token", testTurn)
+	checkRefusal(t, mode, w, ctx.Err())
+	// Construct a fresh gateway on the same endpoint. It must wait for a new authenticated turn.
+	restarted := newGateway(b, upstream.URL, "exec-key", "new-token", approvedArguments)
+	if gatewayRequest(t.Context(), restarted, chatRoute, "agent-token", testTurn).Code != 401 || dispatches.Load() != 1 {
+		t.Fatal("restart accepted stale access or repeated work")
+	}
+}
+
+// unapprovedAnswer fails the turn in the given way. It signals start when a
+// partial response is on its way to the gateway.
+func unapprovedAnswer(w http.ResponseWriter, r *http.Request, mode string, start chan<- struct{}) {
+	const rejected = `{"model":"local-coder","choices":[{"index":0,"message":{"role":"assistant","content":"private","tool_calls":[{"id":"c","type":"function","function":{"name":"lookup_color","arguments":"{\"item\":\"wrong\"}"}}]},"finish_reason":"tool_calls"}]}`
+	switch mode {
+	case "timeout", "cancel":
+		_, _ = io.WriteString(w, rejected[:80])
+		w.(http.Flusher).Flush()
+		start <- struct{}{}
+		<-r.Context().Done()
+	case "stale fence":
+		w.WriteHeader(http.StatusConflict)
+	case "upstream error":
+		http.Error(w, "private", 500)
+	case "redirect":
+		http.Redirect(w, r, chatRoute, http.StatusTemporaryRedirect)
+	default:
+		_, _ = io.WriteString(w, rejected)
+	}
+}
+
+func checkRefusal(t *testing.T, mode string, w *httptest.ResponseRecorder, ctxErr error) {
+	t.Helper()
+	if w.Code < 400 || w.Header().Get("X-Should-Retry") != "false" || strings.Contains(w.Body.String(), "private") || strings.Contains(w.Body.String(), "data:") {
+		t.Fatal("released an unapproved response")
+	}
+	if mode == "rejected" && w.Code != 422 || mode == "stale fence" && w.Code != 409 {
+		t.Fatal("wrong refusal status")
+	}
+	if mode == "cancel" && ctxErr != context.Canceled || mode == "timeout" && ctxErr != context.DeadlineExceeded {
+		t.Fatal("lost cancellation or deadline")
 	}
 }
 

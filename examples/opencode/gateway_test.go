@@ -13,6 +13,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/operator"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/proxy"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
 )
@@ -30,89 +31,101 @@ func reject(w http.ResponseWriter, status int) {
 	_, _ = io.WriteString(w, `{"error":{"message":"Turn refused"}}`)
 }
 
-// The fixture accepts one model and no management routes. Make a new
-// request, without client headers, before crossing the adapter boundary.
+type gateway struct {
+	broker                              broker
+	client                              *http.Client
+	proxyURL, executionKey, clientToken string
+	allow                               func(functionCall) bool
+}
+
 func newGateway(b broker, proxyURL, executionKey, clientToken string, allow func(functionCall) bool) http.Handler {
 	client := &http.Client{Transport: &http.Transport{DisableKeepAlives: true},
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost || r.URL.RequestURI() != chatRoute {
-			reject(w, 404)
-			return
-		}
-		auth := r.Header.Values("Authorization")
-		if len(auth) != 1 || clientToken == "" || subtle.ConstantTimeCompare([]byte(auth[0]), []byte("Bearer "+clientToken)) != 1 {
-			reject(w, 401)
-			return
-		}
-		raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxBody))
-		if err != nil || control.ValidateModelRequest(raw, modelID) != nil {
-			reject(w, 400)
-			return
-		}
-		var turn chatTurn
-		if json.Unmarshal(raw, &turn) != nil || !turn.valid() {
-			reject(w, 400)
-			return
-		}
-		// Always request one buffered response. Forward only supported fields.
-		stream := turn.Stream
-		turn.Stream, turn.Parallel = false, false
-		if turn.MaxTokens == 0 {
-			turn.MaxTokens = turn.MaxCompletionTokens
-		}
-		if turn.MaxTokens == 0 {
-			turn.MaxTokens = 4096
-		}
-		turn.MaxCompletionTokens = 0
-		body, err := json.Marshal(turn)
-		if err != nil {
-			reject(w, 400)
-			return
-		}
-		ctx, cancel := context.WithTimeout(r.Context(), 4*time.Minute)
-		defer cancel()
-		fence := b.lease(ctx)
-		if fence == nil {
-			reject(w, 409)
-			return
-		}
-		req, err := http.NewRequestWithContext(ctx, http.MethodPost, proxyURL+chatRoute, bytes.NewReader(body))
-		if err != nil {
-			reject(w, 502)
-			return
-		}
-		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set(proxy.ExecutionCredentialHeader, executionKey)
-		req.Header.Set(proxy.DefaultRequestIDHeader, uuid.NewString())
-		req.Header.Set(proxy.DefaultFenceIDHeader, fence.Incarnation)
-		req.Header.Set(proxy.DefaultFenceEpochHeader, fence.Epoch)
-		res, err := client.Do(req)
-		if err != nil {
-			reject(w, 502)
-			return
-		}
-		defer res.Body.Close()
-		if res.StatusCode == http.StatusConflict {
-			reject(w, 409)
-			return
-		}
-		if res.StatusCode != http.StatusOK {
-			reject(w, 502)
-			return
-		}
-		data, err := io.ReadAll(io.LimitReader(res.Body, maxBody+1))
-		if err != nil || len(data) > maxBody || ctx.Err() != nil {
-			reject(w, 502)
-			return
-		}
-		reply, ok := approvedReply(data, turn.Tools, allow)
-		if !ok || bytes.Contains(data, []byte(executionKey)) || bytes.Contains(data, []byte(clientToken)) {
-			reject(w, 422)
-			return
-		}
-		writeAnswer(w, reply, stream)
-	})
+	return &gateway{b, client, proxyURL, executionKey, clientToken, allow}
+}
+
+// The fixture accepts one model and no management routes. Make a new
+// request, without client headers, before crossing the adapter boundary.
+func (g *gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	turn, status := g.accept(w, r)
+	if status != http.StatusOK {
+		reject(w, status)
+		return
+	}
+	body, err := json.Marshal(turn.buffered())
+	if err != nil {
+		reject(w, 400)
+		return
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), 4*time.Minute)
+	defer cancel()
+	fence := g.broker.lease(ctx)
+	if fence == nil {
+		reject(w, 409)
+		return
+	}
+	data, status := g.dispatch(ctx, fence, body)
+	if status != http.StatusOK {
+		reject(w, status)
+		return
+	}
+	reply, ok := approvedReply(data, turn.Tools, g.allow)
+	if !ok || bytes.Contains(data, []byte(g.executionKey)) || bytes.Contains(data, []byte(g.clientToken)) {
+		reject(w, 422)
+		return
+	}
+	writeAnswer(w, reply, turn.Stream)
+}
+
+// accept returns a valid turn from an authenticated client, or the status
+// that refuses the request.
+func (g *gateway) accept(w http.ResponseWriter, r *http.Request) (chatTurn, int) {
+	var turn chatTurn
+	if r.Method != http.MethodPost || r.URL.RequestURI() != chatRoute {
+		return turn, 404
+	}
+	auth := r.Header.Values("Authorization")
+	if len(auth) != 1 || g.clientToken == "" || subtle.ConstantTimeCompare([]byte(auth[0]), []byte("Bearer "+g.clientToken)) != 1 {
+		return turn, 401
+	}
+	raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxBody))
+	if err != nil || control.ValidateModelRequest(raw, modelID) != nil {
+		return turn, 400
+	}
+	if json.Unmarshal(raw, &turn) != nil || !turn.valid() {
+		return turn, 400
+	}
+	return turn, http.StatusOK
+}
+
+// dispatch sends one fenced request and reads the complete response. A
+// status other than 200 is the one that refuses the turn.
+func (g *gateway) dispatch(ctx context.Context, fence *operator.FenceResponse, body []byte) ([]byte, int) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, g.proxyURL+chatRoute, bytes.NewReader(body))
+	if err != nil {
+		return nil, 502
+	}
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set(proxy.ExecutionCredentialHeader, g.executionKey)
+	req.Header.Set(proxy.DefaultRequestIDHeader, uuid.NewString())
+	req.Header.Set(proxy.DefaultFenceIDHeader, fence.Incarnation)
+	req.Header.Set(proxy.DefaultFenceEpochHeader, fence.Epoch)
+	res, err := g.client.Do(req)
+	if err != nil {
+		return nil, 502
+	}
+	defer res.Body.Close()
+	if res.StatusCode == http.StatusConflict {
+		return nil, 409
+	}
+	if res.StatusCode != http.StatusOK {
+		return nil, 502
+	}
+	data, err := io.ReadAll(io.LimitReader(res.Body, maxBody+1))
+	if err != nil || len(data) > maxBody || ctx.Err() != nil {
+		return nil, 502
+	}
+	return data, http.StatusOK
 }
 
 type chatTurn struct {
@@ -125,6 +138,19 @@ type chatTurn struct {
 	MaxTokens           int               `json:"max_tokens"`
 	MaxCompletionTokens int               `json:"max_completion_tokens,omitempty"`
 	Stream              bool              `json:"stream"`
+}
+
+// Always request one buffered response. Forward only supported fields.
+func (turn chatTurn) buffered() chatTurn {
+	turn.Stream, turn.Parallel = false, false
+	if turn.MaxTokens == 0 {
+		turn.MaxTokens = turn.MaxCompletionTokens
+	}
+	if turn.MaxTokens == 0 {
+		turn.MaxTokens = 4096
+	}
+	turn.MaxCompletionTokens = 0
+	return turn
 }
 
 // This fixture accepts text conversations with a single outstanding call.
@@ -145,31 +171,40 @@ func (turn chatTurn) valid() bool {
 	}
 	pending := ""
 	for _, raw := range turn.Messages {
-		var m struct {
-			Role     string
-			Content  *string
-			Calls    []functionCall `json:"tool_calls"`
-			ResultID string         `json:"tool_call_id"`
-		}
-		if json.Unmarshal(raw, &m) != nil || (pending != "") != (m.Role == "tool") || m.ResultID != pending {
+		next, ok := nextPending(raw, pending)
+		if !ok {
 			return false
 		}
-		switch m.Role {
-		case "assistant", "system", "tool", "user", "developer":
-		default:
-			return false
-		}
-		pending = ""
-		if len(m.Calls) != 0 {
-			if m.Role != "assistant" || len(m.Calls) != 1 || m.Calls[0].ID == "" || m.Calls[0].Type != "function" || m.Calls[0].Function.Name == "" || !json.Valid([]byte(m.Calls[0].Function.Arguments)) {
-				return false
-			}
-			pending = m.Calls[0].ID
-		} else if m.Content == nil {
-			return false
-		}
+		pending = next
 	}
 	return pending == ""
+}
+
+// nextPending checks one message against the outstanding call ID. It returns
+// the call ID that the next message must answer, if any.
+func nextPending(raw json.RawMessage, pending string) (string, bool) {
+	var m struct {
+		Role     string
+		Content  *string
+		Calls    []functionCall `json:"tool_calls"`
+		ResultID string         `json:"tool_call_id"`
+	}
+	if json.Unmarshal(raw, &m) != nil || (pending != "") != (m.Role == "tool") || m.ResultID != pending {
+		return "", false
+	}
+	switch m.Role {
+	case "assistant", "system", "tool", "user", "developer":
+	default:
+		return "", false
+	}
+	if len(m.Calls) == 0 {
+		return "", m.Content != nil
+	}
+	call := m.Calls[0]
+	if m.Role != "assistant" || len(m.Calls) != 1 || call.ID == "" || call.Type != "function" || call.Function.Name == "" || !json.Valid([]byte(call.Function.Arguments)) {
+		return "", false
+	}
+	return call.ID, true
 }
 
 type functionCall struct {

@@ -26,6 +26,7 @@ import (
 const (
 	hardenedBindHost  = "127.0.0.1"
 	offlineHubName    = "HF_HUB_OFFLINE"
+	modelConfigName   = "config.json"
 	maxTemplateBytes  = 1 << 20
 	maxModelMetaBytes = 4 << 20
 )
@@ -86,7 +87,7 @@ func qualifyHardenedServing(flags serverFlags, unit parsedLaunchUnit, n control.
 // The served alias is arbitrary. Check the actual model's architecture and
 // quantization after mapping a managed model view back to its source.
 func checkToolCallModel(dir string) error {
-	raw, err := readModelMetadata(filepath.Join(dir, "config.json"))
+	raw, err := readModelMetadata(filepath.Join(dir, modelConfigName))
 	if err != nil {
 		return err
 	}
@@ -227,7 +228,7 @@ func compareServingVersion(reported string, nvfp4 bool) error {
 // modelUsesNVFP4 reads the quantization settings of a model directory. A
 // model whose settings name NVFP4 needs the NVFP4 minimum version.
 func modelUsesNVFP4(dir string) (bool, error) {
-	config, err := readModelMetadata(filepath.Join(dir, "config.json"))
+	config, err := readModelMetadata(filepath.Join(dir, modelConfigName))
 	if err != nil {
 		return false, err
 	}
@@ -259,7 +260,7 @@ func modelUsesNVFP4(dir string) (bool, error) {
 // 256 concurrent sequences can exceed the blocks that fit on the GPU. A
 // missing or unreadable config.json reports false: other checks name it.
 func ModelHasStateLayers(dir string) bool {
-	raw, err := readModelMetadata(filepath.Join(dir, "config.json"))
+	raw, err := readModelMetadata(filepath.Join(dir, modelConfigName))
 	if err != nil || raw == nil {
 		return false
 	}

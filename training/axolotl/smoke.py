@@ -173,6 +173,18 @@ def assert_no_optional_imports():
         raise ValueError("unexpected integration imports: " + repr(sorted(forbidden & imported)))
 
 
+def assert_checkpoint_compression() -> None:
+    import numpy as np
+    import zstandard
+    from axolotl.utils.delta_checkpoint import encode_xor_delta
+
+    current = np.array([1, 2, 255], dtype=np.uint8)
+    previous = np.array([1, 3, 0], dtype=np.uint8)
+    encoded = encode_xor_delta(current, previous)
+    if encoded is None or zstandard.ZstdDecompressor().decompress(encoded[0].tobytes()) != b"\x00\x01\xff":
+        raise ValueError("Axolotl checkpoint delta did not survive zstandard compression")
+
+
 def train_cpu(root):
     from tokenizers import Tokenizer
     from tokenizers.models import WordLevel
@@ -248,6 +260,7 @@ def train_cpu(root):
     assert_saved_processor(root / "adapter")
     assert_saved_config(root / "adapter")
     assert_qlora_quantization(root, config)
+    assert_checkpoint_compression()
     assert_no_optional_imports()
     # The CI step stops the whole smoke after 300 s; the reload takes seconds.
     subprocess.run([sys.executable, __file__, "--reload", str(root)], check=True, timeout=60)
