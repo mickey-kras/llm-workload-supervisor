@@ -144,6 +144,7 @@ func OwnedProfile(d Draft, managerCgroup, home string) (control.WorkloadProfile,
 		Limits:          d.Binding.Owned.Limits,
 		Serving:         d.Binding.Owned.Serving,
 		ArtifactSandbox: true,
+		SandboxLauncher: true,
 		KeepCache:       d.Binding.Owned.KeepCache,
 		TokenizerCompat: d.Binding.Owned.TokenizerCompat,
 	}
@@ -279,6 +280,7 @@ func deriveOwnedBackstops(request Request) (Request, error) {
 		}
 		p.NativeModel.Owned.Conflicts = request.Catalog.OwnedConflictUnits(*p)
 		p.NativeModel.Owned.ArtifactSandbox = p.NativeModel.Owned.ArtifactSandbox || p.NativeModel.Hardened()
+		p.NativeModel.Owned.SandboxLauncher = p.NativeModel.Owned.ArtifactSandbox
 		deriveModelView(p.NativeModel)
 		raw, err := gpuruntime.RenderOwnedUnit(*p)
 		if err != nil {

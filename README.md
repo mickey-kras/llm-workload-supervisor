@@ -13,6 +13,7 @@ blocks requests when a transition fails.
 | `llm-training-runner` | Experimental training runner |
 | `llm-training-candidate` | Preparation of unqualified inputs. Does not execute training. |
 | `llm-training-import` | Preparation of unqualified PEFT imports. Does not activate serving. |
+| `llm-sandbox-launch` | Sandbox of a managed vLLM service. The service starts it |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/generated/overview-dark.svg">

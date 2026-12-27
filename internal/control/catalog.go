@@ -270,6 +270,7 @@ func (c Catalog) validateSize() error {
 			viewBytes += len(n.Owned.ModelFiles)
 			n.Owned.Conflicts = ""
 			n.Owned.ArtifactSandbox = false
+			n.Owned.SandboxLauncher = false
 			n.Owned.ModelFiles = ""
 			n.Owned.KernelCacheDirs = false
 		}

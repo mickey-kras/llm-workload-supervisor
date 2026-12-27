@@ -69,7 +69,7 @@ func TestExecutableReferenceCreatesOnlyOwnedDraftEvidence(t *testing.T) {
 	d.ReferenceKind = "application"
 	d.Binding.Owned.Executable = d.Reference
 	p, raw, err := OwnedProfile(d, "/manager", t.TempDir())
-	if err != nil || p.NativeModel.Owned.Executable != d.Reference || !strings.Contains(string(raw), "ExecStart="+d.Reference+" serve ") {
+	if err != nil || p.NativeModel.Owned.Executable != d.Reference || !strings.Contains(string(raw), " -- "+d.Reference+" serve ") {
 		t.Fatalf("selected executable lost: %+v %s %v", p, string(raw), err)
 	}
 	d.Binding.Owned.Executable = "/usr/bin/vllm"

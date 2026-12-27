@@ -1,0 +1,13 @@
+# Lets the sandbox launcher of managed vLLM units create a user namespace on
+# hosts that restrict unprivileged user namespaces, such as Ubuntu 23.10 and
+# later. It applies to this one program and to the vLLM process that it
+# becomes. It grants nothing else.
+abi <abi/4.0>,
+
+include <tunables/global>
+
+profile llm-workload-supervisor-sandbox-launch /usr/bin/llm-sandbox-launch flags=(unconfined) {
+  userns,
+
+  include if exists <local/llm-workload-supervisor-sandbox-launch>
+}

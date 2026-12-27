@@ -78,8 +78,8 @@ func TestOwnedProfileWithTheCompatibleTokenizer(t *testing.T) {
 		t.Fatalf("launch without the Hugging Face tokenizer mode:\n%s", raw)
 	}
 	unit := string(raw)
-	if !strings.Contains(unit, "\nBindReadOnlyPaths="+compat+"/tokenizer.json:%t/") || !strings.Contains(unit, "\nBindReadOnlyPaths="+root+"/config.json:%t/") ||
-		strings.Contains(unit, ".py") || strings.Contains(unit, "processor_config.json") || strings.Contains(unit, root+"/tokenizer.json") {
+	if !strings.Contains(unit, " --view=tokenizer.json=tokenizer-compat/tokenizer.json ") || !strings.Contains(unit, " --model="+root+" ") ||
+		!strings.Contains(unit, " --view=config.json ") || strings.Contains(unit, ".py") || strings.Contains(unit, "processor_config.json") || strings.Contains(unit, root+"/tokenizer.json") {
 		t.Fatalf("view of the unit:\n%s", unit)
 	}
 	single := control.Catalog{Profiles: []control.WorkloadProfile{profile}}
