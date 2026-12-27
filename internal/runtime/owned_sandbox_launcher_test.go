@@ -29,8 +29,9 @@ func launcherProfile(t *testing.T, files string, keep bool) (p control.WorkloadP
 	return p, runtimeRoot, cacheRoot
 }
 
+const launcherDir = "lws-a5300679297dd25314e5f11f"
+
 func TestSandboxLauncherRenderAndParse(t *testing.T) {
-	const dir = "lws-a5300679297dd25314e5f11f"
 	for _, tc := range []struct {
 		name, files string
 		keep        bool
@@ -42,52 +43,69 @@ func TestSandboxLauncherRenderAndParse(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			unit, writable := string(raw), filepath.Join(runtimeRoot, dir)
-			want := "\nExecStart=/usr/bin/llm-sandbox-launch --model=" + n.Owned.ModelPath + " --writable=" + writable
-			if tc.keep {
-				want += " --writable=" + filepath.Join(cacheRoot, dir)
-			}
-			for _, name := range n.Owned.ViewFiles() {
-				want += " --view=" + name
-			}
-			want += " -- " + OwnedExecutable(*n) + " serve "
-			if !strings.Contains(unit, want) || !strings.Contains(unit, "\nType=notify\n") || strings.Contains(unit, "\nCacheDirectory=") != tc.keep {
-				t.Fatalf("unit does not contain %q:\n%s", want, unit)
-			}
-			// The user manager must need no namespace for this unit.
-			for _, directive := range []string{"Private", "Protect", "MountFlags", "ReadOnlyPaths", "ReadWritePaths", "InaccessiblePaths", "BindReadOnlyPaths", "TemporaryFileSystem"} {
-				if strings.Contains(unit, "\n"+directive) {
-					t.Errorf("unit has %s", directive)
-				}
-			}
+			unit := string(raw)
+			checkLauncherUnit(t, unit, *n, runtimeRoot, cacheRoot, tc.keep)
 			parsed, err := parseOwnedLaunchUnit(raw, *n)
 			if err != nil {
 				t.Fatal(err)
 			}
-			if !strings.Contains(unit, "\nExecStart="+parsed.launcherPrefix+parsed.execStart+"\n") || !strings.HasPrefix(parsed.execStart, OwnedExecutable(*n)+" serve ") {
-				t.Fatalf("command = %q after %q", parsed.execStart, parsed.launcherPrefix)
-			}
-			if parsed.loadedProperties["Type"] != "notify" || parsed.loadedProperties["RuntimeDirectory"] != dir || parsed.loadedProperties["CacheDirectory"] != map[bool]string{true: dir}[tc.keep] {
-				t.Fatalf("properties = %v", parsed.loadedProperties)
-			}
-			if bind, checked := parsed.loadedProperties["BindReadOnlyPaths"]; !checked || bind != "" {
-				t.Fatal("a loaded path mapping passes")
-			}
-			if (parsed.modelView != "") != (tc.files != "") {
-				t.Fatalf("model view = %q", parsed.modelView)
-			}
-			for name, edited := range map[string]string{
-				"no launcher":    strings.Replace(unit, parsed.launcherPrefix, "", 1),
-				"other model":    strings.Replace(unit, "--model=", "--model=/other", 1),
-				"more writable":  strings.Replace(unit, " -- ", " --writable=/home -- ", 1),
-				"other type":     strings.Replace(unit, "Type=notify", "Type=exec", 1),
-				"extra property": unit + "BindPaths=/home\n",
-			} {
-				if _, err := parseOwnedLaunchUnit([]byte(edited), *n); !errors.Is(err, ErrLaunchUnsupported) {
-					t.Errorf("%s accepted: %v", name, err)
-				}
-			}
+			checkParsedLauncher(t, unit, parsed, *n, tc.files != "", tc.keep)
+			checkEditedLauncherUnits(t, unit, parsed.launcherPrefix, *n)
 		})
+	}
+}
+
+func checkLauncherUnit(t *testing.T, unit string, n control.NativeModel, runtimeRoot, cacheRoot string, keep bool) {
+	t.Helper()
+	writable := filepath.Join(runtimeRoot, launcherDir)
+	want := "\nExecStart=/usr/bin/llm-sandbox-launch --model=" + n.Owned.ModelPath + " --writable=" + writable
+	if keep {
+		want += " --writable=" + filepath.Join(cacheRoot, launcherDir)
+	}
+	for _, name := range n.Owned.ViewFiles() {
+		want += " --view=" + name
+	}
+	want += " -- " + OwnedExecutable(n) + " serve "
+	if !strings.Contains(unit, want) || !strings.Contains(unit, "\nType=notify\n") || strings.Contains(unit, "\nCacheDirectory=") != keep {
+		t.Fatalf("unit does not contain %q:\n%s", want, unit)
+	}
+	// The user manager must need no namespace for this unit.
+	for _, directive := range []string{"Private", "Protect", "MountFlags", "ReadOnlyPaths", "ReadWritePaths", "InaccessiblePaths", "BindReadOnlyPaths", "TemporaryFileSystem"} {
+		if strings.Contains(unit, "\n"+directive) {
+			t.Errorf("unit has %s", directive)
+		}
+	}
+}
+
+func checkParsedLauncher(t *testing.T, unit string, parsed parsedLaunchUnit, n control.NativeModel, view, keep bool) {
+	t.Helper()
+	if !strings.Contains(unit, "\nExecStart="+parsed.launcherPrefix+parsed.execStart+"\n") || !strings.HasPrefix(parsed.execStart, OwnedExecutable(n)+" serve ") {
+		t.Fatalf("command = %q after %q", parsed.execStart, parsed.launcherPrefix)
+	}
+	if parsed.loadedProperties["Type"] != "notify" || parsed.loadedProperties["RuntimeDirectory"] != launcherDir || parsed.loadedProperties["CacheDirectory"] != map[bool]string{true: launcherDir}[keep] {
+		t.Fatalf("properties = %v", parsed.loadedProperties)
+	}
+	if bind, checked := parsed.loadedProperties["BindReadOnlyPaths"]; !checked || bind != "" {
+		t.Fatal("a loaded path mapping passes")
+	}
+	if (parsed.modelView != "") != view {
+		t.Fatalf("model view = %q", parsed.modelView)
+	}
+}
+
+// checkEditedLauncherUnits requires a refusal of each changed unit.
+func checkEditedLauncherUnits(t *testing.T, unit, launcherPrefix string, n control.NativeModel) {
+	t.Helper()
+	for name, edited := range map[string]string{
+		"no launcher":    strings.Replace(unit, launcherPrefix, "", 1),
+		"other model":    strings.Replace(unit, "--model=", "--model=/other", 1),
+		"more writable":  strings.Replace(unit, " -- ", " --writable=/home -- ", 1),
+		"other type":     strings.Replace(unit, "Type=notify", "Type=exec", 1),
+		"extra property": unit + "BindPaths=/home\n",
+	} {
+		if _, err := parseOwnedLaunchUnit([]byte(edited), n); !errors.Is(err, ErrLaunchUnsupported) {
+			t.Errorf("%s accepted: %v", name, err)
+		}
 	}
 }
 

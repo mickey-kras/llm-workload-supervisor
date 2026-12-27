@@ -87,69 +87,85 @@ func (f *contractFixture) chat(ctx context.Context, server *httptest.Server, id,
 	return res
 }
 
+type toolTurn struct{ id, request, reply, events string }
+
 func TestNativeToolTurns(t *testing.T) {
 	for _, stream := range []bool{false, true} {
-		t.Run(fmt.Sprintf("stream=%t", stream), func(t *testing.T) {
-			f := newContractFixture(t)
-			turns := []struct{ id, request, reply, events string }{
-				{"plain", fmt.Sprintf(`{"model":"selected","stream":%t,"messages":[{"role":"user","content":"Reply with only ready."}]}`, stream),
-					`{"choices":[{"index":0,"message":{"role":"assistant","content":"ready"},"finish_reason":"stop"}]}`,
-					`data: {"choices":[{"index":0,"delta":{"role":"assistant","content":"ready"},"finish_reason":"stop"}]}` + "\n\n"},
-				{"tool", colorRequest(stream, false), colorReply, colorEvents},
-				{"result", colorRequest(stream, true),
-					`{"choices":[{"index":0,"message":{"role":"assistant","content":"blue"},"finish_reason":"stop"}]}`,
-					`data: {"choices":[{"index":0,"delta":{"role":"assistant","content":"blue"},"finish_reason":"stop"}]}` + "\n\n"},
-			}
-			contentType := "application/json"
-			if stream {
-				contentType = "text/event-stream"
-				for i, turn := range turns {
-					turns[i].reply = turn.events + chatDone
-				}
-			}
-			var dispatched atomic.Int32
-			upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				i := int(dispatched.Add(1)) - 1
-				if i >= len(turns) {
-					t.Error("unexpected replay")
-					return
-				}
-				turn := turns[i]
-				f.assertWork(turn.id, r.Header.Get(DefaultRegistrationTokenHeader), false)
-				body, err := io.ReadAll(r.Body)
-				if err != nil || string(body) != turn.request || r.Header.Get(DefaultRequestIDHeader) != turn.id {
-					t.Errorf("%s request changed in transit", turn.id)
-				}
-				w.Header().Set("Content-Type", contentType)
-				_, _ = io.WriteString(w, turn.reply)
-			}))
-			t.Cleanup(upstream.Close)
-			server, s, stop := chatServer(t, f, upstream.URL)
-			tokens := make(map[string]string)
-			for _, turn := range turns {
-				res := f.chat(t.Context(), server, turn.id, turn.request)
-				body, err := io.ReadAll(res.Body)
-				res.Body.Close()
-				if err != nil || res.StatusCode != http.StatusOK || string(body) != turn.reply || res.Header.Get("Content-Type") != contentType {
-					t.Fatalf("%s response changed in transit, status %d", turn.id, res.StatusCode)
-				}
-				if id := checkColorTurn(t, body, stream, turn.id); turn.id == "tool" && id != "call_sky" {
-					t.Fatal("tool correlation changed")
-				}
-				tokens[turn.id] = res.Header.Get(DefaultRegistrationTokenHeader)
-			}
-			stop()
-			for id, token := range tokens {
-				f.assertWork(id, token, true)
-			}
-			var registered, completed int
-			if err := f.rows.QueryRow("SELECT COUNT(*), COUNT(DISTINCT registration_token) FILTER (WHERE completion_outcome='completed') FROM registered_work").Scan(&registered, &completed); err != nil {
-				t.Fatal(err)
-			}
-			if registered != len(turns) || completed != registered || int(s.finishes.Load()) != registered || int(dispatched.Load()) != registered {
-				t.Errorf("registrations=%d complete=%d finishes=%d dispatches=%d", registered, completed, s.finishes.Load(), dispatched.Load())
-			}
-		})
+		t.Run(fmt.Sprintf("stream=%t", stream), func(t *testing.T) { runToolTurns(t, stream) })
+	}
+}
+
+// toolTurns returns the three turns of a tool conversation and the content
+// type of their replies.
+func toolTurns(stream bool) ([]toolTurn, string) {
+	turns := []toolTurn{
+		{"plain", fmt.Sprintf(`{"model":"selected","stream":%t,"messages":[{"role":"user","content":"Reply with only ready."}]}`, stream),
+			`{"choices":[{"index":0,"message":{"role":"assistant","content":"ready"},"finish_reason":"stop"}]}`,
+			`data: {"choices":[{"index":0,"delta":{"role":"assistant","content":"ready"},"finish_reason":"stop"}]}` + "\n\n"},
+		{"tool", colorRequest(stream, false), colorReply, colorEvents},
+		{"result", colorRequest(stream, true),
+			`{"choices":[{"index":0,"message":{"role":"assistant","content":"blue"},"finish_reason":"stop"}]}`,
+			`data: {"choices":[{"index":0,"delta":{"role":"assistant","content":"blue"},"finish_reason":"stop"}]}` + "\n\n"},
+	}
+	if !stream {
+		return turns, "application/json"
+	}
+	for i, turn := range turns {
+		turns[i].reply = turn.events + chatDone
+	}
+	return turns, "text/event-stream"
+}
+
+// toolTurnModel answers each turn once, if it arrives unchanged.
+func toolTurnModel(t *testing.T, f *contractFixture, turns []toolTurn, contentType string, dispatched *atomic.Int32) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		i := int(dispatched.Add(1)) - 1
+		if i >= len(turns) {
+			t.Error("unexpected replay")
+			return
+		}
+		turn := turns[i]
+		f.assertWork(turn.id, r.Header.Get(DefaultRegistrationTokenHeader), false)
+		body, err := io.ReadAll(r.Body)
+		if err != nil || string(body) != turn.request || r.Header.Get(DefaultRequestIDHeader) != turn.id {
+			t.Errorf("%s request changed in transit", turn.id)
+		}
+		w.Header().Set("Content-Type", contentType)
+		_, _ = io.WriteString(w, turn.reply)
+	}
+}
+
+func runToolTurns(t *testing.T, stream bool) {
+	t.Helper()
+	f := newContractFixture(t)
+	turns, contentType := toolTurns(stream)
+	var dispatched atomic.Int32
+	upstream := httptest.NewServer(toolTurnModel(t, f, turns, contentType, &dispatched))
+	t.Cleanup(upstream.Close)
+	server, s, stop := chatServer(t, f, upstream.URL)
+	tokens := make(map[string]string)
+	for _, turn := range turns {
+		res := f.chat(t.Context(), server, turn.id, turn.request)
+		body, err := io.ReadAll(res.Body)
+		res.Body.Close()
+		if err != nil || res.StatusCode != http.StatusOK || string(body) != turn.reply || res.Header.Get("Content-Type") != contentType {
+			t.Fatalf("%s response changed in transit, status %d", turn.id, res.StatusCode)
+		}
+		if id := checkColorTurn(t, body, stream, turn.id); turn.id == "tool" && id != "call_sky" {
+			t.Fatal("tool correlation changed")
+		}
+		tokens[turn.id] = res.Header.Get(DefaultRegistrationTokenHeader)
+	}
+	stop()
+	for id, token := range tokens {
+		f.assertWork(id, token, true)
+	}
+	var registered, completed int
+	if err := f.rows.QueryRow("SELECT COUNT(*), COUNT(DISTINCT registration_token) FILTER (WHERE completion_outcome='completed') FROM registered_work").Scan(&registered, &completed); err != nil {
+		t.Fatal(err)
+	}
+	if registered != len(turns) || completed != registered || int(s.finishes.Load()) != registered || int(dispatched.Load()) != registered {
+		t.Errorf("registrations=%d complete=%d finishes=%d dispatches=%d", registered, completed, s.finishes.Load(), dispatched.Load())
 	}
 }
 
