@@ -79,7 +79,7 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
         const changedModelPath = previous.binding?.owned?.modelPath !== owned.modelPath;
         keepCompatChoice(owned);
         draft.edit({binding: {instance: fields.instance.text, owned}, ...(changedModelPath ? {model: undefined} : {})});
-        if (markEdited) edited();
+        if (markEdited) edited(changedModelPath || previous.binding?.owned?.executable !== owned.executable);
         changed(draft.snapshot());
     }
     fields.selectLaunch = () => save(false);
