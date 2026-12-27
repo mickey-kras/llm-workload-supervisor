@@ -24,7 +24,7 @@ const (
 	endOfOptions = "--"
 )
 
-var errUsage = errors.New("usage: llm-sandbox-launch -version | --check | --model=DIR --writable=DIR [--writable=DIR] [--view=NAME[=SOURCE]]... -- COMMAND [ARGUMENT]...")
+var errUsage = errors.New("usage: llm-sandbox-launch -version | --check | --model=DIR --writable=DIR [--writable=DIR] [--view=NAME[=SOURCE]]... -- COMMAND [ARGUMENT...]")
 
 // ViewFile is one file of the model view: Name in the view shows Source,
 // which is relative to the model directory.
