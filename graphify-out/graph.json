@@ -21067,9 +21067,45 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "internal_proxy_tool_qualification_test_checkcolorturn",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L178",
+      "target": "internal_proxy_tool_qualification_test_streampayloads",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_proxy_tool_qualification_test_testqualifytoolgpu",
       "source_file": "internal/proxy/tool_qualification_test.go",
-      "source_location": "L69",
+      "source_location": "L26",
+      "target": "internal_proxy_tool_qualification_test_newqualification",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_tool_qualification_test_testqualifytoolgpu",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L30",
+      "target": "internal_proxy_tool_qualification_test_qualificationbody",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_tool_qualification_test_testqualifytoolgpu",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L31",
       "target": "internal_proxy_tool_qualification_test_checkcolorturn",
       "weight": 1.0
     },
@@ -21079,9 +21115,33 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
-      "source": "internal_proxy_tool_turns_test_testnativetoolcancellationandrecovery",
+      "source": "internal_proxy_tool_turns_test_runtoolturns",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L198",
+      "source_location": "L141",
+      "target": "internal_proxy_tool_turns_test_toolturns",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_tool_turns_test_runtoolturns",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L143",
+      "target": "internal_proxy_tool_turns_test_toolturnmodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_tool_turns_test_runtoolturns",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L145",
       "target": "internal_proxy_tool_turns_test_chatserver",
       "weight": 1.0
     },
@@ -21093,7 +21153,19 @@
       "relation": "calls",
       "source": "internal_proxy_tool_turns_test_testnativetoolcancellationandrecovery",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L201",
+      "source_location": "L214",
+      "target": "internal_proxy_tool_turns_test_chatserver",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_tool_turns_test_testnativetoolcancellationandrecovery",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L217",
       "target": "internal_proxy_tool_turns_test_colorrequest",
       "weight": 1.0
     },
@@ -21105,7 +21177,7 @@
       "relation": "calls",
       "source": "internal_proxy_tool_turns_test_testnativetoolterminalevidence",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L174",
+      "source_location": "L190",
       "target": "internal_proxy_tool_turns_test_colorrequest",
       "weight": 1.0
     },
@@ -21117,8 +21189,8 @@
       "relation": "calls",
       "source": "internal_proxy_tool_turns_test_testnativetoolturns",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L127",
-      "target": "internal_proxy_tool_turns_test_chatserver",
+      "source_location": "L94",
+      "target": "internal_proxy_tool_turns_test_runtoolturns",
       "weight": 1.0
     },
     {
@@ -21127,9 +21199,9 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
-      "source": "internal_proxy_tool_turns_test_testnativetoolturns",
+      "source": "internal_proxy_tool_turns_test_toolturns",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L98",
+      "source_location": "L105",
       "target": "internal_proxy_tool_turns_test_colorrequest",
       "weight": 1.0
     },
@@ -22713,7 +22785,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L393",
+      "source_location": "L394",
       "target": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "weight": 1.0
     },
@@ -22725,7 +22797,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L400",
+      "source_location": "L401",
       "target": "internal_runtime_hardened_serving_readhardenedsettings",
       "weight": 1.0
     },
@@ -22737,7 +22809,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_checkchattemplate",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L158",
+      "source_location": "L159",
       "target": "internal_runtime_hardened_serving_chattemplatesha256",
       "weight": 1.0
     },
@@ -22749,7 +22821,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_checktoolcallmodel",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L100",
+      "source_location": "L101",
       "target": "internal_runtime_hardened_serving_toolchoicenvfp4",
       "weight": 1.0
     },
@@ -22761,7 +22833,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_checktoolcallmodel",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L89",
+      "source_location": "L90",
       "target": "internal_runtime_hardened_serving_readmodelmetadata",
       "weight": 1.0
     },
@@ -22773,7 +22845,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_compareservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L213",
+      "source_location": "L214",
       "target": "internal_runtime_hardened_serving_parseservingversion",
       "weight": 1.0
     },
@@ -22785,7 +22857,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_hardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L431",
+      "source_location": "L432",
       "target": "internal_runtime_hardened_serving_chattemplatesha256",
       "weight": 1.0
     },
@@ -22797,7 +22869,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_modelhasstatelayers",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L262",
+      "source_location": "L263",
       "target": "internal_runtime_hardened_serving_readmodelmetadata",
       "weight": 1.0
     },
@@ -22809,7 +22881,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_modelhasstatelayers",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L266",
+      "source_location": "L267",
       "target": "internal_runtime_hardened_serving_textconfig",
       "weight": 1.0
     },
@@ -22821,7 +22893,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_modelhasstatelayers",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L267",
+      "source_location": "L268",
       "target": "internal_runtime_hardened_serving_hasstatekeys",
       "weight": 1.0
     },
@@ -22833,7 +22905,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_modelhasstatelayers",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L267",
+      "source_location": "L268",
       "target": "internal_runtime_hardened_serving_hasstatelayertypes",
       "weight": 1.0
     },
@@ -22845,7 +22917,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_modelusesnvfp4",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L230",
+      "source_location": "L231",
       "target": "internal_runtime_hardened_serving_readmodelmetadata",
       "weight": 1.0
     },
@@ -22857,7 +22929,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L60",
+      "source_location": "L61",
       "target": "internal_runtime_hardened_serving_checktoolcallmodel",
       "weight": 1.0
     },
@@ -22869,7 +22941,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L68",
+      "source_location": "L69",
       "target": "internal_runtime_hardened_serving_checkchattemplate",
       "weight": 1.0
     },
@@ -22881,7 +22953,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L81",
+      "source_location": "L82",
       "target": "internal_runtime_hardened_serving_checkkeyfile",
       "weight": 1.0
     },
@@ -22893,7 +22965,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_readhardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L422",
+      "source_location": "L423",
       "target": "internal_runtime_hardened_serving_hardenedsettings",
       "weight": 1.0
     },
@@ -25329,7 +25401,7 @@
       "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherkeepsearlierunits",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L97",
+      "source_location": "L115",
       "target": "internal_runtime_owned_sandbox_launcher_test_launcherprofile",
       "weight": 1.0
     },
@@ -25341,7 +25413,7 @@
       "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlaunchermustbetrusted",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L113",
+      "source_location": "L131",
       "target": "internal_runtime_owned_sandbox_launcher_test_launcherprofile",
       "weight": 1.0
     },
@@ -25353,7 +25425,7 @@
       "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrefusesunusabledirectories",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L149",
+      "source_location": "L167",
       "target": "internal_runtime_owned_sandbox_launcher_test_launcherprofile",
       "weight": 1.0
     },
@@ -25365,8 +25437,44 @@
       "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrenderandparse",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L39",
+      "source_location": "L40",
       "target": "internal_runtime_owned_sandbox_launcher_test_launcherprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrenderandparse",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L47",
+      "target": "internal_runtime_owned_sandbox_launcher_test_checklauncherunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrenderandparse",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L52",
+      "target": "internal_runtime_owned_sandbox_launcher_test_checkparsedlauncher",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrenderandparse",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L53",
+      "target": "internal_runtime_owned_sandbox_launcher_test_checkeditedlauncherunits",
       "weight": 1.0
     },
     {
@@ -42573,7 +42681,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_fetchservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L327",
+      "source_location": "L328",
       "target": "internal_runtime_hardened_serving_servingmodeldirectory",
       "weight": 1.0
     },
@@ -42585,7 +42693,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_fetchservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L331",
+      "source_location": "L332",
       "target": "internal_runtime_hardened_serving_modelusesnvfp4",
       "weight": 1.0
     },
@@ -42597,7 +42705,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_fetchservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L360",
+      "source_location": "L361",
       "target": "internal_runtime_hardened_serving_compareservingversion",
       "weight": 1.0
     },
@@ -53363,6 +53471,30 @@
       "source_file": "internal/proxy/native_completion.go",
       "source_location": "L48",
       "target": "go_type_sync_once",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "relation": "references",
+      "source": "proxy_qualification",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L38",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_fence",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "relation": "references",
+      "source": "proxy_qualification",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L39",
+      "target": "go_type_net_http_client",
       "weight": 1.0
     },
     {
@@ -127994,7 +128126,43 @@
       "relation": "references",
       "source": "internal_proxy_tool_qualification_test_checkcolorturn",
       "source_file": "internal/proxy/tool_qualification_test.go",
-      "source_location": "L89",
+      "source_location": "L174",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_tool_qualification_test_newqualification",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L42",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_tool_qualification_test_qualificationbody",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L56",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_tool_qualification_test_streampayloads",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L146",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -128040,9 +128208,21 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_proxy_tool_turns_test_runtoolturns",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L138",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_proxy_tool_turns_test_testnativetoolcancellationandrecovery",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L182",
+      "source_location": "L198",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -128054,7 +128234,7 @@
       "relation": "references",
       "source": "internal_proxy_tool_turns_test_testnativetoolterminalevidence",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L156",
+      "source_location": "L172",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -128066,8 +128246,56 @@
       "relation": "references",
       "source": "internal_proxy_tool_turns_test_testnativetoolturns",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L90",
+      "source_location": "L92",
       "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_tool_turns_test_toolturnmodel",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L120",
+      "target": "go_type_sync_atomic_int32",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_tool_turns_test_toolturnmodel",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L120",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_tool_turns_test_toolturnmodel",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L120",
+      "target": "internal_proxy_tool_turns_test_go_proxy_contractfixture",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_tool_turns_test_toolturnmodel",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L120",
+      "target": "proxy_toolturn",
       "weight": 1.0
     },
     {
@@ -129938,7 +130166,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L392",
+      "source_location": "L393",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -129950,7 +130178,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L396",
+      "source_location": "L397",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -129962,7 +130190,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_errearlierownedbinding",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L440",
+      "source_location": "L441",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -129974,7 +130202,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_hardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L428",
+      "source_location": "L429",
       "target": "runtime_parsedlaunchunit",
       "weight": 1.0
     },
@@ -129986,7 +130214,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_hardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L428",
+      "source_location": "L429",
       "target": "runtime_serverflags",
       "weight": 1.0
     },
@@ -129998,7 +130226,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_hasstatekeys",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L284",
+      "source_location": "L285",
       "target": "go_type_encoding_json_rawmessage",
       "weight": 1.0
     },
@@ -130010,7 +130238,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_hasstatelayertypes",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L293",
+      "source_location": "L294",
       "target": "go_type_encoding_json_rawmessage",
       "weight": 1.0
     },
@@ -130022,7 +130250,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L48",
+      "source_location": "L49",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -130034,7 +130262,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L48",
+      "source_location": "L49",
       "target": "runtime_parsedlaunchunit",
       "weight": 1.0
     },
@@ -130046,7 +130274,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L48",
+      "source_location": "L49",
       "target": "runtime_serverflags",
       "weight": 1.0
     },
@@ -130058,7 +130286,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_readhardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L409",
+      "source_location": "L410",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -130070,7 +130298,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_servingmodeldirectory",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L365",
+      "source_location": "L366",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -130370,7 +130598,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_toolchoicenvfp4",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L108",
+      "source_location": "L109",
       "target": "go_type_encoding_json_rawmessage",
       "weight": 1.0
     },
@@ -133932,6 +134160,90 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_runtime_owned_sandbox_launcher_test_checkeditedlauncherunits",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L97",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_sandbox_launcher_test_checkeditedlauncherunits",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L97",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_sandbox_launcher_test_checklauncherunit",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L58",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_sandbox_launcher_test_checklauncherunit",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L58",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_sandbox_launcher_test_checkparsedlauncher",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L80",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_sandbox_launcher_test_checkparsedlauncher",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L80",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_sandbox_launcher_test_checkparsedlauncher",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L80",
+      "target": "runtime_parsedlaunchunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_runtime_owned_sandbox_launcher_test_launcherprofile",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
       "source_location": "L15",
@@ -133946,7 +134258,7 @@
       "relation": "references",
       "source": "internal_runtime_owned_sandbox_launcher_test_testloadedsandboxlaunchercommandmustmatch",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L134",
+      "source_location": "L152",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -133958,7 +134270,7 @@
       "relation": "references",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherkeepsearlierunits",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L96",
+      "source_location": "L114",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -133970,7 +134282,7 @@
       "relation": "references",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlaunchermustbetrusted",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L112",
+      "source_location": "L130",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -133982,7 +134294,7 @@
       "relation": "references",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrefusesunusabledirectories",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L148",
+      "source_location": "L166",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -133994,7 +134306,7 @@
       "relation": "references",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrenderandparse",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L32",
+      "source_location": "L34",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -162024,6 +162336,18 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "proxy_colorturn_add",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L114",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "proxy_comfyuiadapter_get",
       "source_file": "internal/proxy/comfyui.go",
       "source_location": "L260",
@@ -163584,6 +163908,18 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "proxy_qualification_send",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L73",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "proxy_recordingtransport_roundtrip",
       "source_file": "internal/proxy/upstream_key_test.go",
       "source_location": "L33",
@@ -164738,7 +165074,7 @@
       "relation": "references",
       "source": "runtime_servingversion_less",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L197",
+      "source_location": "L198",
       "target": "runtime_servingversion",
       "weight": 1.0
     },
@@ -165254,7 +165590,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_fetchservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L326",
+      "source_location": "L327",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -165266,7 +165602,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_fetchservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L326",
+      "source_location": "L327",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -181572,6 +181908,18 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "relation": "references",
+      "source": "internal_proxy_tool_qualification_test_newqualification",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L42",
+      "target": "proxy_qualification",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
       "source": "internal_proxy_tool_turns_test_chatserver",
       "source_file": "internal/proxy/tool_turns_test.go",
       "source_location": "L58",
@@ -181588,6 +181936,30 @@
       "source_file": "internal/proxy/tool_turns_test.go",
       "source_location": "L58",
       "target": "proxy_chatstore",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_proxy_tool_turns_test_toolturnmodel",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L120",
+      "target": "go_type_net_http_handlerfunc",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_proxy_tool_turns_test_toolturns",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L100",
+      "target": "proxy_toolturn",
       "weight": 1.0
     },
     {
@@ -181886,7 +182258,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_parseservingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L178",
+      "source_location": "L179",
       "target": "runtime_servingversion",
       "weight": 1.0
     },
@@ -181898,7 +182270,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving_textconfig",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L272",
+      "source_location": "L273",
       "target": "go_type_encoding_json_rawmessage",
       "weight": 1.0
     },
@@ -189086,7 +189458,7 @@
       "relation": "references",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L40",
+      "source_location": "L41",
       "target": "runtime_servingversion",
       "weight": 1.0
     },
@@ -212415,6 +212787,39 @@
       "relation": "contains",
       "source": "internal_proxy_tool_qualification_test",
       "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L111",
+      "target": "proxy_colorturn",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_tool_qualification_test",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L146",
+      "target": "internal_proxy_tool_qualification_test_streampayloads",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_tool_qualification_test",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L174",
+      "target": "internal_proxy_tool_qualification_test_checkcolorturn",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_tool_qualification_test",
+      "source_file": "internal/proxy/tool_qualification_test.go",
       "source_location": "L22",
       "target": "internal_proxy_tool_qualification_test_testqualifytoolgpu",
       "weight": 1.0
@@ -212426,8 +212831,8 @@
       "relation": "contains",
       "source": "internal_proxy_tool_qualification_test",
       "source_file": "internal/proxy/tool_qualification_test.go",
-      "source_location": "L74",
-      "target": "proxy_colormessage",
+      "source_location": "L36",
+      "target": "proxy_qualification",
       "weight": 1.0
     },
     {
@@ -212437,8 +212842,30 @@
       "relation": "contains",
       "source": "internal_proxy_tool_qualification_test",
       "source_file": "internal/proxy/tool_qualification_test.go",
-      "source_location": "L89",
-      "target": "internal_proxy_tool_qualification_test_checkcolorturn",
+      "source_location": "L42",
+      "target": "internal_proxy_tool_qualification_test_newqualification",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_tool_qualification_test",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L56",
+      "target": "internal_proxy_tool_qualification_test_qualificationbody",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_tool_qualification_test",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L97",
+      "target": "proxy_colormessage",
       "weight": 1.0
     },
     {
@@ -212448,7 +212875,40 @@
       "relation": "contains",
       "source": "internal_proxy_tool_turns_test",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L156",
+      "source_location": "L100",
+      "target": "internal_proxy_tool_turns_test_toolturns",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_tool_turns_test",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L120",
+      "target": "internal_proxy_tool_turns_test_toolturnmodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_tool_turns_test",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L138",
+      "target": "internal_proxy_tool_turns_test_runtoolturns",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_tool_turns_test",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L172",
       "target": "internal_proxy_tool_turns_test_testnativetoolterminalevidence",
       "weight": 1.0
     },
@@ -212459,7 +212919,7 @@
       "relation": "contains",
       "source": "internal_proxy_tool_turns_test",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L182",
+      "source_location": "L198",
       "target": "internal_proxy_tool_turns_test_testnativetoolcancellationandrecovery",
       "weight": 1.0
     },
@@ -212504,6 +212964,17 @@
       "source": "internal_proxy_tool_turns_test",
       "source_file": "internal/proxy/tool_turns_test.go",
       "source_location": "L90",
+      "target": "proxy_toolturn",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_tool_turns_test",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L92",
       "target": "internal_proxy_tool_turns_test_testnativetoolturns",
       "weight": 1.0
     },
@@ -215363,7 +215834,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L108",
+      "source_location": "L109",
       "target": "internal_runtime_hardened_serving_toolchoicenvfp4",
       "weight": 1.0
     },
@@ -215374,7 +215845,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L128",
+      "source_location": "L129",
       "target": "internal_runtime_hardened_serving_checkkeyfile",
       "weight": 1.0
     },
@@ -215385,7 +215856,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L139",
+      "source_location": "L140",
       "target": "internal_runtime_hardened_serving_chattemplatesha256",
       "weight": 1.0
     },
@@ -215396,7 +215867,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L157",
+      "source_location": "L158",
       "target": "internal_runtime_hardened_serving_checkchattemplate",
       "weight": 1.0
     },
@@ -215407,7 +215878,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L168",
+      "source_location": "L169",
       "target": "runtime_servingversion",
       "weight": 1.0
     },
@@ -215418,7 +215889,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L178",
+      "source_location": "L179",
       "target": "internal_runtime_hardened_serving_parseservingversion",
       "weight": 1.0
     },
@@ -215429,7 +215900,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L212",
+      "source_location": "L213",
       "target": "internal_runtime_hardened_serving_compareservingversion",
       "weight": 1.0
     },
@@ -215440,7 +215911,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L229",
+      "source_location": "L230",
       "target": "internal_runtime_hardened_serving_modelusesnvfp4",
       "weight": 1.0
     },
@@ -215451,7 +215922,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L261",
+      "source_location": "L262",
       "target": "internal_runtime_hardened_serving_modelhasstatelayers",
       "weight": 1.0
     },
@@ -215462,7 +215933,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L272",
+      "source_location": "L273",
       "target": "internal_runtime_hardened_serving_textconfig",
       "weight": 1.0
     },
@@ -215473,7 +215944,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L284",
+      "source_location": "L285",
       "target": "internal_runtime_hardened_serving_hasstatekeys",
       "weight": 1.0
     },
@@ -215484,7 +215955,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L293",
+      "source_location": "L294",
       "target": "internal_runtime_hardened_serving_hasstatelayertypes",
       "weight": 1.0
     },
@@ -215495,7 +215966,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L305",
+      "source_location": "L306",
       "target": "internal_runtime_hardened_serving_readmodelmetadata",
       "weight": 1.0
     },
@@ -215506,7 +215977,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L365",
+      "source_location": "L366",
       "target": "internal_runtime_hardened_serving_servingmodeldirectory",
       "weight": 1.0
     },
@@ -215517,7 +215988,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L392",
+      "source_location": "L393",
       "target": "internal_runtime_hardened_serving_bindhardenednativelaunch",
       "weight": 1.0
     },
@@ -215528,7 +215999,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L396",
+      "source_location": "L397",
       "target": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "weight": 1.0
     },
@@ -215539,7 +216010,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L409",
+      "source_location": "L410",
       "target": "internal_runtime_hardened_serving_readhardenedsettings",
       "weight": 1.0
     },
@@ -215550,7 +216021,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L428",
+      "source_location": "L429",
       "target": "internal_runtime_hardened_serving_hardenedsettings",
       "weight": 1.0
     },
@@ -215561,7 +216032,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L440",
+      "source_location": "L441",
       "target": "internal_runtime_hardened_serving_errearlierownedbinding",
       "weight": 1.0
     },
@@ -215572,7 +216043,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L48",
+      "source_location": "L49",
       "target": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "weight": 1.0
     },
@@ -215583,7 +216054,7 @@
       "relation": "contains",
       "source": "internal_runtime_hardened_serving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L88",
+      "source_location": "L89",
       "target": "internal_runtime_hardened_serving_checktoolcallmodel",
       "weight": 1.0
     },
@@ -219906,30 +220377,19 @@
       "relation": "contains",
       "source": "internal_runtime_owned_sandbox_launcher_test",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L112",
+      "source_location": "L114",
+      "target": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherkeepsearlierunits",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_sandbox_launcher_test",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L130",
       "target": "internal_runtime_owned_sandbox_launcher_test_testsandboxlaunchermustbetrusted",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_runtime_owned_sandbox_launcher_test",
-      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L134",
-      "target": "internal_runtime_owned_sandbox_launcher_test_testloadedsandboxlaunchercommandmustmatch",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_runtime_owned_sandbox_launcher_test",
-      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L148",
-      "target": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrefusesunusabledirectories",
       "weight": 1.0
     },
     {
@@ -219950,7 +220410,29 @@
       "relation": "contains",
       "source": "internal_runtime_owned_sandbox_launcher_test",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L32",
+      "source_location": "L152",
+      "target": "internal_runtime_owned_sandbox_launcher_test_testloadedsandboxlaunchercommandmustmatch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_sandbox_launcher_test",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L166",
+      "target": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrefusesunusabledirectories",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_sandbox_launcher_test",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L34",
       "target": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrenderandparse",
       "weight": 1.0
     },
@@ -219961,8 +220443,30 @@
       "relation": "contains",
       "source": "internal_runtime_owned_sandbox_launcher_test",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L96",
-      "target": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherkeepsearlierunits",
+      "source_location": "L58",
+      "target": "internal_runtime_owned_sandbox_launcher_test_checklauncherunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_sandbox_launcher_test",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L80",
+      "target": "internal_runtime_owned_sandbox_launcher_test_checkparsedlauncher",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_sandbox_launcher_test",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L97",
+      "target": "internal_runtime_owned_sandbox_launcher_test_checkeditedlauncherunits",
       "weight": 1.0
     },
     {
@@ -250508,7 +251012,7 @@
       "relation": "method",
       "source": "internal_runtime_hardened_serving_go_runtime_systemdmanager",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L326",
+      "source_location": "L327",
       "target": "runtime_systemdmanager_fetchservingversion",
       "weight": 1.0
     },
@@ -255731,6 +256235,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "method",
+      "source": "proxy_colorturn",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L114",
+      "target": "proxy_colorturn_add",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
       "source": "proxy_comfyuibrokenreader",
       "source_file": "internal/proxy/comfyui_test.go",
       "source_location": "L224",
@@ -256582,6 +257097,17 @@
       "source_file": "internal/proxy/contract_integration_test.go",
       "source_location": "L230",
       "target": "proxy_pausedadmission_admitworktokenatcatalog",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "proxy_qualification",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L73",
+      "target": "proxy_qualification_send",
       "weight": 1.0
     },
     {
@@ -258582,7 +259108,7 @@
       "relation": "method",
       "source": "runtime_servingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L197",
+      "source_location": "L198",
       "target": "runtime_servingversion_less",
       "weight": 1.0
     },
@@ -258593,7 +259119,7 @@
       "relation": "method",
       "source": "runtime_servingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L206",
+      "source_location": "L207",
       "target": "runtime_servingversion_string",
       "weight": 1.0
     },
@@ -282285,9 +282811,21 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_proxy_tool_qualification_test_testqualifytoolgpu",
+      "source": "internal_proxy_tool_qualification_test_checkcolorturn",
       "source_file": "internal/proxy/tool_qualification_test.go",
-      "source_location": "L38",
+      "source_location": "L182",
+      "target": "proxy_colorturn_add",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_tool_qualification_test_qualificationbody",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L58",
       "target": "internal_proxy_tool_turns_test_colorrequest",
       "weight": 1.0
     },
@@ -282333,9 +282871,33 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_proxy_tool_turns_test_runtoolturns",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L140",
+      "target": "internal_proxy_contract_integration_test_newcontractfixture",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_tool_turns_test_runtoolturns",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L154",
+      "target": "internal_proxy_tool_qualification_test_checkcolorturn",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_proxy_tool_turns_test_testnativetoolcancellationandrecovery",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L183",
+      "source_location": "L199",
       "target": "internal_proxy_contract_integration_test_newcontractfixture",
       "weight": 1.0
     },
@@ -282347,7 +282909,7 @@
       "relation": "calls",
       "source": "internal_proxy_tool_turns_test_testnativetoolcancellationandrecovery",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L211",
+      "source_location": "L227",
       "target": "internal_proxy_native_finish_test_awaitnative",
       "weight": 1.0
     },
@@ -282359,32 +282921,8 @@
       "relation": "calls",
       "source": "internal_proxy_tool_turns_test_testnativetoolterminalevidence",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L173",
+      "source_location": "L189",
       "target": "internal_proxy_native_completion_test_newterminalfixture",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_proxy_tool_turns_test_testnativetoolturns",
-      "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L136",
-      "target": "internal_proxy_tool_qualification_test_checkcolorturn",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_proxy_tool_turns_test_testnativetoolturns",
-      "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L93",
-      "target": "internal_proxy_contract_integration_test_newcontractfixture",
       "weight": 1.0
     },
     {
@@ -284939,7 +285477,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L399",
+      "source_location": "L400",
       "target": "internal_runtime_external_launch_readlaunchsources",
       "weight": 1.0
     },
@@ -284951,7 +285489,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_bindhardenednativelaunch_c863bb",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L403",
+      "source_location": "L404",
       "target": "internal_runtime_native_model_inspectqualifiednativelaunch_f9edb4",
       "weight": 1.0
     },
@@ -284963,7 +285501,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_chattemplatesha256",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L140",
+      "source_location": "L141",
       "target": "internal_runtime_paths_trustpath",
       "weight": 1.0
     },
@@ -284975,7 +285513,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_chattemplatesha256",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L142",
+      "source_location": "L143",
       "target": "internal_runtime_environment_reasontext",
       "weight": 1.0
     },
@@ -284987,7 +285525,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_chattemplatesha256",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L142",
+      "source_location": "L143",
       "target": "internal_runtime_resource_limits_markbindingread",
       "weight": 1.0
     },
@@ -284999,7 +285537,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_checkkeyfile",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L129",
+      "source_location": "L130",
       "target": "internal_runtime_paths_trustpath",
       "weight": 1.0
     },
@@ -285011,7 +285549,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_checkkeyfile",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L130",
+      "source_location": "L131",
       "target": "internal_runtime_environment_reasontext",
       "weight": 1.0
     },
@@ -285023,7 +285561,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_checkkeyfile",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L130",
+      "source_location": "L131",
       "target": "internal_runtime_resource_limits_markbindingread",
       "weight": 1.0
     },
@@ -285035,7 +285573,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L51",
+      "source_location": "L52",
       "target": "runtime_launchproblems_add",
       "weight": 1.0
     },
@@ -285047,7 +285585,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_qualifyhardenedserving",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L83",
+      "source_location": "L84",
       "target": "runtime_launchproblems_err",
       "weight": 1.0
     },
@@ -285059,7 +285597,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_readhardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L410",
+      "source_location": "L411",
       "target": "internal_runtime_external_launch_parseexternallaunchsources",
       "weight": 1.0
     },
@@ -285071,7 +285609,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_readhardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L415",
+      "source_location": "L416",
       "target": "internal_runtime_native_launch_splitexecwords",
       "weight": 1.0
     },
@@ -285083,7 +285621,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_readhardenedsettings",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L418",
+      "source_location": "L419",
       "target": "internal_runtime_native_launch_parseservercommand",
       "weight": 1.0
     },
@@ -285095,7 +285633,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_servingmodeldirectory",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L369",
+      "source_location": "L370",
       "target": "internal_runtime_external_launch_readlaunchsources",
       "weight": 1.0
     },
@@ -285107,7 +285645,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_servingmodeldirectory",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L373",
+      "source_location": "L374",
       "target": "internal_runtime_external_launch_parseexternallaunchsources",
       "weight": 1.0
     },
@@ -285119,7 +285657,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_servingmodeldirectory",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L377",
+      "source_location": "L378",
       "target": "internal_runtime_native_launch_splitexecwords",
       "weight": 1.0
     },
@@ -285131,7 +285669,7 @@
       "relation": "calls",
       "source": "internal_runtime_hardened_serving_servingmodeldirectory",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L381",
+      "source_location": "L382",
       "target": "internal_runtime_native_launch_parseservercommand",
       "weight": 1.0
     },
@@ -291045,6 +291583,42 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_runtime_owned_sandbox_launcher_test_checkeditedlauncherunits",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L106",
+      "target": "internal_runtime_owned_launch_parseownedlaunchunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_sandbox_launcher_test_checklauncherunit",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L68",
+      "target": "internal_runtime_owned_launch_ownedexecutable",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_sandbox_launcher_test_checkparsedlauncher",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L82",
+      "target": "internal_runtime_owned_launch_ownedexecutable",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_launcherprofile",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
       "source_location": "L25",
@@ -291059,7 +291633,7 @@
       "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_testloadedsandboxlaunchercommandmustmatch",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L140",
+      "source_location": "L158",
       "target": "internal_runtime_native_model_checkloadedlaunch",
       "weight": 1.0
     },
@@ -291071,8 +291645,8 @@
       "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherkeepsearlierunits",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L106",
-      "target": "internal_runtime_owned_launch_parseownedlaunchunit",
+      "source_location": "L117",
+      "target": "internal_runtime_owned_launch_renderownedunit",
       "weight": 1.0
     },
     {
@@ -291083,31 +291657,7 @@
       "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherkeepsearlierunits",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L99",
-      "target": "internal_runtime_owned_launch_renderownedunit",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlaunchermustbetrusted",
-      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L114",
-      "target": "internal_runtime_owned_launch_renderownedunit",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlaunchermustbetrusted",
-      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L118",
+      "source_location": "L124",
       "target": "internal_runtime_owned_launch_parseownedlaunchunit",
       "weight": 1.0
     },
@@ -291119,7 +291669,31 @@
       "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlaunchermustbetrusted",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L129",
+      "source_location": "L132",
+      "target": "internal_runtime_owned_launch_renderownedunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlaunchermustbetrusted",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L136",
+      "target": "internal_runtime_owned_launch_parseownedlaunchunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlaunchermustbetrusted",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L147",
       "target": "internal_runtime_native_launch_qualifyparsedlaunch",
       "weight": 1.0
     },
@@ -291131,7 +291705,7 @@
       "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrefusesunusabledirectories",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L153",
+      "source_location": "L171",
       "target": "internal_runtime_owned_launch_renderownedunit",
       "weight": 1.0
     },
@@ -291143,7 +291717,7 @@
       "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrenderandparse",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L41",
+      "source_location": "L42",
       "target": "internal_runtime_owned_launch_renderownedunit",
       "weight": 1.0
     },
@@ -291155,19 +291729,7 @@
       "relation": "calls",
       "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrenderandparse",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L53",
-      "target": "internal_runtime_owned_launch_ownedexecutable",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_runtime_owned_sandbox_launcher_test_testsandboxlauncherrenderandparse",
-      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L63",
+      "source_location": "L48",
       "target": "internal_runtime_owned_launch_parseownedlaunchunit",
       "weight": 1.0
     },
@@ -326849,10 +327411,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "cb2d92c70d90e18c974875c3eb453228b0228a4fb75343d75edac20b671589e7",
+    "content_sha256": "f36bf4a753ee9a2453db356b21ec53e61995489f0220d5c7ee87f471501fb400",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "d44d0a8ef4ac445a622e296e5fcc8c8c413d4d54cd139c267f22954857fdaf71",
+    "source_sha256": "cc4bab3c84a8df1edf15f8211479c88be613d3a66ed618dbed8a83742967a98f",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -327845,7 +328407,7 @@
       "label": "SystemdManager",
       "norm_label": "systemdmanager",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L326"
+      "source_location": "L327"
     },
     {
       "_callable": true,
@@ -330097,7 +330659,19 @@
       "label": "colorMessage",
       "norm_label": "colormessage",
       "source_file": "internal/proxy/tool_qualification_test.go",
-      "source_location": "L74"
+      "source_location": "L97"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "proxy_colorturn",
+      "label": "colorTurn",
+      "norm_label": "colorturn",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L111"
     },
     {
       "_callable": true,
@@ -330629,6 +331203,18 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "proxy_qualification",
+      "label": "qualification",
+      "norm_label": "qualification",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L36"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "proxy_recordingtransport",
       "label": "recordingTransport",
       "norm_label": "recordingtransport",
@@ -330798,6 +331384,18 @@
       "norm_label": "terminalfixture",
       "source_file": "internal/proxy/native_completion_test.go",
       "source_location": "L102"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "proxy_toolturn",
+      "label": "toolTurn",
+      "norm_label": "toolturn",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L90"
     },
     {
       "_callable": true,
@@ -331685,7 +332283,7 @@
       "label": "servingVersion",
       "norm_label": "servingversion",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L168"
+      "source_location": "L169"
     },
     {
       "_callable": true,
@@ -354877,7 +355475,40 @@
       "label": "checkColorTurn()",
       "norm_label": "checkcolorturn()",
       "source_file": "internal/proxy/tool_qualification_test.go",
-      "source_location": "L89"
+      "source_location": "L174"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_tool_qualification_test_newqualification",
+      "label": "newQualification()",
+      "norm_label": "newqualification()",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L42"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_tool_qualification_test_qualificationbody",
+      "label": "qualificationBody()",
+      "norm_label": "qualificationbody()",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L56"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_tool_qualification_test_streampayloads",
+      "label": "streamPayloads()",
+      "norm_label": "streampayloads()",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L146"
     },
     {
       "_callable": true,
@@ -354917,11 +355548,22 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_proxy_tool_turns_test_runtoolturns",
+      "label": "runToolTurns()",
+      "norm_label": "runtoolturns()",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L138"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_proxy_tool_turns_test_testnativetoolcancellationandrecovery",
       "label": "TestNativeToolCancellationAndRecovery()",
       "norm_label": "testnativetoolcancellationandrecovery()",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L182"
+      "source_location": "L198"
     },
     {
       "_callable": true,
@@ -354932,7 +355574,7 @@
       "label": "TestNativeToolTerminalEvidence()",
       "norm_label": "testnativetoolterminalevidence()",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L156"
+      "source_location": "L172"
     },
     {
       "_callable": true,
@@ -354943,7 +355585,29 @@
       "label": "TestNativeToolTurns()",
       "norm_label": "testnativetoolturns()",
       "source_file": "internal/proxy/tool_turns_test.go",
-      "source_location": "L90"
+      "source_location": "L92"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_tool_turns_test_toolturnmodel",
+      "label": "toolTurnModel()",
+      "norm_label": "toolturnmodel()",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L120"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_tool_turns_test_toolturns",
+      "label": "toolTurns()",
+      "norm_label": "toolturns()",
+      "source_file": "internal/proxy/tool_turns_test.go",
+      "source_location": "L100"
     },
     {
       "_callable": true,
@@ -357451,7 +358115,7 @@
       "label": "BindHardenedNativeLaunch()",
       "norm_label": "bindhardenednativelaunch()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L392"
+      "source_location": "L393"
     },
     {
       "_callable": true,
@@ -357462,7 +358126,7 @@
       "label": "bindHardenedNativeLaunch()",
       "norm_label": "bindhardenednativelaunch()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L396"
+      "source_location": "L397"
     },
     {
       "_callable": true,
@@ -357473,7 +358137,7 @@
       "label": "ChatTemplateSHA256()",
       "norm_label": "chattemplatesha256()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L139"
+      "source_location": "L140"
     },
     {
       "_callable": true,
@@ -357484,7 +358148,7 @@
       "label": "checkChatTemplate()",
       "norm_label": "checkchattemplate()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L157"
+      "source_location": "L158"
     },
     {
       "_callable": true,
@@ -357495,7 +358159,7 @@
       "label": "checkKeyFile()",
       "norm_label": "checkkeyfile()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L128"
+      "source_location": "L129"
     },
     {
       "_callable": true,
@@ -357506,7 +358170,7 @@
       "label": "checkToolCallModel()",
       "norm_label": "checktoolcallmodel()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L88"
+      "source_location": "L89"
     },
     {
       "_callable": true,
@@ -357517,7 +358181,7 @@
       "label": "compareServingVersion()",
       "norm_label": "compareservingversion()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L212"
+      "source_location": "L213"
     },
     {
       "_callable": true,
@@ -357528,7 +358192,7 @@
       "label": "errEarlierOwnedBinding()",
       "norm_label": "errearlierownedbinding()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L440"
+      "source_location": "L441"
     },
     {
       "_callable": true,
@@ -357539,7 +358203,7 @@
       "label": "hardenedSettings()",
       "norm_label": "hardenedsettings()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L428"
+      "source_location": "L429"
     },
     {
       "_callable": true,
@@ -357550,7 +358214,7 @@
       "label": "hasStateKeys()",
       "norm_label": "hasstatekeys()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L284"
+      "source_location": "L285"
     },
     {
       "_callable": true,
@@ -357561,7 +358225,7 @@
       "label": "hasStateLayerTypes()",
       "norm_label": "hasstatelayertypes()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L293"
+      "source_location": "L294"
     },
     {
       "_callable": true,
@@ -357572,7 +358236,7 @@
       "label": "ModelHasStateLayers()",
       "norm_label": "modelhasstatelayers()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L261"
+      "source_location": "L262"
     },
     {
       "_callable": true,
@@ -357583,7 +358247,7 @@
       "label": "modelUsesNVFP4()",
       "norm_label": "modelusesnvfp4()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L229"
+      "source_location": "L230"
     },
     {
       "_callable": true,
@@ -357594,7 +358258,7 @@
       "label": "parseServingVersion()",
       "norm_label": "parseservingversion()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L178"
+      "source_location": "L179"
     },
     {
       "_callable": true,
@@ -357605,7 +358269,7 @@
       "label": "qualifyHardenedServing()",
       "norm_label": "qualifyhardenedserving()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L48"
+      "source_location": "L49"
     },
     {
       "_callable": true,
@@ -357616,7 +358280,7 @@
       "label": "readHardenedSettings()",
       "norm_label": "readhardenedsettings()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L409"
+      "source_location": "L410"
     },
     {
       "_callable": true,
@@ -357627,7 +358291,7 @@
       "label": "readModelMetadata()",
       "norm_label": "readmodelmetadata()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L305"
+      "source_location": "L306"
     },
     {
       "_callable": true,
@@ -357638,7 +358302,7 @@
       "label": "servingModelDirectory()",
       "norm_label": "servingmodeldirectory()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L365"
+      "source_location": "L366"
     },
     {
       "_callable": true,
@@ -357902,7 +358566,7 @@
       "label": "textConfig()",
       "norm_label": "textconfig()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L272"
+      "source_location": "L273"
     },
     {
       "_callable": true,
@@ -357913,7 +358577,7 @@
       "label": "toolChoiceNVFP4()",
       "norm_label": "toolchoicenvfp4()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L108"
+      "source_location": "L109"
     },
     {
       "_callable": true,
@@ -361682,6 +362346,39 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_runtime_owned_sandbox_launcher_test_checkeditedlauncherunits",
+      "label": "checkEditedLauncherUnits()",
+      "norm_label": "checkeditedlauncherunits()",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L97"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_sandbox_launcher_test_checklauncherunit",
+      "label": "checkLauncherUnit()",
+      "norm_label": "checklauncherunit()",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L58"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_sandbox_launcher_test_checkparsedlauncher",
+      "label": "checkParsedLauncher()",
+      "norm_label": "checkparsedlauncher()",
+      "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
+      "source_location": "L80"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_runtime_owned_sandbox_launcher_test_launcherprofile",
       "label": "launcherProfile()",
       "norm_label": "launcherprofile()",
@@ -361697,7 +362394,7 @@
       "label": "TestLoadedSandboxLauncherCommandMustMatch()",
       "norm_label": "testloadedsandboxlaunchercommandmustmatch()",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L134"
+      "source_location": "L152"
     },
     {
       "_callable": true,
@@ -361708,7 +362405,7 @@
       "label": "TestSandboxLauncherKeepsEarlierUnits()",
       "norm_label": "testsandboxlauncherkeepsearlierunits()",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L96"
+      "source_location": "L114"
     },
     {
       "_callable": true,
@@ -361719,7 +362416,7 @@
       "label": "TestSandboxLauncherMustBeTrusted()",
       "norm_label": "testsandboxlaunchermustbetrusted()",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L112"
+      "source_location": "L130"
     },
     {
       "_callable": true,
@@ -361730,7 +362427,7 @@
       "label": "TestSandboxLauncherRefusesUnusableDirectories()",
       "norm_label": "testsandboxlauncherrefusesunusabledirectories()",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L148"
+      "source_location": "L166"
     },
     {
       "_callable": true,
@@ -361741,7 +362438,7 @@
       "label": "TestSandboxLauncherRenderAndParse()",
       "norm_label": "testsandboxlauncherrenderandparse()",
       "source_file": "internal/runtime/owned_sandbox_launcher_test.go",
-      "source_location": "L32"
+      "source_location": "L34"
     },
     {
       "_callable": true,
@@ -383858,6 +384555,17 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "proxy_colorturn_add",
+      "label": ".add()",
+      "norm_label": ".add()",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L114"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "proxy_comfyuiadapter_get",
       "label": ".get()",
       "norm_label": ".get()",
@@ -384754,6 +385462,17 @@
       "norm_label": ".admitworktokenatcatalog()",
       "source_file": "internal/proxy/contract_integration_test.go",
       "source_location": "L230"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "proxy_qualification_send",
+      "label": ".send()",
+      "norm_label": ".send()",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L73"
     },
     {
       "_callable": true,
@@ -386887,7 +387606,7 @@
       "label": ".less()",
       "norm_label": ".less()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L197"
+      "source_location": "L198"
     },
     {
       "_callable": true,
@@ -386898,7 +387617,7 @@
       "label": ".String()",
       "norm_label": ".string()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L206"
+      "source_location": "L207"
     },
     {
       "_callable": true,
@@ -387217,7 +387936,7 @@
       "label": ".fetchServingVersion()",
       "norm_label": ".fetchservingversion()",
       "source_file": "internal/runtime/hardened_serving.go",
-      "source_location": "L326"
+      "source_location": "L327"
     },
     {
       "_callable": true,
@@ -399090,6 +399809,22 @@
     },
     {
       "_go_fields": {
+        "proxy_qualification": {
+          "client": "net/http.Client",
+          "fence": "github.com/mickey-kras/llm-workload-supervisor/internal/control.Fence"
+        }
+      },
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_tool_qualification_test",
+      "label": "tool_qualification_test.go",
+      "norm_label": "tool_qualification_test.go",
+      "source_file": "internal/proxy/tool_qualification_test.go",
+      "source_location": "L1"
+    },
+    {
+      "_go_fields": {
         "proxy_terminalerrorbody": {
           "once": "sync.Once"
         }
@@ -405472,16 +406207,6 @@
       "label": "server_test.go",
       "norm_label": "server_test.go",
       "source_file": "internal/proxy/server_test.go",
-      "source_location": "L1"
-    },
-    {
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
-      "id": "internal_proxy_tool_qualification_test",
-      "label": "tool_qualification_test.go",
-      "norm_label": "tool_qualification_test.go",
-      "source_file": "internal/proxy/tool_qualification_test.go",
       "source_location": "L1"
     },
     {
