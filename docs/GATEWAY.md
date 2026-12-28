@@ -22,14 +22,14 @@ The tests use an operator fixture, SQLite and a local model fixture. They check 
 
 ## Run on Ubuntu
 
-1. Complete the [tool test](TOOL-CALLING.md). Stop the trusted proxy. Keep the `coding` workload, the `local-coder` alias and the same private state.
+1. Complete the [tool test](TOOL-CALLING.md). Stop the trusted proxy. Keep the workload, the served model name and the same private state. Keep `LWS_WORKLOAD` and `LWS_MODEL` if you set them for the tool test. The gateway then accepts only that model and starts only that workload.
 2. Configure the [local operator](OPERATIONS.md#local-operator-protocol) for this release. Run the broker under the operator account. A separate broker host needs a trusted local process on the GPU host to call the operator. Never expose operator stdin or the database over the network.
 3. Prepare three different [private keys](INTEGRATION.md#trusted-adapter-ingress). Each file must hold 64 random lowercase hex digits. Give the agent only a private copy of the client key. Keep the execution and completion keys on the GPU host.
 4. Set the variables below to absolute paths. Use the bound loopback endpoint for `UPSTREAM`. Run the proxy as the service account.
 
 ```sh
 "$PROXY" -state "$STATE" -listen 127.0.0.1:9180 -upstream "$UPSTREAM" \
-  -workload coding -execute-route POST:/v1/chat/completions \
+  -workload "${LWS_WORKLOAD:-coding}" -execute-route POST:/v1/chat/completions \
   -require-supervisor-lease -ingress-mode adapter \
   -execution-credential-file "$LWS_EXECUTION_FILE" \
   -completion-credential-file "$COMPLETION_FILE"
@@ -44,7 +44,7 @@ LWS_SERVE_GATEWAY=1 go test -count=1 -timeout=0 -v -run '^TestServeGateway$' ./e
 
 The server listens on `127.0.0.1:8787`. Only `POST /v1/chat/completions` is available. Model discovery and management have no public route. Remove the active client key file to revoke new requests. Restart with a new key to grant access again.
 
-By default, select `coding` before the test. Set `LWS_ALLOW_COLD_START=1` on the test server to let the broker start the workload from Idle. The broker reads status for every request. It sends the complete observed precondition with `activate-workload`. For an active target, only a matching, healthy, open generation can supply the committed fence in a deferred response.
+By default, select the workload before the test. Set `LWS_ALLOW_COLD_START=1` on the test server to let the broker start the workload from Idle. The broker reads status for every request. It sends the complete observed precondition with `activate-workload`. For an active target, only a matching, healthy, open generation can supply the committed fence in a deferred response.
 
 With `-require-supervisor-lease`, the proxy blocks execution if ownership changes to User after that check. Without the option, the original User path stays available. The broker cannot switch from media or training. It does not retry after a stale fence, timeout, cancellation or failed recovery.
 

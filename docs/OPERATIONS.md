@@ -175,22 +175,32 @@ A managed launch can have a `serving` object in its owned launch. Without the ob
 | `--max-num-seqs` | Not set, or `64` for a hybrid model | `maxNumSeqs`: 1 to 64 |
 | `--max-num-batched-tokens` | Not set | `maxNumBatchedTokens`: 256 to 65536. This is the chunked prefill budget |
 | `--tokenizer-mode` | Not set | `tokenizerMode`: `hf` only |
-| `--enable-auto-tool-choice` and `--tool-call-parser` | Off | `toolCallParser` accepts only `qwen3_coder` |
+| `--enable-auto-tool-choice` and `--tool-call-parser` | Off | `toolCallParser`: the tested parser of the model |
 | `--reasoning-parser` | The parser of the model, if we tested one | `reasoningParser`. Setup sets it. Rendered last |
 
 Some models write their reasoning before the answer. Without a reasoning parser, vLLM puts that reasoning in the answer. Setup reads the model architecture and selects a parser that is part of vLLM. The parser moves the reasoning to a different field of the response.
 
-Setup uses `muse_glimmer` for Muse Glimmer and `qwen4` for Qwen4 MoE. A different model gets no reasoning parser. Neither reasoning parser applies to the tool model. The supervisor refuses parser plugins, because a plugin is Python code.
+Setup uses `muse_glimmer` for Muse Glimmer, `qwen3` for Qwen3.8 and `qwen4` for Qwen4 MoE. A different model gets no reasoning parser. The supervisor refuses parser plugins, because a plugin is Python code.
 
 A workload from an earlier release keeps its launch. To add the parser, open the settings of the workload, select **Use installation** and finish setup.
 
-**Automatic tool choice** is optional. In Launch details, enable the serving options and select **Enable automatic tool choice for Qwen3.8-27B NVFP4**. To edit a draft, add `"toolCallParser": "qwen3_coder"` to the version 1 `serving` object. Keep the other options. Review both flags before you apply.
+**Automatic tool choice** is optional. In Launch details, enable the serving options and select **Enable automatic tool choice**. The label shows the parser of the selected model. To edit a draft, add `"toolCallParser"` with the parser of the model to the version 1 `serving` object. Keep the other options. Review the flags before you apply.
 
-Use the [Qwen3.8-27B NVFP4 checkpoint](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4) with the checked safetensors files and the approved chat template. The supervisor checks the model architecture and quantization. The NVFP4 version floor is vLLM 0.27.0. This floor alone does not prove that a build supports the model.
+Each model architecture has one tested tool call parser. It operates together with the reasoning parser of the same architecture. The supervisor refuses all other combinations.
 
-Check the model and [built-in parser](https://docs.vllm.ai/en/latest/features/tool_calling/) on the installed build. For an adopted unit, set both flags exactly once. A plugin path is invalid.
+| Model | Architecture in `config.json` | Tool call parser | Reasoning parser |
+| --- | --- | --- | --- |
+| Qwen3.8 | `Qwen3_5ForConditionalGeneration` | `qwen3_coder` | `qwen3` |
+| Qwen4 MoE | `Qwen4MoeForConditionalGeneration` | `qwen4` | `qwen4` |
+| Muse Glimmer | `MuseGlimmerForConditionalGeneration` | `muse_glimmer` | `muse_glimmer` |
 
-To disable tools, clear the checkbox or remove the field and apply again. For an adopted unit, remove both flags and record the new launch fingerprint. A tool call is a request. Only the client can approve and run it.
+Without its reasoning parser, Qwen3.8 puts its reasoning in the answer, also when it calls a tool. Thus the tool call parser of a model needs the reasoning parser of that model.
+
+Use an NVFP4 checkpoint, for example the [Qwen3.8-27B NVFP4 checkpoint](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4), with the checked safetensors files and the approved chat template. The supervisor checks the model architecture and quantization. The NVFP4 version floor is vLLM 0.27.0. This floor alone does not prove that a build supports the model.
+
+Check the model and [built-in parser](https://docs.vllm.ai/en/latest/features/tool_calling/) on the installed build. For an adopted unit, set the two tool flags and the reasoning parser exactly once. A plugin path is invalid.
+
+To disable tools, clear the checkbox or remove the field and apply again. For an adopted unit, remove the two tool flags and record the new launch fingerprint. A tool call is a request. Only the client can approve and run it.
 
 vLLM picks a tokenizer mode for some model architectures. For Qwen4, vLLM picks `qwen4`. This mode needs Python code from the checkpoint and refuses a Jinja chat template. Thus the chat endpoint answers 400.
 

@@ -9,7 +9,7 @@ Use [OpenCode v2.6.7](https://github.com/anomalyco/opencode/releases/tag/v2.6.7)
 | Provider | `supervised` with `@opencode/ai/providers/openai-compatible` |
 | Base URL | `http://127.0.0.1:8787/v1` on the client. On a separate host, forward only the [gateway](GATEWAY.md) over an authenticated private channel |
 | Credential | `{env:LWS_GATEWAY_TOKEN}` for the read-only client. The live test reads the client copy from `LWS_CLIENT_FILE` |
-| Model | Select `supervised/coder`. The request uses the exact model ID `local-coder` |
+| Model | Select `supervised/coder`. The request uses the exact model ID `local-coder`. In a live test, `LWS_MODEL` replaces this ID with the served model name of the deployment |
 | Limits | 32768 tokens of context, 4096 tokens of output. Use the same limits on the server |
 | Capabilities | Text input, text output and function calls. No model discovery |
 | Timeouts | 300000 ms for headers, 60000 ms between chunks, 600000 ms total. The gateway allows 240 seconds per turn |
@@ -77,7 +77,7 @@ Record each case below. Keep only versions, elapsed time, counts, status and the
 
 | Case | Required result |
 | --- | --- |
-| Cold start | Idle refuses a start by default. With explicit permission, the broker starts only `coding` |
+| Cold start | Idle refuses a start by default. With explicit permission, the broker starts only the configured workload |
 | Busy or recovery | A media job, trainer, User ownership or failed recovery leaves the current workload unchanged |
 | Offline | Stop the test gateway before a request. Stop the client at its deadline. No other provider receives the request |
 | Invalid key | A different test key gets 401 before activation |
