@@ -54,12 +54,7 @@ func qualifyHardenedServing(flags serverFlags, unit parsedLaunchUnit, n control.
 	if flags.loadFormat != "safetensors" {
 		problems.add(fmt.Errorf("%w: vLLM requires --load-format safetensors", ErrLaunchUnsupported))
 	}
-	if n.Owned != nil && flags.toolCallParser != n.Owned.Serving.ToolCallParser {
-		problems.add(fmt.Errorf("%w: the tool call parser differs from the recorded selection", ErrLaunchChanged))
-	}
-	if flags.toolCallParser != "" {
-		problems.add(checkToolCallModel(flags.model, flags.toolCallParser))
-	}
+	problems.add(checkParserSelection(flags, n))
 	switch {
 	case flags.chatTemplate == "":
 		problems.add(fmt.Errorf("%w: vLLM requires --chat-template with a template file", ErrLaunchUnsupported))
@@ -82,6 +77,25 @@ func qualifyHardenedServing(flags serverFlags, unit parsedLaunchUnit, n control.
 		problems.add(checkKeyFile(n.EnvironmentFile))
 	}
 	return problems.err()
+}
+
+// checkParserSelection requires the recorded tool call parser. A tested
+// parser must be the parser of the model. An untested selection has no model
+// rule, so both of its parsers must be the recorded ones.
+func checkParserSelection(flags serverFlags, n control.NativeModel) error {
+	if n.Owned != nil && flags.toolCallParser != n.Owned.Serving.ToolCallParser {
+		return fmt.Errorf("%w: the tool call parser differs from the recorded selection", ErrLaunchChanged)
+	}
+	if flags.untestedParsers {
+		if flags.reasoningParser != n.Owned.Serving.ReasoningParser {
+			return fmt.Errorf("%w: the reasoning parser differs from the recorded selection", ErrLaunchChanged)
+		}
+		return nil
+	}
+	if flags.toolCallParser != "" {
+		return checkToolCallModel(flags.model, flags.toolCallParser)
+	}
+	return nil
 }
 
 // The served alias is arbitrary. Check the actual model's architecture and
@@ -379,7 +393,7 @@ func servingModelDirectory(n control.NativeModel) (string, error) {
 	if len(args) < 3 {
 		return "", ErrLaunchUnsupported
 	}
-	flags, err := parseServerCommand(args, n.Runtime)
+	flags, err := parseModelServerCommand(args, n)
 	if err != nil {
 		return "", err
 	}
@@ -416,7 +430,7 @@ func readHardenedSettings(sources [][]byte, binding *control.NativeModel) {
 	if args := splitExecWords(unit.execStart); len(args) >= 3 {
 		// A launch that does not parse declares no template; the
 		// qualification reports the parse error.
-		if parsed, err := parseServerCommand(args, binding.Runtime); err == nil {
+		if parsed, err := parseModelServerCommand(args, *binding); err == nil {
 			flags = parsed
 		}
 	}

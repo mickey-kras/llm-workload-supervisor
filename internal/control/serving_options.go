@@ -164,6 +164,10 @@ type ServingOptions struct {
 	// ReasoningParser is empty, which renders nothing, or a tested built-in
 	// parser. Setup sets it from the model architecture.
 	ReasoningParser string `json:"reasoningParser,omitempty"`
+	// UntestedParsers accepts a built-in vLLM parser pair that has no test
+	// with a real model. The owner then names both parsers, and setup
+	// derives none. The installed vLLM must list each name.
+	UntestedParsers bool `json:"untestedParsers,omitempty"`
 }
 
 // UnmarshalJSON decodes the serving options strictly in every decoder and
@@ -214,6 +218,9 @@ func (s ServingOptions) Validate() error {
 // Setup derives the reasoning parser from the model, so a draft can name
 // the tool call parser alone. The launch grammar needs the pair.
 func (s ServingOptions) validateParsers() error {
+	if s.UntestedParsers {
+		return s.validateUntestedParsers()
+	}
 	if s.ToolCallParser != "" && !ValidToolCallParser(s.ToolCallParser) {
 		return errors.New("tool call parser must be a tested built-in parser or unset")
 	}
@@ -224,6 +231,39 @@ func (s ServingOptions) validateParsers() error {
 		return errors.New("the tool call parser and the reasoning parser belong to different models")
 	}
 	return nil
+}
+
+// An untested selection names a tool call parser. The reasoning parser is
+// optional, because some models have none. A tested pair needs no opt-in.
+func (s ServingOptions) validateUntestedParsers() error {
+	if !ValidParserName(s.ToolCallParser) {
+		return errors.New("an untested parser selection needs the name of a built-in tool call parser")
+	}
+	if s.ReasoningParser != "" && !ValidParserName(s.ReasoningParser) {
+		return errors.New("the reasoning parser must be the name of a built-in parser or unset")
+	}
+	if ToolCallParserPairs(s.ToolCallParser, s.ReasoningParser) {
+		return errors.New("this parser pair is tested; remove the untested selection")
+	}
+	return nil
+}
+
+// maxParserNameBytes bounds a built-in parser name.
+const maxParserNameBytes = 40
+
+// ValidParserName reports whether name has the form of a built-in vLLM
+// parser name: a lowercase letter, then lowercase letters, digits, "_" and
+// "-". A path or a plugin module never has this form.
+func ValidParserName(name string) bool {
+	if name == "" || len(name) > maxParserNameBytes || name[0] < 'a' || name[0] > 'z' {
+		return false
+	}
+	for _, c := range []byte(name) {
+		if (c < 'a' || c > 'z') && (c < '0' || c > '9') && c != '_' && c != '-' {
+			return false
+		}
+	}
+	return true
 }
 
 // ValidKVCacheDType accepts an empty value, which selects "auto", and

@@ -57,7 +57,12 @@ func (b Backend) checkServingOptions(ctx context.Context, catalog control.Catalo
 			}
 			helps[executable] = help
 		}
-		if err := help.check(p.NativeModel.Owned.Serving.Args()); err != nil {
+		serving := p.NativeModel.Owned.Serving
+		// An untested name has no other check, so the help must list it.
+		if serving.UntestedParsers && help[control.FlagToolCallParser] == nil {
+			return fmt.Errorf("%w: %s: the vLLM help lists no tool call parsers, so the untested parser has no check", ErrServingOptionUnsupported, p.ID)
+		}
+		if err := help.check(serving.Args()); err != nil {
 			return fmt.Errorf("%w: %s: %w", ErrServingOptionUnsupported, p.ID, err)
 		}
 	}

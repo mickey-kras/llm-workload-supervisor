@@ -284,7 +284,7 @@ func supportedPreCommand(args []string) bool {
 }
 
 func qualifyServerLaunch(args []string, unit parsedLaunchUnit, n control.NativeModel, endpoint *url.URL) error {
-	flags, err := parseServerCommand(args, n.Runtime)
+	flags, err := parseModelServerCommand(args, n)
 	if err != nil {
 		return err
 	}
@@ -338,18 +338,40 @@ type serverFlags struct {
 	chatTemplate    string
 	toolCallParser  string
 	reasoningParser string
+	// untestedParsers accepts each built-in parser name. The qualification
+	// then requires the recorded selection.
+	untestedParsers bool
 	// gpuMemoryPercent is an explicit --gpu-memory-utilization in percent;
 	// 0 when the launch does not set it.
 	gpuMemoryPercent uint32
 }
 
 func parseServerCommand(args []string, runtimeName string) (serverFlags, error) {
-	var flags serverFlags
+	return parseServerCommandWith(args, runtimeName, false)
+}
+
+// parseModelServerCommand parses the launch of n. Only an owned launch with
+// an untested parser selection can name a parser that has no test.
+func parseModelServerCommand(args []string, n control.NativeModel) (serverFlags, error) {
+	return parseServerCommandWith(args, n.Runtime, n.Owned != nil && n.Owned.Serving.UntestedParsers)
+}
+
+func parseServerCommandWith(args []string, runtimeName string, untestedParsers bool) (serverFlags, error) {
+	flags := serverFlags{untestedParsers: untestedParsers}
 	if runtimeName != "vllm" || filepath.Base(args[0]) != "vllm" || len(args) < 3 || args[1] != "serve" {
 		return flags, ErrLaunchUnsupported
 	}
 	flags.model = args[2]
 	return flags.parse(args[3:])
+}
+
+// parserAllowed accepts a tested parser, or each built-in parser name for an
+// untested selection.
+func (f *serverFlags) parserAllowed(name string, tested func(string) bool) bool {
+	if f.untestedParsers {
+		return control.ValidParserName(name)
+	}
+	return tested(name)
 }
 
 func (f *serverFlags) applySwitchFlag(key string) bool {
@@ -384,7 +406,7 @@ func (f *serverFlags) parse(args []string) (serverFlags, error) {
 	if seen[control.FlagEnablePrefixCaching] && seen[control.FlagNoPrefixCaching] {
 		return *f, fmt.Errorf("%w: conflicting options %s and %s", ErrLaunchUnsupported, control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching)
 	}
-	if seen[control.FlagToolCallParser] && !control.ToolCallParserPairs(f.toolCallParser, f.reasoningParser) {
+	if seen[control.FlagToolCallParser] && !f.untestedParsers && !control.ToolCallParserPairs(f.toolCallParser, f.reasoningParser) {
 		return *f, fmt.Errorf("%w: the tool call parser and the reasoning parser belong to different models", ErrLaunchUnsupported)
 	}
 	if seen[control.FlagEnableAutoToolChoice] != seen[control.FlagToolCallParser] {
@@ -458,12 +480,12 @@ func (f *serverFlags) applyServing(key, value string) error {
 			return ErrLaunchUnsupported
 		}
 	case control.FlagToolCallParser:
-		if !control.ValidToolCallParser(value) {
+		if !f.parserAllowed(value, control.ValidToolCallParser) {
 			return ErrLaunchUnsupported
 		}
 		f.toolCallParser = value
 	case control.FlagReasoningParser:
-		if !control.ValidReasoningParser(value) {
+		if !f.parserAllowed(value, control.ValidReasoningParser) {
 			return ErrLaunchUnsupported
 		}
 		f.reasoningParser = value

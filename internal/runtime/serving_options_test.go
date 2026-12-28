@@ -497,3 +497,64 @@ func TestToolCallModelMatchesParser(t *testing.T) {
 		}
 	}
 }
+
+// An untested selection accepts each built-in parser name in the launch of an
+// owned model, and only there.
+func TestUntestedParserLaunchGrammar(t *testing.T) {
+	untested := control.NativeModel{Runtime: "vllm", Owned: &control.OwnedLaunch{Serving: control.ServingOptions{Version: 1, UntestedParsers: true}}}
+	parse := func(n control.NativeModel, options string) (serverFlags, error) {
+		return parseModelServerCommand(strings.Fields("/bin/vllm serve /model "+options), n)
+	}
+	for _, args := range []string{
+		"--enable-auto-tool-choice --tool-call-parser hermes",
+		"--enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser deepseek_r1",
+		"--enable-auto-tool-choice --tool-call-parser granite-20b-fc",
+	} {
+		if _, err := parse(untested, args); err != nil {
+			t.Errorf("untested selection refused %q: %v", args, err)
+		}
+		for name, n := range map[string]control.NativeModel{
+			"tested":  {Runtime: "vllm", Owned: &control.OwnedLaunch{Serving: control.ServingOptions{Version: 1}}},
+			"adopted": {Runtime: "vllm"},
+		} {
+			if _, err := parse(n, args); !errors.Is(err, ErrLaunchUnsupported) {
+				t.Errorf("%s launch accepted %q: %v", name, args, err)
+			}
+		}
+	}
+	for _, args := range []string{
+		"--tool-call-parser hermes",
+		"--enable-auto-tool-choice --tool-call-parser /private/parser.py",
+		"--enable-auto-tool-choice --tool-call-parser ../parser",
+		"--enable-auto-tool-choice --tool-call-parser Hermes",
+		"--enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser a.b",
+		"--enable-auto-tool-choice --tool-call-parser hermes --tool-parser-plugin /private/parser.py",
+		"--enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser-plugin /private/parser.py",
+	} {
+		if _, err := parse(untested, args); !errors.Is(err, ErrLaunchUnsupported) {
+			t.Errorf("untested selection accepted %q: %v", args, err)
+		}
+	}
+}
+
+// An untested selection has no model rule, so the launch must have the
+// recorded parsers.
+func TestUntestedParserSelectionMustMatchRecord(t *testing.T) {
+	record := control.ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "hermes", ReasoningParser: "deepseek_r1"}
+	n := control.NativeModel{Runtime: "vllm", Owned: &control.OwnedLaunch{Serving: record}}
+	for options, changed := range map[string]bool{
+		"--enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser deepseek_r1":  false,
+		"--enable-auto-tool-choice --tool-call-parser hermes":                                 true,
+		"--enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser qwen3":        true,
+		"--enable-auto-tool-choice --tool-call-parser mistral --reasoning-parser deepseek_r1": true,
+		"--reasoning-parser deepseek_r1":                                                      true,
+	} {
+		flags, err := parseModelServerCommand(strings.Fields("/bin/vllm serve /model "+options), n)
+		if err != nil {
+			t.Fatalf("%q: %v", options, err)
+		}
+		if err := checkParserSelection(flags, n); errors.Is(err, ErrLaunchChanged) != changed || (!changed && err != nil) {
+			t.Errorf("%q: selection = %v, want changed %t", options, err, changed)
+		}
+	}
+}
