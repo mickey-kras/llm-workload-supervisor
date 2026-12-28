@@ -39643,6 +39643,18 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "internal_supervisor_model_gate_test_testmodelcheckgateforallamalaunch",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L328",
+      "target": "internal_supervisor_model_gate_test_requiremodelrefusal",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_supervisor_model_gate_test_testmodelcheckgateotherworkloadsandreaderrors",
       "source_file": "internal/supervisor/model_gate_test.go",
       "source_location": "L117",
@@ -159900,6 +159912,18 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_supervisor_model_gate_test_requiremodelrefusal",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L335",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_supervisor_model_gate_test_testmodelcheckgate",
       "source_file": "internal/supervisor/model_gate_test.go",
       "source_location": "L63",
@@ -245818,6 +245842,17 @@
       "source_file": "internal/supervisor/model_gate_test.go",
       "source_location": "L291",
       "target": "internal_supervisor_model_gate_test_testmodelcheckgateforallamalaunch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_supervisor_model_gate_test",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L335",
+      "target": "internal_supervisor_model_gate_test_requiremodelrefusal",
       "weight": 1.0
     },
     {
@@ -335436,10 +335471,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "0e2633d990aa141c4bd846d5e3c11a71ee680f813ec112f030f1fb36abd699fe",
+    "content_sha256": "9975a8b8f5474fd046b42b8b6a7e69b87c1265a8d66a54409bf937e4f244ef29",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "a622b9df1115bed10ae525baebff611f7a52abf88f880b3583f877f4837e2e74",
+    "source_sha256": "20f1d664409673153a477f940efc6501265072c6c686b541e34b2783625ce692",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -389762,6 +389797,17 @@
       "norm_label": "llamagatecontroller()",
       "source_file": "internal/supervisor/model_gate_test.go",
       "source_location": "L258"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_supervisor_model_gate_test_requiremodelrefusal",
+      "label": "requireModelRefusal()",
+      "norm_label": "requiremodelrefusal()",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L335"
     },
     {
       "_callable": true,
