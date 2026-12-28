@@ -37,6 +37,13 @@ const gpuQueryTimeout time.Duration = 15 * time.Second
 // SIGTERM before it checks the GPU again. It never sends SIGKILL.
 const gpuCloseGrace time.Duration = 5 * time.Second
 
+// lightGPUUseMiB is the most GPU memory that the programs outside the
+// supervised cgroups can hold in total and still count as light desktop
+// use. Light use never blocks a start and never fails a release check:
+// capacity admission decides whether the model fits beside it. Four desktop
+// programs on the Ubuntu test host held 211 MiB in total.
+const lightGPUUseMiB uint64 = 1024
+
 // computeAppsQuery is the one compute process query. The release checks and
 // the start check all use it.
 var computeAppsQuery = []string{"--query-compute-apps=pid,process_name,used_memory", "--format=csv,noheader,nounits", "-i"}
@@ -304,10 +311,17 @@ func (h gpuProcessHost) describe(app computeApp) GPUProcess {
 // read because it is not visible counts as unsupervised: it can be in
 // another PID namespace. Any other read failure fails the check.
 func (m *SystemdManager) unsupervisedGPUProcesses(ctx context.Context, p control.WorkloadProfile) (string, []GPUProcess, error) {
+	device, _, found, err := m.gpuProcesses(ctx, p)
+	return device, found, err
+}
+
+// gpuProcesses runs the compute process query on the GPU of p. It returns
+// the number of processes in supervised cgroups and the other processes.
+func (m *SystemdManager) gpuProcesses(ctx context.Context, p control.WorkloadProfile) (string, int, []GPUProcess, error) {
 	device := m.gpuDevice(p)
 	apps, err := m.computeApps(ctx, device)
 	if err != nil {
-		return device, nil, err
+		return device, 0, nil, err
 	}
 	var found []GPUProcess
 	for _, app := range apps {
@@ -316,17 +330,32 @@ func (m *SystemdManager) unsupervisedGPUProcesses(ctx context.Context, p control
 		case err == nil && m.supervisedCgroup(group):
 			continue
 		case err != nil && !errors.Is(err, os.ErrNotExist):
-			return device, nil, gpuCheckFailure(fmt.Sprintf("the cgroup of GPU process %d could not be read", app.pid), err)
+			return device, 0, nil, gpuCheckFailure(fmt.Sprintf("the cgroup of GPU process %d could not be read", app.pid), err)
 		}
 		found = append(found, m.gpuHost.describe(app))
 	}
-	return device, found, nil
+	return device, len(apps) - len(found), found, nil
+}
+
+// lightGPUUse reports whether the unsupervised processes are light desktop
+// use: each has a known memory use, and the total is at most
+// lightGPUUseMiB. A process with an unknown memory use is never light.
+func lightGPUUse(found []GPUProcess) bool {
+	var total uint64
+	for _, p := range found {
+		if !p.MemoryKnown || p.UsedMiB > lightGPUUseMiB {
+			return false
+		}
+		total += p.UsedMiB
+	}
+	return total <= lightGPUUseMiB
 }
 
 // CheckGPUFree is the check before each start, of a service or a trainer.
 // It lists the compute processes on the target GPU and ignores those in
-// supervised cgroups. Any other process blocks the start with a
-// GPUInUseError. A failed or timed-out query blocks it with a
+// supervised cgroups. Light desktop use by other processes does not block
+// the start. Heavier use, or a process with an unknown memory use, blocks
+// it with a GPUInUseError. A failed or timed-out query blocks it with a
 // GPUCheckError. A running supervised workload is not affected.
 func (m *SystemdManager) CheckGPUFree(ctx context.Context, workload control.Workload) error {
 	p, ok := m.config.Catalog.Profile(workload)
@@ -341,7 +370,7 @@ func (m *SystemdManager) checkProfileGPUFree(ctx context.Context, p control.Work
 	if err != nil {
 		return err
 	}
-	if len(found) != 0 {
+	if !lightGPUUse(found) {
 		return &GPUInUseError{Device: device, Processes: found}
 	}
 	return nil
@@ -416,14 +445,15 @@ func (m *SystemdManager) findGPUProcess(ctx context.Context, p control.WorkloadP
 	return nil, nil
 }
 
-// gpuIdle requires no compute process at all on the GPU of p. The release
-// checks use it: they prove release, so supervised processes count too.
+// gpuIdle requires no supervised compute process on the GPU of p, and no
+// more than light desktop use by other processes. The release checks use
+// it: they prove release, so supervised processes count too.
 func (m *SystemdManager) gpuIdle(ctx context.Context, p control.WorkloadProfile) error {
-	apps, err := m.computeApps(ctx, m.gpuDevice(p))
+	_, supervised, found, err := m.gpuProcesses(ctx, p)
 	if err != nil {
 		return err
 	}
-	if len(apps) != 0 {
+	if supervised != 0 || !lightGPUUse(found) {
 		return errors.New("GPU compute processes remain")
 	}
 	return nil

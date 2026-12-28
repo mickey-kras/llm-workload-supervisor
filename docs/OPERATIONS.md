@@ -606,11 +606,21 @@ Status and mutations share the nonblocking controller gate: `busy` queues nothin
 
 Before each start, the supervisor lists the compute processes on the target GPU with `nvidia-smi --query-compute-apps=pid,process_name,used_memory`. The target GPU is the GPU UUID of the workload, or the profile `gpuIndex`. A trainer start runs the same check. The release checks after a stop and after a trainer exit use the same query.
 
-The check reads `/proc/PID/cgroup` of each process. It ignores a process in the cgroup of a catalog unit or below it. Any other process blocks the start. So a running supervised workload never blocks a switch, and the check never stops it.
+The check reads `/proc/PID/cgroup` of each process. It ignores a process in the cgroup of a catalog unit or below it. So a running supervised workload never blocks a switch, and the check never stops it.
+
+The other processes are light desktop use when each has a known memory use and their total is at most 1024 MiB. Light desktop use does not block a start. [Capacity admission](#capacity-admission) then decides if the model fits. Heavier use blocks the start, and so does a process with an unknown memory use.
+
+| Example on the target GPU | Result |
+| --- | --- |
+| Four desktop programs that use 211 MiB in total | The start continues |
+| One program that uses 6000 MiB | The supervisor refuses the start |
+| One program with an unknown memory use | The supervisor refuses the start |
+
+The release checks use the same rule. Light desktop use does not fail a release check. A process in a supervised cgroup always fails it.
 
 The setup window does not use the GPU, so it can stay open during a start. GTK draws it with the `cairo` renderer. To use a different renderer, set `GSK_RENDERER` before you open setup. A renderer that uses the target GPU can block a start.
 
-The supervisor reports external programs and asks. It never stops them as part of a start. A process that the check cannot read, for example in another PID namespace, also blocks the start. Its user is then unknown.
+The supervisor reports external programs and asks. It never stops them as part of a start. The check cannot read a process in another PID namespace. Its user is then unknown, and the same memory rule applies to it.
 
 A failed query, a query that runs longer than 15 seconds, output that the check cannot parse or a missing `nvidia-smi` path blocks the start too. A failed check never reads as a free GPU.
 
