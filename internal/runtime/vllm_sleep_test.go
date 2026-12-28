@@ -229,46 +229,63 @@ func TestASleepingUnitIsObservedAndCountsAsReleased(t *testing.T) {
 	}
 }
 
+// requireWake runs the wake of a start and checks its two results.
+func requireWake(t *testing.T, name string, m *SystemdManager, woke, failed bool) {
+	t.Helper()
+	got, err := m.wakeRunning(context.Background(), m.config.Catalog.Profiles[0])
+	if got != woke || (err != nil) != failed {
+		t.Fatalf("%s: woke %v, %v", name, got, err)
+	}
+}
+
 func TestStartWakesARunningSleeper(t *testing.T) {
-	ctx := context.Background()
 	u := newSleepUnit(t)
 	u.sleeping = "true"
-	p := u.m.config.Catalog.Profiles[0]
-	if woke, err := u.m.wakeRunning(ctx, p); err != nil || !woke {
-		t.Fatalf("wake of a running unit: %v, %v", woke, err)
-	}
+	requireWake(t, "running unit", u.m, true, false)
 	if u.sleeping != "false" {
 		t.Fatal("the model still sleeps")
 	}
-	for _, call := range u.r.calls {
-		if strings.Contains(call, " start ") || strings.Contains(call, " stop ") {
-			t.Fatalf("a wake ran %q", call)
-		}
+	calls := strings.Join(u.r.calls, "\n")
+	if strings.Contains(calls, " start ") || strings.Contains(calls, " stop ") {
+		t.Fatalf("a wake ran %q", calls)
 	}
 	// A wake that is not confirmed stops the unit, and a start follows.
 	u = newSleepUnit(t)
 	u.sleeping, u.obeys = "true", false
-	if woke, err := u.m.wakeRunning(ctx, u.m.config.Catalog.Profiles[0]); err != nil || woke {
-		t.Fatalf("failed wake: %v, %v", woke, err)
-	}
+	requireWake(t, "failed wake", u.m, false, false)
 	if !strings.Contains(strings.Join(u.r.calls, "\n"), "--user stop -- lws-owned-text.service") {
 		t.Fatalf("the unit was not stopped: %q", u.r.calls)
 	}
-	// A stopped unit and a launch without sleep mode need a start.
-	u = newSleepUnit(t)
+}
+
+// A stopped unit and a launch without sleep mode need a start.
+func TestStartDoesNotWakeAUnitThatNeedsAStart(t *testing.T) {
+	u := newSleepUnit(t)
 	show := "/usr/bin/true --user show --property=LoadState --property=ActiveState --property=SubState --property=ControlGroup -- lws-owned-text.service"
 	u.r.outputs[show] = []byte("LoadState=loaded\nActiveState=inactive\nSubState=dead\nControlGroup=\n")
-	if woke, err := u.m.wakeRunning(ctx, u.m.config.Catalog.Profiles[0]); err != nil || woke {
-		t.Fatalf("stopped unit: %v, %v", woke, err)
-	}
+	requireWake(t, "stopped unit", u.m, false, false)
 	u.r.errs[show] = errors.New("exit status 1")
-	if woke, err := u.m.wakeRunning(ctx, u.m.config.Catalog.Profiles[0]); err == nil || !woke {
-		t.Fatalf("unreadable unit: %v, %v", woke, err)
-	}
+	requireWake(t, "unreadable unit", u.m, true, true)
 	awake, _ := newOwnedFixture(t, "http://127.0.0.1:9111", true)
-	if woke, err := awake.wakeRunning(ctx, awake.config.Catalog.Profiles[0]); err != nil || woke {
-		t.Fatalf("launch without sleep mode: %v, %v", woke, err)
+	requireWake(t, "launch without sleep mode", awake, false, false)
+}
+
+// sliceUse sets the memory in use of the slice, without page cache.
+func (u *sleepUnit) sliceUse(t *testing.T, slice string, current uint64) {
+	t.Helper()
+	u.m.host = limitHost{owner: uint32(os.Getuid()), ownerOf: func(stat unix.Stat_t) uint32 { return stat.Uid },
+		hasXattr: func(int, string) (bool, error) { return false, nil }}
+	dir := filepath.Join(u.m.cgroups.root, slice)
+	for name, content := range map[string]string{"memory.current": strconv.FormatUint(current, 10) + "\n", "memory.stat": "active_file 0\ninactive_file 0\n"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
 	}
+}
+
+// stopped reports a stop of the unit.
+func (u *sleepUnit) stopped() bool {
+	return strings.Contains(strings.Join(u.r.calls, "\n"), "--user stop -- lws-owned-text.service")
 }
 
 // A sleeper holds its weights in the slice, and the admission counts its
@@ -278,19 +295,8 @@ func TestAdmissionStopsASleeperThatDoesNotFit(t *testing.T) {
 	const slice = "user.test/app.slice"
 	limits := control.ResourceLimits{Version: 1, MemoryMaxMiB: 8192}
 	c := hostCap{slice: "/" + slice, memoryHigh: 16 * gib, memoryMax: 16 * gib}
-	usage := func(u *sleepUnit, current uint64) {
-		u.m.host = limitHost{owner: uint32(os.Getuid()), ownerOf: func(stat unix.Stat_t) uint32 { return stat.Uid },
-			hasXattr: func(int, string) (bool, error) { return false, nil }}
-		dir := filepath.Join(u.m.cgroups.root, slice)
-		for name, content := range map[string]string{"memory.current": strconv.FormatUint(current, 10) + "\n", "memory.stat": "active_file 0\ninactive_file 0\n"} {
-			if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o600); err != nil {
-				t.Fatal(err)
-			}
-		}
-	}
-	stopped := func(u *sleepUnit) bool {
-		return strings.Contains(strings.Join(u.r.calls, "\n"), "--user stop -- lws-owned-text.service")
-	}
+	usage := func(u *sleepUnit, current uint64) { u.sliceUse(t, slice, current) }
+	stopped := func(u *sleepUnit) bool { return u.stopped() }
 	u := newSleepUnit(t)
 	// The catalog profile keeps no limits, so only the copy has them.
 	p := u.m.config.Catalog.Profiles[0]
