@@ -5,7 +5,9 @@ import (
 	"context"
 	"encoding/binary"
 	"errors"
+	"fmt"
 	"io"
+	"path/filepath"
 	"slices"
 	"strings"
 	"unicode/utf8"
@@ -315,4 +317,100 @@ func (g *ggufReader) skipArray(depth int) error {
 		}
 	}
 	return nil
+}
+
+// GGUFLaunchFiles are the files that a llama-server launch of a GGUF model
+// folder names, and the pin of its chat template.
+type GGUFLaunchFiles struct {
+	// File is the one GGUF file of the folder.
+	File string
+	// Sidecar tells that the folder has chat_template.jinja. The launch
+	// then names that file, and Pin is its pin. If not, Pin is the pin of
+	// the template in the metadata of the GGUF file.
+	Sidecar bool
+	Pin     string
+}
+
+// ErrNoGGUFLaunch marks a folder that setup cannot use for a llama-server
+// launch. The error text has the reason code and no path.
+var ErrNoGGUFLaunch = errors.New("the folder is not a usable GGUF model folder")
+
+// GGUFLaunch reads the launch files of the GGUF model folder root, with the
+// rules of the model check: one GGUF file, no safetensors file, and one
+// chat template. It reads the metadata of the GGUF file, not its tensors.
+func GGUFLaunch(ctx context.Context, root string) (GGUFLaunchFiles, error) {
+	entries, err := readDirectory(root, MaxModelFiles+1)
+	if err != nil {
+		return GGUFLaunchFiles{}, fmt.Errorf("%w: %s", ErrNoGGUFLaunch, ReasonFilesUnavailable)
+	}
+	var names []string
+	for _, entry := range entries {
+		if entry.Type().IsRegular() {
+			names = append(names, entry.Name())
+		}
+	}
+	file, reason := ggufFile(names)
+	if reason != "" {
+		return GGUFLaunchFiles{}, fmt.Errorf("%w: %s", ErrNoGGUFLaunch, reason)
+	}
+	found := GGUFLaunchFiles{File: file, Sidecar: slices.Contains(names, compatTemplate)}
+	text, reason, err := ggufLaunchTemplate(ctx, root, found)
+	if err != nil {
+		return GGUFLaunchFiles{}, err
+	}
+	if reason != "" {
+		return GGUFLaunchFiles{}, fmt.Errorf("%w: %s", ErrNoGGUFLaunch, reason)
+	}
+	found.Pin = PinTemplate(text)
+	return found, nil
+}
+
+// ggufLaunchTemplate returns the template text of the launch, or the
+// reason that the folder has no usable one.
+func ggufLaunchTemplate(ctx context.Context, root string, found GGUFLaunchFiles) (string, string, error) {
+	// The metadata of the GGUF file must be readable also when a template
+	// file supplies the template, as in the model check.
+	path := filepath.Join(root, found.File)
+	stat, err := statPath(path)
+	if err != nil {
+		return "", ReasonFilesUnavailable, nil
+	}
+	text, ok, err := readGGUFTemplate(ctx, path, stat)
+	switch {
+	case ctx.Err() != nil:
+		return "", "", ctx.Err()
+	case err != nil:
+		return "", ReasonInvalidGGUF, nil
+	}
+	if found.Sidecar {
+		raw, err := readSmallFile(filepath.Join(root, compatTemplate), MaxTemplateBytes)
+		if err != nil {
+			return "", ReasonTemplateTooLarge, nil
+		}
+		text, _, reason := templateText(compatTemplate, raw)
+		return text, reason, nil
+	}
+	switch {
+	case !ok:
+		return "", ReasonNoTemplate, nil
+	case len(text) > MaxTemplateBytes:
+		return "", ReasonTemplateTooLarge, nil
+	case text == "" || !utf8.ValidString(text):
+		return "", ReasonTemplateInvalid, nil
+	}
+	return text, "", nil
+}
+
+// readSmallFile reads a regular file of at most limit bytes.
+func readSmallFile(path string, limit int64) ([]byte, error) {
+	f, err := openRegular(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	raw, err := io.ReadAll(io.LimitReader(f, limit+1))
+	if err != nil || int64(len(raw)) > limit {
+		return nil, errors.New("file cannot be read within its limit")
+	}
+	return raw, nil
 }

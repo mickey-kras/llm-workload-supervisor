@@ -272,7 +272,11 @@ The checks can also read a GGUF model folder for `llama-server`. The launch gate
 
 The launch gate of a `llama-server` launch accepts only a GGUF result. The result must be for the model folder, the GGUF file and the chat template of the launch. If the launch names the `chat_template.jinja` file, the result must include that file. The gate then compares the fingerprints of the checked files. `llama-server` reads no other file of the folder, so a different file in the folder does not block the launch.
 
-Setup cannot create a `llama-server` launch yet.
+The setup interface cannot create a `llama-server` launch yet. The setup commands accept one: `llm-setup render-owned` makes the profile and the unit from a draft with the application `llama.cpp`.
+
+Setup reads the GGUF file and the chat template from the model folder. It refuses a folder that the GGUF check refuses: no GGUF file, more than one GGUF file, a safetensors file, or no chat template.
+
+The launch has its own private key file, which sets `LLAMA_API_KEY`. A `llama-server` launch has no artifact sandbox and no model view yet.
 
 A GGUF model folder holds exactly one `.gguf` file. The other file rules stay the same, and the check reads each JSON file as for a safetensors model. A safetensors check still leaves a `.gguf` file out.
 

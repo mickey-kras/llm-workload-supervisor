@@ -67,3 +67,10 @@ test('a llama-server launch needs catalog version 9 and is not a removed runtime
     assert.equal(removedRuntime({nativeModel: {runtime: 'vllm'}}), false);
     assert.equal(removedRuntime({}), false);
 });
+
+test('a llama.cpp draft needs drafts version 4', () => {
+    const llama = {app: 'llama.cpp', binding: {owned: {port: 8013}}};
+    assert.equal(draftsVersion([llama]), 4);
+    assert.equal(draftsVersion([{app: 'vllm', binding: {owned: {serving: {version: 1}}}}, llama]), 4);
+    assert.equal(draftsVersion([{app: 'llama.cpp'}]), 1);
+});

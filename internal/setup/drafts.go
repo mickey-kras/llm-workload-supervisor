@@ -43,6 +43,10 @@ type DraftOwnedLaunch struct {
 	// tokenizer-compat folder and without its Python files. It applies only
 	// to a launch with a model view.
 	TokenizerCompat bool `json:"tokenizerCompat,omitempty"`
+	// Llama are the llama-server options of a llama.cpp launch. Setup
+	// derives the GGUF file from the model folder, so a draft can leave
+	// File empty.
+	Llama *control.LlamaOptions `json:"llama,omitempty"`
 }
 
 // hasServing reports owned launch serving options.
@@ -157,15 +161,21 @@ const draftsVersionLimits = 2
 // options, with or without limits. Older binaries refuse it like version 2.
 const draftsVersionServing = 3
 
+// draftsVersionLlama is the drafts version of a file with a llama.cpp
+// draft that has a managed launch. Older binaries refuse it like version 2.
+const draftsVersionLlama = 4
+
 // draftsVersion returns the lowest drafts format version that drafts need.
 func draftsVersion(drafts []Draft) int {
 	version := 1
 	for _, d := range drafts {
 		switch {
+		case d.App == control.RuntimeLlamaCpp && d.Binding != nil && d.Binding.Owned != nil:
+			return draftsVersionLlama
 		case d.Binding != nil && d.Binding.Owned.hasServing():
-			return draftsVersionServing
+			version = max(version, draftsVersionServing)
 		case d.Binding != nil && d.Binding.Owned.hasLimits():
-			version = draftsVersionLimits
+			version = max(version, draftsVersionLimits)
 		}
 	}
 	return version
@@ -176,7 +186,7 @@ func validateDrafts(version int, drafts []Draft) error {
 		return errors.New("too many drafts")
 	}
 	if want := draftsVersion(drafts); version != want {
-		return fmt.Errorf("unsupported draft version %d: these drafts need version %d (%d with serving options, %d with resource limits, 1 without)", version, want, draftsVersionServing, draftsVersionLimits)
+		return fmt.Errorf("unsupported draft version %d: these drafts need version %d (%d with a llama.cpp draft, %d with serving options, %d with resource limits, 1 without)", version, want, draftsVersionLlama, draftsVersionServing, draftsVersionLimits)
 	}
 	ids := map[string]bool{}
 	var unsupported error
@@ -197,8 +207,15 @@ func validateDraft(d Draft, ids map[string]bool) error {
 	ids[d.ID] = true
 	switch d.App {
 	case "comfyui", "vllm":
+	case control.RuntimeLlamaCpp:
+		// A llama.cpp draft of an earlier release has no managed launch.
+		// It stays a draft of a removed application, which the operator
+		// can replace.
+		if d.Binding == nil || d.Binding.Owned == nil {
+			return fmt.Errorf("%w: draft %s uses application %q without a managed launch", ErrUnsupportedDraftApplication, d.ID, d.App)
+		}
 	default:
-		return fmt.Errorf("%w: draft %s uses application %q (ComfyUI and vLLM only)", ErrUnsupportedDraftApplication, d.ID, d.App)
+		return fmt.Errorf("%w: draft %s uses application %q (ComfyUI, vLLM and llama.cpp only)", ErrUnsupportedDraftApplication, d.ID, d.App)
 	}
 	if err := validateDraftBinding(d.Binding); err != nil {
 		return err
@@ -269,8 +286,11 @@ func validateOwnedOptions(app string, o *DraftOwnedLaunch, allowMissingPath bool
 	if o == nil {
 		return nil
 	}
-	if app != "vllm" {
+	if app != "vllm" && app != control.RuntimeLlamaCpp {
 		return errors.New("owned launches are only supported for native model runtimes")
+	}
+	if err := validateDraftLlama(app, o); err != nil {
+		return err
 	}
 	if o.Executable != "" && !control.ValidOwnedExecutable(app, o.Executable) {
 		return errors.New("owned executable must be a supported absolute direct path")
@@ -279,9 +299,38 @@ func validateOwnedOptions(app string, o *DraftOwnedLaunch, allowMissingPath bool
 		return errors.New("owned launch port must be an unprivileged TCP port")
 	}
 	if !validDraftModelPath(o.ModelPath, allowMissingPath) {
-		return errors.New("vllm owned launches require an absolute model directory")
+		return errors.New("owned launches require an absolute model directory")
 	}
 	return validateDraftLaunchGrammar(o)
+}
+
+// validateDraftLlama keeps the llama-server options and the vLLM options
+// apart. The GGUF file of a draft can be empty: setup reads it from the
+// model folder.
+func validateDraftLlama(app string, o *DraftOwnedLaunch) error {
+	if app != control.RuntimeLlamaCpp {
+		if o.Llama != nil {
+			return errors.New("only a llama.cpp launch accepts llama-server options")
+		}
+		return nil
+	}
+	if o.Executable == "" {
+		return errors.New("a llama.cpp launch needs the llama-server executable")
+	}
+	if o.hasServing() || o.KeepCache || o.TokenizerCompat {
+		return errors.New("a llama.cpp launch accepts no vLLM serving, cache or tokenizer option")
+	}
+	if o.Llama == nil {
+		return nil
+	}
+	options := *o.Llama
+	if options.File == "" {
+		options.File = "model.gguf"
+	}
+	if err := options.Validate(); err != nil {
+		return fmt.Errorf("draft llama-server options: %w", err)
+	}
+	return nil
 }
 
 func validDraftModelPath(path string, allowMissing bool) bool {

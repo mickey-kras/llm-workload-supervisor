@@ -39,6 +39,16 @@ const (
 // compat tells whether the launch uses the compatible tokenizer. A record
 // of a check with the other choice is not_scanned.
 func StoredStatus(r Record, model, root, pin string, compat bool) (Status, string) {
+	return storedStatus(r, model, root, pin, compat, "")
+}
+
+// StoredGGUFStatus is StoredStatus for a llama-server launch, which needs
+// a result for a GGUF model folder.
+func StoredGGUFStatus(r Record, model, root, pin string) (Status, string) {
+	return storedStatus(r, model, root, pin, false, FormatGGUF)
+}
+
+func storedStatus(r Record, model, root, pin string, compat bool, format string) (Status, string) {
 	switch {
 	case r.Model != model:
 		return StatusNotScanned, ReasonNoResult
@@ -46,7 +56,7 @@ func StoredStatus(r Record, model, root, pin string, compat bool) (Status, strin
 		return StatusNotScanned, ReasonOtherDirectory
 	case r.Checker != CheckerVersion || r.Configuration != CurrentConfiguration():
 		return StatusNotScanned, ReasonCheckerChanged
-	case r.Format != "":
+	case r.Format != format:
 		return StatusNotScanned, ReasonOtherFormat
 	case r.TokenizerCompat != compat:
 		return StatusNotScanned, ReasonTokenizerChanged
@@ -63,6 +73,16 @@ func StoredStatus(r Record, model, root, pin string, compat bool) (Status, strin
 // status.
 func RecheckStatus(ctx context.Context, r Record, model, root, pin string, compat bool) (Status, string, error) {
 	status, reason := StoredStatus(r, model, root, pin, compat)
+	return recheckStatus(ctx, r, status, reason)
+}
+
+// RecheckGGUFStatus is RecheckStatus for a llama-server launch.
+func RecheckGGUFStatus(ctx context.Context, r Record, model, root, pin string) (Status, string, error) {
+	status, reason := StoredGGUFStatus(r, model, root, pin)
+	return recheckStatus(ctx, r, status, reason)
+}
+
+func recheckStatus(ctx context.Context, r Record, status Status, reason string) (Status, string, error) {
 	if reason != "" {
 		return status, reason, nil
 	}

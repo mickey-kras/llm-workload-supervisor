@@ -62,12 +62,15 @@ type checkTarget struct {
 	root, pin          string
 	// compat tells whether the launch uses the compatible tokenizer.
 	compat bool
+	// format is the model format of the launch: empty for safetensors, or
+	// modelcheck.FormatGGUF for a llama-server launch.
+	format string
 }
 
 // sameLaunch reports whether two targets name the same state, release, model
 // directory, chat template pin and tokenizer choice.
 func (t checkTarget) sameLaunch(other checkTarget) bool {
-	return t.statePath == other.statePath && t.release == other.release && t.root == other.root && t.pin == other.pin && t.compat == other.compat
+	return t.statePath == other.statePath && t.release == other.release && t.root == other.root && t.pin == other.pin && t.compat == other.compat && t.format == other.format
 }
 
 // loadCheckTarget finds an accepted LLM workload that has a model
@@ -94,7 +97,11 @@ func loadCheckTarget(ctx context.Context, home, workload string) (checkTarget, e
 	case p.NativeModel.Owned == nil || p.NativeModel.Owned.ModelPath == "":
 		return checkTarget{}, ErrModelNoDirectory
 	}
-	return checkTarget{statePath: profile.StatePath, release: profile.ActivatedRelease, profile: p, root: p.NativeModel.Owned.ModelPath, pin: p.NativeModel.ChatTemplateSHA256, compat: p.NativeModel.Owned.TokenizerCompat}, nil
+	format := ""
+	if p.HasLlama() {
+		format = modelcheck.FormatGGUF
+	}
+	return checkTarget{statePath: profile.StatePath, release: profile.ActivatedRelease, profile: p, root: p.NativeModel.Owned.ModelPath, pin: p.NativeModel.ChatTemplateSHA256, compat: p.NativeModel.Owned.TokenizerCompat, format: format}, nil
 }
 
 // loadWriteTarget is loadCheckTarget for an action that writes: setup must
@@ -193,7 +200,7 @@ func ModelCheckWithProgress(ctx context.Context, home string, request ModelCheck
 		return ModelStatusEntry{}, err
 	}
 	checker := modelcheck.Checker{Version: modelcheck.CheckerVersion, Progress: progress}
-	record, err := checker.Run(ctx, modelcheck.Request{Model: request.Workload, Root: target.root, TokenizerCompat: target.compat})
+	record, err := checker.Run(ctx, modelcheck.Request{Model: request.Workload, Root: target.root, TokenizerCompat: target.compat, Format: target.format})
 	if err != nil {
 		return ModelStatusEntry{}, err
 	}
@@ -217,7 +224,7 @@ func storedEntry(ctx context.Context, st *store.Store, target checkTarget) (Mode
 // recordEntry returns the status entry of record for target.
 func recordEntry(target checkTarget, record modelcheck.Record) ModelStatusEntry {
 	entry, launch := baseEntry(target.profile)
-	entry.Status, entry.Reason = modelcheck.StoredStatus(record, string(target.profile.ID), launch.root, launch.pin, launch.compat)
+	entry.Status, entry.Reason = launch.storedStatus(record, string(target.profile.ID))
 	describeRecord(&entry, record, launch)
 	return entry
 }

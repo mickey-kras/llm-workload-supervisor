@@ -181,7 +181,7 @@ func modelStatusEntry(ctx context.Context, db *sql.DB, results bool, p control.W
 	if record == nil {
 		return entry, nil
 	}
-	entry.Status, entry.Reason = modelcheck.StoredStatus(*record, string(p.ID), launch.root, launch.pin, launch.compat)
+	entry.Status, entry.Reason = launch.storedStatus(*record, string(p.ID))
 	if recheck && entry.Reason == "" {
 		if err := recheckEntry(ctx, &entry, *record, launch); err != nil {
 			return entry, fmt.Errorf("recheck %s: %w", p.ID, err)
@@ -199,6 +199,28 @@ type checkedLaunch struct {
 	root, pin string
 	view      []string
 	compat    bool
+	// ggufFile is the GGUF file of a llama-server launch, and sidecar
+	// tells whether that launch names the chat template file of the
+	// folder. ggufFile is empty for a vLLM launch.
+	ggufFile string
+	sidecar  bool
+}
+
+// storedStatus is the status of record for the launch, by its model format.
+func (l checkedLaunch) storedStatus(record modelcheck.Record, model string) (modelcheck.Status, string) {
+	if l.ggufFile != "" {
+		return modelcheck.StoredGGUFStatus(record, model, l.root, l.pin)
+	}
+	return modelcheck.StoredStatus(record, model, l.root, l.pin, l.compat)
+}
+
+// allows reports whether the launch gate accepts record, with the read of
+// the model directory.
+func (l checkedLaunch) allows(record modelcheck.Record) bool {
+	if l.ggufFile == "" {
+		return record.AllowLaunch(l.root, l.pin, l.view, l.compat) == nil
+	}
+	return record.AllowLlamaLaunchRecord(l.root, l.pin, l.ggufFile, l.sidecar) == nil && record.FilesUnchanged(true) == nil
 }
 
 // baseEntry returns the entry of a workload without a stored result, plus
@@ -214,6 +236,9 @@ func baseEntry(p control.WorkloadProfile) (ModelStatusEntry, checkedLaunch) {
 	launch := checkedLaunch{pin: p.NativeModel.ChatTemplateSHA256}
 	if o := p.NativeModel.Owned; o != nil {
 		launch.root, launch.view, launch.compat = o.ModelPath, o.ViewFiles(), o.TokenizerCompat
+		if o.Llama != nil {
+			launch.ggufFile, launch.sidecar = o.Llama.File, p.NativeModel.ChatTemplate != ""
+		}
 	}
 	entry.Identity, entry.TemplateSHA256 = ModelIdentity(p.NativeModel.Model, launch.root), launch.pin
 	// The launch gate refuses an LLM workload without a stored result.
@@ -235,13 +260,21 @@ func describeRecord(entry *ModelStatusEntry, record modelcheck.Record, launch ch
 	entry.Coverage, entry.Checker, entry.CheckedAt, entry.Checks = record.Coverage, record.Checker, &checkedAt, record.Checks
 	entry.LeftOut, entry.ProblemFiles = record.LeftOut, record.ProblemFiles
 	entry.TokenizerCompat, entry.CompatLeftOut = record.TokenizerCompat, record.CompatLeftOut
-	entry.LaunchBlocked = record.AllowLaunch(launch.root, launch.pin, launch.view, launch.compat) != nil
+	entry.LaunchBlocked = !launch.allows(record)
 }
 
 // recheckEntry reads the model files of a stored result that applies, and
 // sets the status of entry. A canceled read leaves entry as it was.
 func recheckEntry(ctx context.Context, entry *ModelStatusEntry, record modelcheck.Record, launch checkedLaunch) error {
-	status, reason, err := modelcheck.RecheckStatus(ctx, record, entry.Workload, launch.root, launch.pin, launch.compat)
+	recheck := func() (modelcheck.Status, string, error) {
+		return modelcheck.RecheckStatus(ctx, record, entry.Workload, launch.root, launch.pin, launch.compat)
+	}
+	if launch.ggufFile != "" {
+		recheck = func() (modelcheck.Status, string, error) {
+			return modelcheck.RecheckGGUFStatus(ctx, record, entry.Workload, launch.root, launch.pin)
+		}
+	}
+	status, reason, err := recheck()
 	if err != nil {
 		return err
 	}

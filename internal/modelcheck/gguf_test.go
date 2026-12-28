@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/binary"
 	"errors"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -231,5 +232,84 @@ func TestGGUFResultFollowsItsFiles(t *testing.T) {
 	}
 	if record.FilesUnchanged(true) == nil {
 		t.Fatal("a rewritten GGUF file kept its fingerprint")
+	}
+}
+
+func TestGGUFLaunchReadsTheFileAndTheTemplatePin(t *testing.T) {
+	ctx := context.Background()
+	root := writeModel(t, map[string]string{"model-Q6_K.gguf": ggufModel("{{ messages }}"), "README.md": "notes"})
+	found, err := GGUFLaunch(ctx, root)
+	if err != nil || found != (GGUFLaunchFiles{File: "model-Q6_K.gguf", Pin: PinTemplate("{{ messages }}")}) {
+		t.Fatalf("launch files = %+v, %v", found, err)
+	}
+	// The pin is the pin of the model check of the same folder.
+	if record := runGGUF(t, map[string]string{"model-Q6_K.gguf": ggufModel("{{ messages }}")}); record.ChatTemplateSHA256 != found.Pin {
+		t.Fatalf("check pin %q, launch pin %q", record.ChatTemplateSHA256, found.Pin)
+	}
+	root = writeModel(t, map[string]string{"model.gguf": ggufModel("{{ old }}"), "chat_template.jinja": "{{ new }}"})
+	found, err = GGUFLaunch(ctx, root)
+	if err != nil || found != (GGUFLaunchFiles{File: "model.gguf", Sidecar: true, Pin: PinTemplate("{{ new }}")}) {
+		t.Fatalf("launch files with a template file = %+v, %v", found, err)
+	}
+	valid := ggufModel("{{ messages }}")
+	long := strings.Repeat("x", MaxTemplateBytes+1)
+	refused := map[string]struct {
+		files  map[string]string
+		reason string
+	}{
+		"no GGUF file":         {map[string]string{"chat_template.jinja": "{{ messages }}"}, ReasonNoGGUF},
+		"two GGUF files":       {map[string]string{"a.gguf": valid, "mmproj.gguf": valid}, ReasonSeveralGGUF},
+		"safetensors beside":   {map[string]string{"a.gguf": valid, "model.safetensors": "w"}, ReasonMixedWeights},
+		"no template":          {map[string]string{"a.gguf": ggufModel("")}, ReasonNoTemplate},
+		"file that is no GGUF": {map[string]string{"a.gguf": "not a GGUF file"}, ReasonInvalidGGUF},
+		"file that is no GGUF beside a template file": {map[string]string{"a.gguf": "not a GGUF file", "chat_template.jinja": "{{ messages }}"}, ReasonInvalidGGUF},
+		"long template file":                          {map[string]string{"a.gguf": valid, "chat_template.jinja": long}, ReasonTemplateTooLarge},
+		"long template in the file":                   {map[string]string{"a.gguf": ggufModel(long)}, ReasonTemplateTooLarge},
+		"empty template file":                         {map[string]string{"a.gguf": valid, "chat_template.jinja": ""}, ReasonTemplateInvalid},
+		"template that is not UTF-8":                  {map[string]string{"a.gguf": ggufModel("\xff\xfe")}, ReasonTemplateInvalid},
+	}
+	for name, c := range refused {
+		root := writeModel(t, c.files)
+		_, err := GGUFLaunch(ctx, root)
+		if !errors.Is(err, ErrNoGGUFLaunch) || !strings.Contains(err.Error(), c.reason) || strings.Contains(err.Error(), root) {
+			t.Errorf("%s: %v, want reason %s", name, err, c.reason)
+		}
+	}
+	if _, err := GGUFLaunch(ctx, filepath.Join(t.TempDir(), "missing")); !errors.Is(err, ErrNoGGUFLaunch) || !strings.Contains(err.Error(), ReasonFilesUnavailable) {
+		t.Fatalf("missing folder: %v", err)
+	}
+	canceled, cancel := context.WithCancel(ctx)
+	cancel()
+	if _, err := GGUFLaunch(canceled, writeModel(t, map[string]string{"a.gguf": valid})); !errors.Is(err, context.Canceled) {
+		t.Fatalf("canceled read: %v", err)
+	}
+}
+
+func TestGGUFStatusNeedsAGGUFResult(t *testing.T) {
+	ctx := context.Background()
+	record := runGGUF(t, map[string]string{"model.gguf": ggufModel("{{ messages }}")})
+	record.Checker = CheckerVersion
+	pin := record.ChatTemplateSHA256
+	if status, reason := StoredGGUFStatus(record, "example", record.Root, pin); status != record.Status || reason != "" {
+		t.Fatalf("stored status = %s %q", status, reason)
+	}
+	if status, reason, err := RecheckGGUFStatus(ctx, record, "example", record.Root, pin); err != nil || status != record.Status || reason != "" {
+		t.Fatalf("recheck = %s %q %v", status, reason, err)
+	}
+	// A vLLM launch does not use the result of a GGUF folder, and a
+	// llama-server launch does not use the result of a safetensors folder.
+	if status, reason := StoredStatus(record, "example", record.Root, pin, false); status != StatusNotScanned || reason != ReasonOtherFormat {
+		t.Fatalf("GGUF result for a vLLM launch = %s %q", status, reason)
+	}
+	safetensors, _ := statusRecord(t)
+	if status, reason := StoredGGUFStatus(safetensors, "example", safetensors.Root, safetensors.ChatTemplateSHA256); status != StatusNotScanned || reason != ReasonOtherFormat {
+		t.Fatalf("safetensors result for a llama-server launch = %s %q", status, reason)
+	}
+	if status, reason, err := RecheckGGUFStatus(ctx, record, "example", "/other", pin); err != nil || status != StatusNotScanned || reason != ReasonOtherDirectory {
+		t.Fatalf("other directory = %s %q %v", status, reason, err)
+	}
+	write(t, record.Root+"/model.gguf", ggufModel("{{ other }}"))
+	if status, reason, err := RecheckGGUFStatus(ctx, record, "example", record.Root, pin); err != nil || status != StatusNotScanned || reason != ReasonFilesChanged {
+		t.Fatalf("changed file = %s %q %v", status, reason, err)
 	}
 }
