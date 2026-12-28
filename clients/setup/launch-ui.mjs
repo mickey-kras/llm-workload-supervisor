@@ -38,10 +38,10 @@ const ownedChoices = new Set(['keepCache', 'tokenizerCompat']);
 
 // The llama-server options of the owned launch. The launch stores them in
 // its llama object.
-export const llamaKeys = ['gpuLayers', 'parallel', 'libraryPath'];
+export const llamaKeys = new Set(['gpuLayers', 'parallel', 'libraryPath']);
 const llamaOptions = [['gpuLayers', 'GPU layers (all, or a number)'], ['parallel', 'Requests at the same time (slots)'], ['libraryPath', 'Folder of the CUDA libraries (optional)']];
 const llamaNote = 'llama-server keeps the layers that do not fit on the GPU in system memory. Each slot gets the full context size, so more slots use more memory. Set the folder of the CUDA libraries when they are not in the folder of llama-server.';
-const numberKeys = ['port', 'maxModelLen', 'parallel'];
+const numberKeys = new Set(['port', 'maxModelLen', 'parallel']);
 
 // ownedValues reads the owned launch from its fields. An empty field
 // stores nothing.
@@ -49,10 +49,10 @@ function ownedValues(fields) {
     const owned = {};
     const llama = {};
     for (const [key, field] of Object.entries(fields).filter(([, field]) => typeof field !== 'function')) {
-        const text = llamaKeys.includes(key) ? field.text.trim() : field.text;
+        const text = llamaKeys.has(key) ? field.text.trim() : field.text;
         if (key === 'instance' || text === '') continue;
         if (ownedChoices.has(key)) owned[key] = true;
-        else (llamaKeys.includes(key) ? llama : owned)[key] = numberKeys.includes(key) ? Number(text) : text;
+        else (llamaKeys.has(key) ? llama : owned)[key] = numberKeys.has(key) ? Number(text) : text;
     }
     if (Object.keys(llama).length) owned.llama = llama;
     return owned;

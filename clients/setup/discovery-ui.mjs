@@ -456,7 +456,7 @@ class DraftEditor {
                     if (typeof field === 'function') continue;
                     let value = '';
                     if (key === 'instance') value = binding.instance ?? '';
-                    else if (llamaKeys.includes(key)) value = binding.owned.llama?.[key] ?? '';
+                    else if (llamaKeys.has(key)) value = binding.owned.llama?.[key] ?? '';
                     else if (key !== 'model') value = binding.owned[key] ?? '';
                     field.text = String(value);
                 }
