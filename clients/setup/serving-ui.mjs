@@ -34,6 +34,7 @@ export function toolParserFor(architecture) {
     return Object.hasOwn(toolParsers, architecture) ? toolParsers[architecture] : '';
 }
 
+function testedReasoningParser(parser) { return typeof parser === 'string' && Object.values(reasoningParsers).includes(parser); }
 function testedToolParser(parser) { return typeof parser === 'string' && Object.values(toolParsers).includes(parser); }
 
 // pairedParsers reports whether one tested architecture uses both parsers.
@@ -222,6 +223,10 @@ export class ServingOptionsForm {
         // Keep unrecognized stored parsers visible to validation.
         if (this.toolCallParser.active && this.toolParser) serving.toolCallParser = this.toolParser;
         else if (testedToolParser(serving.toolCallParser)) delete serving.toolCallParser;
+        // Setup derives the reasoning parser from the model. Drop a stored
+        // one that belongs to the model before a change.
+        if (serving.toolCallParser && testedReasoningParser(serving.reasoningParser) && !pairedParsers(serving.toolCallParser, serving.reasoningParser))
+            delete serving.reasoningParser;
         const problem = checkServing(serving);
         if (!problem) return serving;
         return quiet ? {error: problem} : this.fail(problem);
