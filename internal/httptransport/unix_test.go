@@ -97,9 +97,9 @@ func TestUnixTransportRefusesASocketThatIsNotPrivate(t *testing.T) {
 		"path that is not clean": func(*testing.T) string { return folder + "/../" + filepath.Base(folder) + "/vllm.sock" },
 		"path that is too long":  func(*testing.T) string { return "/" + strings.Repeat("a", MaxSocketPath) },
 	}
-	for name, make := range cases {
+	for name, build := range cases {
 		t.Run(name, func(t *testing.T) {
-			target := make(t)
+			target := build(t)
 			if err := CheckSocket(target); !errors.Is(err, ErrUntrustedSocket) {
 				t.Fatalf("CheckSocket = %v", err)
 			}
@@ -115,11 +115,11 @@ func TestUnixTransportRefusesASocketThatIsNotPrivate(t *testing.T) {
 
 func TestUnixTransportRefusesASocketOfAnotherUser(t *testing.T) {
 	path := serveSocket(t)
-	real := currentUID
-	t.Cleanup(func() { currentUID = real })
+	actual := currentUID
+	t.Cleanup(func() { currentUID = actual })
 	// The files and the server belong to this user. The transport expects
 	// a different user, so each owner check fails.
-	currentUID = func() int { return real() + 1 }
+	currentUID = func() int { return actual() + 1 }
 	if _, err := get(t, path); !errors.Is(err, ErrUntrustedSocket) {
 		t.Fatalf("request = %v", err)
 	}
@@ -129,14 +129,14 @@ func TestUnixTransportRefusesASocketOfAnotherUser(t *testing.T) {
 	currentUID = func() int {
 		calls++
 		if calls == 1 {
-			return real()
+			return actual()
 		}
-		return real() + 1
+		return actual() + 1
 	}
 	if _, err := get(t, path); !errors.Is(err, ErrUntrustedSocket) || calls != 2 {
 		t.Fatalf("request = %v after %d owner checks", err, calls)
 	}
-	currentUID = func() int { return real() + 1 }
+	currentUID = func() int { return actual() + 1 }
 	// The peer check alone.
 	conn, err := net.Dial("unix", path)
 	if err != nil {
@@ -146,7 +146,7 @@ func TestUnixTransportRefusesASocketOfAnotherUser(t *testing.T) {
 	if err := checkPeer(conn); !errors.Is(err, ErrUntrustedSocket) {
 		t.Fatalf("peer check = %v", err)
 	}
-	currentUID = real
+	currentUID = actual
 	if err := checkPeer(conn); err != nil {
 		t.Fatalf("peer check for this user = %v", err)
 	}
