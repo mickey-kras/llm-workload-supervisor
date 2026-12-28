@@ -110,6 +110,30 @@ func (m *SystemdManager) Wake(ctx context.Context, id control.Workload) error {
 	return nil
 }
 
+// wakeRunning wakes the model of a unit that already runs with sleep mode,
+// after the admission checks of a start. It reports false for a unit that
+// needs a start. A wake that is not confirmed stops the unit, and the
+// caller then starts it.
+func (m *SystemdManager) wakeRunning(ctx context.Context, p control.WorkloadProfile) (bool, error) {
+	if !sleepLaunch(p.NativeModel) {
+		return false, nil
+	}
+	state, err := m.unitState(ctx, p.Unit)
+	if err != nil {
+		return true, err
+	}
+	if state.active != "active" || state.sub != "running" {
+		return false, nil
+	}
+	if m.Wake(ctx, p.ID) == nil {
+		return true, nil
+	}
+	if err := m.stopUnit(ctx, p.Unit); err != nil {
+		return true, UnitError(p, err)
+	}
+	return false, nil
+}
+
 func (m *SystemdManager) checkSleeping(ctx context.Context, p control.WorkloadProfile) error {
 	sleeping, err := m.sleepStatus(ctx, *p.NativeModel)
 	if err != nil || !sleeping {

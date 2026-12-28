@@ -186,3 +186,83 @@ func TestSleepNeedsARunningUnitWithSleepMode(t *testing.T) {
 		t.Fatalf("a launch without sleep mode sleeps: %v, %v", sleeping, err)
 	}
 }
+
+func TestASleepingUnitIsObservedAndCountsAsReleased(t *testing.T) {
+	ctx := context.Background()
+	u := newSleepUnit(t)
+	snapshot, err := u.m.Observe(ctx)
+	if err != nil || !snapshot.Workloads["text"].Active || snapshot.Workloads["text"].Sleeping {
+		t.Fatalf("awake unit: %+v, %v", snapshot.Workloads["text"], err)
+	}
+	// The awake unit is not released for another workload.
+	if err := u.m.ReleasedFor(ctx, "other"); err == nil {
+		t.Fatal("an awake unit counts as released")
+	}
+	u.sleeping = "true"
+	snapshot, err = u.m.Observe(ctx)
+	observed := snapshot.Workloads["text"]
+	if err != nil || observed.Active || !observed.Sleeping || !observed.Running() || snapshot.AnyActive() {
+		t.Fatalf("sleeping unit: %+v, %v", observed, err)
+	}
+	if err := u.m.checkReleasedProfile(ctx, u.m.config.Catalog.Profiles[0], "other", nil, true); err != nil {
+		t.Fatalf("a sleeping unit is not released for a model: %v", err)
+	}
+	// Idle, setup and a replacement need the unit stopped.
+	if err := u.m.ReleasedFor(ctx, control.WorkloadIdle); err == nil {
+		t.Fatal("a sleeping unit counts as released for Idle")
+	}
+	if err := u.m.ReleasedForSetup(ctx, "other"); err == nil {
+		t.Fatal("a sleeping unit counts as released for setup")
+	}
+	// A sleeper that keeps GPU memory stays active and is not released.
+	u.apps("7, vllm, 20000\n")
+	snapshot, err = u.m.Observe(ctx)
+	if err != nil || !snapshot.Workloads["text"].Active {
+		t.Fatalf("sleeper with GPU memory: %+v, %v", snapshot.Workloads["text"], err)
+	}
+	if err := u.m.checkReleasedProfile(ctx, u.m.config.Catalog.Profiles[0], "other", nil, true); err == nil {
+		t.Fatal("a sleeper with GPU memory counts as released")
+	}
+}
+
+func TestStartWakesARunningSleeper(t *testing.T) {
+	ctx := context.Background()
+	u := newSleepUnit(t)
+	u.sleeping = "true"
+	p := u.m.config.Catalog.Profiles[0]
+	if woke, err := u.m.wakeRunning(ctx, p); err != nil || !woke {
+		t.Fatalf("wake of a running unit: %v, %v", woke, err)
+	}
+	if u.sleeping != "false" {
+		t.Fatal("the model still sleeps")
+	}
+	for _, call := range u.r.calls {
+		if strings.Contains(call, " start ") || strings.Contains(call, " stop ") {
+			t.Fatalf("a wake ran %q", call)
+		}
+	}
+	// A wake that is not confirmed stops the unit, and a start follows.
+	u = newSleepUnit(t)
+	u.sleeping, u.obeys = "true", false
+	if woke, err := u.m.wakeRunning(ctx, u.m.config.Catalog.Profiles[0]); err != nil || woke {
+		t.Fatalf("failed wake: %v, %v", woke, err)
+	}
+	if !strings.Contains(strings.Join(u.r.calls, "\n"), "--user stop -- lws-owned-text.service") {
+		t.Fatalf("the unit was not stopped: %q", u.r.calls)
+	}
+	// A stopped unit and a launch without sleep mode need a start.
+	u = newSleepUnit(t)
+	show := "/usr/bin/true --user show --property=LoadState --property=ActiveState --property=SubState --property=ControlGroup -- lws-owned-text.service"
+	u.r.outputs[show] = []byte("LoadState=loaded\nActiveState=inactive\nSubState=dead\nControlGroup=\n")
+	if woke, err := u.m.wakeRunning(ctx, u.m.config.Catalog.Profiles[0]); err != nil || woke {
+		t.Fatalf("stopped unit: %v, %v", woke, err)
+	}
+	u.r.errs[show] = errors.New("exit status 1")
+	if woke, err := u.m.wakeRunning(ctx, u.m.config.Catalog.Profiles[0]); err == nil || !woke {
+		t.Fatalf("unreadable unit: %v, %v", woke, err)
+	}
+	awake, _ := newOwnedFixture(t, "http://127.0.0.1:9111", true)
+	if woke, err := awake.wakeRunning(ctx, awake.config.Catalog.Profiles[0]); err != nil || woke {
+		t.Fatalf("launch without sleep mode: %v, %v", woke, err)
+	}
+}

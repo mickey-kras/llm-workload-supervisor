@@ -153,6 +153,15 @@ func (m *SystemdManager) Start(ctx context.Context, workload control.Workload) e
 		}
 		return err
 	}
+	if woke, err := m.wakeRunning(ctx, p); woke || err != nil {
+		return err
+	}
+	return m.startUnit(ctx, p)
+}
+
+// startUnit starts the unit of an admitted profile and reads back its
+// binding and limits. A failed readback stops the unit.
+func (m *SystemdManager) startUnit(ctx context.Context, p control.WorkloadProfile) error {
 	limited := p.HasLimits()
 	sandboxed := p.HasArtifactSandbox()
 	err := m.runSystemctl(ctx, "start", p.Unit)
