@@ -23,6 +23,7 @@ import (
 const (
 	clientURL        = "http://127.0.0.1:8787"
 	clientModel      = "supervised/coder"
+	profileModel     = "local-coder"
 	clientCredential = "{env:LWS_GATEWAY_TOKEN}"
 )
 
@@ -73,7 +74,7 @@ func clientProfile(t *testing.T, file string) []byte {
 	s, m := provider.Settings, provider.Models["coder"]
 	if len(p.Providers) != 1 || provider.Package != "@opencode/ai/providers/openai-compatible" ||
 		s.BaseURL != clientURL+"/v1" || s.APIKey != clientCredential || s.HeaderTimeout != 300000 || s.ChunkTimeout != 60000 || s.Timeout != 600000 ||
-		len(provider.Models) != 1 || p.Model != clientModel || m.ModelID != modelID || !m.Capabilities.Tools ||
+		len(provider.Models) != 1 || p.Model != clientModel || m.ModelID != profileModel || !m.Capabilities.Tools ||
 		!slices.Equal(m.Capabilities.Input, []string{"text"}) || !slices.Equal(m.Capabilities.Output, []string{"text"}) ||
 		m.Limit.Context != 32768 || m.Limit.Output != 4096 {
 		t.Fatal("unexpected model or gateway settings")
@@ -268,7 +269,8 @@ func runClient(t *testing.T, edit, live bool) {
 	task.write(t, dir)
 	config := clientProfile(t, task.profile)
 	url, token := clientURL, ""
-	config = bytes.Replace(config, []byte(`"modelID": "local-coder"`), fmt.Appendf(nil, `"modelID": %q`, modelID), 1)
+	// The profiles name the default model. A run names the served model.
+	config = bytes.Replace(config, fmt.Appendf(nil, `"modelID": %q`, profileModel), fmt.Appendf(nil, `"modelID": %q`, modelID), 1)
 	if !bytes.Contains(config, fmt.Appendf(nil, `"modelID": %q`, modelID)) {
 		t.Fatal("the profile does not name the served model")
 	}

@@ -5,6 +5,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -15,12 +16,13 @@ import (
 	"github.com/mickey-kras/llm-workload-supervisor/internal/proxy"
 )
 
-const testTurn = `{"model":"local-coder","stream":true,"messages":[{"role":"user","content":"hello"}],"tools":[{"type":"function","function":{"name":"lookup_color"}}]}`
+// The turn names the served model of the run.
+var testTurn = strings.Replace(`{"model":"selected","stream":true,"messages":[{"role":"user","content":"hello"}],"tools":[{"type":"function","function":{"name":"lookup_color"}}]}`, `"selected"`, strconv.Quote(modelID), 1)
 
-func observed(workload control.Workload) operator.Status {
-	s := operator.Status{Owner: control.OwnerSupervisor, ActiveWorkload: workload, DesiredWorkload: workload, Phase: control.PhaseStable, Health: control.HealthHealthy, Admission: control.AdmissionOpen,
+func observed(active control.Workload) operator.Status {
+	s := operator.Status{Owner: control.OwnerSupervisor, ActiveWorkload: active, DesiredWorkload: active, Phase: control.PhaseStable, Health: control.HealthHealthy, Admission: control.AdmissionOpen,
 		Expected: operator.Expected{Owner: control.OwnerSupervisor, Version: "6", Incarnation: "store", ConfigurationRevision: "rev"}}
-	if workload == control.WorkloadIdle {
+	if active == control.WorkloadIdle {
 		s.Admission = control.AdmissionClosed
 	}
 	return s
@@ -36,15 +38,15 @@ func TestBrokerPolicy(t *testing.T) {
 	for _, tc := range []policyCase{
 		{"idle", "idle", false, false, false},
 		{"cold start", "idle", true, true, true},
-		{"active", "coding", false, true, true},
+		{"active", workload, false, true, true},
 		{"concurrent media", "media", true, false, false},
 		{"training", "trainer", true, false, false},
-		{"user", "coding", true, false, false},
-		{"recovery", "coding", true, false, false},
-		{"closed", "coding", true, false, false},
-		{"handoff", "coding", true, true, false},
-		{"stale", "coding", true, true, false},
-		{"changed binding", "coding", false, true, false},
+		{"user", workload, true, false, false},
+		{"recovery", workload, true, false, false},
+		{"closed", workload, true, false, false},
+		{"handoff", workload, true, true, false},
+		{"stale", workload, true, true, false},
+		{"changed binding", workload, false, true, false},
 		{"deferred idle", "idle", true, true, false},
 	} {
 		t.Run(tc.name, tc.check)
@@ -59,7 +61,7 @@ func (tc policyCase) check(t *testing.T) {
 		if r.Action == "status" {
 			return res
 		}
-		if activated || r.Action != "activate-workload" || r.Target != "coding" || r.Expected == nil || *r.Expected != s.Expected {
+		if activated || r.Action != "activate-workload" || r.Target != workload || r.Expected == nil || *r.Expected != s.Expected {
 			t.Fatal("unexpected operator request")
 		}
 		activated = true
@@ -86,7 +88,7 @@ func (tc policyCase) before() operator.Status {
 
 // activated completes the operator's response to the activation request.
 func (tc policyCase) activated(res operator.Response) operator.Response {
-	next := observed("coding")
+	next := observed(workload)
 	res.Status = &next
 	res.LeaseFence = &operator.FenceResponse{Incarnation: "store", Epoch: "3"}
 	switch tc.name {
@@ -155,7 +157,7 @@ func refusedTurn(t *testing.T, mode string) {
 		unapprovedAnswer(w, r, mode, start)
 	}))
 	defer upstream.Close()
-	status := observed("coding")
+	status := observed(workload)
 	b := broker{operator: func(_ context.Context, r operator.Request) operator.Response {
 		return operator.Response{ProtocolVersion: 1, RequestID: r.RequestID, Code: operator.OK, Status: &status, LeaseFence: &operator.FenceResponse{Incarnation: "store", Epoch: "6"}}
 	}}
@@ -183,7 +185,7 @@ func refusedTurn(t *testing.T, mode string) {
 // unapprovedAnswer fails the turn in the given way. It signals start when a
 // partial response is on its way to the gateway.
 func unapprovedAnswer(w http.ResponseWriter, r *http.Request, mode string, start chan<- struct{}) {
-	const rejected = `{"model":"local-coder","choices":[{"index":0,"message":{"role":"assistant","content":"private","tool_calls":[{"id":"c","type":"function","function":{"name":"lookup_color","arguments":"{\"item\":\"wrong\"}"}}]},"finish_reason":"tool_calls"}]}`
+	rejected := strings.Replace(`{"model":"selected","choices":[{"index":0,"message":{"role":"assistant","content":"private","tool_calls":[{"id":"c","type":"function","function":{"name":"lookup_color","arguments":"{\"item\":\"wrong\"}"}}]},"finish_reason":"tool_calls"}]}`, `"selected"`, strconv.Quote(modelID), 1)
 	switch mode {
 	case "timeout", "cancel":
 		_, _ = io.WriteString(w, rejected[:80])
@@ -225,7 +227,7 @@ func TestCancellationDuringActivation(t *testing.T) {
 			if run.Err() != nil {
 				t.Error("client cancellation interrupted the operator")
 			}
-			status = observed("coding")
+			status = observed(workload)
 			res.LeaseFence = &operator.FenceResponse{Incarnation: "store", Epoch: "7"}
 		}
 		return res
