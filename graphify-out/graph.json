@@ -7089,7 +7089,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_checkformserving",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L333",
+      "source_location": "L344",
       "target": "clients_setup_limits_ui_plainlimiterror",
       "weight": 1.0
     },
@@ -7185,7 +7185,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_constructor",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L152",
+      "source_location": "L158",
       "target": "clients_setup_serving_ui_testedtoolparser",
       "weight": 1.0
     },
@@ -7197,7 +7197,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_constructor",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L153",
+      "source_location": "L159",
       "target": "clients_setup_serving_ui_toolslabel",
       "weight": 1.0
     },
@@ -7209,7 +7209,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_constructor",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L153",
+      "source_location": "L159",
       "target": "clients_setup_serving_ui_untestedlabel",
       "weight": 1.0
     },
@@ -7221,7 +7221,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_constructor",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L167",
+      "source_location": "L175",
       "target": "clients_setup_serving_ui_servingoptionsform_toggled",
       "weight": 1.0
     },
@@ -7233,7 +7233,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_constructor",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L169",
+      "source_location": "L177",
       "target": "clients_setup_serving_ui_formstate",
       "weight": 1.0
     },
@@ -7245,7 +7245,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_constructor",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L169",
+      "source_location": "L177",
       "target": "clients_setup_serving_ui_servingoptionsform_value",
       "weight": 1.0
     },
@@ -7257,7 +7257,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_offertools",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L232",
+      "source_location": "L242",
       "target": "clients_setup_presentation_relabelcheckbutton",
       "weight": 1.0
     },
@@ -7269,7 +7269,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_offertools",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L232",
+      "source_location": "L242",
       "target": "clients_setup_serving_ui_toolslabel",
       "weight": 1.0
     },
@@ -7281,7 +7281,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_offeruntested",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L241",
+      "source_location": "L251",
       "target": "clients_setup_presentation_relabelcheckbutton",
       "weight": 1.0
     },
@@ -7293,7 +7293,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_offeruntested",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L241",
+      "source_location": "L251",
       "target": "clients_setup_serving_ui_untestedlabel",
       "weight": 1.0
     },
@@ -7305,7 +7305,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_readfields",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L286",
+      "source_location": "L297",
       "target": "clients_setup_serving_ui_readfield",
       "weight": 1.0
     },
@@ -7317,7 +7317,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_readparsers",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L276",
+      "source_location": "L287",
       "target": "clients_setup_serving_ui_testedtoolparser",
       "weight": 1.0
     },
@@ -7329,7 +7329,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_readparsers",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L279",
+      "source_location": "L290",
       "target": "clients_setup_serving_ui_pairedparsers",
       "weight": 1.0
     },
@@ -7341,7 +7341,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_readparsers",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L279",
+      "source_location": "L290",
       "target": "clients_setup_serving_ui_testedreasoningparser",
       "weight": 1.0
     },
@@ -7353,7 +7353,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_sync",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L215",
+      "source_location": "L225",
       "target": "clients_setup_serving_ui_servingoptionsform_offeruntested",
       "weight": 1.0
     },
@@ -7365,7 +7365,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_sync",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L216",
+      "source_location": "L226",
       "target": "clients_setup_serving_ui_servingoptionsform_offertools",
       "weight": 1.0
     },
@@ -7377,7 +7377,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_sync",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L216",
+      "source_location": "L226",
       "target": "clients_setup_serving_ui_testedtoolparser",
       "weight": 1.0
     },
@@ -7389,7 +7389,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_sync",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L220",
+      "source_location": "L230",
       "target": "clients_setup_serving_ui_servingoptionsform_toggled",
       "weight": 1.0
     },
@@ -7401,7 +7401,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_sync",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L221",
+      "source_location": "L231",
       "target": "clients_setup_serving_ui_formstate",
       "weight": 1.0
     },
@@ -7413,7 +7413,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_sync",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L221",
+      "source_location": "L231",
       "target": "clients_setup_serving_ui_servingoptionsform_value",
       "weight": 1.0
     },
@@ -7425,7 +7425,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_value",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L249",
+      "source_location": "L259",
       "target": "clients_setup_serving_ui_servingoptionsform_readfields",
       "weight": 1.0
     },
@@ -7437,7 +7437,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_value",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L250",
+      "source_location": "L260",
       "target": "clients_setup_serving_ui_servingoptionsform_fail",
       "weight": 1.0
     },
@@ -7449,7 +7449,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_value",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L251",
+      "source_location": "L261",
       "target": "clients_setup_serving_ui_servingoptionsform_readchoices",
       "weight": 1.0
     },
@@ -7461,7 +7461,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_value",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L252",
+      "source_location": "L262",
       "target": "clients_setup_serving_ui_servingoptionsform_readparsers",
       "weight": 1.0
     },
@@ -7473,7 +7473,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_value",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L253",
+      "source_location": "L263",
       "target": "clients_setup_serving_ui_checkserving",
       "weight": 1.0
     },
@@ -7485,7 +7485,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingsummaries",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L359",
+      "source_location": "L371",
       "target": "clients_setup_serving_ui_servingsummary",
       "weight": 1.0
     },
@@ -7497,7 +7497,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingsummary",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L343",
+      "source_location": "L354",
       "target": "clients_setup_serving_ui_formatutilization",
       "weight": 1.0
     },
@@ -7581,7 +7581,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_withformserving",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L309",
+      "source_location": "L320",
       "target": "clients_setup_serving_ui_formstate",
       "weight": 1.0
     },
@@ -35085,7 +35085,7 @@
       "relation": "calls",
       "source": "internal_setup_serving_options_parseservinghelp",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L126",
+      "source_location": "L131",
       "target": "internal_setup_serving_options_helpchoices",
       "weight": 1.0
     },
@@ -35123,6 +35123,30 @@
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L265",
       "target": "internal_setup_serving_options_test_servingdraft",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_serving_options_test_testcheckservingoptionsneedsthesleepandsocketoptions",
+      "source_file": "internal/setup/serving_options_test.go",
+      "source_location": "L380",
+      "target": "internal_setup_serving_options_test_servingfixtureprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_setup_serving_options_test_testcheckservingoptionsneedsthesleepandsocketoptions",
+      "source_file": "internal/setup/serving_options_test.go",
+      "source_location": "L385",
+      "target": "internal_setup_serving_options_test_servingcommand",
       "weight": 1.0
     },
     {
@@ -46161,7 +46185,7 @@
       "relation": "calls",
       "source": "setup_backend_readservinghelp",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L85",
+      "source_location": "L90",
       "target": "internal_setup_serving_options_parseservinghelp",
       "weight": 1.0
     },
@@ -152904,6 +152928,18 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_setup_serving_options_test_testcheckservingoptionsneedsthesleepandsocketoptions",
+      "source_file": "internal/setup/serving_options_test.go",
+      "source_location": "L378",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_setup_serving_options_test_testcheckservingoptionsrunsboundedhelp",
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L155",
@@ -175406,7 +175442,7 @@
       "relation": "references",
       "source": "setup_backend_readservinghelp",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L72",
+      "source_location": "L77",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -191246,7 +191282,7 @@
       "relation": "references",
       "source": "internal_setup_serving_options_parseservinghelp",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L104",
+      "source_location": "L109",
       "target": "setup_servinghelp",
       "weight": 1.0
     },
@@ -194450,7 +194486,7 @@
       "relation": "references",
       "source": "setup_backend_readservinghelp",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L72",
+      "source_location": "L77",
       "target": "setup_servinghelp",
       "weight": 1.0
     },
@@ -201657,7 +201693,7 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L304",
+      "source_location": "L315",
       "target": "clients_setup_serving_ui_withformserving",
       "weight": 1.0
     },
@@ -201679,7 +201715,7 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L322",
+      "source_location": "L333",
       "target": "clients_setup_serving_ui_formstate",
       "weight": 1.0
     },
@@ -201690,7 +201726,7 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L330",
+      "source_location": "L341",
       "target": "clients_setup_serving_ui_checkformserving",
       "weight": 1.0
     },
@@ -201701,19 +201737,8 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L340",
+      "source_location": "L351",
       "target": "clients_setup_serving_ui_servingsummary",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "clients_setup_serving_ui",
-      "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L356",
-      "target": "clients_setup_serving_ui_servingsummaries",
       "weight": 1.0
     },
     {
@@ -201725,6 +201750,17 @@
       "source_file": "clients/setup/serving-ui.mjs",
       "source_location": "L36",
       "target": "clients_setup_serving_ui_toolparserfor",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_serving_ui",
+      "source_file": "clients/setup/serving-ui.mjs",
+      "source_location": "L368",
+      "target": "clients_setup_serving_ui_servingsummaries",
       "weight": 1.0
     },
     {
@@ -206486,7 +206522,7 @@
       "relation": "contains",
       "source": "docs_operations_continuous_integration_coverage",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L338",
+      "source_location": "L349",
       "target": "docs_operations_installed_applications_that_need_correction",
       "weight": 1.0
     },
@@ -206497,7 +206533,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L930",
+      "source_location": "L941",
       "target": "docs_operations_placement",
       "weight": 1.0
     },
@@ -206508,7 +206544,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L934",
+      "source_location": "L945",
       "target": "docs_operations_before_enablement",
       "weight": 1.0
     },
@@ -206519,7 +206555,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L940",
+      "source_location": "L951",
       "target": "docs_operations_activation",
       "weight": 1.0
     },
@@ -206530,7 +206566,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L944",
+      "source_location": "L955",
       "target": "docs_operations_idle_transition",
       "weight": 1.0
     },
@@ -206541,7 +206577,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L957",
+      "source_location": "L968",
       "target": "docs_operations_idle_inputs",
       "weight": 1.0
     },
@@ -206552,7 +206588,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L963",
+      "source_location": "L974",
       "target": "docs_operations_ownership_transfer_with_an_armed_idle_deadline",
       "weight": 1.0
     },
@@ -206563,7 +206599,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L967",
+      "source_location": "L978",
       "target": "docs_operations_activity_definition",
       "weight": 1.0
     },
@@ -206574,7 +206610,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L971",
+      "source_location": "L982",
       "target": "docs_operations_settings",
       "weight": 1.0
     },
@@ -206585,7 +206621,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L977",
+      "source_location": "L988",
       "target": "docs_operations_status_interface",
       "weight": 1.0
     },
@@ -206596,7 +206632,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L981",
+      "source_location": "L992",
       "target": "docs_operations_boundaries",
       "weight": 1.0
     },
@@ -206607,7 +206643,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L985",
+      "source_location": "L996",
       "target": "docs_operations_acceptance",
       "weight": 1.0
     },
@@ -206618,7 +206654,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L356",
+      "source_location": "L367",
       "target": "docs_operations_use_and_recover_workloads",
       "weight": 1.0
     },
@@ -206629,7 +206665,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L502",
+      "source_location": "L513",
       "target": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "weight": 1.0
     },
@@ -206640,7 +206676,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L606",
+      "source_location": "L617",
       "target": "docs_operations_local_operator_protocol",
       "weight": 1.0
     },
@@ -206662,7 +206698,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L861",
+      "source_location": "L872",
       "target": "docs_operations_optional_requester_ingress",
       "weight": 1.0
     },
@@ -206673,7 +206709,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L926",
+      "source_location": "L937",
       "target": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "weight": 1.0
     },
@@ -206717,7 +206753,18 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L281",
+      "source_location": "L186",
+      "target": "docs_operations_sleep_mode",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "docs_operations_local_gnome_desktop_installation",
+      "source_file": "docs/OPERATIONS.md",
+      "source_location": "L292",
       "target": "docs_operations_upgrade_and_interrupted_activation",
       "weight": 1.0
     },
@@ -206728,7 +206775,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L309",
+      "source_location": "L320",
       "target": "docs_operations_restore_and_rollback",
       "weight": 1.0
     },
@@ -206739,7 +206786,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L328",
+      "source_location": "L339",
       "target": "docs_operations_remove_and_reinstall",
       "weight": 1.0
     },
@@ -206750,7 +206797,7 @@
       "relation": "contains",
       "source": "docs_operations_local_gnome_desktop_installation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L334",
+      "source_location": "L345",
       "target": "docs_operations_continuous_integration_coverage",
       "weight": 1.0
     },
@@ -206783,7 +206830,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L614",
+      "source_location": "L625",
       "target": "docs_operations_request_and_response",
       "weight": 1.0
     },
@@ -206794,7 +206841,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L648",
+      "source_location": "L659",
       "target": "docs_operations_other_programs_on_the_gpu",
       "weight": 1.0
     },
@@ -206805,7 +206852,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L689",
+      "source_location": "L700",
       "target": "docs_operations_limit_checks",
       "weight": 1.0
     },
@@ -206816,7 +206863,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L735",
+      "source_location": "L746",
       "target": "docs_operations_operator_settings",
       "weight": 1.0
     },
@@ -206827,7 +206874,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L757",
+      "source_location": "L768",
       "target": "docs_operations_demand_activation",
       "weight": 1.0
     },
@@ -206838,7 +206885,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L789",
+      "source_location": "L800",
       "target": "docs_operations_inactivity_policy_tick",
       "weight": 1.0
     },
@@ -206849,7 +206896,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L801",
+      "source_location": "L812",
       "target": "docs_operations_lifetimes_and_limits",
       "weight": 1.0
     },
@@ -206860,7 +206907,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L819",
+      "source_location": "L830",
       "target": "docs_operations_client_for_the_gnome_shell_extension",
       "weight": 1.0
     },
@@ -206871,7 +206918,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L508",
+      "source_location": "L519",
       "target": "docs_operations_make_a_backup_before_an_upgrade",
       "weight": 1.0
     },
@@ -206882,7 +206929,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L522",
+      "source_location": "L533",
       "target": "docs_operations_pre_migration_snapshots",
       "weight": 1.0
     },
@@ -206893,7 +206940,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L540",
+      "source_location": "L551",
       "target": "docs_operations_restore_a_backup",
       "weight": 1.0
     },
@@ -206904,7 +206951,7 @@
       "relation": "contains",
       "source": "docs_operations_make_a_backup_restore_and_roll_back_state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L582",
+      "source_location": "L593",
       "target": "docs_operations_roll_back_a_release",
       "weight": 1.0
     },
@@ -206915,7 +206962,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L865",
+      "source_location": "L876",
       "target": "docs_operations_configuration",
       "weight": 1.0
     },
@@ -206926,7 +206973,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L892",
+      "source_location": "L903",
       "target": "docs_operations_requests_and_cancellation",
       "weight": 1.0
     },
@@ -206937,7 +206984,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L920",
+      "source_location": "L931",
       "target": "docs_operations_durable_evidence",
       "weight": 1.0
     },
@@ -206948,8 +206995,52 @@
       "relation": "contains",
       "source": "docs_operations_ownership_and_unfinished_work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L453",
+      "source_location": "L464",
       "target": "docs_operations_recover_after_a_failed_transfer_or_switch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "docs_operations_sleep_mode",
+      "source_file": "docs/OPERATIONS.md",
+      "source_location": "L214",
+      "target": "docs_operations_the_fp8_kv_cache",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "docs_operations_sleep_mode",
+      "source_file": "docs/OPERATIONS.md",
+      "source_location": "L239",
+      "target": "docs_operations_untested_parser_pair",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "docs_operations_sleep_mode",
+      "source_file": "docs/OPERATIONS.md",
+      "source_location": "L272",
+      "target": "docs_operations_setup_controls",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "docs_operations_sleep_mode",
+      "source_file": "docs/OPERATIONS.md",
+      "source_location": "L286",
+      "target": "docs_operations_capacity_admission",
       "weight": 1.0
     },
     {
@@ -206959,7 +207050,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L362",
+      "source_location": "L373",
       "target": "docs_operations_check_the_deployment",
       "weight": 1.0
     },
@@ -206970,7 +207061,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L374",
+      "source_location": "L385",
       "target": "docs_operations_switch_workloads",
       "weight": 1.0
     },
@@ -206981,7 +207072,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L384",
+      "source_location": "L395",
       "target": "docs_operations_boot_and_explicit_recovery",
       "weight": 1.0
     },
@@ -206992,7 +207083,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L409",
+      "source_location": "L420",
       "target": "docs_operations_interrupted_legacy_discovery",
       "weight": 1.0
     },
@@ -207003,7 +207094,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L427",
+      "source_location": "L438",
       "target": "docs_operations_ownership_and_unfinished_work",
       "weight": 1.0
     },
@@ -207014,7 +207105,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L463",
+      "source_location": "L474",
       "target": "docs_operations_resolve_orphaned_work",
       "weight": 1.0
     },
@@ -207025,7 +207116,7 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L477",
+      "source_location": "L488",
       "target": "docs_operations_restore_state",
       "weight": 1.0
     },
@@ -207036,52 +207127,8 @@
       "relation": "contains",
       "source": "docs_operations_use_and_recover_workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L483",
+      "source_location": "L494",
       "target": "docs_operations_keep_or_archive_audit_history",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "docs_operations_vllm_kv_cache_and_batching_options",
-      "source_file": "docs/OPERATIONS.md",
-      "source_location": "L203",
-      "target": "docs_operations_the_fp8_kv_cache",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "docs_operations_vllm_kv_cache_and_batching_options",
-      "source_file": "docs/OPERATIONS.md",
-      "source_location": "L228",
-      "target": "docs_operations_untested_parser_pair",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "docs_operations_vllm_kv_cache_and_batching_options",
-      "source_file": "docs/OPERATIONS.md",
-      "source_location": "L261",
-      "target": "docs_operations_setup_controls",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "docs_operations_vllm_kv_cache_and_batching_options",
-      "source_file": "docs/OPERATIONS.md",
-      "source_location": "L275",
-      "target": "docs_operations_capacity_admission",
       "weight": 1.0
     },
     {
@@ -241576,7 +241623,18 @@
       "relation": "contains",
       "source": "internal_setup_serving_options",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L104",
+      "source_location": "L102",
+      "target": "setup_servinghelp",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_serving_options",
+      "source_file": "internal/setup/serving_options.go",
+      "source_location": "L109",
       "target": "internal_setup_serving_options_parseservinghelp",
       "weight": 1.0
     },
@@ -241587,19 +241645,8 @@
       "relation": "contains",
       "source": "internal_setup_serving_options",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L136",
+      "source_location": "L141",
       "target": "internal_setup_serving_options_helpchoices",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_setup_serving_options",
-      "source_file": "internal/setup/serving_options.go",
-      "source_location": "L97",
-      "target": "setup_servinghelp",
       "weight": 1.0
     },
     {
@@ -241688,6 +241735,17 @@
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L354",
       "target": "internal_setup_serving_options_test_testuntestedparserneedslistedtoolcallparser",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_serving_options_test",
+      "source_file": "internal/setup/serving_options_test.go",
+      "source_location": "L378",
+      "target": "internal_setup_serving_options_test_testcheckservingoptionsneedsthesleepandsocketoptions",
       "weight": 1.0
     },
     {
@@ -252565,7 +252623,7 @@
       "relation": "contains",
       "source": "security_security_policy",
       "source_file": "SECURITY.md",
-      "source_location": "L67",
+      "source_location": "L68",
       "target": "security_dependency_licenses",
       "weight": 1.0
     },
@@ -258494,7 +258552,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L171",
+      "source_location": "L179",
       "target": "clients_setup_serving_ui_servingoptionsform_addrow",
       "weight": 1.0
     },
@@ -258505,7 +258563,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L186",
+      "source_location": "L194",
       "target": "clients_setup_serving_ui_servingoptionsform_toggled",
       "weight": 1.0
     },
@@ -258516,7 +258574,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L198",
+      "source_location": "L207",
       "target": "clients_setup_serving_ui_servingoptionsform_sync",
       "weight": 1.0
     },
@@ -258527,7 +258585,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L225",
+      "source_location": "L235",
       "target": "clients_setup_serving_ui_servingoptionsform_offertools",
       "weight": 1.0
     },
@@ -258538,7 +258596,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L239",
+      "source_location": "L249",
       "target": "clients_setup_serving_ui_servingoptionsform_offeruntested",
       "weight": 1.0
     },
@@ -258549,7 +258607,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L245",
+      "source_location": "L255",
       "target": "clients_setup_serving_ui_servingoptionsform_value",
       "weight": 1.0
     },
@@ -258560,7 +258618,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L259",
+      "source_location": "L269",
       "target": "clients_setup_serving_ui_servingoptionsform_readchoices",
       "weight": 1.0
     },
@@ -258571,7 +258629,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L267",
+      "source_location": "L278",
       "target": "clients_setup_serving_ui_servingoptionsform_readparsers",
       "weight": 1.0
     },
@@ -258582,7 +258640,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L284",
+      "source_location": "L295",
       "target": "clients_setup_serving_ui_servingoptionsform_readfields",
       "weight": 1.0
     },
@@ -258593,7 +258651,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L292",
+      "source_location": "L303",
       "target": "clients_setup_serving_ui_servingoptionsform_fail",
       "weight": 1.0
     },
@@ -270143,7 +270201,7 @@
       "relation": "method",
       "source": "setup_backend",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L72",
+      "source_location": "L77",
       "target": "setup_backend_readservinghelp",
       "weight": 1.0
     },
@@ -270583,7 +270641,7 @@
       "relation": "method",
       "source": "setup_servinghelp",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L148",
+      "source_location": "L153",
       "target": "setup_servinghelp_check",
       "weight": 1.0
     },
@@ -275016,7 +275074,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L211",
+      "source_location": "L222",
       "target": "docs_gateway",
       "weight": 1.0
     },
@@ -275027,7 +275085,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L336",
+      "source_location": "L347",
       "target": "docs_maintenance",
       "weight": 1.0
     },
@@ -275038,7 +275096,7 @@
       "relation": "references",
       "source": "docs_operations",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L358",
+      "source_location": "L369",
       "target": "docs_deployment",
       "weight": 1.0
     },
@@ -321142,6 +321200,18 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_setup_serving_options_test_testcheckservingoptionsneedsthesleepandsocketoptions",
+      "source_file": "internal/setup/serving_options_test.go",
+      "source_location": "L379",
+      "target": "internal_setup_backend_test_fixture",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_setup_serving_options_test_testcheckservingoptionsrunsboundedhelp",
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L156",
@@ -340092,7 +340162,7 @@
       "relation": "references",
       "source": "docs_operations_status_interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L979",
+      "source_location": "L990",
       "target": "internal_control_state_go_control_state",
       "weight": 1.0
     },
@@ -340104,7 +340174,7 @@
       "relation": "references",
       "source": "docs_operations_other_programs_on_the_gpu",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L674",
+      "source_location": "L685",
       "target": "internal_operator_gpu_gpucheck",
       "weight": 1.0
     },
@@ -340116,7 +340186,7 @@
       "relation": "references",
       "source": "docs_operations_request_and_response",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L646",
+      "source_location": "L657",
       "target": "internal_operator_gpu_gpucheck",
       "weight": 1.0
     },
@@ -340128,7 +340198,7 @@
       "relation": "references",
       "source": "docs_operations_limit_checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L697",
+      "source_location": "L708",
       "target": "runtime_hostcap",
       "weight": 1.0
     },
@@ -340254,10 +340324,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "5ac571d5531ed893b921bb37043b834f3db148aeed7fee23ee3b3b37b23758c8",
+    "content_sha256": "ed14da2eb09939defb04a2a33e73a4156154830d40154f679f78e6328150f5db",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "782dcfa6100bf840339acc03570575b78b8fd06667c04836cca7ad97183ff79b",
+    "source_sha256": "a6d771d1c1d23577bfe40e6aa653e2221057a5fec2cea5dcf55d2ce95a08d5d3",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -346137,7 +346207,7 @@
       "label": "servingHelp",
       "norm_label": "servinghelp",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L97"
+      "source_location": "L102"
     },
     {
       "_callable": true,
@@ -353273,7 +353343,7 @@
       "label": "checkFormServing()",
       "norm_label": "checkformserving()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L330"
+      "source_location": "L341"
     },
     {
       "_callable": true,
@@ -353317,7 +353387,7 @@
       "label": "formState()",
       "norm_label": "formstate()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L322"
+      "source_location": "L333"
     },
     {
       "_callable": true,
@@ -353361,7 +353431,7 @@
       "label": ".addRow()",
       "norm_label": ".addrow()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L171"
+      "source_location": "L179"
     },
     {
       "_callable": true,
@@ -353383,7 +353453,7 @@
       "label": ".fail()",
       "norm_label": ".fail()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L292"
+      "source_location": "L303"
     },
     {
       "_callable": true,
@@ -353394,7 +353464,7 @@
       "label": ".offerTools()",
       "norm_label": ".offertools()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L225"
+      "source_location": "L235"
     },
     {
       "_callable": true,
@@ -353405,7 +353475,7 @@
       "label": ".offerUntested()",
       "norm_label": ".offeruntested()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L239"
+      "source_location": "L249"
     },
     {
       "_callable": true,
@@ -353416,7 +353486,7 @@
       "label": ".readChoices()",
       "norm_label": ".readchoices()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L259"
+      "source_location": "L269"
     },
     {
       "_callable": true,
@@ -353427,7 +353497,7 @@
       "label": ".readFields()",
       "norm_label": ".readfields()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L284"
+      "source_location": "L295"
     },
     {
       "_callable": true,
@@ -353438,7 +353508,7 @@
       "label": ".readParsers()",
       "norm_label": ".readparsers()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L267"
+      "source_location": "L278"
     },
     {
       "_callable": true,
@@ -353449,7 +353519,7 @@
       "label": ".sync()",
       "norm_label": ".sync()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L198"
+      "source_location": "L207"
     },
     {
       "_callable": true,
@@ -353460,7 +353530,7 @@
       "label": ".toggled()",
       "norm_label": ".toggled()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L186"
+      "source_location": "L194"
     },
     {
       "_callable": true,
@@ -353471,7 +353541,7 @@
       "label": ".value()",
       "norm_label": ".value()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L245"
+      "source_location": "L255"
     },
     {
       "_callable": true,
@@ -353482,7 +353552,7 @@
       "label": "servingSummaries()",
       "norm_label": "servingsummaries()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L356"
+      "source_location": "L368"
     },
     {
       "_callable": true,
@@ -353493,7 +353563,7 @@
       "label": "servingSummary()",
       "norm_label": "servingsummary()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L340"
+      "source_location": "L351"
     },
     {
       "_callable": true,
@@ -353636,7 +353706,7 @@
       "label": "withFormServing()",
       "norm_label": "withformserving()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L304"
+      "source_location": "L315"
     },
     {
       "_callable": true,
@@ -388341,7 +388411,7 @@
       "label": "helpChoices()",
       "norm_label": "helpchoices()",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L136"
+      "source_location": "L141"
     },
     {
       "_callable": true,
@@ -388352,7 +388422,7 @@
       "label": "parseServingHelp()",
       "norm_label": "parseservinghelp()",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L104"
+      "source_location": "L109"
     },
     {
       "_callable": true,
@@ -388408,6 +388478,17 @@
       "norm_label": "testautomatictoolchoicerequiresbothoptions()",
       "source_file": "internal/setup/serving_options_test.go",
       "source_location": "L236"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_setup_serving_options_test_testcheckservingoptionsneedsthesleepandsocketoptions",
+      "label": "TestCheckServingOptionsNeedsTheSleepAndSocketOptions()",
+      "norm_label": "testcheckservingoptionsneedsthesleepandsocketoptions()",
+      "source_file": "internal/setup/serving_options_test.go",
+      "source_location": "L378"
     },
     {
       "_callable": true,
@@ -405512,7 +405593,7 @@
       "label": ".readServingHelp()",
       "norm_label": ".readservinghelp()",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L72"
+      "source_location": "L77"
     },
     {
       "_callable": true,
@@ -406337,7 +406418,7 @@
       "label": ".check()",
       "norm_label": ".check()",
       "source_file": "internal/setup/serving_options.go",
-      "source_location": "L148"
+      "source_location": "L153"
     },
     {
       "_callable": true,
@@ -428360,7 +428441,7 @@
       "node_kind": "heading",
       "norm_label": "acceptance",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L985"
+      "source_location": "L996"
     },
     {
       "_origin": "ast",
@@ -428371,7 +428452,7 @@
       "node_kind": "heading",
       "norm_label": "activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L940"
+      "source_location": "L951"
     },
     {
       "_origin": "ast",
@@ -428382,7 +428463,7 @@
       "node_kind": "heading",
       "norm_label": "activity definition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L967"
+      "source_location": "L978"
     },
     {
       "_origin": "ast",
@@ -428404,7 +428485,7 @@
       "node_kind": "heading",
       "norm_label": "before enablement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L934"
+      "source_location": "L945"
     },
     {
       "_origin": "ast",
@@ -428415,7 +428496,7 @@
       "node_kind": "heading",
       "norm_label": "boot and explicit recovery",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L384"
+      "source_location": "L395"
     },
     {
       "_origin": "ast",
@@ -428426,7 +428507,7 @@
       "node_kind": "heading",
       "norm_label": "boundaries",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L981"
+      "source_location": "L992"
     },
     {
       "_origin": "ast",
@@ -428437,7 +428518,7 @@
       "node_kind": "heading",
       "norm_label": "capacity admission",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L275"
+      "source_location": "L286"
     },
     {
       "_origin": "ast",
@@ -428448,7 +428529,7 @@
       "node_kind": "heading",
       "norm_label": "check the deployment",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L362"
+      "source_location": "L373"
     },
     {
       "_origin": "ast",
@@ -428459,7 +428540,7 @@
       "node_kind": "heading",
       "norm_label": "client for the gnome shell extension",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L819"
+      "source_location": "L830"
     },
     {
       "_origin": "ast",
@@ -428470,7 +428551,7 @@
       "node_kind": "heading",
       "norm_label": "configuration",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L865"
+      "source_location": "L876"
     },
     {
       "_origin": "ast",
@@ -428481,7 +428562,7 @@
       "node_kind": "heading",
       "norm_label": "continuous integration coverage",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L334"
+      "source_location": "L345"
     },
     {
       "_origin": "ast",
@@ -428492,7 +428573,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L757"
+      "source_location": "L768"
     },
     {
       "_origin": "ast",
@@ -428503,7 +428584,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation and inactivity idle plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L926"
+      "source_location": "L937"
     },
     {
       "_origin": "ast",
@@ -428525,7 +428606,7 @@
       "node_kind": "heading",
       "norm_label": "durable evidence",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L920"
+      "source_location": "L931"
     },
     {
       "_origin": "ast",
@@ -428536,7 +428617,7 @@
       "node_kind": "heading",
       "norm_label": "idle inputs",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L957"
+      "source_location": "L968"
     },
     {
       "_origin": "ast",
@@ -428547,7 +428628,7 @@
       "node_kind": "heading",
       "norm_label": "idle transition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L944"
+      "source_location": "L955"
     },
     {
       "_origin": "ast",
@@ -428558,7 +428639,7 @@
       "node_kind": "heading",
       "norm_label": "inactivity policy tick",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L789"
+      "source_location": "L800"
     },
     {
       "_origin": "ast",
@@ -428580,7 +428661,7 @@
       "node_kind": "heading",
       "norm_label": "installed applications that need correction",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L338"
+      "source_location": "L349"
     },
     {
       "_origin": "ast",
@@ -428591,7 +428672,7 @@
       "node_kind": "heading",
       "norm_label": "interrupted legacy discovery",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L409"
+      "source_location": "L420"
     },
     {
       "_origin": "ast",
@@ -428602,7 +428683,7 @@
       "node_kind": "heading",
       "norm_label": "keep or archive audit history",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L483"
+      "source_location": "L494"
     },
     {
       "_origin": "ast",
@@ -428613,7 +428694,7 @@
       "node_kind": "heading",
       "norm_label": "lifetimes and limits",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L801"
+      "source_location": "L812"
     },
     {
       "_origin": "ast",
@@ -428624,7 +428705,7 @@
       "node_kind": "heading",
       "norm_label": "limit checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L689"
+      "source_location": "L700"
     },
     {
       "_origin": "ast",
@@ -428646,7 +428727,7 @@
       "node_kind": "heading",
       "norm_label": "local operator protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L606"
+      "source_location": "L617"
     },
     {
       "_origin": "ast",
@@ -428657,7 +428738,7 @@
       "node_kind": "heading",
       "norm_label": "make a backup before an upgrade",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L508"
+      "source_location": "L519"
     },
     {
       "_origin": "ast",
@@ -428668,7 +428749,7 @@
       "node_kind": "heading",
       "norm_label": "make a backup, restore, and roll back state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L502"
+      "source_location": "L513"
     },
     {
       "_origin": "ast",
@@ -428701,7 +428782,7 @@
       "node_kind": "heading",
       "norm_label": "operator settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L735"
+      "source_location": "L746"
     },
     {
       "_origin": "ast",
@@ -428712,7 +428793,7 @@
       "node_kind": "heading",
       "norm_label": "optional requester ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L861"
+      "source_location": "L872"
     },
     {
       "_origin": "ast",
@@ -428723,7 +428804,7 @@
       "node_kind": "heading",
       "norm_label": "other programs on the gpu",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L648"
+      "source_location": "L659"
     },
     {
       "_origin": "ast",
@@ -428734,7 +428815,7 @@
       "node_kind": "heading",
       "norm_label": "ownership and unfinished work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L427"
+      "source_location": "L438"
     },
     {
       "_origin": "ast",
@@ -428745,7 +428826,7 @@
       "node_kind": "heading",
       "norm_label": "ownership transfer with an armed idle deadline",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L963"
+      "source_location": "L974"
     },
     {
       "_origin": "ast",
@@ -428756,7 +428837,7 @@
       "node_kind": "heading",
       "norm_label": "placement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L930"
+      "source_location": "L941"
     },
     {
       "_origin": "ast",
@@ -428767,7 +428848,7 @@
       "node_kind": "heading",
       "norm_label": "pre-migration snapshots",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L522"
+      "source_location": "L533"
     },
     {
       "_origin": "ast",
@@ -428778,7 +428859,7 @@
       "node_kind": "heading",
       "norm_label": "recover after a failed transfer or switch",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L453"
+      "source_location": "L464"
     },
     {
       "_origin": "ast",
@@ -428789,7 +428870,7 @@
       "node_kind": "heading",
       "norm_label": "remove and reinstall",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L328"
+      "source_location": "L339"
     },
     {
       "_origin": "ast",
@@ -428800,7 +428881,7 @@
       "node_kind": "heading",
       "norm_label": "request and response",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L614"
+      "source_location": "L625"
     },
     {
       "_origin": "ast",
@@ -428811,7 +428892,7 @@
       "node_kind": "heading",
       "norm_label": "requests and cancellation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L892"
+      "source_location": "L903"
     },
     {
       "_origin": "ast",
@@ -428822,7 +428903,7 @@
       "node_kind": "heading",
       "norm_label": "resolve orphaned work",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L463"
+      "source_location": "L474"
     },
     {
       "_origin": "ast",
@@ -428833,7 +428914,7 @@
       "node_kind": "heading",
       "norm_label": "restore a backup",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L540"
+      "source_location": "L551"
     },
     {
       "_origin": "ast",
@@ -428844,7 +428925,7 @@
       "node_kind": "heading",
       "norm_label": "restore and rollback",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L309"
+      "source_location": "L320"
     },
     {
       "_origin": "ast",
@@ -428855,7 +428936,7 @@
       "node_kind": "heading",
       "norm_label": "restore state",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L477"
+      "source_location": "L488"
     },
     {
       "_origin": "ast",
@@ -428866,7 +428947,7 @@
       "node_kind": "heading",
       "norm_label": "roll back a release",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L582"
+      "source_location": "L593"
     },
     {
       "_origin": "ast",
@@ -428877,7 +428958,7 @@
       "node_kind": "heading",
       "norm_label": "settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L971"
+      "source_location": "L982"
     },
     {
       "_origin": "ast",
@@ -428888,7 +428969,18 @@
       "node_kind": "heading",
       "norm_label": "setup controls",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L261"
+      "source_location": "L272"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "document",
+      "id": "docs_operations_sleep_mode",
+      "label": "Sleep mode",
+      "node_kind": "heading",
+      "norm_label": "sleep mode",
+      "source_file": "docs/OPERATIONS.md",
+      "source_location": "L186"
     },
     {
       "_origin": "ast",
@@ -428899,7 +428991,7 @@
       "node_kind": "heading",
       "norm_label": "status interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L977"
+      "source_location": "L988"
     },
     {
       "_origin": "ast",
@@ -428910,7 +429002,7 @@
       "node_kind": "heading",
       "norm_label": "switch workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L374"
+      "source_location": "L385"
     },
     {
       "_origin": "ast",
@@ -428921,7 +429013,7 @@
       "node_kind": "heading",
       "norm_label": "the fp8 kv cache",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L203"
+      "source_location": "L214"
     },
     {
       "_origin": "ast",
@@ -428932,7 +429024,7 @@
       "node_kind": "heading",
       "norm_label": "untested parser pair",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L228"
+      "source_location": "L239"
     },
     {
       "_origin": "ast",
@@ -428943,7 +429035,7 @@
       "node_kind": "heading",
       "norm_label": "upgrade and interrupted activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L281"
+      "source_location": "L292"
     },
     {
       "_origin": "ast",
@@ -428954,7 +429046,7 @@
       "node_kind": "heading",
       "norm_label": "use and recover workloads",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L356"
+      "source_location": "L367"
     },
     {
       "_origin": "ast",
@@ -429801,7 +429893,7 @@
       "node_kind": "heading",
       "norm_label": "dependency licenses",
       "source_file": "SECURITY.md",
-      "source_location": "L67"
+      "source_location": "L68"
     },
     {
       "_origin": "ast",
