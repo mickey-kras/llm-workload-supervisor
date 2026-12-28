@@ -22665,7 +22665,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_parsecomputeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L218",
+      "source_location": "L225",
       "target": "internal_runtime_gpu_processes_gpucheckfailure",
       "weight": 1.0
     },
@@ -22677,7 +22677,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocessendedbeforeclose",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L304",
+      "source_location": "L365",
       "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
       "weight": 1.0
     },
@@ -22689,7 +22689,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocessqueryfailureisshown",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L373",
+      "source_location": "L434",
       "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
       "weight": 1.0
     },
@@ -22701,7 +22701,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocessrefusesreusedpid",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L358",
+      "source_location": "L419",
       "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
       "weight": 1.0
     },
@@ -22713,7 +22713,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocessrejectsinvalidinput",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L381",
+      "source_location": "L442",
       "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
       "weight": 1.0
     },
@@ -22725,7 +22725,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocesssendssigtermandchecksagain",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L278",
+      "source_location": "L339",
       "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
       "weight": 1.0
     },
@@ -22737,7 +22737,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocessstillrunningreportsinuse",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L294",
+      "source_location": "L355",
       "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
       "weight": 1.0
     },
@@ -22749,7 +22749,31 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocessstillrunningreportsinuse",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L296",
+      "source_location": "L357",
+      "target": "internal_runtime_gpu_processes_test_requireinuse",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_gpu_processes_test_testgpucheckallowslightdesktopuse",
+      "source_file": "internal/runtime/gpu_processes_test.go",
+      "source_location": "L238",
+      "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_gpu_processes_test_testgpucheckallowslightdesktopuse",
+      "source_file": "internal/runtime/gpu_processes_test.go",
+      "source_location": "L244",
       "target": "internal_runtime_gpu_processes_test_requireinuse",
       "weight": 1.0
     },
@@ -22761,7 +22785,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testgpucheckblockstrainerstart",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L267",
+      "source_location": "L328",
       "target": "internal_runtime_gpu_processes_test_requireinuse",
       "weight": 1.0
     },
@@ -22773,7 +22797,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testgpucheckcgroupreadfailureblocks",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L240",
+      "source_location": "L301",
       "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
       "weight": 1.0
     },
@@ -22785,7 +22809,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testgpucheckignoressupervisedprocesses",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L224",
+      "source_location": "L285",
       "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
       "weight": 1.0
     },
@@ -22797,7 +22821,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testgpucheckignoressupervisedprocesses",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L229",
+      "source_location": "L290",
       "target": "internal_runtime_gpu_processes_test_requireinuse",
       "weight": 1.0
     },
@@ -22929,7 +22953,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testgpucheckusesprofilegpu",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L252",
+      "source_location": "L313",
       "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
       "weight": 1.0
     },
@@ -22941,7 +22965,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testgpucheckusesprofilegpu",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L255",
+      "source_location": "L316",
       "target": "internal_runtime_gpu_processes_test_requireinuse",
       "weight": 1.0
     },
@@ -22954,6 +22978,18 @@
       "source": "internal_runtime_gpu_processes_test_testgpucheckwithoutprobeblocks",
       "source_file": "internal/runtime/gpu_processes_test.go",
       "source_location": "L216",
+      "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_gpu_processes_test_testgpuidleignoresonlylightunsuperviseduse",
+      "source_file": "internal/runtime/gpu_processes_test.go",
+      "source_location": "L273",
       "target": "internal_runtime_gpu_processes_test_gpucheckmanager",
       "weight": 1.0
     },
@@ -42667,6 +42703,18 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "runtime_systemdmanager_checkprofilegpufree",
+      "source_file": "internal/runtime/gpu_processes.go",
+      "source_location": "L373",
+      "target": "internal_runtime_gpu_processes_lightgpuuse",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "runtime_systemdmanager_checkreleasedprofile",
       "source_file": "internal/runtime/catalog.go",
       "source_location": "L69",
@@ -42729,7 +42777,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_computeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L188",
+      "source_location": "L195",
       "target": "internal_runtime_gpu_processes_gpucheckfailure",
       "weight": 1.0
     },
@@ -42741,7 +42789,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_computeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L203",
+      "source_location": "L210",
       "target": "internal_runtime_gpu_processes_parsecomputeapps",
       "weight": 1.0
     },
@@ -42887,6 +42935,30 @@
       "source_file": "internal/runtime/hardened_serving.go",
       "source_location": "L361",
       "target": "internal_runtime_hardened_serving_compareservingversion",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "runtime_systemdmanager_gpuidle",
+      "source_file": "internal/runtime/gpu_processes.go",
+      "source_location": "L456",
+      "target": "internal_runtime_gpu_processes_lightgpuuse",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "runtime_systemdmanager_gpuprocesses",
+      "source_file": "internal/runtime/gpu_processes.go",
+      "source_location": "L333",
+      "target": "internal_runtime_gpu_processes_gpucheckfailure",
       "weight": 1.0
     },
     {
@@ -43223,18 +43295,6 @@
       "source_file": "internal/runtime/host_cap.go",
       "source_location": "L436",
       "target": "internal_runtime_host_cap_hostfileerror",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "runtime_systemdmanager_unsupervisedgpuprocesses",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L319",
-      "target": "internal_runtime_gpu_processes_gpucheckfailure",
       "weight": 1.0
     },
     {
@@ -54021,7 +54081,7 @@
       "relation": "references",
       "source": "runtime_gpuinuseerror",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L62",
+      "source_location": "L69",
       "target": "runtime_gpuprocess",
       "weight": 1.0
     },
@@ -54033,7 +54093,7 @@
       "relation": "references",
       "source": "runtime_gpuprocesshost",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L120",
+      "source_location": "L127",
       "target": "runtime_pidhandle",
       "weight": 1.0
     },
@@ -54045,7 +54105,7 @@
       "relation": "references",
       "source": "runtime_gpuprocesshost",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L121",
+      "source_location": "L128",
       "target": "go_type_time_duration",
       "weight": 1.0
     },
@@ -130068,6 +130128,18 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_runtime_gpu_processes_lightgpuuse",
+      "source_file": "internal/runtime/gpu_processes.go",
+      "source_location": "L343",
+      "target": "runtime_gpuprocess",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_runtime_gpu_processes_test_gpucheckmanager",
       "source_file": "internal/runtime/gpu_processes_test.go",
       "source_location": "L69",
@@ -130094,7 +130166,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocessendedbeforeclose",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L302",
+      "source_location": "L363",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -130106,7 +130178,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocessqueryfailureisshown",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L372",
+      "source_location": "L433",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -130118,7 +130190,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocessrefusesreusedpid",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L357",
+      "source_location": "L418",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -130130,7 +130202,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocessrejectsinvalidinput",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L380",
+      "source_location": "L441",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -130142,7 +130214,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocesssendssigtermandchecksagain",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L277",
+      "source_location": "L338",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -130154,7 +130226,19 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testclosegpuprocessstillrunningreportsinuse",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L293",
+      "source_location": "L354",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_gpu_processes_test_testgpucheckallowslightdesktopuse",
+      "source_file": "internal/runtime/gpu_processes_test.go",
+      "source_location": "L225",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -130166,7 +130250,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testgpucheckblockstrainerstart",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L260",
+      "source_location": "L321",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -130178,7 +130262,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testgpucheckcgroupreadfailureblocks",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L239",
+      "source_location": "L300",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -130190,7 +130274,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testgpucheckignoressupervisedprocesses",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L223",
+      "source_location": "L284",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -130286,7 +130370,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testgpucheckusesprofilegpu",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L250",
+      "source_location": "L311",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -130308,9 +130392,21 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_runtime_gpu_processes_test_testgpuidleignoresonlylightunsuperviseduse",
+      "source_file": "internal/runtime/gpu_processes_test.go",
+      "source_location": "L260",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testlookupusernamefallsbacktouid",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L419",
+      "source_location": "L480",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -130322,7 +130418,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_test_testpidfdhandleterminateschild",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L394",
+      "source_location": "L455",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -164930,7 +165026,7 @@
       "relation": "references",
       "source": "runtime_gpuprocesshost_describe",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L289",
+      "source_location": "L296",
       "target": "runtime_computeapp",
       "weight": 1.0
     },
@@ -165230,7 +165326,7 @@
       "relation": "references",
       "source": "runtime_pidfd_waitexit",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L149",
+      "source_location": "L156",
       "target": "go_type_time_duration",
       "weight": 1.0
     },
@@ -165242,7 +165338,7 @@
       "relation": "references",
       "source": "runtime_pidhandle_waitexit",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L110",
+      "source_location": "L117",
       "target": "go_type_time_duration",
       "weight": 1.0
     },
@@ -165410,7 +165506,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkgpufree",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L331",
+      "source_location": "L360",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -165422,7 +165518,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkgpufree",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L331",
+      "source_location": "L360",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -165506,7 +165602,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkprofilegpufree",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L339",
+      "source_location": "L368",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -165518,7 +165614,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkprofilegpufree",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L339",
+      "source_location": "L368",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -165686,7 +165782,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_closegpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L356",
+      "source_location": "L385",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -165698,7 +165794,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_closegpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L356",
+      "source_location": "L385",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -165722,7 +165818,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_computeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L186",
+      "source_location": "L193",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -165842,7 +165938,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_findgpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L406",
+      "source_location": "L435",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -165854,7 +165950,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_findgpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L406",
+      "source_location": "L435",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -165878,7 +165974,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_gpudevice",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L177",
+      "source_location": "L184",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -165890,7 +165986,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_gpuidle",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L421",
+      "source_location": "L451",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -165902,7 +165998,31 @@
       "relation": "references",
       "source": "runtime_systemdmanager_gpuidle",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L421",
+      "source_location": "L451",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_gpuprocesses",
+      "source_file": "internal/runtime/gpu_processes.go",
+      "source_location": "L320",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_gpuprocesses",
+      "source_file": "internal/runtime/gpu_processes.go",
+      "source_location": "L320",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -167222,7 +167342,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_unsupervisedgpuprocesses",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L306",
+      "source_location": "L313",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -167234,7 +167354,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_unsupervisedgpuprocesses",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L306",
+      "source_location": "L313",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -182366,7 +182486,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_defaultgpuprocesshost",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L125",
+      "source_location": "L132",
       "target": "runtime_gpuprocesshost",
       "weight": 1.0
     },
@@ -182378,7 +182498,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_openpidfd",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L139",
+      "source_location": "L146",
       "target": "runtime_pidhandle",
       "weight": 1.0
     },
@@ -182390,7 +182510,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_parsecomputeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L208",
+      "source_location": "L215",
       "target": "runtime_computeapp",
       "weight": 1.0
     },
@@ -186818,7 +186938,7 @@
       "relation": "references",
       "source": "runtime_gpuprocesshost_describe",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L289",
+      "source_location": "L296",
       "target": "runtime_gpuprocess",
       "weight": 1.0
     },
@@ -186950,7 +187070,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_computeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L186",
+      "source_location": "L193",
       "target": "runtime_computeapp",
       "weight": 1.0
     },
@@ -186974,7 +187094,19 @@
       "relation": "references",
       "source": "runtime_systemdmanager_findgpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L406",
+      "source_location": "L435",
+      "target": "runtime_gpuprocess",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_gpuprocesses",
+      "source_file": "internal/runtime/gpu_processes.go",
+      "source_location": "L320",
       "target": "runtime_gpuprocess",
       "weight": 1.0
     },
@@ -187226,7 +187358,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_unsupervisedgpuprocesses",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L306",
+      "source_location": "L313",
       "target": "runtime_gpuprocess",
       "weight": 1.0
     },
@@ -199353,7 +199485,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L877",
+      "source_location": "L887",
       "target": "docs_operations_placement",
       "weight": 1.0
     },
@@ -199364,7 +199496,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L881",
+      "source_location": "L891",
       "target": "docs_operations_before_enablement",
       "weight": 1.0
     },
@@ -199375,7 +199507,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L887",
+      "source_location": "L897",
       "target": "docs_operations_activation",
       "weight": 1.0
     },
@@ -199386,7 +199518,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L891",
+      "source_location": "L901",
       "target": "docs_operations_idle_transition",
       "weight": 1.0
     },
@@ -199397,7 +199529,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L904",
+      "source_location": "L914",
       "target": "docs_operations_idle_inputs",
       "weight": 1.0
     },
@@ -199408,7 +199540,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L910",
+      "source_location": "L920",
       "target": "docs_operations_ownership_transfer_with_an_armed_idle_deadline",
       "weight": 1.0
     },
@@ -199419,7 +199551,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L914",
+      "source_location": "L924",
       "target": "docs_operations_activity_definition",
       "weight": 1.0
     },
@@ -199430,7 +199562,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L918",
+      "source_location": "L928",
       "target": "docs_operations_settings",
       "weight": 1.0
     },
@@ -199441,7 +199573,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L924",
+      "source_location": "L934",
       "target": "docs_operations_status_interface",
       "weight": 1.0
     },
@@ -199452,7 +199584,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L928",
+      "source_location": "L938",
       "target": "docs_operations_boundaries",
       "weight": 1.0
     },
@@ -199463,7 +199595,7 @@
       "relation": "contains",
       "source": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L932",
+      "source_location": "L942",
       "target": "docs_operations_acceptance",
       "weight": 1.0
     },
@@ -199518,7 +199650,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L808",
+      "source_location": "L818",
       "target": "docs_operations_optional_requester_ingress",
       "weight": 1.0
     },
@@ -199529,7 +199661,7 @@
       "relation": "contains",
       "source": "docs_operations_deploy_and_use",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L873",
+      "source_location": "L883",
       "target": "docs_operations_demand_activation_and_inactivity_idle_plan",
       "weight": 1.0
     },
@@ -199661,7 +199793,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L636",
+      "source_location": "L646",
       "target": "docs_operations_limit_checks",
       "weight": 1.0
     },
@@ -199672,7 +199804,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L682",
+      "source_location": "L692",
       "target": "docs_operations_operator_settings",
       "weight": 1.0
     },
@@ -199683,7 +199815,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L704",
+      "source_location": "L714",
       "target": "docs_operations_demand_activation",
       "weight": 1.0
     },
@@ -199694,7 +199826,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L736",
+      "source_location": "L746",
       "target": "docs_operations_inactivity_policy_tick",
       "weight": 1.0
     },
@@ -199705,7 +199837,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L748",
+      "source_location": "L758",
       "target": "docs_operations_lifetimes_and_limits",
       "weight": 1.0
     },
@@ -199716,7 +199848,7 @@
       "relation": "contains",
       "source": "docs_operations_local_operator_protocol",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L766",
+      "source_location": "L776",
       "target": "docs_operations_client_for_the_gnome_shell_extension",
       "weight": 1.0
     },
@@ -199771,7 +199903,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L812",
+      "source_location": "L822",
       "target": "docs_operations_configuration",
       "weight": 1.0
     },
@@ -199782,7 +199914,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L839",
+      "source_location": "L849",
       "target": "docs_operations_requests_and_cancellation",
       "weight": 1.0
     },
@@ -199793,7 +199925,7 @@
       "relation": "contains",
       "source": "docs_operations_optional_requester_ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L867",
+      "source_location": "L877",
       "target": "docs_operations_durable_evidence",
       "weight": 1.0
     },
@@ -215754,7 +215886,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L101",
+      "source_location": "L108",
       "target": "internal_runtime_gpu_processes_gpucheckfailure",
       "weight": 1.0
     },
@@ -215765,7 +215897,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L107",
+      "source_location": "L114",
       "target": "runtime_pidhandle",
       "weight": 1.0
     },
@@ -215776,7 +215908,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L116",
+      "source_location": "L123",
       "target": "runtime_gpuprocesshost",
       "weight": 1.0
     },
@@ -215787,7 +215919,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L125",
+      "source_location": "L132",
       "target": "internal_runtime_gpu_processes_defaultgpuprocesshost",
       "weight": 1.0
     },
@@ -215798,7 +215930,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L129",
+      "source_location": "L136",
       "target": "internal_runtime_gpu_processes_lookupusername",
       "weight": 1.0
     },
@@ -215809,7 +215941,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L137",
+      "source_location": "L144",
       "target": "runtime_pidfd",
       "weight": 1.0
     },
@@ -215820,7 +215952,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L139",
+      "source_location": "L146",
       "target": "internal_runtime_gpu_processes_openpidfd",
       "weight": 1.0
     },
@@ -215831,7 +215963,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L168",
+      "source_location": "L175",
       "target": "runtime_computeapp",
       "weight": 1.0
     },
@@ -215842,7 +215974,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L208",
+      "source_location": "L215",
       "target": "internal_runtime_gpu_processes_parsecomputeapps",
       "weight": 1.0
     },
@@ -215853,7 +215985,18 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L47",
+      "source_location": "L343",
+      "target": "internal_runtime_gpu_processes_lightgpuuse",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_gpu_processes",
+      "source_file": "internal/runtime/gpu_processes.go",
+      "source_location": "L54",
       "target": "runtime_gpuprocess",
       "weight": 1.0
     },
@@ -215864,7 +216007,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L60",
+      "source_location": "L67",
       "target": "runtime_gpuinuseerror",
       "weight": 1.0
     },
@@ -215875,7 +216018,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L85",
+      "source_location": "L92",
       "target": "runtime_gpucheckerror",
       "weight": 1.0
     },
@@ -215985,30 +216128,8 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes_test",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L223",
-      "target": "internal_runtime_gpu_processes_test_testgpucheckignoressupervisedprocesses",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_runtime_gpu_processes_test",
-      "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L239",
-      "target": "internal_runtime_gpu_processes_test_testgpucheckcgroupreadfailureblocks",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_runtime_gpu_processes_test",
-      "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L250",
-      "target": "internal_runtime_gpu_processes_test_testgpucheckusesprofilegpu",
+      "source_location": "L225",
+      "target": "internal_runtime_gpu_processes_test_testgpucheckallowslightdesktopuse",
       "weight": 1.0
     },
     {
@@ -216019,6 +216140,50 @@
       "source": "internal_runtime_gpu_processes_test",
       "source_file": "internal/runtime/gpu_processes_test.go",
       "source_location": "L260",
+      "target": "internal_runtime_gpu_processes_test_testgpuidleignoresonlylightunsuperviseduse",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_gpu_processes_test",
+      "source_file": "internal/runtime/gpu_processes_test.go",
+      "source_location": "L284",
+      "target": "internal_runtime_gpu_processes_test_testgpucheckignoressupervisedprocesses",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_gpu_processes_test",
+      "source_file": "internal/runtime/gpu_processes_test.go",
+      "source_location": "L300",
+      "target": "internal_runtime_gpu_processes_test_testgpucheckcgroupreadfailureblocks",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_gpu_processes_test",
+      "source_file": "internal/runtime/gpu_processes_test.go",
+      "source_location": "L311",
+      "target": "internal_runtime_gpu_processes_test_testgpucheckusesprofilegpu",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_gpu_processes_test",
+      "source_file": "internal/runtime/gpu_processes_test.go",
+      "source_location": "L321",
       "target": "internal_runtime_gpu_processes_test_testgpucheckblockstrainerstart",
       "weight": 1.0
     },
@@ -216029,7 +216194,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes_test",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L277",
+      "source_location": "L338",
       "target": "internal_runtime_gpu_processes_test_testclosegpuprocesssendssigtermandchecksagain",
       "weight": 1.0
     },
@@ -216040,7 +216205,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes_test",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L293",
+      "source_location": "L354",
       "target": "internal_runtime_gpu_processes_test_testclosegpuprocessstillrunningreportsinuse",
       "weight": 1.0
     },
@@ -216051,7 +216216,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes_test",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L302",
+      "source_location": "L363",
       "target": "internal_runtime_gpu_processes_test_testclosegpuprocessendedbeforeclose",
       "weight": 1.0
     },
@@ -216062,7 +216227,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes_test",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L357",
+      "source_location": "L418",
       "target": "internal_runtime_gpu_processes_test_testclosegpuprocessrefusesreusedpid",
       "weight": 1.0
     },
@@ -216073,7 +216238,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes_test",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L372",
+      "source_location": "L433",
       "target": "internal_runtime_gpu_processes_test_testclosegpuprocessqueryfailureisshown",
       "weight": 1.0
     },
@@ -216084,7 +216249,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes_test",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L380",
+      "source_location": "L441",
       "target": "internal_runtime_gpu_processes_test_testclosegpuprocessrejectsinvalidinput",
       "weight": 1.0
     },
@@ -216095,7 +216260,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes_test",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L394",
+      "source_location": "L455",
       "target": "internal_runtime_gpu_processes_test_testpidfdhandleterminateschild",
       "weight": 1.0
     },
@@ -216106,7 +216271,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes_test",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L419",
+      "source_location": "L480",
       "target": "internal_runtime_gpu_processes_test_testlookupusernamefallsbacktouid",
       "weight": 1.0
     },
@@ -251339,7 +251504,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L177",
+      "source_location": "L184",
       "target": "runtime_systemdmanager_gpudevice",
       "weight": 1.0
     },
@@ -251350,7 +251515,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L186",
+      "source_location": "L193",
       "target": "runtime_systemdmanager_computeapps",
       "weight": 1.0
     },
@@ -251361,7 +251526,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L238",
+      "source_location": "L245",
       "target": "runtime_systemdmanager_supervisedcgroup",
       "weight": 1.0
     },
@@ -251372,7 +251537,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L306",
+      "source_location": "L313",
       "target": "runtime_systemdmanager_unsupervisedgpuprocesses",
       "weight": 1.0
     },
@@ -251383,7 +251548,18 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L331",
+      "source_location": "L320",
+      "target": "runtime_systemdmanager_gpuprocesses",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/gpu_processes.go",
+      "source_location": "L360",
       "target": "runtime_systemdmanager_checkgpufree",
       "weight": 1.0
     },
@@ -251394,7 +251570,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L339",
+      "source_location": "L368",
       "target": "runtime_systemdmanager_checkprofilegpufree",
       "weight": 1.0
     },
@@ -251405,7 +251581,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L356",
+      "source_location": "L385",
       "target": "runtime_systemdmanager_closegpuprocess",
       "weight": 1.0
     },
@@ -251416,7 +251592,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L406",
+      "source_location": "L435",
       "target": "runtime_systemdmanager_findgpuprocess",
       "weight": 1.0
     },
@@ -251427,7 +251603,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L421",
+      "source_location": "L451",
       "target": "runtime_systemdmanager_gpuidle",
       "weight": 1.0
     },
@@ -258434,8 +258610,8 @@
       "relation": "method",
       "source": "runtime_gpucheckerror",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L90",
-      "target": "runtime_gpucheckerror_error",
+      "source_location": "L101",
+      "target": "runtime_gpucheckerror_unwrap",
       "weight": 1.0
     },
     {
@@ -258445,8 +258621,8 @@
       "relation": "method",
       "source": "runtime_gpucheckerror",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L94",
-      "target": "runtime_gpucheckerror_unwrap",
+      "source_location": "L97",
+      "target": "runtime_gpucheckerror_error",
       "weight": 1.0
     },
     {
@@ -258456,7 +258632,7 @@
       "relation": "method",
       "source": "runtime_gpuinuseerror",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L65",
+      "source_location": "L72",
       "target": "runtime_gpuinuseerror_error",
       "weight": 1.0
     },
@@ -258467,7 +258643,7 @@
       "relation": "method",
       "source": "runtime_gpuinuseerror",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L81",
+      "source_location": "L88",
       "target": "runtime_gpuinuseerror_unwrap",
       "weight": 1.0
     },
@@ -258478,7 +258654,7 @@
       "relation": "method",
       "source": "runtime_gpuprocesshost",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L248",
+      "source_location": "L255",
       "target": "runtime_gpuprocesshost_processcgroup",
       "weight": 1.0
     },
@@ -258489,7 +258665,7 @@
       "relation": "method",
       "source": "runtime_gpuprocesshost",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L262",
+      "source_location": "L269",
       "target": "runtime_gpuprocesshost_processuids",
       "weight": 1.0
     },
@@ -258500,7 +258676,7 @@
       "relation": "method",
       "source": "runtime_gpuprocesshost",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L289",
+      "source_location": "L296",
       "target": "runtime_gpuprocesshost_describe",
       "weight": 1.0
     },
@@ -259226,7 +259402,7 @@
       "relation": "method",
       "source": "runtime_pidfd",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L147",
+      "source_location": "L154",
       "target": "runtime_pidfd_terminate",
       "weight": 1.0
     },
@@ -259237,7 +259413,7 @@
       "relation": "method",
       "source": "runtime_pidfd",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L149",
+      "source_location": "L156",
       "target": "runtime_pidfd_waitexit",
       "weight": 1.0
     },
@@ -259248,7 +259424,7 @@
       "relation": "method",
       "source": "runtime_pidfd",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L165",
+      "source_location": "L172",
       "target": "runtime_pidfd_close",
       "weight": 1.0
     },
@@ -259259,7 +259435,7 @@
       "relation": "method",
       "source": "runtime_pidhandle",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L108",
+      "source_location": "L115",
       "target": "runtime_pidhandle_terminate",
       "weight": 1.0
     },
@@ -259270,7 +259446,7 @@
       "relation": "method",
       "source": "runtime_pidhandle",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L110",
+      "source_location": "L117",
       "target": "runtime_pidhandle_waitexit",
       "weight": 1.0
     },
@@ -259281,7 +259457,7 @@
       "relation": "method",
       "source": "runtime_pidhandle",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L111",
+      "source_location": "L118",
       "target": "runtime_pidhandle_close",
       "weight": 1.0
     },
@@ -266077,7 +266253,7 @@
       "relation": "dispatches_to",
       "source": "supervisor_gpuprocessruntime_checkgpufree",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L177",
+      "source_location": "L184",
       "target": "runtime_systemdmanager_checkgpufree",
       "weight": 1.0
     },
@@ -266125,7 +266301,7 @@
       "relation": "dispatches_to",
       "source": "supervisor_gpuprocessruntime_closegpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L177",
+      "source_location": "L184",
       "target": "runtime_systemdmanager_closegpuprocess",
       "weight": 1.0
     },
@@ -266857,7 +267033,7 @@
       "relation": "dispatches_to",
       "source": "runtime_pidhandle_close",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L137",
+      "source_location": "L144",
       "target": "runtime_pidfd_close",
       "weight": 1.0
     },
@@ -266881,7 +267057,7 @@
       "relation": "dispatches_to",
       "source": "runtime_pidhandle_terminate",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L137",
+      "source_location": "L144",
       "target": "runtime_pidfd_terminate",
       "weight": 1.0
     },
@@ -266905,7 +267081,7 @@
       "relation": "dispatches_to",
       "source": "runtime_pidhandle_waitexit",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L137",
+      "source_location": "L144",
       "target": "runtime_pidfd_waitexit",
       "weight": 1.0
     },
@@ -285913,7 +286089,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testgpucheckblockstrainerstart",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L261",
+      "source_location": "L322",
       "target": "internal_runtime_training_runtime_contract_test_trainercontractfixture",
       "weight": 1.0
     },
@@ -285925,7 +286101,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testgpucheckblockstrainerstart",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L263",
+      "source_location": "L324",
       "target": "internal_runtime_media_stop_test_stoppedoutput",
       "weight": 1.0
     },
@@ -285961,7 +286137,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testlookupusernamefallsbacktouid",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L420",
+      "source_location": "L481",
       "target": "internal_runtime_gpu_processes_lookupusername",
       "weight": 1.0
     },
@@ -285973,7 +286149,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_test_testpidfdhandleterminateschild",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L401",
+      "source_location": "L462",
       "target": "internal_runtime_gpu_processes_openpidfd",
       "weight": 1.0
     },
@@ -322033,7 +322209,7 @@
       "relation": "calls",
       "source": "runtime_gpuprocesshost_describe",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L291",
+      "source_location": "L298",
       "target": "runtime_gpuprocesshost_processuids",
       "weight": 1.0
     },
@@ -322861,7 +323037,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_gpudevice",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L178",
+      "source_location": "L185",
       "target": "internal_runtime_gpu_identity_profilegpuuuid",
       "weight": 1.0
     },
@@ -327793,7 +327969,7 @@
       "relation": "references",
       "source": "docs_operations_status_interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L926",
+      "source_location": "L936",
       "target": "internal_control_state_go_control_state",
       "weight": 1.0
     },
@@ -327805,7 +327981,7 @@
       "relation": "references",
       "source": "docs_operations_other_programs_on_the_gpu",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L621",
+      "source_location": "L631",
       "target": "internal_operator_gpu_gpucheck",
       "weight": 1.0
     },
@@ -327829,7 +328005,7 @@
       "relation": "references",
       "source": "docs_operations_limit_checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L644",
+      "source_location": "L654",
       "target": "runtime_hostcap",
       "weight": 1.0
     },
@@ -327955,10 +328131,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "e6dcd85249791d079e230bdcfba4156c9b4c3c2ea24d9c9dfb09dfc202888b61",
+    "content_sha256": "7597fa35f05944010468dc40a0097110e733b9f149bed2ef042a119e60735eec",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "130caa7a413a05056d9b6e7d7165785b02f3ab303c95aff718d4110732e74b05",
+    "source_sha256": "7439cb707b124e17f82ea0e968291178d24063527ac970df5931f18dece87529",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -328939,7 +329115,7 @@
       "label": "SystemdManager",
       "norm_label": "systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L177"
+      "source_location": "L184"
     },
     {
       "_callable": true,
@@ -332123,7 +332299,7 @@
       "label": "computeApp",
       "norm_label": "computeapp",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L168"
+      "source_location": "L175"
     },
     {
       "_callable": true,
@@ -332307,7 +332483,7 @@
       "label": "GPUCheckError",
       "norm_label": "gpucheckerror",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L85"
+      "source_location": "L92"
     },
     {
       "_callable": true,
@@ -332319,7 +332495,7 @@
       "label": "GPUInUseError",
       "norm_label": "gpuinuseerror",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L60"
+      "source_location": "L67"
     },
     {
       "_callable": true,
@@ -332331,7 +332507,7 @@
       "label": "GPUProcess",
       "norm_label": "gpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L47"
+      "source_location": "L54"
     },
     {
       "_callable": true,
@@ -332343,7 +332519,7 @@
       "label": "gpuProcessHost",
       "norm_label": "gpuprocesshost",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L116"
+      "source_location": "L123"
     },
     {
       "_callable": true,
@@ -332703,7 +332879,7 @@
       "label": "pidfd",
       "norm_label": "pidfd",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L137"
+      "source_location": "L144"
     },
     {
       "_callable": true,
@@ -332719,7 +332895,7 @@
       },
       "norm_label": "pidhandle",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L107"
+      "source_location": "L114"
     },
     {
       "_callable": true,
@@ -358461,7 +358637,7 @@
       "label": "defaultGPUProcessHost()",
       "norm_label": "defaultgpuprocesshost()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L125"
+      "source_location": "L132"
     },
     {
       "_callable": true,
@@ -358472,7 +358648,18 @@
       "label": "gpuCheckFailure()",
       "norm_label": "gpucheckfailure()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L101"
+      "source_location": "L108"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_gpu_processes_lightgpuuse",
+      "label": "lightGPUUse()",
+      "norm_label": "lightgpuuse()",
+      "source_file": "internal/runtime/gpu_processes.go",
+      "source_location": "L343"
     },
     {
       "_callable": true,
@@ -358483,7 +358670,7 @@
       "label": "lookupUserName()",
       "norm_label": "lookupusername()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L129"
+      "source_location": "L136"
     },
     {
       "_callable": true,
@@ -358494,7 +358681,7 @@
       "label": "openPidfd()",
       "norm_label": "openpidfd()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L139"
+      "source_location": "L146"
     },
     {
       "_callable": true,
@@ -358505,7 +358692,7 @@
       "label": "parseComputeApps()",
       "norm_label": "parsecomputeapps()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L208"
+      "source_location": "L215"
     },
     {
       "_callable": true,
@@ -358538,7 +358725,7 @@
       "label": "TestCloseGPUProcessEndedBeforeClose()",
       "norm_label": "testclosegpuprocessendedbeforeclose()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L302"
+      "source_location": "L363"
     },
     {
       "_callable": true,
@@ -358549,7 +358736,7 @@
       "label": "TestCloseGPUProcessQueryFailureIsShown()",
       "norm_label": "testclosegpuprocessqueryfailureisshown()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L372"
+      "source_location": "L433"
     },
     {
       "_callable": true,
@@ -358560,7 +358747,7 @@
       "label": "TestCloseGPUProcessRefusesReusedPID()",
       "norm_label": "testclosegpuprocessrefusesreusedpid()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L357"
+      "source_location": "L418"
     },
     {
       "_callable": true,
@@ -358571,7 +358758,7 @@
       "label": "TestCloseGPUProcessRejectsInvalidInput()",
       "norm_label": "testclosegpuprocessrejectsinvalidinput()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L380"
+      "source_location": "L441"
     },
     {
       "_callable": true,
@@ -358582,7 +358769,7 @@
       "label": "TestCloseGPUProcessSendsSIGTERMAndChecksAgain()",
       "norm_label": "testclosegpuprocesssendssigtermandchecksagain()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L277"
+      "source_location": "L338"
     },
     {
       "_callable": true,
@@ -358593,7 +358780,18 @@
       "label": "TestCloseGPUProcessStillRunningReportsInUse()",
       "norm_label": "testclosegpuprocessstillrunningreportsinuse()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L293"
+      "source_location": "L354"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_gpu_processes_test_testgpucheckallowslightdesktopuse",
+      "label": "TestGPUCheckAllowsLightDesktopUse()",
+      "norm_label": "testgpucheckallowslightdesktopuse()",
+      "source_file": "internal/runtime/gpu_processes_test.go",
+      "source_location": "L225"
     },
     {
       "_callable": true,
@@ -358604,7 +358802,7 @@
       "label": "TestGPUCheckBlocksTrainerStart()",
       "norm_label": "testgpucheckblockstrainerstart()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L260"
+      "source_location": "L321"
     },
     {
       "_callable": true,
@@ -358615,7 +358813,7 @@
       "label": "TestGPUCheckCgroupReadFailureBlocks()",
       "norm_label": "testgpucheckcgroupreadfailureblocks()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L239"
+      "source_location": "L300"
     },
     {
       "_callable": true,
@@ -358626,7 +358824,7 @@
       "label": "TestGPUCheckIgnoresSupervisedProcesses()",
       "norm_label": "testgpucheckignoressupervisedprocesses()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L223"
+      "source_location": "L284"
     },
     {
       "_callable": true,
@@ -358714,7 +358912,7 @@
       "label": "TestGPUCheckUsesProfileGPU()",
       "norm_label": "testgpucheckusesprofilegpu()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L250"
+      "source_location": "L311"
     },
     {
       "_callable": true,
@@ -358732,11 +358930,22 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_runtime_gpu_processes_test_testgpuidleignoresonlylightunsuperviseduse",
+      "label": "TestGPUIdleIgnoresOnlyLightUnsupervisedUse()",
+      "norm_label": "testgpuidleignoresonlylightunsuperviseduse()",
+      "source_file": "internal/runtime/gpu_processes_test.go",
+      "source_location": "L260"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_runtime_gpu_processes_test_testlookupusernamefallsbacktouid",
       "label": "TestLookupUserNameFallsBackToUID()",
       "norm_label": "testlookupusernamefallsbacktouid()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L419"
+      "source_location": "L480"
     },
     {
       "_callable": true,
@@ -358747,7 +358956,7 @@
       "label": "TestPidfdHandleTerminatesChild()",
       "norm_label": "testpidfdhandleterminateschild()",
       "source_file": "internal/runtime/gpu_processes_test.go",
-      "source_location": "L394"
+      "source_location": "L455"
     },
     {
       "_callable": true,
@@ -387017,7 +387226,7 @@
       "label": ".Error()",
       "norm_label": ".error()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L90"
+      "source_location": "L97"
     },
     {
       "_callable": true,
@@ -387028,7 +387237,7 @@
       "label": ".Unwrap()",
       "norm_label": ".unwrap()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L94"
+      "source_location": "L101"
     },
     {
       "_callable": true,
@@ -387039,7 +387248,7 @@
       "label": ".Error()",
       "norm_label": ".error()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L65"
+      "source_location": "L72"
     },
     {
       "_callable": true,
@@ -387050,7 +387259,7 @@
       "label": ".Unwrap()",
       "norm_label": ".unwrap()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L81"
+      "source_location": "L88"
     },
     {
       "_callable": true,
@@ -387061,7 +387270,7 @@
       "label": ".describe()",
       "norm_label": ".describe()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L289"
+      "source_location": "L296"
     },
     {
       "_callable": true,
@@ -387072,7 +387281,7 @@
       "label": ".processCgroup()",
       "norm_label": ".processcgroup()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L248"
+      "source_location": "L255"
     },
     {
       "_callable": true,
@@ -387083,7 +387292,7 @@
       "label": ".processUIDs()",
       "norm_label": ".processuids()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L262"
+      "source_location": "L269"
     },
     {
       "_callable": true,
@@ -388029,7 +388238,7 @@
       "label": ".Close()",
       "norm_label": ".close()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L165"
+      "source_location": "L172"
     },
     {
       "_callable": true,
@@ -388040,7 +388249,7 @@
       "label": ".Terminate()",
       "norm_label": ".terminate()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L147"
+      "source_location": "L154"
     },
     {
       "_callable": true,
@@ -388051,7 +388260,7 @@
       "label": ".WaitExit()",
       "norm_label": ".waitexit()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L149"
+      "source_location": "L156"
     },
     {
       "_callable": true,
@@ -388414,7 +388623,7 @@
       "label": ".CheckGPUFree()",
       "norm_label": ".checkgpufree()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L331"
+      "source_location": "L360"
     },
     {
       "_callable": true,
@@ -388458,7 +388667,7 @@
       "label": ".checkProfileGPUFree()",
       "norm_label": ".checkprofilegpufree()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L339"
+      "source_location": "L368"
     },
     {
       "_callable": true,
@@ -388546,7 +388755,7 @@
       "label": ".CloseGPUProcess()",
       "norm_label": ".closegpuprocess()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L356"
+      "source_location": "L385"
     },
     {
       "_callable": true,
@@ -388568,7 +388777,7 @@
       "label": ".computeApps()",
       "norm_label": ".computeapps()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L186"
+      "source_location": "L193"
     },
     {
       "_callable": true,
@@ -388645,7 +388854,7 @@
       "label": ".findGPUProcess()",
       "norm_label": ".findgpuprocess()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L406"
+      "source_location": "L435"
     },
     {
       "_callable": true,
@@ -388667,7 +388876,7 @@
       "label": ".gpuDevice()",
       "norm_label": ".gpudevice()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L177"
+      "source_location": "L184"
     },
     {
       "_callable": true,
@@ -388689,7 +388898,18 @@
       "label": ".gpuIdle()",
       "norm_label": ".gpuidle()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L421"
+      "source_location": "L451"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_systemdmanager_gpuprocesses",
+      "label": ".gpuProcesses()",
+      "norm_label": ".gpuprocesses()",
+      "source_file": "internal/runtime/gpu_processes.go",
+      "source_location": "L320"
     },
     {
       "_callable": true,
@@ -389448,7 +389668,7 @@
       "label": ".supervisedCgroup()",
       "norm_label": ".supervisedcgroup()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L238"
+      "source_location": "L245"
     },
     {
       "_callable": true,
@@ -389558,7 +389778,7 @@
       "label": ".unsupervisedGPUProcesses()",
       "norm_label": ".unsupervisedgpuprocesses()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L306"
+      "source_location": "L313"
     },
     {
       "_callable": true,
@@ -411145,7 +411365,7 @@
       "label": ".Close()",
       "norm_label": ".close()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L111"
+      "source_location": "L118"
     },
     {
       "_origin": "ast",
@@ -411155,7 +411375,7 @@
       "label": ".Terminate()",
       "norm_label": ".terminate()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L108"
+      "source_location": "L115"
     },
     {
       "_origin": "ast",
@@ -411165,7 +411385,7 @@
       "label": ".WaitExit()",
       "norm_label": ".waitexit()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L110"
+      "source_location": "L117"
     },
     {
       "_origin": "ast",
@@ -413137,7 +413357,7 @@
       "node_kind": "heading",
       "norm_label": "acceptance",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L932"
+      "source_location": "L942"
     },
     {
       "_origin": "ast",
@@ -413148,7 +413368,7 @@
       "node_kind": "heading",
       "norm_label": "activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L887"
+      "source_location": "L897"
     },
     {
       "_origin": "ast",
@@ -413159,7 +413379,7 @@
       "node_kind": "heading",
       "norm_label": "activity definition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L914"
+      "source_location": "L924"
     },
     {
       "_origin": "ast",
@@ -413181,7 +413401,7 @@
       "node_kind": "heading",
       "norm_label": "before enablement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L881"
+      "source_location": "L891"
     },
     {
       "_origin": "ast",
@@ -413203,7 +413423,7 @@
       "node_kind": "heading",
       "norm_label": "boundaries",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L928"
+      "source_location": "L938"
     },
     {
       "_origin": "ast",
@@ -413236,7 +413456,7 @@
       "node_kind": "heading",
       "norm_label": "client for the gnome shell extension",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L766"
+      "source_location": "L776"
     },
     {
       "_origin": "ast",
@@ -413247,7 +413467,7 @@
       "node_kind": "heading",
       "norm_label": "configuration",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L812"
+      "source_location": "L822"
     },
     {
       "_origin": "ast",
@@ -413269,7 +413489,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L704"
+      "source_location": "L714"
     },
     {
       "_origin": "ast",
@@ -413280,7 +413500,7 @@
       "node_kind": "heading",
       "norm_label": "demand activation and inactivity idle plan",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L873"
+      "source_location": "L883"
     },
     {
       "_origin": "ast",
@@ -413302,7 +413522,7 @@
       "node_kind": "heading",
       "norm_label": "durable evidence",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L867"
+      "source_location": "L877"
     },
     {
       "_origin": "ast",
@@ -413313,7 +413533,7 @@
       "node_kind": "heading",
       "norm_label": "idle inputs",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L904"
+      "source_location": "L914"
     },
     {
       "_origin": "ast",
@@ -413324,7 +413544,7 @@
       "node_kind": "heading",
       "norm_label": "idle transition",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L891"
+      "source_location": "L901"
     },
     {
       "_origin": "ast",
@@ -413335,7 +413555,7 @@
       "node_kind": "heading",
       "norm_label": "inactivity policy tick",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L736"
+      "source_location": "L746"
     },
     {
       "_origin": "ast",
@@ -413390,7 +413610,7 @@
       "node_kind": "heading",
       "norm_label": "lifetimes and limits",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L748"
+      "source_location": "L758"
     },
     {
       "_origin": "ast",
@@ -413401,7 +413621,7 @@
       "node_kind": "heading",
       "norm_label": "limit checks",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L636"
+      "source_location": "L646"
     },
     {
       "_origin": "ast",
@@ -413478,7 +413698,7 @@
       "node_kind": "heading",
       "norm_label": "operator settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L682"
+      "source_location": "L692"
     },
     {
       "_origin": "ast",
@@ -413489,7 +413709,7 @@
       "node_kind": "heading",
       "norm_label": "optional requester ingress",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L808"
+      "source_location": "L818"
     },
     {
       "_origin": "ast",
@@ -413522,7 +413742,7 @@
       "node_kind": "heading",
       "norm_label": "ownership transfer with an armed idle deadline",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L910"
+      "source_location": "L920"
     },
     {
       "_origin": "ast",
@@ -413533,7 +413753,7 @@
       "node_kind": "heading",
       "norm_label": "placement",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L877"
+      "source_location": "L887"
     },
     {
       "_origin": "ast",
@@ -413588,7 +413808,7 @@
       "node_kind": "heading",
       "norm_label": "requests and cancellation",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L839"
+      "source_location": "L849"
     },
     {
       "_origin": "ast",
@@ -413654,7 +413874,7 @@
       "node_kind": "heading",
       "norm_label": "settings",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L918"
+      "source_location": "L928"
     },
     {
       "_origin": "ast",
@@ -413676,7 +413896,7 @@
       "node_kind": "heading",
       "norm_label": "status interface",
       "source_file": "docs/OPERATIONS.md",
-      "source_location": "L924"
+      "source_location": "L934"
     },
     {
       "_origin": "ast",
