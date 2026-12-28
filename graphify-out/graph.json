@@ -5565,7 +5565,7 @@
       "relation": "calls",
       "source": "clients_setup_model_reasons_blockingreason",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L78",
+      "source_location": "L83",
       "target": "clients_setup_model_reasons_checkreason",
       "weight": 1.0
     },
@@ -5577,7 +5577,7 @@
       "relation": "calls",
       "source": "clients_setup_model_reasons_checkreason",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L69",
+      "source_location": "L74",
       "target": "clients_setup_model_reasons_reasontext",
       "weight": 1.0
     },
@@ -5589,7 +5589,7 @@
       "relation": "calls",
       "source": "clients_setup_model_reasons_checkreason",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L71",
+      "source_location": "L76",
       "target": "clients_setup_model_reasons_filenames",
       "weight": 1.0
     },
@@ -16017,7 +16017,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_compatavailable",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L158",
+      "source_location": "L160",
       "target": "internal_modelcheck_compat_compatentries",
       "weight": 1.0
     },
@@ -16029,7 +16029,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_compatentries",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L113",
+      "source_location": "L115",
       "target": "internal_modelcheck_compat_compatentryreason",
       "weight": 1.0
     },
@@ -16041,7 +16041,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_compatentries",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L114",
+      "source_location": "L116",
       "target": "internal_modelcheck_compat_samecompatproblem",
       "weight": 1.0
     },
@@ -16053,7 +16053,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_samecompatproblem",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L141",
+      "source_location": "L143",
       "target": "internal_modelcheck_compat_compatentryreason",
       "weight": 1.0
     },
@@ -16425,7 +16425,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_validcompatleftout",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L173",
+      "source_location": "L175",
       "target": "internal_modelcheck_compat_compatleftoutname",
       "weight": 1.0
     },
@@ -16437,7 +16437,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_checkallowlist",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L147",
+      "source_location": "L164",
       "target": "internal_modelcheck_files_sortednames",
       "weight": 1.0
     },
@@ -16449,7 +16449,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_checkallowlist",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L150",
+      "source_location": "L167",
       "target": "internal_modelcheck_files_allowed",
       "weight": 1.0
     },
@@ -16461,8 +16461,8 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_checkallowlist",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L169",
-      "target": "internal_modelcheck_files_checkjson",
+      "source_location": "L179",
+      "target": "internal_modelcheck_files_checkjsonfiles",
       "weight": 1.0
     },
     {
@@ -16473,8 +16473,20 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_checkjson",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L178",
+      "source_location": "L201",
       "target": "internal_modelcheck_files_readbound",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_files_checkjsonfiles",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L192",
+      "target": "internal_modelcheck_files_checkjson",
       "weight": 1.0
     },
     {
@@ -16485,7 +16497,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_leftout",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L121",
+      "source_location": "L135",
       "target": "internal_modelcheck_files_allowed",
       "weight": 1.0
     },
@@ -16497,7 +16509,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_leftout",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L121",
+      "source_location": "L135",
       "target": "internal_modelcheck_files_displayablename",
       "weight": 1.0
     },
@@ -16509,7 +16521,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_readbound",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L196",
+      "source_location": "L219",
       "target": "internal_modelcheck_files_openregular",
       "weight": 1.0
     },
@@ -16521,7 +16533,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L271",
+      "source_location": "L294",
       "target": "internal_modelcheck_files_allowed",
       "weight": 1.0
     },
@@ -16533,7 +16545,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L271",
+      "source_location": "L294",
       "target": "internal_modelcheck_files_bindablename",
       "weight": 1.0
     },
@@ -16545,7 +16557,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L271",
+      "source_location": "L294",
       "target": "internal_modelcheck_files_leftout",
       "weight": 1.0
     },
@@ -16557,7 +16569,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L276",
+      "source_location": "L299",
       "target": "internal_modelcheck_files_compatviewnames",
       "weight": 1.0
     },
@@ -16643,6 +16655,162 @@
       "source_file": "internal/modelcheck/fingerprint_test.go",
       "source_location": "L18",
       "target": "internal_modelcheck_fingerprint_test_writefile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkggufallowlist",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L91",
+      "target": "internal_modelcheck_gguf_gguffile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkggufallowlist",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L95",
+      "target": "internal_modelcheck_gguf_readgguftemplate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L120",
+      "target": "internal_modelcheck_gguf_gguffile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L124",
+      "target": "internal_modelcheck_gguf_readgguftemplate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testgguffolderrules",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L112",
+      "target": "internal_modelcheck_gguf_test_ggufmodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testgguffolderrules",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L142",
+      "target": "internal_modelcheck_gguf_test_rungguf",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufformatstaysapartfromsafetensors",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L156",
+      "target": "internal_modelcheck_gguf_test_ggufmodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufformatstaysapartfromsafetensors",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L161",
+      "target": "internal_modelcheck_gguf_test_rungguf",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufmodelpinsitsowntemplate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L80",
+      "target": "internal_modelcheck_gguf_test_ggufmodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufmodelpinsitsowntemplate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L81",
+      "target": "internal_modelcheck_gguf_test_rungguf",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L182",
+      "target": "internal_modelcheck_gguf_test_ggufmodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testgguftemplatefiletakestheplaceofthemetadata",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L101",
+      "target": "internal_modelcheck_gguf_test_ggufmodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testgguftemplatefiletakestheplaceofthemetadata",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L101",
+      "target": "internal_modelcheck_gguf_test_rungguf",
       "weight": 1.0
     },
     {
@@ -16761,7 +16929,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_record_current",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L341",
+      "source_location": "L361",
       "target": "internal_modelcheck_record_currentconfiguration",
       "weight": 1.0
     },
@@ -16773,7 +16941,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_record_current",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L344",
+      "source_location": "L364",
       "target": "internal_modelcheck_record_filesmatch",
       "weight": 1.0
     },
@@ -16785,7 +16953,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_record_readrecord",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L324",
+      "source_location": "L344",
       "target": "internal_modelcheck_record_marshalrecord",
       "weight": 1.0
     },
@@ -16893,7 +17061,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_status_recheckstatus",
       "source_file": "internal/modelcheck/status.go",
-      "source_location": "L63",
+      "source_location": "L65",
       "target": "internal_modelcheck_status_storedstatus",
       "weight": 1.0
     },
@@ -16929,7 +17097,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_template_chattemplate",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L69",
+      "source_location": "L72",
       "target": "internal_modelcheck_template_limitof",
       "weight": 1.0
     },
@@ -16941,7 +17109,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_template_chattemplate",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L74",
+      "source_location": "L77",
       "target": "internal_modelcheck_template_templatetext",
       "weight": 1.0
     },
@@ -16953,7 +17121,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_template_checktemplate",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L43",
+      "source_location": "L46",
       "target": "internal_modelcheck_template_chattemplate",
       "weight": 1.0
     },
@@ -16965,7 +17133,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_template_checktemplate",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L50",
+      "source_location": "L53",
       "target": "internal_modelcheck_template_pintemplate",
       "weight": 1.0
     },
@@ -41481,7 +41649,7 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L40",
+      "source_location": "L43",
       "target": "internal_modelcheck_check_cleanabsolute",
       "weight": 1.0
     },
@@ -41493,7 +41661,7 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L45",
+      "source_location": "L51",
       "target": "internal_modelcheck_check_stopped",
       "weight": 1.0
     },
@@ -41505,7 +41673,7 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L56",
+      "source_location": "L62",
       "target": "internal_modelcheck_check_outcome",
       "weight": 1.0
     },
@@ -41527,10 +41695,34 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "modelcheck_layout_allowed",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L122",
+      "target": "internal_modelcheck_files_allowed",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "modelcheck_layout_leavesout",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L75",
+      "source_location": "L77",
       "target": "internal_modelcheck_compat_compatleftoutname",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_layout_leftout",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L127",
+      "target": "internal_modelcheck_files_displayablename",
       "weight": 1.0
     },
     {
@@ -41601,7 +41793,7 @@
       "relation": "calls",
       "source": "modelcheck_record_validate",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L166",
+      "source_location": "L170",
       "target": "internal_modelcheck_record_validchecks",
       "weight": 1.0
     },
@@ -41613,7 +41805,7 @@
       "relation": "calls",
       "source": "modelcheck_record_validate",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L169",
+      "source_location": "L173",
       "target": "internal_modelcheck_record_validfiles",
       "weight": 1.0
     },
@@ -41625,7 +41817,7 @@
       "relation": "calls",
       "source": "modelcheck_record_validate",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L175",
+      "source_location": "L179",
       "target": "internal_modelcheck_record_validleftout",
       "weight": 1.0
     },
@@ -41637,7 +41829,7 @@
       "relation": "calls",
       "source": "modelcheck_record_validate",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L181",
+      "source_location": "L185",
       "target": "internal_modelcheck_record_validproblemfiles",
       "weight": 1.0
     },
@@ -41649,7 +41841,7 @@
       "relation": "calls",
       "source": "modelcheck_record_validate",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L190",
+      "source_location": "L194",
       "target": "internal_modelcheck_record_coverageof",
       "weight": 1.0
     },
@@ -41661,7 +41853,7 @@
       "relation": "calls",
       "source": "modelcheck_record_validate",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L193",
+      "source_location": "L197",
       "target": "internal_modelcheck_record_statusof",
       "weight": 1.0
     },
@@ -51333,7 +51525,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_go_modelcheck_check",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L101",
+      "source_location": "L102",
       "target": "modelcheck_outcome",
       "weight": 1.0
     },
@@ -51345,7 +51537,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_go_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L119",
+      "source_location": "L120",
       "target": "modelcheck_filestat",
       "weight": 1.0
     },
@@ -51357,7 +51549,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_go_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L138",
+      "source_location": "L142",
       "target": "internal_modelcheck_record_go_modelcheck_status",
       "weight": 1.0
     },
@@ -51369,7 +51561,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_go_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L139",
+      "source_location": "L143",
       "target": "internal_modelcheck_record_go_modelcheck_coverage",
       "weight": 1.0
     },
@@ -51381,7 +51573,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_go_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L140",
+      "source_location": "L144",
       "target": "internal_modelcheck_record_go_modelcheck_check",
       "weight": 1.0
     },
@@ -51393,7 +51585,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_go_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L146",
+      "source_location": "L150",
       "target": "modelcheck_configuration",
       "weight": 1.0
     },
@@ -51405,7 +51597,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_go_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L147",
+      "source_location": "L151",
       "target": "go_type_time_time",
       "weight": 1.0
     },
@@ -52857,7 +53049,7 @@
       "relation": "references",
       "source": "modelcheck_checker",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L26",
+      "source_location": "L29",
       "target": "go_type_time_time",
       "weight": 1.0
     },
@@ -52869,7 +53061,7 @@
       "relation": "references",
       "source": "modelcheck_checker",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L29",
+      "source_location": "L32",
       "target": "progress",
       "weight": 1.0
     },
@@ -52881,7 +53073,7 @@
       "relation": "references",
       "source": "modelcheck_configuration",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L69",
+      "source_location": "L70",
       "target": "modelcheck_templatelimits",
       "weight": 1.0
     },
@@ -52931,6 +53123,30 @@
       "source_file": "internal/modelcheck/progress.go",
       "source_location": "L89",
       "target": "modelcheck_tracker",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "relation": "references",
+      "source": "modelcheck_ggufbuilder",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L14",
+      "target": "go_type_bytes_buffer",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "relation": "references",
+      "source": "modelcheck_ggufreader",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L170",
+      "target": "go_type_bufio_reader",
       "weight": 1.0
     },
     {
@@ -74544,6 +74760,174 @@
       "confidence_score": 1.0,
       "context": "import",
       "relation": "imports_from",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L10",
+      "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L11",
+      "target": "go_pkg_unicode_utf8",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L4",
+      "target": "go_pkg_bufio",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L5",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L6",
+      "target": "go_pkg_encoding_binary",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L7",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L8",
+      "target": "go_pkg_io",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L9",
+      "target": "go_pkg_slices",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L4",
+      "target": "go_pkg_bytes",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L5",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_encoding_binary",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L7",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L9",
+      "target": "go_pkg_testing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
       "source": "internal_modelcheck_inventory",
       "source_file": "internal/modelcheck/inventory.go",
       "source_location": "L10",
@@ -74979,7 +75363,7 @@
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
       "source_location": "L13",
-      "target": "go_pkg_time",
+      "target": "go_pkg_strings",
       "weight": 1.0
     },
     {
@@ -74991,6 +75375,18 @@
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
       "source_location": "L14",
+      "target": "go_pkg_time",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_record",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L15",
       "target": "go_pkg_unicode_utf8",
       "weight": 1.0
     },
@@ -75002,7 +75398,7 @@
       "relation": "imports_from",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L16",
+      "source_location": "L17",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_strictjson",
       "weight": 1.0
     },
@@ -121130,7 +121526,7 @@
       "relation": "references",
       "source": "internal_modelcheck_check_stopped",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L88",
+      "source_location": "L94",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -121490,7 +121886,7 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_compatentryreason",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L126",
+      "source_location": "L128",
       "target": "go_type_os_direntry",
       "weight": 1.0
     },
@@ -121502,7 +121898,7 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_samecompatproblem",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L138",
+      "source_location": "L140",
       "target": "go_type_os_direntry",
       "weight": 1.0
     },
@@ -121658,7 +122054,7 @@
       "relation": "references",
       "source": "internal_modelcheck_files_checkallowlist",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L146",
+      "source_location": "L160",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -121670,7 +122066,19 @@
       "relation": "references",
       "source": "internal_modelcheck_files_checkallowlist",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L146",
+      "source_location": "L160",
+      "target": "modelcheck_filestat",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_files_checkallowlist",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L160",
       "target": "modelcheck_layout",
       "weight": 1.0
     },
@@ -121682,8 +122090,32 @@
       "relation": "references",
       "source": "internal_modelcheck_files_checkjson",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L177",
+      "source_location": "L200",
       "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_files_checkjsonfiles",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L184",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_files_checkjsonfiles",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L184",
+      "target": "modelcheck_layout",
       "weight": 1.0
     },
     {
@@ -121694,7 +122126,7 @@
       "relation": "references",
       "source": "internal_modelcheck_files_readbound",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L192",
+      "source_location": "L215",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -121828,6 +122260,174 @@
       "source_file": "internal/modelcheck/fingerprint.go",
       "source_location": "L105",
       "target": "modelcheck_filestat",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_checkggufallowlist",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L83",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_checkggufallowlist",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L83",
+      "target": "modelcheck_filestat",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_checkggufallowlist",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L83",
+      "target": "modelcheck_layout",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_checkgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L107",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_checkgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L107",
+      "target": "modelcheck_filestat",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_checkgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L107",
+      "target": "modelcheck_layout",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_readgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L144",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_readgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L144",
+      "target": "modelcheck_filestat",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_test_rungguf",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L70",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_test_testgguffolderrules",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L111",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_test_testggufformatstaysapartfromsafetensors",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L153",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_test_testggufmodelpinsitsowntemplate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L79",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L181",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_test_testgguftemplatefiletakestheplaceofthemetadata",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L100",
+      "target": "go_type_testing_t",
       "weight": 1.0
     },
     {
@@ -122054,7 +122654,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_coverageof",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L290",
+      "source_location": "L310",
       "target": "internal_modelcheck_record_go_modelcheck_check",
       "weight": 1.0
     },
@@ -122066,7 +122666,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_current",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L340",
+      "source_location": "L360",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -122078,7 +122678,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_current",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L340",
+      "source_location": "L360",
       "target": "internal_modelcheck_record_go_modelcheck_record",
       "weight": 1.0
     },
@@ -122090,7 +122690,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_current",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L340",
+      "source_location": "L360",
       "target": "modelcheck_checker",
       "weight": 1.0
     },
@@ -122102,7 +122702,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_filesmatch",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L352",
+      "source_location": "L372",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -122114,7 +122714,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_filesmatch",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L352",
+      "source_location": "L372",
       "target": "internal_modelcheck_record_go_modelcheck_record",
       "weight": 1.0
     },
@@ -122126,7 +122726,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_marshalrecord",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L300",
+      "source_location": "L320",
       "target": "internal_modelcheck_record_go_modelcheck_record",
       "weight": 1.0
     },
@@ -122138,7 +122738,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_statusof",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L274",
+      "source_location": "L294",
       "target": "internal_modelcheck_record_go_modelcheck_check",
       "weight": 1.0
     },
@@ -122210,8 +122810,20 @@
       "relation": "references",
       "source": "internal_modelcheck_record_validchecks",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L247",
+      "source_location": "L251",
       "target": "internal_modelcheck_record_go_modelcheck_check",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_record_validleftout",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L219",
+      "target": "modelcheck_layout",
       "weight": 1.0
     },
     {
@@ -122222,7 +122834,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_validproblemfiles",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L232",
+      "source_location": "L236",
       "target": "internal_modelcheck_record_go_modelcheck_check",
       "weight": 1.0
     },
@@ -122318,7 +122930,7 @@
       "relation": "references",
       "source": "internal_modelcheck_status_recheckstatus",
       "source_file": "internal/modelcheck/status.go",
-      "source_location": "L62",
+      "source_location": "L64",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -122330,7 +122942,7 @@
       "relation": "references",
       "source": "internal_modelcheck_status_recheckstatus",
       "source_file": "internal/modelcheck/status.go",
-      "source_location": "L62",
+      "source_location": "L64",
       "target": "internal_modelcheck_record_go_modelcheck_record",
       "weight": 1.0
     },
@@ -122390,7 +123002,7 @@
       "relation": "references",
       "source": "internal_modelcheck_template_chattemplate",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L63",
+      "source_location": "L66",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -122402,7 +123014,7 @@
       "relation": "references",
       "source": "internal_modelcheck_template_chattemplate",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L63",
+      "source_location": "L66",
       "target": "modelcheck_layout",
       "weight": 1.0
     },
@@ -122416,6 +123028,18 @@
       "source_file": "internal/modelcheck/template.go",
       "source_location": "L42",
       "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_template_checktemplate",
+      "source_file": "internal/modelcheck/template.go",
+      "source_location": "L42",
+      "target": "modelcheck_filestat",
       "weight": 1.0
     },
     {
@@ -161930,7 +162554,7 @@
       "relation": "references",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L36",
+      "source_location": "L39",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -161942,7 +162566,7 @@
       "relation": "references",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L36",
+      "source_location": "L39",
       "target": "modelcheck_request",
       "weight": 1.0
     },
@@ -162038,7 +162662,7 @@
       "relation": "references",
       "source": "modelcheck_layout_skips",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L84",
+      "source_location": "L86",
       "target": "go_type_os_direntry",
       "weight": 1.0
     },
@@ -181442,7 +182066,7 @@
       "relation": "references",
       "source": "internal_modelcheck_check_outcome",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L115",
+      "source_location": "L122",
       "target": "internal_modelcheck_record_go_modelcheck_check",
       "weight": 1.0
     },
@@ -181478,7 +182102,7 @@
       "relation": "references",
       "source": "internal_modelcheck_compat_compatentries",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L91",
+      "source_location": "L93",
       "target": "go_type_os_direntry",
       "weight": 1.0
     },
@@ -181514,7 +182138,7 @@
       "relation": "references",
       "source": "internal_modelcheck_files_openregular",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L227",
+      "source_location": "L250",
       "target": "go_type_os_file",
       "weight": 1.0
     },
@@ -181540,6 +182164,30 @@
       "source_file": "internal/modelcheck/fingerprint.go",
       "source_location": "L95",
       "target": "modelcheck_filestat",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_checkgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L107",
+      "target": "modelcheck_templateresult",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_test_rungguf",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L70",
+      "target": "internal_modelcheck_record_go_modelcheck_record",
       "weight": 1.0
     },
     {
@@ -181610,7 +182258,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_coverageof",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L290",
+      "source_location": "L310",
       "target": "internal_modelcheck_record_go_modelcheck_coverage",
       "weight": 1.0
     },
@@ -181622,7 +182270,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_current",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L340",
+      "source_location": "L360",
       "target": "internal_modelcheck_record_go_modelcheck_status",
       "weight": 1.0
     },
@@ -181634,7 +182282,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_currentconfiguration",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L78",
+      "source_location": "L79",
       "target": "modelcheck_configuration",
       "weight": 1.0
     },
@@ -181646,7 +182294,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_readrecord",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L313",
+      "source_location": "L333",
       "target": "internal_modelcheck_record_go_modelcheck_record",
       "weight": 1.0
     },
@@ -181658,7 +182306,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record_statusof",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L274",
+      "source_location": "L294",
       "target": "internal_modelcheck_record_go_modelcheck_status",
       "weight": 1.0
     },
@@ -181694,7 +182342,7 @@
       "relation": "references",
       "source": "internal_modelcheck_status_recheckstatus",
       "source_file": "internal/modelcheck/status.go",
-      "source_location": "L62",
+      "source_location": "L64",
       "target": "internal_modelcheck_status_go_status",
       "weight": 1.0
     },
@@ -186494,7 +187142,7 @@
       "relation": "references",
       "source": "modelcheck_checker_now",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L98",
+      "source_location": "L104",
       "target": "go_type_time_time",
       "weight": 1.0
     },
@@ -186506,8 +187154,44 @@
       "relation": "references",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L36",
+      "source_location": "L39",
       "target": "internal_modelcheck_record_go_modelcheck_record",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "modelcheck_ggufbuilder_number",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L35",
+      "target": "modelcheck_ggufbuilder",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "modelcheck_ggufbuilder_text",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L29",
+      "target": "modelcheck_ggufbuilder",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "modelcheck_ggufbuilder_texts",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L41",
+      "target": "modelcheck_ggufbuilder",
       "weight": 1.0
     },
     {
@@ -186520,6 +187204,18 @@
       "source_file": "internal/modelcheck/inventory.go",
       "source_location": "L121",
       "target": "modelcheck_listing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "modelcheck_record_layout",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L288",
+      "target": "modelcheck_layout",
       "weight": 1.0
     },
     {
@@ -190154,7 +190850,7 @@
       "relation": "references",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L155",
+      "source_location": "L159",
       "target": "modelcheck_outcome",
       "weight": 1.0
     },
@@ -193477,7 +194173,7 @@
       "relation": "contains",
       "source": "clients_setup_model_reasons",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L37",
+      "source_location": "L42",
       "target": "clients_setup_model_reasons_failurecauses",
       "weight": 1.0
     },
@@ -193488,7 +194184,7 @@
       "relation": "contains",
       "source": "clients_setup_model_reasons",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L47",
+      "source_location": "L52",
       "target": "clients_setup_model_reasons_failurecause",
       "weight": 1.0
     },
@@ -193499,7 +194195,7 @@
       "relation": "contains",
       "source": "clients_setup_model_reasons",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L50",
+      "source_location": "L55",
       "target": "clients_setup_model_reasons_reasontext",
       "weight": 1.0
     },
@@ -193510,7 +194206,7 @@
       "relation": "contains",
       "source": "clients_setup_model_reasons",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L56",
+      "source_location": "L61",
       "target": "clients_setup_model_reasons_filenames",
       "weight": 1.0
     },
@@ -193521,7 +194217,7 @@
       "relation": "contains",
       "source": "clients_setup_model_reasons",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L63",
+      "source_location": "L68",
       "target": "clients_setup_model_reasons_movable",
       "weight": 1.0
     },
@@ -193532,7 +194228,7 @@
       "relation": "contains",
       "source": "clients_setup_model_reasons",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L67",
+      "source_location": "L72",
       "target": "clients_setup_model_reasons_checkreason",
       "weight": 1.0
     },
@@ -193543,7 +194239,7 @@
       "relation": "contains",
       "source": "clients_setup_model_reasons",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L76",
+      "source_location": "L81",
       "target": "clients_setup_model_reasons_blockingreason",
       "weight": 1.0
     },
@@ -199670,6 +200366,17 @@
       "relation": "contains",
       "source": "docs_model_checks_checks",
       "source_file": "docs/MODEL-CHECKS.md",
+      "source_location": "L269",
+      "target": "docs_model_checks_gguf_model_folder",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "docs_model_checks_checks",
+      "source_file": "docs/MODEL-CHECKS.md",
       "source_location": "L65",
       "target": "docs_model_checks_file_allowlist",
       "weight": 1.0
@@ -199703,7 +200410,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L269",
+      "source_location": "L290",
       "target": "docs_model_checks_results",
       "weight": 1.0
     },
@@ -199725,7 +200432,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L323",
+      "source_location": "L344",
       "target": "docs_model_checks_status_display",
       "weight": 1.0
     },
@@ -199736,7 +200443,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L418",
+      "source_location": "L439",
       "target": "docs_model_checks_running_checks",
       "weight": 1.0
     },
@@ -199747,7 +200454,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L494",
+      "source_location": "L515",
       "target": "docs_model_checks_model_view",
       "weight": 1.0
     },
@@ -199758,7 +200465,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L541",
+      "source_location": "L562",
       "target": "docs_model_checks_launch_gate",
       "weight": 1.0
     },
@@ -199780,7 +200487,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_view",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L530",
+      "source_location": "L551",
       "target": "docs_model_checks_keep_caches_between_runs",
       "weight": 1.0
     },
@@ -206325,19 +207032,8 @@
       "relation": "contains",
       "source": "internal_modelcheck_check",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L115",
+      "source_location": "L122",
       "target": "internal_modelcheck_check_outcome",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_modelcheck_check",
-      "source_file": "internal/modelcheck/check.go",
-      "source_location": "L129",
-      "target": "internal_modelcheck_check_cleanabsolute",
       "weight": 1.0
     },
     {
@@ -206358,7 +207054,18 @@
       "relation": "contains",
       "source": "internal_modelcheck_check",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L24",
+      "source_location": "L136",
+      "target": "internal_modelcheck_check_cleanabsolute",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_check",
+      "source_file": "internal/modelcheck/check.go",
+      "source_location": "L27",
       "target": "modelcheck_checker",
       "weight": 1.0
     },
@@ -206369,7 +207076,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_check",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L88",
+      "source_location": "L94",
       "target": "internal_modelcheck_check_stopped",
       "weight": 1.0
     },
@@ -206721,7 +207428,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L126",
+      "source_location": "L128",
       "target": "internal_modelcheck_compat_compatentryreason",
       "weight": 1.0
     },
@@ -206732,7 +207439,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L138",
+      "source_location": "L140",
       "target": "internal_modelcheck_compat_samecompatproblem",
       "weight": 1.0
     },
@@ -206743,7 +207450,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L154",
+      "source_location": "L156",
       "target": "internal_modelcheck_compat_compatavailable",
       "weight": 1.0
     },
@@ -206754,7 +207461,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L165",
+      "source_location": "L167",
       "target": "internal_modelcheck_compat_validcompatleftout",
       "weight": 1.0
     },
@@ -206787,7 +207494,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L78",
+      "source_location": "L80",
       "target": "internal_modelcheck_compat_compatleftoutname",
       "weight": 1.0
     },
@@ -206798,7 +207505,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_compat",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L91",
+      "source_location": "L93",
       "target": "internal_modelcheck_compat_compatentries",
       "weight": 1.0
     },
@@ -206985,7 +207692,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L120",
+      "source_location": "L134",
       "target": "internal_modelcheck_files_leftout",
       "weight": 1.0
     },
@@ -206996,7 +207703,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L125",
+      "source_location": "L139",
       "target": "internal_modelcheck_files_displayablename",
       "weight": 1.0
     },
@@ -207007,7 +207714,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L137",
+      "source_location": "L151",
       "target": "internal_modelcheck_files_bindablename",
       "weight": 1.0
     },
@@ -207018,7 +207725,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L146",
+      "source_location": "L160",
       "target": "internal_modelcheck_files_checkallowlist",
       "weight": 1.0
     },
@@ -207029,7 +207736,18 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L177",
+      "source_location": "L184",
+      "target": "internal_modelcheck_files_checkjsonfiles",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_files",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L200",
       "target": "internal_modelcheck_files_checkjson",
       "weight": 1.0
     },
@@ -207040,7 +207758,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L192",
+      "source_location": "L215",
       "target": "internal_modelcheck_files_readbound",
       "weight": 1.0
     },
@@ -207051,7 +207769,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L217",
+      "source_location": "L240",
       "target": "internal_modelcheck_files_sortednames",
       "weight": 1.0
     },
@@ -207062,7 +207780,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L221",
+      "source_location": "L244",
       "target": "internal_modelcheck_files_sortedkeys",
       "weight": 1.0
     },
@@ -207073,7 +207791,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L227",
+      "source_location": "L250",
       "target": "internal_modelcheck_files_openregular",
       "weight": 1.0
     },
@@ -207084,7 +207802,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L253",
+      "source_location": "L276",
       "target": "internal_modelcheck_files_viewnames",
       "weight": 1.0
     },
@@ -207095,7 +207813,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L288",
+      "source_location": "L311",
       "target": "internal_modelcheck_files_compatviewnames",
       "weight": 1.0
     },
@@ -207218,6 +207936,160 @@
       "source_file": "internal/modelcheck/fingerprint_test.go",
       "source_location": "L92",
       "target": "internal_modelcheck_fingerprint_test_readfile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L107",
+      "target": "internal_modelcheck_gguf_checkgguftemplate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L144",
+      "target": "internal_modelcheck_gguf_readgguftemplate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L169",
+      "target": "modelcheck_ggufreader",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L54",
+      "target": "internal_modelcheck_gguf_validformat",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L60",
+      "target": "internal_modelcheck_gguf_gguffile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L83",
+      "target": "internal_modelcheck_gguf_checkggufallowlist",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L100",
+      "target": "internal_modelcheck_gguf_test_testgguftemplatefiletakestheplaceofthemetadata",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L111",
+      "target": "internal_modelcheck_gguf_test_testgguffolderrules",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L13",
+      "target": "modelcheck_ggufbuilder",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L153",
+      "target": "internal_modelcheck_gguf_test_testggufformatstaysapartfromsafetensors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L181",
+      "target": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L61",
+      "target": "internal_modelcheck_gguf_test_ggufmodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L70",
+      "target": "internal_modelcheck_gguf_test_rungguf",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L79",
+      "target": "internal_modelcheck_gguf_test_testggufmodelpinsitsowntemplate",
       "weight": 1.0
     },
     {
@@ -207546,7 +208418,18 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L111",
+      "source_location": "L100",
+      "target": "internal_modelcheck_record_go_modelcheck_check",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_record",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L112",
       "target": "internal_modelcheck_record_go_modelcheck_record",
       "weight": 1.0
     },
@@ -207557,7 +208440,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L201",
+      "source_location": "L205",
       "target": "internal_modelcheck_record_validfiles",
       "weight": 1.0
     },
@@ -207568,7 +208451,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L215",
+      "source_location": "L219",
       "target": "internal_modelcheck_record_validleftout",
       "weight": 1.0
     },
@@ -207579,7 +208462,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L232",
+      "source_location": "L236",
       "target": "internal_modelcheck_record_validproblemfiles",
       "weight": 1.0
     },
@@ -207590,7 +208473,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L247",
+      "source_location": "L251",
       "target": "internal_modelcheck_record_validchecks",
       "weight": 1.0
     },
@@ -207601,7 +208484,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L274",
+      "source_location": "L294",
       "target": "internal_modelcheck_record_statusof",
       "weight": 1.0
     },
@@ -207612,7 +208495,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L290",
+      "source_location": "L310",
       "target": "internal_modelcheck_record_coverageof",
       "weight": 1.0
     },
@@ -207623,7 +208506,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L300",
+      "source_location": "L320",
       "target": "internal_modelcheck_record_marshalrecord",
       "weight": 1.0
     },
@@ -207634,7 +208517,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L313",
+      "source_location": "L333",
       "target": "internal_modelcheck_record_readrecord",
       "weight": 1.0
     },
@@ -207645,7 +208528,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L340",
+      "source_location": "L360",
       "target": "internal_modelcheck_record_current",
       "weight": 1.0
     },
@@ -207656,18 +208539,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L352",
-      "target": "internal_modelcheck_record_filesmatch",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_modelcheck_record",
-      "source_file": "internal/modelcheck/record.go",
-      "source_location": "L36",
+      "source_location": "L37",
       "target": "internal_modelcheck_record_go_modelcheck_status",
       "weight": 1.0
     },
@@ -207678,7 +208550,18 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L47",
+      "source_location": "L372",
+      "target": "internal_modelcheck_record_filesmatch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_record",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L48",
       "target": "modelcheck_outcome",
       "weight": 1.0
     },
@@ -207689,7 +208572,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L58",
+      "source_location": "L59",
       "target": "internal_modelcheck_record_go_modelcheck_coverage",
       "weight": 1.0
     },
@@ -207700,7 +208583,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L66",
+      "source_location": "L67",
       "target": "modelcheck_configuration",
       "weight": 1.0
     },
@@ -207711,7 +208594,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L73",
+      "source_location": "L74",
       "target": "modelcheck_templatelimits",
       "weight": 1.0
     },
@@ -207722,19 +208605,8 @@
       "relation": "contains",
       "source": "internal_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L78",
+      "source_location": "L79",
       "target": "internal_modelcheck_record_currentconfiguration",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_modelcheck_record",
-      "source_file": "internal/modelcheck/record.go",
-      "source_location": "L99",
-      "target": "internal_modelcheck_record_go_modelcheck_check",
       "weight": 1.0
     },
     {
@@ -207909,7 +208781,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_status",
       "source_file": "internal/modelcheck/status.go",
-      "source_location": "L62",
+      "source_location": "L64",
       "target": "internal_modelcheck_status_recheckstatus",
       "weight": 1.0
     },
@@ -207953,7 +208825,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_template",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L104",
+      "source_location": "L107",
       "target": "internal_modelcheck_template_templatetext",
       "weight": 1.0
     },
@@ -207986,7 +208858,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_template",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L55",
+      "source_location": "L58",
       "target": "internal_modelcheck_template_pintemplate",
       "weight": 1.0
     },
@@ -207997,7 +208869,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_template",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L63",
+      "source_location": "L66",
       "target": "internal_modelcheck_template_chattemplate",
       "weight": 1.0
     },
@@ -208008,7 +208880,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_template",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L95",
+      "source_location": "L98",
       "target": "internal_modelcheck_template_limitof",
       "weight": 1.0
     },
@@ -251799,7 +252671,7 @@
       "relation": "method",
       "source": "internal_modelcheck_record_go_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L159",
+      "source_location": "L163",
       "target": "modelcheck_record_validate",
       "weight": 1.0
     },
@@ -251810,8 +252682,30 @@
       "relation": "method",
       "source": "internal_modelcheck_record_go_modelcheck_record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L264",
+      "source_location": "L268",
       "target": "modelcheck_record_validtemplate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_modelcheck_record_go_modelcheck_record",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L279",
+      "target": "modelcheck_record_validtemplatefile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_modelcheck_record_go_modelcheck_record",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L288",
+      "target": "modelcheck_record_layout",
       "weight": 1.0
     },
     {
@@ -256716,8 +257610,8 @@
       "relation": "method",
       "source": "modelcheck_checker",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L36",
-      "target": "modelcheck_checker_run",
+      "source_location": "L104",
+      "target": "modelcheck_checker_now",
       "weight": 1.0
     },
     {
@@ -256727,8 +257621,8 @@
       "relation": "method",
       "source": "modelcheck_checker",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L98",
-      "target": "modelcheck_checker_now",
+      "source_location": "L39",
+      "target": "modelcheck_checker_run",
       "weight": 1.0
     },
     {
@@ -256738,7 +257632,7 @@
       "relation": "method",
       "source": "modelcheck_configuration",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L84",
+      "source_location": "L85",
       "target": "modelcheck_configuration_valid",
       "weight": 1.0
     },
@@ -256762,6 +257656,160 @@
       "source_file": "internal/modelcheck/progress.go",
       "source_location": "L92",
       "target": "modelcheck_countingreader_read",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufbuilder",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L18",
+      "target": "modelcheck_ggufbuilder_raw",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufbuilder",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L29",
+      "target": "modelcheck_ggufbuilder_text",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufbuilder",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L35",
+      "target": "modelcheck_ggufbuilder_number",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufbuilder",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L41",
+      "target": "modelcheck_ggufbuilder_texts",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufbuilder",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L50",
+      "target": "modelcheck_ggufbuilder_file",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufreader",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L173",
+      "target": "modelcheck_ggufreader_uint32",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufreader",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L181",
+      "target": "modelcheck_ggufreader_uint64",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufreader",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L189",
+      "target": "modelcheck_ggufreader_skip",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufreader",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L199",
+      "target": "modelcheck_ggufreader_text",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufreader",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L219",
+      "target": "modelcheck_ggufreader_header",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufreader",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L240",
+      "target": "modelcheck_ggufreader_template",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufreader",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L261",
+      "target": "modelcheck_ggufreader_pair",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufreader",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L280",
+      "target": "modelcheck_ggufreader_skipvalue",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_ggufreader",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L297",
+      "target": "modelcheck_ggufreader_skiparray",
       "weight": 1.0
     },
     {
@@ -256837,7 +257885,7 @@
       "relation": "method",
       "source": "modelcheck_layout",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L64",
+      "source_location": "L66",
       "target": "modelcheck_layout_path",
       "weight": 1.0
     },
@@ -256848,7 +257896,7 @@
       "relation": "method",
       "source": "modelcheck_layout",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L74",
+      "source_location": "L76",
       "target": "modelcheck_layout_leavesout",
       "weight": 1.0
     },
@@ -256859,8 +257907,30 @@
       "relation": "method",
       "source": "modelcheck_layout",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L84",
+      "source_location": "L86",
       "target": "modelcheck_layout_skips",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_layout",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L118",
+      "target": "modelcheck_layout_allowed",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "modelcheck_layout",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L126",
+      "target": "modelcheck_layout_leftout",
       "weight": 1.0
     },
     {
@@ -266319,7 +267389,7 @@
       "relation": "references",
       "source": "docs_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L320",
+      "source_location": "L341",
       "target": "security",
       "weight": 1.0
     },
@@ -278182,7 +279252,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_compatavailable",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L155",
+      "source_location": "L157",
       "target": "internal_modelcheck_check_cleanabsolute",
       "weight": 1.0
     },
@@ -278194,7 +279264,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_compatavailable",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L155",
+      "source_location": "L157",
       "target": "internal_modelcheck_inventory_noparentlinks",
       "weight": 1.0
     },
@@ -278206,7 +279276,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_compatentries",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L104",
+      "source_location": "L106",
       "target": "internal_modelcheck_inventory_readdirectory",
       "weight": 1.0
     },
@@ -278230,7 +279300,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_compatleftoutname",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L79",
+      "source_location": "L81",
       "target": "internal_modelcheck_files_displayablename",
       "weight": 1.0
     },
@@ -278242,7 +279312,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_compat_samecompatproblem",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L145",
+      "source_location": "L147",
       "target": "internal_modelcheck_inventory_displayablenames",
       "weight": 1.0
     },
@@ -278806,8 +279876,8 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_checkallowlist",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L152",
-      "target": "internal_modelcheck_inventory_displayablenames",
+      "source_location": "L162",
+      "target": "internal_modelcheck_gguf_checkggufallowlist",
       "weight": 1.0
     },
     {
@@ -278819,7 +279889,7 @@
       "source": "internal_modelcheck_files_checkallowlist",
       "source_file": "internal/modelcheck/files.go",
       "source_location": "L169",
-      "target": "modelcheck_layout_path",
+      "target": "internal_modelcheck_inventory_displayablenames",
       "weight": 1.0
     },
     {
@@ -278830,8 +279900,32 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_checkjson",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L185",
+      "source_location": "L208",
       "target": "internal_modelcheck_paths_scanjson",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_files_checkjsonfiles",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L192",
+      "target": "modelcheck_layout_path",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_files_checkjsonfiles",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L194",
+      "target": "internal_modelcheck_inventory_displayablenames",
       "weight": 1.0
     },
     {
@@ -278842,7 +279936,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_compatviewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L293",
+      "source_location": "L316",
       "target": "internal_modelcheck_inventory_readdirectory",
       "weight": 1.0
     },
@@ -278854,7 +279948,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_readbound",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L201",
+      "source_location": "L224",
       "target": "internal_modelcheck_safetensors_contextreader",
       "weight": 1.0
     },
@@ -278866,7 +279960,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L254",
+      "source_location": "L277",
       "target": "internal_modelcheck_check_cleanabsolute",
       "weight": 1.0
     },
@@ -278878,7 +279972,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L257",
+      "source_location": "L280",
       "target": "internal_modelcheck_inventory_noparentlinks",
       "weight": 1.0
     },
@@ -278890,7 +279984,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L260",
+      "source_location": "L283",
       "target": "internal_modelcheck_inventory_readdirectory",
       "weight": 1.0
     },
@@ -278902,7 +279996,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L271",
+      "source_location": "L294",
       "target": "modelcheck_layout_leavesout",
       "weight": 1.0
     },
@@ -278988,6 +280082,390 @@
       "source_file": "internal/modelcheck/fingerprint_test.go",
       "source_location": "L71",
       "target": "internal_modelcheck_launch_test_launchrecord",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkggufallowlist",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L101",
+      "target": "internal_modelcheck_files_checkjsonfiles",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkggufallowlist",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L84",
+      "target": "internal_modelcheck_files_sortednames",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkggufallowlist",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L86",
+      "target": "modelcheck_layout_allowed",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkggufallowlist",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L88",
+      "target": "internal_modelcheck_inventory_displayablenames",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkggufallowlist",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L95",
+      "target": "modelcheck_layout_path",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L110",
+      "target": "internal_modelcheck_files_readbound",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L110",
+      "target": "modelcheck_layout_path",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L114",
+      "target": "internal_modelcheck_template_templatetext",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L118",
+      "target": "internal_modelcheck_template_pintemplate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_checkgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L120",
+      "target": "internal_modelcheck_files_sortednames",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_readgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L145",
+      "target": "internal_modelcheck_files_openregular",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_readgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L150",
+      "target": "internal_modelcheck_fingerprint_statof",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_readgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L153",
+      "target": "internal_modelcheck_safetensors_contextreader",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_readgguftemplate",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L154",
+      "target": "modelcheck_ggufreader_template",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_rungguf",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L72",
+      "target": "internal_modelcheck_check_test_testchecker",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_rungguf",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L72",
+      "target": "internal_modelcheck_check_test_writemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testgguffolderrules",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L131",
+      "target": "modelcheck_ggufbuilder_raw",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testgguffolderrules",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L133",
+      "target": "modelcheck_ggufbuilder_file",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufformatstaysapartfromsafetensors",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L155",
+      "target": "internal_modelcheck_check_test_modelfiles",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufformatstaysapartfromsafetensors",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L157",
+      "target": "internal_modelcheck_check_test_run",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufformatstaysapartfromsafetensors",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L157",
+      "target": "internal_modelcheck_check_test_testchecker",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufformatstaysapartfromsafetensors",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L157",
+      "target": "internal_modelcheck_check_test_writemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufformatstaysapartfromsafetensors",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L166",
+      "target": "internal_modelcheck_status_storedstatus",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufmodelpinsitsowntemplate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L85",
+      "target": "internal_modelcheck_check_test_sha256hex",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufmodelpinsitsowntemplate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L85",
+      "target": "internal_modelcheck_template_pintemplate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufmodelpinsitsowntemplate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L91",
+      "target": "internal_modelcheck_record_marshalrecord",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufmodelpinsitsowntemplate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L95",
+      "target": "internal_modelcheck_record_readrecord",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L182",
+      "target": "internal_modelcheck_check_test_writemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L183",
+      "target": "internal_modelcheck_check_test_testchecker",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L188",
+      "target": "internal_modelcheck_record_current",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L194",
+      "target": "internal_modelcheck_check_test_write",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testgguftemplatefiletakestheplaceofthemetadata",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L102",
+      "target": "internal_modelcheck_template_pintemplate",
       "weight": 1.0
     },
     {
@@ -279442,7 +280920,19 @@
       "relation": "calls",
       "source": "internal_modelcheck_record_filesmatch",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L353",
+      "source_location": "L373",
+      "target": "modelcheck_record_layout",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_record_filesmatch",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L375",
       "target": "internal_modelcheck_inventory_inventory_ec99b8",
       "weight": 1.0
     },
@@ -279454,7 +280944,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_record_marshalrecord",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L301",
+      "source_location": "L321",
       "target": "modelcheck_record_validate",
       "weight": 1.0
     },
@@ -279574,8 +281064,8 @@
       "relation": "calls",
       "source": "internal_modelcheck_record_validleftout",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L220",
-      "target": "internal_modelcheck_files_leftout",
+      "source_location": "L224",
+      "target": "modelcheck_layout_leftout",
       "weight": 1.0
     },
     {
@@ -279586,7 +281076,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_record_validproblemfiles",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L240",
+      "source_location": "L244",
       "target": "internal_modelcheck_files_displayablename",
       "weight": 1.0
     },
@@ -279694,7 +281184,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_status_recheckstatus",
       "source_file": "internal/modelcheck/status.go",
-      "source_location": "L67",
+      "source_location": "L69",
       "target": "internal_modelcheck_record_filesmatch",
       "weight": 1.0
     },
@@ -279802,7 +281292,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_template_chattemplate",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L70",
+      "source_location": "L73",
       "target": "internal_modelcheck_files_readbound",
       "weight": 1.0
     },
@@ -279814,8 +281304,20 @@
       "relation": "calls",
       "source": "internal_modelcheck_template_chattemplate",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L70",
+      "source_location": "L73",
       "target": "modelcheck_layout_path",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_template_checktemplate",
+      "source_file": "internal/modelcheck/template.go",
+      "source_location": "L44",
+      "target": "internal_modelcheck_gguf_checkgguftemplate",
       "weight": 1.0
     },
     {
@@ -320338,7 +321840,19 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L44",
+      "source_location": "L46",
+      "target": "internal_modelcheck_gguf_validformat",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_checker_run",
+      "source_file": "internal/modelcheck/check.go",
+      "source_location": "L50",
       "target": "internal_modelcheck_inventory_inventory_ec99b8",
       "weight": 1.0
     },
@@ -320350,7 +321864,7 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L44",
+      "source_location": "L50",
       "target": "internal_modelcheck_progress_withtracker",
       "weight": 1.0
     },
@@ -320362,7 +321876,7 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L54",
+      "source_location": "L60",
       "target": "internal_modelcheck_record_currentconfiguration",
       "weight": 1.0
     },
@@ -320374,7 +321888,7 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L54",
+      "source_location": "L60",
       "target": "modelcheck_checker_now",
       "weight": 1.0
     },
@@ -320386,7 +321900,7 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L58",
+      "source_location": "L64",
       "target": "internal_modelcheck_files_checkallowlist",
       "weight": 1.0
     },
@@ -320398,7 +321912,7 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L63",
+      "source_location": "L69",
       "target": "internal_modelcheck_template_checktemplate",
       "weight": 1.0
     },
@@ -320410,7 +321924,7 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L76",
+      "source_location": "L82",
       "target": "internal_modelcheck_record_coverageof",
       "weight": 1.0
     },
@@ -320422,7 +321936,7 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L76",
+      "source_location": "L82",
       "target": "internal_modelcheck_record_statusof",
       "weight": 1.0
     },
@@ -320434,7 +321948,7 @@
       "relation": "calls",
       "source": "modelcheck_checker_run",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L77",
+      "source_location": "L83",
       "target": "modelcheck_record_validate",
       "weight": 1.0
     },
@@ -320448,6 +321962,234 @@
       "source_file": "internal/modelcheck/progress.go",
       "source_location": "L94",
       "target": "modelcheck_tracker_read",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufbuilder_number",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L36",
+      "target": "modelcheck_ggufbuilder_raw",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufbuilder_text",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L30",
+      "target": "modelcheck_ggufbuilder_raw",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufbuilder_texts",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L42",
+      "target": "modelcheck_ggufbuilder_raw",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_header",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L224",
+      "target": "modelcheck_ggufreader_uint32",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_header",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L228",
+      "target": "modelcheck_ggufreader_uint64",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_pair",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L262",
+      "target": "modelcheck_ggufreader_text",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_pair",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L266",
+      "target": "modelcheck_ggufreader_uint32",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_pair",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L271",
+      "target": "modelcheck_ggufreader_skipvalue",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_skiparray",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L301",
+      "target": "modelcheck_ggufreader_uint32",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_skiparray",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L305",
+      "target": "modelcheck_ggufreader_uint64",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_skiparray",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L310",
+      "target": "modelcheck_ggufreader_skip",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_skiparray",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L313",
+      "target": "modelcheck_ggufreader_skipvalue",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_skipvalue",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L282",
+      "target": "modelcheck_ggufreader_skip",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_skipvalue",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L286",
+      "target": "modelcheck_ggufreader_uint64",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_skipvalue",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L292",
+      "target": "modelcheck_ggufreader_skiparray",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_template",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L241",
+      "target": "modelcheck_ggufreader_header",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_template",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L248",
+      "target": "modelcheck_ggufreader_pair",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_text",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L200",
+      "target": "modelcheck_ggufreader_uint64",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_ggufreader_text",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L205",
+      "target": "modelcheck_ggufreader_skip",
       "weight": 1.0
     },
     {
@@ -320567,18 +322309,6 @@
       "source": "modelcheck_layout_entryreason",
       "source_file": "internal/modelcheck/inventory.go",
       "source_location": "L142",
-      "target": "internal_modelcheck_files_allowed",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "modelcheck_layout_entryreason",
-      "source_file": "internal/modelcheck/inventory.go",
-      "source_location": "L142",
       "target": "internal_modelcheck_files_bindablename",
       "weight": 1.0
     },
@@ -320591,7 +322321,31 @@
       "source": "modelcheck_layout_entryreason",
       "source_file": "internal/modelcheck/inventory.go",
       "source_location": "L142",
-      "target": "internal_modelcheck_files_leftout",
+      "target": "modelcheck_layout_allowed",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_layout_entryreason",
+      "source_file": "internal/modelcheck/inventory.go",
+      "source_location": "L142",
+      "target": "modelcheck_layout_leftout",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_layout_leftout",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L127",
+      "target": "modelcheck_layout_allowed",
       "weight": 1.0
     },
     {
@@ -320651,7 +322405,7 @@
       "source": "modelcheck_listing_add",
       "source_file": "internal/modelcheck/inventory.go",
       "source_location": "L189",
-      "target": "internal_modelcheck_files_leftout",
+      "target": "modelcheck_layout_leftout",
       "weight": 1.0
     },
     {
@@ -320746,7 +322500,7 @@
       "relation": "calls",
       "source": "modelcheck_record_allowlaunchrecord",
       "source_file": "internal/modelcheck/launch.go",
-      "source_location": "L67",
+      "source_location": "L71",
       "target": "internal_modelcheck_files_sortednames",
       "weight": 1.0
     },
@@ -320768,9 +322522,21 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "modelcheck_record_filesunchanged",
+      "source_file": "internal/modelcheck/launch.go",
+      "source_location": "L44",
+      "target": "modelcheck_record_layout",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "modelcheck_record_validate",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L160",
+      "source_location": "L164",
       "target": "internal_modelcheck_check_cleanabsolute",
       "weight": 1.0
     },
@@ -320782,7 +322548,19 @@
       "relation": "calls",
       "source": "modelcheck_record_validate",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L172",
+      "source_location": "L164",
+      "target": "internal_modelcheck_gguf_validformat",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_record_validate",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L176",
       "target": "internal_modelcheck_fingerprint_validfilestats",
       "weight": 1.0
     },
@@ -320794,7 +322572,19 @@
       "relation": "calls",
       "source": "modelcheck_record_validate",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L178",
+      "source_location": "L179",
+      "target": "modelcheck_record_layout",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_record_validate",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L182",
       "target": "internal_modelcheck_compat_validcompatleftout",
       "weight": 1.0
     },
@@ -320806,7 +322596,7 @@
       "relation": "calls",
       "source": "modelcheck_record_validate",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L184",
+      "source_location": "L188",
       "target": "modelcheck_record_validtemplate",
       "weight": 1.0
     },
@@ -320816,10 +322606,10 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "modelcheck_tracker_plan",
-      "source_file": "internal/modelcheck/progress.go",
-      "source_location": "L53",
-      "target": "internal_modelcheck_files_allowed",
+      "source": "modelcheck_record_validtemplate",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L271",
+      "target": "modelcheck_record_validtemplatefile",
       "weight": 1.0
     },
     {
@@ -320843,7 +322633,7 @@
       "source": "modelcheck_tracker_plan",
       "source_file": "internal/modelcheck/progress.go",
       "source_location": "L53",
-      "target": "internal_modelcheck_files_leftout",
+      "target": "modelcheck_layout_allowed",
       "weight": 1.0
     },
     {
@@ -320856,6 +322646,18 @@
       "source_file": "internal/modelcheck/progress.go",
       "source_location": "L53",
       "target": "modelcheck_layout_leavesout",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_tracker_plan",
+      "source_file": "internal/modelcheck/progress.go",
+      "source_location": "L53",
+      "target": "modelcheck_layout_leftout",
       "weight": 1.0
     },
     {
@@ -328912,10 +330714,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "d06292d5df86f787e8dbb0304c7b75fe6fc386e307ba17805919998414b7788c",
+    "content_sha256": "9e38ab7ba15d3816487d2a1a969ea8f649209b8a275787a8a69e33fecb06e658",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "aede161bc34c4221317ed6df4fea543378948ee0f77f045692decdb4a6f0595c",
+    "source_sha256": "cff2737eef60cf70c7609891a003d48e6876017b6029a62d0c2d88d189d84e10",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -329716,7 +331518,7 @@
       "label": "Check",
       "norm_label": "check",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L99"
+      "source_location": "L100"
     },
     {
       "_callable": true,
@@ -329728,7 +331530,7 @@
       "label": "Coverage",
       "norm_label": "coverage",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L58"
+      "source_location": "L59"
     },
     {
       "_callable": true,
@@ -329740,7 +331542,7 @@
       "label": "Record",
       "norm_label": "record",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L111"
+      "source_location": "L112"
     },
     {
       "_callable": true,
@@ -329752,7 +331554,7 @@
       "label": "Status",
       "norm_label": "status",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L36"
+      "source_location": "L37"
     },
     {
       "_callable": true,
@@ -331560,7 +333362,7 @@
       "label": "Checker",
       "norm_label": "checker",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L24"
+      "source_location": "L27"
     },
     {
       "_callable": true,
@@ -331572,7 +333374,7 @@
       "label": "Configuration",
       "norm_label": "configuration",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L66"
+      "source_location": "L67"
     },
     {
       "_callable": true,
@@ -331609,6 +333411,30 @@
       "norm_label": "filestat",
       "source_file": "internal/modelcheck/fingerprint.go",
       "source_location": "L16"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufbuilder",
+      "label": "ggufBuilder",
+      "norm_label": "ggufbuilder",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L13"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufreader",
+      "label": "ggufReader",
+      "norm_label": "ggufreader",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L169"
     },
     {
       "_callable": true,
@@ -331656,7 +333482,7 @@
       "label": "Outcome",
       "norm_label": "outcome",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L47"
+      "source_location": "L48"
     },
     {
       "_callable": true,
@@ -331692,7 +333518,7 @@
       "label": "TemplateLimits",
       "norm_label": "templatelimits",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L73"
+      "source_location": "L74"
     },
     {
       "_callable": true,
@@ -340289,7 +342115,7 @@
       "label": "blockingReason()",
       "norm_label": "blockingreason()",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L76"
+      "source_location": "L81"
     },
     {
       "_callable": true,
@@ -340300,7 +342126,7 @@
       "label": "checkReason()",
       "norm_label": "checkreason()",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L67"
+      "source_location": "L72"
     },
     {
       "_callable": true,
@@ -340311,7 +342137,7 @@
       "label": "failureCause()",
       "norm_label": "failurecause()",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L47"
+      "source_location": "L52"
     },
     {
       "_callable": true,
@@ -340322,7 +342148,7 @@
       "label": "fileNames()",
       "norm_label": "filenames()",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L56"
+      "source_location": "L61"
     },
     {
       "_callable": true,
@@ -340333,7 +342159,7 @@
       "label": "reasonText()",
       "norm_label": "reasontext()",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L50"
+      "source_location": "L55"
     },
     {
       "_callable": true,
@@ -351058,7 +352884,7 @@
       "label": "cleanAbsolute()",
       "norm_label": "cleanabsolute()",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L129"
+      "source_location": "L136"
     },
     {
       "_callable": true,
@@ -351069,7 +352895,7 @@
       "label": "outcome()",
       "norm_label": "outcome()",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L115"
+      "source_location": "L122"
     },
     {
       "_callable": true,
@@ -351080,7 +352906,7 @@
       "label": "Stopped()",
       "norm_label": "stopped()",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L88"
+      "source_location": "L94"
     },
     {
       "_callable": true,
@@ -351432,7 +353258,7 @@
       "label": "CompatAvailable()",
       "norm_label": "compatavailable()",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L154"
+      "source_location": "L156"
     },
     {
       "_callable": true,
@@ -351443,7 +353269,7 @@
       "label": "compatEntries()",
       "norm_label": "compatentries()",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L91"
+      "source_location": "L93"
     },
     {
       "_callable": true,
@@ -351454,7 +353280,7 @@
       "label": "compatEntryReason()",
       "norm_label": "compatentryreason()",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L126"
+      "source_location": "L128"
     },
     {
       "_callable": true,
@@ -351476,7 +353302,7 @@
       "label": "compatLeftOutName()",
       "norm_label": "compatleftoutname()",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L78"
+      "source_location": "L80"
     },
     {
       "_callable": true,
@@ -351487,7 +353313,7 @@
       "label": "sameCompatProblem()",
       "norm_label": "samecompatproblem()",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L138"
+      "source_location": "L140"
     },
     {
       "_callable": true,
@@ -351663,7 +353489,7 @@
       "label": "validCompatLeftOut()",
       "norm_label": "validcompatleftout()",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L165"
+      "source_location": "L167"
     },
     {
       "_callable": true,
@@ -351685,7 +353511,7 @@
       "label": "bindableName()",
       "norm_label": "bindablename()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L137"
+      "source_location": "L151"
     },
     {
       "_callable": true,
@@ -351696,7 +353522,7 @@
       "label": "checkAllowlist()",
       "norm_label": "checkallowlist()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L146"
+      "source_location": "L160"
     },
     {
       "_callable": true,
@@ -351707,7 +353533,18 @@
       "label": "checkJSON()",
       "norm_label": "checkjson()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L177"
+      "source_location": "L200"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_files_checkjsonfiles",
+      "label": "checkJSONFiles()",
+      "norm_label": "checkjsonfiles()",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L184"
     },
     {
       "_callable": true,
@@ -351718,7 +353555,7 @@
       "label": "compatViewNames()",
       "norm_label": "compatviewnames()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L288"
+      "source_location": "L311"
     },
     {
       "_callable": true,
@@ -351729,7 +353566,7 @@
       "label": "displayableName()",
       "norm_label": "displayablename()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L125"
+      "source_location": "L139"
     },
     {
       "_callable": true,
@@ -351740,7 +353577,7 @@
       "label": "LeftOut()",
       "norm_label": "leftout()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L120"
+      "source_location": "L134"
     },
     {
       "_callable": true,
@@ -351751,7 +353588,7 @@
       "label": "openRegular()",
       "norm_label": "openregular()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L227"
+      "source_location": "L250"
     },
     {
       "_callable": true,
@@ -351762,7 +353599,7 @@
       "label": "readBound()",
       "norm_label": "readbound()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L192"
+      "source_location": "L215"
     },
     {
       "_callable": true,
@@ -351773,7 +353610,7 @@
       "label": "sortedKeys()",
       "norm_label": "sortedkeys()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L221"
+      "source_location": "L244"
     },
     {
       "_callable": true,
@@ -351784,7 +353621,7 @@
       "label": "sortedNames()",
       "norm_label": "sortednames()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L217"
+      "source_location": "L240"
     },
     {
       "_callable": true,
@@ -351795,7 +353632,7 @@
       "label": "ViewNames()",
       "norm_label": "viewnames()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L253"
+      "source_location": "L276"
     },
     {
       "_callable": true,
@@ -351906,6 +353743,138 @@
       "norm_label": "validfilestats()",
       "source_file": "internal/modelcheck/fingerprint.go",
       "source_location": "L105"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_checkggufallowlist",
+      "label": "checkGGUFAllowlist()",
+      "norm_label": "checkggufallowlist()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L83"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_checkgguftemplate",
+      "label": "checkGGUFTemplate()",
+      "norm_label": "checkgguftemplate()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L107"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_gguffile",
+      "label": "ggufFile()",
+      "norm_label": "gguffile()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L60"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_readgguftemplate",
+      "label": "readGGUFTemplate()",
+      "norm_label": "readgguftemplate()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L144"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_test_ggufmodel",
+      "label": "ggufModel()",
+      "norm_label": "ggufmodel()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L61"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_test_rungguf",
+      "label": "runGGUF()",
+      "norm_label": "rungguf()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L70"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_test_testgguffolderrules",
+      "label": "TestGGUFFolderRules()",
+      "norm_label": "testgguffolderrules()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L111"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_test_testggufformatstaysapartfromsafetensors",
+      "label": "TestGGUFFormatStaysApartFromSafetensors()",
+      "norm_label": "testggufformatstaysapartfromsafetensors()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L153"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_test_testggufmodelpinsitsowntemplate",
+      "label": "TestGGUFModelPinsItsOwnTemplate()",
+      "norm_label": "testggufmodelpinsitsowntemplate()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L79"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
+      "label": "TestGGUFResultFollowsItsFiles()",
+      "norm_label": "testggufresultfollowsitsfiles()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L181"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_test_testgguftemplatefiletakestheplaceofthemetadata",
+      "label": "TestGGUFTemplateFileTakesThePlaceOfTheMetadata()",
+      "norm_label": "testgguftemplatefiletakestheplaceofthemetadata()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L100"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_validformat",
+      "label": "validFormat()",
+      "norm_label": "validformat()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L54"
     },
     {
       "_callable": true,
@@ -352158,7 +354127,7 @@
       "label": "coverageOf()",
       "norm_label": "coverageof()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L290"
+      "source_location": "L310"
     },
     {
       "_callable": true,
@@ -352169,7 +354138,7 @@
       "label": "Current()",
       "norm_label": "current()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L340"
+      "source_location": "L360"
     },
     {
       "_callable": true,
@@ -352180,7 +354149,7 @@
       "label": "CurrentConfiguration()",
       "norm_label": "currentconfiguration()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L78"
+      "source_location": "L79"
     },
     {
       "_callable": true,
@@ -352191,7 +354160,7 @@
       "label": "filesMatch()",
       "norm_label": "filesmatch()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L352"
+      "source_location": "L372"
     },
     {
       "_callable": true,
@@ -352202,7 +354171,7 @@
       "label": "MarshalRecord()",
       "norm_label": "marshalrecord()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L300"
+      "source_location": "L320"
     },
     {
       "_callable": true,
@@ -352213,7 +354182,7 @@
       "label": "ReadRecord()",
       "norm_label": "readrecord()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L313"
+      "source_location": "L333"
     },
     {
       "_callable": true,
@@ -352224,7 +354193,7 @@
       "label": "statusOf()",
       "norm_label": "statusof()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L274"
+      "source_location": "L294"
     },
     {
       "_callable": true,
@@ -352301,7 +354270,7 @@
       "label": "validChecks()",
       "norm_label": "validchecks()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L247"
+      "source_location": "L251"
     },
     {
       "_callable": true,
@@ -352312,7 +354281,7 @@
       "label": "validFiles()",
       "norm_label": "validfiles()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L201"
+      "source_location": "L205"
     },
     {
       "_callable": true,
@@ -352323,7 +354292,7 @@
       "label": "validLeftOut()",
       "norm_label": "validleftout()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L215"
+      "source_location": "L219"
     },
     {
       "_callable": true,
@@ -352334,7 +354303,7 @@
       "label": "validProblemFiles()",
       "norm_label": "validproblemfiles()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L232"
+      "source_location": "L236"
     },
     {
       "_callable": true,
@@ -352422,7 +354391,7 @@
       "label": "RecheckStatus()",
       "norm_label": "recheckstatus()",
       "source_file": "internal/modelcheck/status.go",
-      "source_location": "L62"
+      "source_location": "L64"
     },
     {
       "_callable": true,
@@ -352477,7 +354446,7 @@
       "label": "chatTemplate()",
       "norm_label": "chattemplate()",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L63"
+      "source_location": "L66"
     },
     {
       "_callable": true,
@@ -352499,7 +354468,7 @@
       "label": "limitOf()",
       "norm_label": "limitof()",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L95"
+      "source_location": "L98"
     },
     {
       "_callable": true,
@@ -352510,7 +354479,7 @@
       "label": "PinTemplate()",
       "norm_label": "pintemplate()",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L55"
+      "source_location": "L58"
     },
     {
       "_callable": true,
@@ -352521,7 +354490,7 @@
       "label": "templateText()",
       "norm_label": "templatetext()",
       "source_file": "internal/modelcheck/template.go",
-      "source_location": "L104"
+      "source_location": "L107"
     },
     {
       "_callable": true,
@@ -385741,7 +387710,7 @@
       "label": ".now()",
       "norm_label": ".now()",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L98"
+      "source_location": "L104"
     },
     {
       "_callable": true,
@@ -385752,7 +387721,7 @@
       "label": ".Run()",
       "norm_label": ".run()",
       "source_file": "internal/modelcheck/check.go",
-      "source_location": "L36"
+      "source_location": "L39"
     },
     {
       "_callable": true,
@@ -385763,7 +387732,7 @@
       "label": ".valid()",
       "norm_label": ".valid()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L84"
+      "source_location": "L85"
     },
     {
       "_callable": true,
@@ -385786,6 +387755,160 @@
       "norm_label": ".read()",
       "source_file": "internal/modelcheck/progress.go",
       "source_location": "L92"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufbuilder_file",
+      "label": ".file()",
+      "norm_label": ".file()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L50"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufbuilder_number",
+      "label": ".number()",
+      "norm_label": ".number()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L35"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufbuilder_raw",
+      "label": ".raw()",
+      "norm_label": ".raw()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L18"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufbuilder_text",
+      "label": ".text()",
+      "norm_label": ".text()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L29"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufbuilder_texts",
+      "label": ".texts()",
+      "norm_label": ".texts()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L41"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufreader_header",
+      "label": ".header()",
+      "norm_label": ".header()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L219"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufreader_pair",
+      "label": ".pair()",
+      "norm_label": ".pair()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L261"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufreader_skip",
+      "label": ".skip()",
+      "norm_label": ".skip()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L189"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufreader_skiparray",
+      "label": ".skipArray()",
+      "norm_label": ".skiparray()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L297"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufreader_skipvalue",
+      "label": ".skipValue()",
+      "norm_label": ".skipvalue()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L280"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufreader_template",
+      "label": ".template()",
+      "norm_label": ".template()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L240"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufreader_text",
+      "label": ".text()",
+      "norm_label": ".text()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L199"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufreader_uint32",
+      "label": ".uint32()",
+      "norm_label": ".uint32()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L173"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_ggufreader_uint64",
+      "label": ".uint64()",
+      "norm_label": ".uint64()",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L181"
     },
     {
       "_callable": true,
@@ -385858,6 +387981,17 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "modelcheck_layout_allowed",
+      "label": ".allowed()",
+      "norm_label": ".allowed()",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L118"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "modelcheck_layout_entryreason",
       "label": ".entryReason()",
       "norm_label": ".entryreason()",
@@ -385873,7 +388007,18 @@
       "label": ".leavesOut()",
       "norm_label": ".leavesout()",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L74"
+      "source_location": "L76"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_layout_leftout",
+      "label": ".leftOut()",
+      "norm_label": ".leftout()",
+      "source_file": "internal/modelcheck/files.go",
+      "source_location": "L126"
     },
     {
       "_callable": true,
@@ -385884,7 +388029,7 @@
       "label": ".path()",
       "norm_label": ".path()",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L64"
+      "source_location": "L66"
     },
     {
       "_callable": true,
@@ -385906,7 +388051,7 @@
       "label": ".skips()",
       "norm_label": ".skips()",
       "source_file": "internal/modelcheck/compat.go",
-      "source_location": "L84"
+      "source_location": "L86"
     },
     {
       "_callable": true,
@@ -386001,11 +388146,22 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "modelcheck_record_layout",
+      "label": ".layout()",
+      "norm_label": ".layout()",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L288"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "modelcheck_record_staticcheckspassed",
       "label": ".StaticChecksPassed()",
       "norm_label": ".staticcheckspassed()",
       "source_file": "internal/modelcheck/status.go",
-      "source_location": "L82"
+      "source_location": "L84"
     },
     {
       "_callable": true,
@@ -386016,7 +388172,7 @@
       "label": ".Validate()",
       "norm_label": ".validate()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L159"
+      "source_location": "L163"
     },
     {
       "_callable": true,
@@ -386027,7 +388183,18 @@
       "label": ".validTemplate()",
       "norm_label": ".validtemplate()",
       "source_file": "internal/modelcheck/record.go",
-      "source_location": "L264"
+      "source_location": "L268"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_record_validtemplatefile",
+      "label": ".validTemplateFile()",
+      "norm_label": ".validtemplatefile()",
+      "source_file": "internal/modelcheck/record.go",
+      "source_location": "L279"
     },
     {
       "_callable": true,
@@ -401354,6 +403521,36 @@
     },
     {
       "_go_fields": {
+        "modelcheck_ggufbuilder": {
+          "pairs": "bytes.Buffer"
+        }
+      },
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_test",
+      "label": "gguf_test.go",
+      "norm_label": "gguf_test.go",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L1"
+    },
+    {
+      "_go_fields": {
+        "modelcheck_ggufreader": {
+          "r": "bufio.Reader"
+        }
+      },
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf",
+      "label": "gguf.go",
+      "norm_label": "gguf.go",
+      "source_file": "internal/modelcheck/gguf.go",
+      "source_location": "L1"
+    },
+    {
+      "_go_fields": {
         "modelcheck_jsonscan": {
           "d": "encoding/json.Decoder"
         }
@@ -404146,7 +406343,7 @@
       "label": "failureCauses",
       "norm_label": "failurecauses",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L37"
+      "source_location": "L42"
     },
     {
       "_origin": "ast",
@@ -404156,7 +406353,7 @@
       "label": "movable",
       "norm_label": "movable",
       "source_file": "clients/setup/model-reasons.mjs",
-      "source_location": "L63"
+      "source_location": "L68"
     },
     {
       "_origin": "ast",
@@ -405565,6 +407762,16 @@
       "id": "exception",
       "label": "Exception",
       "norm_label": "exception",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "go_type_bufio_reader",
+      "label": "bufio.Reader",
+      "norm_label": "bufio.reader",
       "source_file": "",
       "source_location": ""
     },
@@ -414133,6 +416340,17 @@
       "_origin": "ast",
       "community": null,
       "file_type": "document",
+      "id": "docs_model_checks_gguf_model_folder",
+      "label": "GGUF model folder",
+      "node_kind": "heading",
+      "norm_label": "gguf model folder",
+      "source_file": "docs/MODEL-CHECKS.md",
+      "source_location": "L269"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "document",
       "id": "docs_model_checks_inventory",
       "label": "Inventory",
       "node_kind": "heading",
@@ -414149,7 +416367,7 @@
       "node_kind": "heading",
       "norm_label": "keep caches between runs",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L530"
+      "source_location": "L551"
     },
     {
       "_origin": "ast",
@@ -414160,7 +416378,7 @@
       "node_kind": "heading",
       "norm_label": "launch gate",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L541"
+      "source_location": "L562"
     },
     {
       "_origin": "ast",
@@ -414193,7 +416411,7 @@
       "node_kind": "heading",
       "norm_label": "model view",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L494"
+      "source_location": "L515"
     },
     {
       "_origin": "ast",
@@ -414215,7 +416433,7 @@
       "node_kind": "heading",
       "norm_label": "results",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L269"
+      "source_location": "L290"
     },
     {
       "_origin": "ast",
@@ -414237,7 +416455,7 @@
       "node_kind": "heading",
       "norm_label": "running checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L418"
+      "source_location": "L439"
     },
     {
       "_origin": "ast",
@@ -414248,7 +416466,7 @@
       "node_kind": "heading",
       "norm_label": "status display",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L323"
+      "source_location": "L344"
     },
     {
       "_origin": "ast",
