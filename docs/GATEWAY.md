@@ -26,7 +26,7 @@ The tests use an operator fixture, SQLite and a local model fixture. They check 
 
 This test puts a real vLLM server behind the same gateway, adapter, proxy and SQLite store. It needs a GPU. It needs no supervisor deployment, thus it does not check GPU transitions or release.
 
-1. Stop other GPU work. Start one vLLM server on `127.0.0.1` with the [tool call parser and the reasoning parser](OPERATIONS.md#vllm-kv-cache-and-batching-options) of the model.
+1. Make sure that no other work uses the GPU. Start a vLLM server on `127.0.0.1` with the [tool call parser and the reasoning parser](OPERATIONS.md#vllm-kv-cache-and-batching-options) of the model.
 2. Set `LWS_MODEL` to the served model name and `LWS_MODEL_URL` to the origin of the server, for example `http://127.0.0.1:8000`.
 3. If the server requires a key, set `LWS_MODEL_KEY_FILE` to a private file that contains only the key.
 
