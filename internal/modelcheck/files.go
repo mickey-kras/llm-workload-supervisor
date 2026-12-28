@@ -113,6 +113,20 @@ func allowed(name string) string {
 	return ReasonUnlistedFile
 }
 
+// allowed checks one top-level file name of the layout. A GGUF file is a
+// checked file only in a GGUF model folder; a safetensors model leaves it out.
+func (l layout) allowed(name string) string {
+	if l.gguf && strings.HasSuffix(name, ggufSuffix) {
+		return ""
+	}
+	return allowed(name)
+}
+
+// leftOut is LeftOut for the files of the layout.
+func (l layout) leftOut(name string) bool {
+	return (l.allowed(name) == ReasonUnlistedFile || unloadedNames[name]) && displayableName(name)
+}
+
 // LeftOut reports whether name is a top-level file that no loader reads and
 // that the model view of a launch leaves out, such as a quantizer report.
 // It does not fail the allowlist. Files that can run code or redirect a
@@ -143,7 +157,10 @@ func bindableName(name string) bool {
 // digests are the inventory SHA-256 values, so the bytes that it reads must
 // still match them. It also returns the names of the files that have the
 // problem: every file with a rejected name, or the one JSON file.
-func checkAllowlist(ctx context.Context, l layout, digests map[string]string) ([]string, string, error) {
+func checkAllowlist(ctx context.Context, l layout, digests map[string]string, stats map[string]FileStat) ([]string, string, error) {
+	if l.gguf {
+		return checkGGUFAllowlist(ctx, l, digests, stats)
+	}
 	names := sortedNames(digests)
 	weights := false
 	for _, name := range names {
@@ -159,6 +176,12 @@ func checkAllowlist(ctx context.Context, l layout, digests map[string]string) ([
 	if digests["config.json"] == "" {
 		return nil, ReasonNoConfiguration, nil
 	}
+	return checkJSONFiles(ctx, l, names, digests)
+}
+
+// checkJSONFiles reads each JSON file of names and returns the first one
+// with a problem.
+func checkJSONFiles(ctx context.Context, l layout, names []string, digests map[string]string) ([]string, string, error) {
 	for _, name := range names {
 		if !strings.HasSuffix(name, ".json") {
 			continue

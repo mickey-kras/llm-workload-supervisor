@@ -58,6 +58,8 @@ func CompatFileNames() []string {
 type layout struct {
 	root   string
 	compat bool
+	// gguf marks a GGUF model folder, where a GGUF file is the weights.
+	gguf bool
 }
 
 // path returns the place of the model file name.

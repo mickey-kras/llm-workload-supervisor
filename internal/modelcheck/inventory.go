@@ -139,7 +139,7 @@ func (l layout) entryReason(entry os.DirEntry) string {
 		return ReasonNestedFile
 	case !entry.Type().IsRegular():
 		return ReasonLinkOrNonRegular
-	case allowed(name) == "" && !LeftOut(name) && !bindableName(name):
+	case l.allowed(name) == "" && !l.leftOut(name) && !bindableName(name):
 		return ReasonUnbindableName
 	}
 	return ""
@@ -186,7 +186,7 @@ func (l *Listing) add(ctx context.Context, at layout, entry os.DirEntry) (string
 	case at.leavesOut(name):
 		l.CompatLeftOut = append(l.CompatLeftOut, name)
 		return "", nil
-	case LeftOut(name):
+	case at.leftOut(name):
 		l.LeftOut = append(l.LeftOut, name)
 		return "", nil
 	}

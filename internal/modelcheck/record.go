@@ -10,6 +10,7 @@ import (
 	"reflect"
 	"regexp"
 	"slices"
+	"strings"
 	"time"
 	"unicode/utf8"
 
@@ -130,6 +131,9 @@ type Record struct {
 	// and a result without it only to a launch without it. A result of an
 	// earlier release has no such field.
 	TokenizerCompat bool `json:"tokenizerCompat,omitempty"`
+	// Format is empty for a safetensors model or FormatGGUF for a GGUF
+	// model folder.
+	Format string `json:"format,omitempty"`
 	// CompatLeftOut names, in name order, the top-level files that only a
 	// check with the compatible tokenizer leaves out: the Python files of
 	// the model and the files that the compatible tokenizer replaces. The
@@ -157,7 +161,7 @@ var (
 
 // Validate needs a complete record whose status follows from its checks.
 func (r Record) Validate() error {
-	if r.Version != RecordVersion || !modelPattern.MatchString(r.Model) || !cleanAbsolute(r.Root) || !checkerPattern.MatchString(r.Checker) {
+	if r.Version != RecordVersion || !modelPattern.MatchString(r.Model) || !cleanAbsolute(r.Root) || !checkerPattern.MatchString(r.Checker) || !validFormat(r.Format) || (r.Format != "" && r.TokenizerCompat) {
 		return errors.New("model check record has an invalid identity")
 	}
 	if r.CheckedAt.IsZero() || r.CheckedAt.Location() != time.UTC {
@@ -172,7 +176,7 @@ func (r Record) Validate() error {
 	if err := validFileStats(r.Files, r.FileStats); err != nil {
 		return err
 	}
-	if !validLeftOut(r.LeftOut, r.Files) {
+	if !validLeftOut(r.layout(), r.LeftOut, r.Files) {
 		return fmt.Errorf("model check record needs valid left-out names in name order, at most %d", MaxModelFiles)
 	}
 	if !validCompatLeftOut(r.CompatLeftOut, r.TokenizerCompat) {
@@ -212,12 +216,12 @@ func validFiles(files map[string]string, complete bool) bool {
 
 // validLeftOut needs distinct left-out names in name order, none of them a
 // checked file. An empty list is nil, so the record has one canonical form.
-func validLeftOut(names []string, files map[string]string) bool {
+func validLeftOut(l layout, names []string, files map[string]string) bool {
 	if names != nil && len(names) == 0 || len(names) > MaxModelFiles {
 		return false
 	}
 	for i, name := range names {
-		if !LeftOut(name) || (i > 0 && names[i-1] >= name) {
+		if !l.leftOut(name) || (i > 0 && names[i-1] >= name) {
 			return false
 		}
 		if _, checked := files[name]; checked {
@@ -264,9 +268,25 @@ var templateIndex = slices.Index(checkOrder, CheckTemplate)
 func (r Record) validTemplate() bool {
 	check := r.Checks[templateIndex]
 	if check.Outcome == OutcomePassed {
-		return check.Reason == "" && sha256Pattern.MatchString(r.ChatTemplateSHA256) && slices.Contains(templateFiles, r.TemplateFile)
+		return check.Reason == "" && sha256Pattern.MatchString(r.ChatTemplateSHA256) && r.validTemplateFile()
 	}
 	return r.ChatTemplateSHA256 == "" && r.TemplateFile == ""
+}
+
+// validTemplateFile needs the name of a file that can hold the template: a
+// template file of a safetensors model, or the template file or the GGUF
+// file of a GGUF model.
+func (r Record) validTemplateFile() bool {
+	if r.Format != FormatGGUF {
+		return slices.Contains(templateFiles, r.TemplateFile)
+	}
+	_, checked := r.Files[r.TemplateFile]
+	return checked && (r.TemplateFile == "chat_template.jinja" || strings.HasSuffix(r.TemplateFile, ggufSuffix))
+}
+
+// layout returns the layout of the check that gave the record.
+func (r Record) layout() layout {
+	return layout{root: r.Root, compat: r.TokenizerCompat, gguf: r.Format == FormatGGUF}
 }
 
 // statusOf returns the status of the first check that did not pass. A check
@@ -350,7 +370,9 @@ func Current(ctx context.Context, r *Record, model, root string, checker Checker
 // filesMatch reports whether a fresh inventory of root equals the files of
 // r. An inventory error returns the error and no match.
 func filesMatch(ctx context.Context, r Record, root string) (bool, error) {
-	listing, err := inventory(ctx, layout{root: root, compat: r.TokenizerCompat})
+	l := r.layout()
+	l.root = root
+	listing, err := inventory(ctx, l)
 	if err != nil {
 		return false, err
 	}
