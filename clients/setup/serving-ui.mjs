@@ -248,14 +248,19 @@ export class ServingOptionsForm {
         const serving = {...this.stored, version: 1};
         const invalid = this.readFields(serving);
         if (invalid) return quiet ? invalid : this.fail(invalid.error);
-        const dtype = (this.dtype.text ?? '').trim();
-        if (dtype === '' || dtype === 'auto') delete serving.kvCacheDType; else serving.kvCacheDType = dtype;
-        if (this.prefixCaching.active) serving.disablePrefixCaching = true; else delete serving.disablePrefixCaching;
-        if (this.tokenizerMode.active) serving.tokenizerMode = 'hf'; else delete serving.tokenizerMode;
+        this.readChoices(serving);
         this.readParsers(serving);
         const problem = checkServing(serving);
         if (!problem) return serving;
         return quiet ? {error: problem} : this.fail(problem);
+    }
+    // readChoices puts the KV cache dtype, the prefix caching choice and
+    // the tokenizer mode in the serving object.
+    readChoices(serving) {
+        const dtype = (this.dtype.text ?? '').trim();
+        if (dtype === '' || dtype === 'auto') delete serving.kvCacheDType; else serving.kvCacheDType = dtype;
+        if (this.prefixCaching.active) serving.disablePrefixCaching = true; else delete serving.disablePrefixCaching;
+        if (this.tokenizerMode.active) serving.tokenizerMode = 'hf'; else delete serving.tokenizerMode;
     }
     // readParsers puts the tool choice in the serving object. It keeps an
     // unrecognized stored parser visible to validation.
