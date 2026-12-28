@@ -6,7 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
-	"syscall"
+
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 // Trust model: single-admin host. A path is trusted when, after symlink
@@ -44,8 +45,8 @@ func trustedComponent(path string, info os.FileInfo) error {
 		if err != nil {
 			return fmt.Errorf("%s: cannot inspect your groups: %w", path, err)
 		}
-		stat, ok := info.Sys().(*syscall.Stat_t)
-		if !ok || !groups[stat.Gid] {
+		gid, ok := platform.FileGroup(info)
+		if !ok || !groups[gid] {
 			return fmt.Errorf("%s: group-writable by gid %d, a group you are not in", path, gidOf(info))
 		}
 	}
@@ -65,18 +66,16 @@ var myGroups = sync.OnceValues(func() (map[uint32]bool, error) {
 })
 
 func gidOf(info os.FileInfo) uint32 {
-	if stat, ok := info.Sys().(*syscall.Stat_t); ok {
-		return stat.Gid
-	}
-	return 0
+	gid, _ := platform.FileGroup(info)
+	return gid
 }
 
 func trustedOwner(path string, info os.FileInfo) error {
-	stat, ok := info.Sys().(*syscall.Stat_t)
+	uid, ok := platform.FileOwner(info)
 	if !ok {
 		return fmt.Errorf("%s: cannot inspect ownership", path)
 	}
-	if uid := stat.Uid; uid != 0 && uid != uint32(os.Getuid()) {
+	if uid != 0 && uid != uint32(os.Getuid()) {
 		return fmt.Errorf("%s: owned by uid %d, not by you or root", path, uid)
 	}
 	return nil
@@ -169,8 +168,8 @@ func trustedLinkTarget(path string, hops int) (string, error) {
 
 func checkPathComponent(path string, info os.FileInfo, ancestor, rootOnly bool) error {
 	if rootOnly {
-		stat, ok := info.Sys().(*syscall.Stat_t)
-		if !ok || stat.Uid != 0 || (info.Mode()&os.ModeSymlink == 0 && info.Mode().Perm()&0o022 != 0) {
+		uid, ok := platform.FileOwner(info)
+		if !ok || uid != 0 || (info.Mode()&os.ModeSymlink == 0 && info.Mode().Perm()&0o022 != 0) {
 			return fmt.Errorf("%s: account source must be root-owned and not group or world writable", path)
 		}
 	}
@@ -181,8 +180,8 @@ func checkPathComponent(path string, info os.FileInfo, ancestor, rootOnly bool) 
 		if !info.IsDir() {
 			return fmt.Errorf("%s: not a directory", path)
 		}
-		stat, ok := info.Sys().(*syscall.Stat_t)
-		if ok && stat.Uid == 0 && info.Mode()&os.ModeSticky != 0 {
+		uid, ok := platform.FileOwner(info)
+		if ok && uid == 0 && info.Mode()&os.ModeSticky != 0 {
 			return nil
 		}
 	}

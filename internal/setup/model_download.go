@@ -16,8 +16,9 @@ import (
 	"runtime"
 	"strconv"
 	"strings"
-	"syscall"
 	"time"
+
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 // A guided download runs the hf command of Hugging Face as the desktop
@@ -297,8 +298,7 @@ func downloadCommand(ctx context.Context, home, tool, target string, arguments [
 	command.Env = downloadEnv(home)
 	command.Dir = filepath.Dir(target)
 	command.Stderr = stderr
-	command.SysProcAttr = &syscall.SysProcAttr{Setpgid: true, Pdeathsig: syscall.SIGKILL}
-	command.Cancel = func() error { return syscall.Kill(-command.Process.Pid, syscall.SIGTERM) }
+	platform.IsolateCommand(command)
 	command.WaitDelay = 5 * time.Second
 	return command
 }

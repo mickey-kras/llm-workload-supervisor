@@ -14,7 +14,6 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
-	"syscall"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
@@ -89,7 +88,7 @@ func (s system) read(path string) (string, error) {
 	if !filepath.IsAbs(path) || filepath.Clean(path) != path {
 		return "", fmt.Errorf("%w: %s: path must be absolute and clean", ErrInvalid, path)
 	}
-	file, err := os.OpenFile(path, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
+	file, err := os.OpenFile(path, os.O_RDONLY|platform.NoFollow|platform.NonBlock, 0)
 	if errors.Is(err, os.ErrNotExist) {
 		return "", fmt.Errorf("%w: %s does not exist; create it with mode 0600 and one line %s=<key>, or run setup again for a supervisor-managed model", ErrInvalid, path, s.variable())
 	}

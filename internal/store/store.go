@@ -8,7 +8,6 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
-	"syscall"
 	"time"
 
 	_ "modernc.org/sqlite"
@@ -472,11 +471,10 @@ func secureStateFile(path string) error {
 		if err := preparePath(path); err != nil {
 			return err
 		}
-		fd, err := syscall.Open(path, syscall.O_WRONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK|syscall.O_CLOEXEC, 0)
+		file, err = os.OpenFile(path, os.O_WRONLY|platform.NoFollow|platform.NonBlock, 0)
 		if err != nil {
 			return err
 		}
-		file = os.NewFile(uintptr(fd), path)
 		info, err := file.Stat()
 		if err != nil || !info.Mode().IsRegular() {
 			file.Close()

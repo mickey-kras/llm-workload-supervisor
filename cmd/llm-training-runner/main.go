@@ -8,7 +8,8 @@ import (
 	"io"
 	"os"
 	"os/signal"
-	"syscall"
+
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/llmtraining"
@@ -19,7 +20,7 @@ func main() {
 }
 
 func exitCode(args []string, stdout, stderr io.Writer) int {
-	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
+	ctx, cancel := signal.NotifyContext(context.Background(), platform.StopSignals()...)
 	defer cancel()
 	if err := run(ctx, args, stdout); err != nil {
 		fmt.Fprintln(stderr, err)
