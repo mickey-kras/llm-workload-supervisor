@@ -39,7 +39,15 @@ The test sends a plain turn, one tool call and its result. It runs no tool. The 
 
 ### Results
 
-**Status** — Passed on 2026-12-27 on Ubuntu 26.04 with one RTX 5090 (32 GB), driver 595.112.07 and OpenCode v2.6.7. Each server used an NVFP4 checkpoint, the chat template of the model, a context limit of 32768 tokens and the two parsers of the model. These results do not include the supervisor, GPU transitions or a second host.
+**Status** — Passed on 2026-12-27 on one Ubuntu host. The results do not include the supervisor, GPU transitions or a second host.
+
+| Item | Value |
+| --- | --- |
+| Operating system | Ubuntu 26.04 |
+| GPU and driver | One RTX 5090 with 32 GB, driver `595.112.07` |
+| Client | OpenCode `v2.6.7` |
+| Model files | NVFP4 checkpoint and the chat template of the model |
+| Server options | Context limit of 32768 tokens and the two parsers of the model |
 
 | Model | vLLM build | Load | Gateway turns | OpenCode read | OpenCode edit |
 | --- | --- | --- | --- | --- | --- |
