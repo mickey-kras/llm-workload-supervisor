@@ -12873,7 +12873,7 @@
       "relation": "calls",
       "source": "internal_httptransport_unix_checksocket",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L63",
+      "source_location": "L65",
       "target": "internal_httptransport_unix_owner",
       "weight": 1.0
     },
@@ -12885,7 +12885,7 @@
       "relation": "calls",
       "source": "internal_httptransport_unix_newunix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L36",
+      "source_location": "L38",
       "target": "internal_httptransport_unix_checksocket",
       "weight": 1.0
     },
@@ -12897,7 +12897,7 @@
       "relation": "calls",
       "source": "internal_httptransport_unix_newunix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L43",
+      "source_location": "L45",
       "target": "internal_httptransport_unix_checkpeer",
       "weight": 1.0
     },
@@ -15297,7 +15297,7 @@
       "relation": "calls",
       "source": "internal_lock_file_acquirecontext",
       "source_file": "internal/lock/file.go",
-      "source_location": "L71",
+      "source_location": "L73",
       "target": "internal_lock_file_acquire",
       "weight": 1.0
     },
@@ -15321,7 +15321,7 @@
       "relation": "calls",
       "source": "internal_lock_file_tryacquire",
       "source_file": "internal/lock/file.go",
-      "source_location": "L22",
+      "source_location": "L24",
       "target": "internal_lock_file_acquire",
       "weight": 1.0
     },
@@ -18597,7 +18597,7 @@
       "relation": "calls",
       "source": "internal_operator_service_errorcode",
       "source_file": "internal/operator/service.go",
-      "source_location": "L264",
+      "source_location": "L265",
       "target": "operator_code",
       "weight": 1.0
     },
@@ -37821,7 +37821,7 @@
       "relation": "calls",
       "source": "internal_store_store_open_5fc7e3",
       "source_file": "internal/store/store.go",
-      "source_location": "L75",
+      "source_location": "L77",
       "target": "internal_store_store_openwithmode",
       "weight": 1.0
     },
@@ -37833,7 +37833,7 @@
       "relation": "calls",
       "source": "internal_store_store_openrestored",
       "source_file": "internal/store/store.go",
-      "source_location": "L71",
+      "source_location": "L73",
       "target": "internal_store_store_openwithmode",
       "weight": 1.0
     },
@@ -37845,7 +37845,7 @@
       "relation": "calls",
       "source": "internal_store_store_openwithmode",
       "source_file": "internal/store/store.go",
-      "source_location": "L119",
+      "source_location": "L121",
       "target": "internal_store_store_validaterestoreddatabase",
       "weight": 1.0
     },
@@ -37857,7 +37857,7 @@
       "relation": "calls",
       "source": "internal_store_store_openwithmode",
       "source_file": "internal/store/store.go",
-      "source_location": "L79",
+      "source_location": "L81",
       "target": "internal_store_store_preparepath",
       "weight": 1.0
     },
@@ -37869,7 +37869,7 @@
       "relation": "calls",
       "source": "internal_store_store_openwithmode",
       "source_file": "internal/store/store.go",
-      "source_location": "L91",
+      "source_location": "L93",
       "target": "internal_store_store_securestatefile",
       "weight": 1.0
     },
@@ -37881,7 +37881,7 @@
       "relation": "calls",
       "source": "internal_store_store_readcontrolstate",
       "source_file": "internal/store/store.go",
-      "source_location": "L388",
+      "source_location": "L390",
       "target": "internal_store_store_parsetime",
       "weight": 1.0
     },
@@ -37893,7 +37893,7 @@
       "relation": "calls",
       "source": "internal_store_store_readstate",
       "source_file": "internal/store/store.go",
-      "source_location": "L358",
+      "source_location": "L360",
       "target": "internal_store_store_parsetime",
       "weight": 1.0
     },
@@ -37905,7 +37905,7 @@
       "relation": "calls",
       "source": "internal_store_store_securestatefile",
       "source_file": "internal/store/store.go",
-      "source_location": "L470",
+      "source_location": "L472",
       "target": "internal_store_store_preparepath",
       "weight": 1.0
     },
@@ -38109,7 +38109,7 @@
       "relation": "calls",
       "source": "internal_store_store_validaterestoreddatabase",
       "source_file": "internal/store/store.go",
-      "source_location": "L151",
+      "source_location": "L153",
       "target": "internal_store_store_readcontrolstate",
       "weight": 1.0
     },
@@ -38121,7 +38121,7 @@
       "relation": "calls",
       "source": "internal_store_store_writestate",
       "source_file": "internal/store/store.go",
-      "source_location": "L401",
+      "source_location": "L403",
       "target": "internal_store_store_formattime",
       "weight": 1.0
     },
@@ -42717,7 +42717,7 @@
       "relation": "calls",
       "source": "internal_vllmkey_vllmkey_ensure",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L145",
+      "source_location": "L147",
       "target": "internal_vllmkey_vllmkey_host",
       "weight": 1.0
     },
@@ -42729,7 +42729,7 @@
       "relation": "calls",
       "source": "internal_vllmkey_vllmkey_ensurenamed",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L150",
+      "source_location": "L152",
       "target": "internal_vllmkey_vllmkey_hostnamed",
       "weight": 1.0
     },
@@ -42741,7 +42741,7 @@
       "relation": "calls",
       "source": "internal_vllmkey_vllmkey_hostnamed",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L81",
+      "source_location": "L83",
       "target": "internal_vllmkey_vllmkey_host",
       "weight": 1.0
     },
@@ -42753,7 +42753,7 @@
       "relation": "calls",
       "source": "internal_vllmkey_vllmkey_read",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L72",
+      "source_location": "L74",
       "target": "internal_vllmkey_vllmkey_host",
       "weight": 1.0
     },
@@ -42765,7 +42765,7 @@
       "relation": "calls",
       "source": "internal_vllmkey_vllmkey_readnamed",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L77",
+      "source_location": "L79",
       "target": "internal_vllmkey_vllmkey_hostnamed",
       "weight": 1.0
     },
@@ -43389,7 +43389,7 @@
       "relation": "calls",
       "source": "operator_service_handle",
       "source_file": "internal/operator/service.go",
-      "source_location": "L62",
+      "source_location": "L63",
       "target": "internal_operator_service_errorcode",
       "weight": 1.0
     },
@@ -43401,7 +43401,7 @@
       "relation": "calls",
       "source": "operator_service_handle",
       "source_file": "internal/operator/service.go",
-      "source_location": "L74",
+      "source_location": "L75",
       "target": "internal_operator_service_validcatalog",
       "weight": 1.0
     },
@@ -43413,7 +43413,7 @@
       "relation": "calls",
       "source": "operator_session_execute",
       "source_file": "internal/operator/service.go",
-      "source_location": "L150",
+      "source_location": "L151",
       "target": "operator_codeerror",
       "weight": 1.0
     },
@@ -43425,7 +43425,7 @@
       "relation": "calls",
       "source": "operator_session_getsettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L180",
+      "source_location": "L181",
       "target": "internal_operator_service_errorcode",
       "weight": 1.0
     },
@@ -43437,7 +43437,7 @@
       "relation": "calls",
       "source": "operator_session_getsettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L182",
+      "source_location": "L183",
       "target": "internal_operator_service_settingsresponse",
       "weight": 1.0
     },
@@ -43449,7 +43449,7 @@
       "relation": "calls",
       "source": "operator_session_respond",
       "source_file": "internal/operator/service.go",
-      "source_location": "L104",
+      "source_location": "L105",
       "target": "internal_operator_service_fenceresponse",
       "weight": 1.0
     },
@@ -43461,7 +43461,7 @@
       "relation": "calls",
       "source": "operator_session_respond",
       "source_file": "internal/operator/service.go",
-      "source_location": "L92",
+      "source_location": "L93",
       "target": "internal_operator_service_errorcode",
       "weight": 1.0
     },
@@ -43497,7 +43497,7 @@
       "relation": "calls",
       "source": "operator_session_setidlepolicy",
       "source_file": "internal/operator/service.go",
-      "source_location": "L205",
+      "source_location": "L206",
       "target": "internal_operator_service_errorcode",
       "weight": 1.0
     },
@@ -43509,7 +43509,7 @@
       "relation": "calls",
       "source": "operator_session_setidlepolicy",
       "source_file": "internal/operator/service.go",
-      "source_location": "L207",
+      "source_location": "L208",
       "target": "internal_operator_service_settingsresponse",
       "weight": 1.0
     },
@@ -46267,6 +46267,18 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "setup_backend_retainbinaries",
+      "source_file": "internal/setup/binaries.go",
+      "source_location": "L35",
+      "target": "internal_setup_binaries_ownedby",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "setup_backend_retirependingjournal",
       "source_file": "internal/setup/owned_apply.go",
       "source_location": "L271",
@@ -46641,7 +46653,7 @@
       "relation": "calls",
       "source": "store_store_appendtransitionevent",
       "source_file": "internal/store/store.go",
-      "source_location": "L291",
+      "source_location": "L293",
       "target": "internal_store_store_formattime",
       "weight": 1.0
     },
@@ -46653,7 +46665,7 @@
       "relation": "calls",
       "source": "store_store_appendtransitionevent",
       "source_file": "internal/store/store.go",
-      "source_location": "L291",
+      "source_location": "L293",
       "target": "internal_store_store_nullable",
       "weight": 1.0
     },
@@ -47121,7 +47133,7 @@
       "relation": "calls",
       "source": "store_store_rotatefenceandcloseadmission",
       "source_file": "internal/store/store.go",
-      "source_location": "L194",
+      "source_location": "L196",
       "target": "internal_store_store_writestate",
       "weight": 1.0
     },
@@ -47133,7 +47145,7 @@
       "relation": "calls",
       "source": "store_store_rotateincarnation_c0a08f",
       "source_file": "internal/store/store.go",
-      "source_location": "L219",
+      "source_location": "L221",
       "target": "internal_store_store_formattime",
       "weight": 1.0
     },
@@ -47145,7 +47157,7 @@
       "relation": "calls",
       "source": "store_store_rotateincarnation_c0a08f",
       "source_file": "internal/store/store.go",
-      "source_location": "L268",
+      "source_location": "L270",
       "target": "internal_store_store_writestate",
       "weight": 1.0
     },
@@ -47289,7 +47301,7 @@
       "relation": "calls",
       "source": "store_store_state",
       "source_file": "internal/store/store.go",
-      "source_location": "L159",
+      "source_location": "L161",
       "target": "internal_store_store_readstate",
       "weight": 1.0
     },
@@ -47301,7 +47313,7 @@
       "relation": "calls",
       "source": "store_store_statetx",
       "source_file": "internal/store/store.go",
-      "source_location": "L310",
+      "source_location": "L312",
       "target": "internal_store_store_readstate",
       "weight": 1.0
     },
@@ -47361,7 +47373,7 @@
       "relation": "calls",
       "source": "store_store_updatestate",
       "source_file": "internal/store/store.go",
-      "source_location": "L174",
+      "source_location": "L176",
       "target": "internal_store_store_writestate",
       "weight": 1.0
     },
@@ -52593,7 +52605,7 @@
       "relation": "calls",
       "source": "vllmkey_system_publish",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L182",
+      "source_location": "L184",
       "target": "internal_vllmkey_vllmkey_writesynced",
       "weight": 1.0
     },
@@ -52605,7 +52617,7 @@
       "relation": "calls",
       "source": "vllmkey_system_read",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L102",
+      "source_location": "L104",
       "target": "internal_vllmkey_vllmkey_checkownership",
       "weight": 1.0
     },
@@ -52617,7 +52629,7 @@
       "relation": "calls",
       "source": "vllmkey_system_read",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L112",
+      "source_location": "L114",
       "target": "internal_vllmkey_vllmkey_parse",
       "weight": 1.0
     },
@@ -53049,7 +53061,7 @@
       "relation": "references",
       "source": "internal_lock_file_go_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L16",
+      "source_location": "L18",
       "target": "go_type_sync_mutex",
       "weight": 1.0
     },
@@ -53061,7 +53073,7 @@
       "relation": "references",
       "source": "internal_lock_file_go_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L17",
+      "source_location": "L19",
       "target": "go_type_os_file",
       "weight": 1.0
     },
@@ -53709,7 +53721,7 @@
       "relation": "references",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L31",
+      "source_location": "L33",
       "target": "go_type_database_sql_db",
       "weight": 1.0
     },
@@ -53721,7 +53733,7 @@
       "relation": "references",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L32",
+      "source_location": "L34",
       "target": "store_clock",
       "weight": 1.0
     },
@@ -53733,7 +53745,7 @@
       "relation": "references",
       "source": "internal_store_store_go_store_transition",
       "source_file": "internal/store/store.go",
-      "source_location": "L39",
+      "source_location": "L41",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_fence",
       "weight": 1.0
     },
@@ -53745,7 +53757,7 @@
       "relation": "references",
       "source": "internal_store_store_go_store_transition",
       "source_file": "internal/store/store.go",
-      "source_location": "L40",
+      "source_location": "L42",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -53757,7 +53769,7 @@
       "relation": "references",
       "source": "internal_store_store_go_store_transition",
       "source_file": "internal/store/store.go",
-      "source_location": "L45",
+      "source_location": "L47",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_phase",
       "weight": 1.0
     },
@@ -53769,7 +53781,7 @@
       "relation": "references",
       "source": "internal_store_store_go_store_transition",
       "source_file": "internal/store/store.go",
-      "source_location": "L46",
+      "source_location": "L48",
       "target": "go_type_time_time",
       "weight": 1.0
     },
@@ -53781,7 +53793,7 @@
       "relation": "references",
       "source": "internal_store_store_go_store_transitionevent",
       "source_file": "internal/store/store.go",
-      "source_location": "L52",
+      "source_location": "L54",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_phase",
       "weight": 1.0
     },
@@ -53793,7 +53805,7 @@
       "relation": "references",
       "source": "internal_store_store_go_store_transitionevent",
       "source_file": "internal/store/store.go",
-      "source_location": "L56",
+      "source_location": "L58",
       "target": "go_type_time_time",
       "weight": 1.0
     },
@@ -54849,7 +54861,7 @@
       "relation": "references",
       "source": "operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L45",
+      "source_location": "L46",
       "target": "go_type_time_duration",
       "weight": 1.0
     },
@@ -54861,7 +54873,7 @@
       "relation": "references",
       "source": "operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L46",
+      "source_location": "L47",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -54873,7 +54885,7 @@
       "relation": "references",
       "source": "operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L46",
+      "source_location": "L47",
       "target": "operator_session",
       "weight": 1.0
     },
@@ -54885,7 +54897,7 @@
       "relation": "references",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L32",
+      "source_location": "L33",
       "target": "operator_backend",
       "weight": 1.0
     },
@@ -54897,7 +54909,7 @@
       "relation": "references",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L34",
+      "source_location": "L35",
       "target": "internal_operator_service_go_workload",
       "weight": 1.0
     },
@@ -54909,7 +54921,7 @@
       "relation": "references",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L37",
+      "source_location": "L38",
       "target": "operator_policystore",
       "weight": 1.0
     },
@@ -65606,19 +65618,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_mode_doctor",
       "source_file": "cmd/llm-mode/doctor.go",
-      "source_location": "L10",
-      "target": "go_pkg_syscall",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "cmd_llm_mode_doctor",
-      "source_file": "cmd/llm-mode/doctor.go",
-      "source_location": "L12",
+      "source_location": "L11",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
       "weight": 1.0
     },
@@ -65630,7 +65630,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_mode_doctor",
       "source_file": "cmd/llm-mode/doctor.go",
-      "source_location": "L13",
+      "source_location": "L12",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_deployment",
       "weight": 1.0
     },
@@ -65642,7 +65642,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_mode_doctor",
       "source_file": "cmd/llm-mode/doctor.go",
-      "source_location": "L14",
+      "source_location": "L13",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_lock",
       "weight": 1.0
     },
@@ -65654,8 +65654,20 @@
       "relation": "imports_from",
       "source": "cmd_llm_mode_doctor",
       "source_file": "cmd/llm-mode/doctor.go",
-      "source_location": "L15",
+      "source_location": "L14",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_operator",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "cmd_llm_mode_doctor",
+      "source_file": "cmd/llm-mode/doctor.go",
+      "source_location": "L15",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -66243,18 +66255,6 @@
       "source": "cmd_llm_mode_main",
       "source_file": "cmd/llm-mode/main.go",
       "source_location": "L14",
-      "target": "go_pkg_syscall",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "cmd_llm_mode_main",
-      "source_file": "cmd/llm-mode/main.go",
-      "source_location": "L15",
       "target": "go_pkg_time",
       "weight": 1.0
     },
@@ -66266,7 +66266,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_mode_main",
       "source_file": "cmd/llm-mode/main.go",
-      "source_location": "L17",
+      "source_location": "L16",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
       "weight": 1.0
     },
@@ -66278,7 +66278,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_mode_main",
       "source_file": "cmd/llm-mode/main.go",
-      "source_location": "L18",
+      "source_location": "L17",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_deployment",
       "weight": 1.0
     },
@@ -66290,8 +66290,20 @@
       "relation": "imports_from",
       "source": "cmd_llm_mode_main",
       "source_file": "cmd/llm-mode/main.go",
-      "source_location": "L19",
+      "source_location": "L18",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_lock",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "cmd_llm_mode_main",
+      "source_file": "cmd/llm-mode/main.go",
+      "source_location": "L19",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -67862,7 +67874,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_mode_verify_host",
       "source_file": "cmd/llm-mode/verify_host.go",
-      "source_location": "L11",
+      "source_location": "L10",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_runtime",
       "weight": 1.0
     },
@@ -67874,7 +67886,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_mode_verify_host",
       "source_file": "cmd/llm-mode/verify_host.go",
-      "source_location": "L12",
+      "source_location": "L11",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_supervisor",
       "weight": 1.0
     },
@@ -67911,18 +67923,6 @@
       "source": "cmd_llm_mode_verify_host",
       "source_file": "cmd/llm-mode/verify_host.go",
       "source_location": "L6",
-      "target": "go_pkg_os",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "cmd_llm_mode_verify_host",
-      "source_file": "cmd/llm-mode/verify_host.go",
-      "source_location": "L7",
       "target": "go_pkg_os_signal",
       "weight": 1.0
     },
@@ -67934,8 +67934,8 @@
       "relation": "imports_from",
       "source": "cmd_llm_mode_verify_host",
       "source_file": "cmd/llm-mode/verify_host.go",
-      "source_location": "L8",
-      "target": "go_pkg_syscall",
+      "source_location": "L7",
+      "target": "go_pkg_time",
       "weight": 1.0
     },
     {
@@ -67947,7 +67947,7 @@
       "source": "cmd_llm_mode_verify_host",
       "source_file": "cmd/llm-mode/verify_host.go",
       "source_location": "L9",
-      "target": "go_pkg_time",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -68595,18 +68595,6 @@
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
       "source_location": "L11",
-      "target": "go_pkg_syscall",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "cmd_llm_setup_main",
-      "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L12",
       "target": "go_pkg_time",
       "weight": 1.0
     },
@@ -68618,7 +68606,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L14",
+      "source_location": "L13",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
       "weight": 1.0
     },
@@ -68630,7 +68618,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L15",
+      "source_location": "L14",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_deployment",
       "weight": 1.0
     },
@@ -68642,8 +68630,20 @@
       "relation": "imports_from",
       "source": "cmd_llm_setup_main",
       "source_file": "cmd/llm-setup/main.go",
-      "source_location": "L16",
+      "source_location": "L15",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_modelcheck",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "cmd_llm_setup_main",
+      "source_file": "cmd/llm-setup/main.go",
+      "source_location": "L16",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -70491,18 +70491,6 @@
       "source": "cmd_llm_workload_proxy_main",
       "source_file": "cmd/llm-workload-proxy/main.go",
       "source_location": "L16",
-      "target": "go_pkg_syscall",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "cmd_llm_workload_proxy_main",
-      "source_file": "cmd/llm-workload-proxy/main.go",
-      "source_location": "L17",
       "target": "go_pkg_time",
       "weight": 1.0
     },
@@ -70514,7 +70502,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_workload_proxy_main",
       "source_file": "cmd/llm-workload-proxy/main.go",
-      "source_location": "L19",
+      "source_location": "L18",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
       "weight": 1.0
     },
@@ -70526,7 +70514,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_workload_proxy_main",
       "source_file": "cmd/llm-workload-proxy/main.go",
-      "source_location": "L20",
+      "source_location": "L19",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_deployment",
       "weight": 1.0
     },
@@ -70538,7 +70526,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_workload_proxy_main",
       "source_file": "cmd/llm-workload-proxy/main.go",
-      "source_location": "L21",
+      "source_location": "L20",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_httptransport",
       "weight": 1.0
     },
@@ -70550,7 +70538,7 @@
       "relation": "imports_from",
       "source": "cmd_llm_workload_proxy_main",
       "source_file": "cmd/llm-workload-proxy/main.go",
-      "source_location": "L22",
+      "source_location": "L21",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_lock",
       "weight": 1.0
     },
@@ -70562,8 +70550,20 @@
       "relation": "imports_from",
       "source": "cmd_llm_workload_proxy_main",
       "source_file": "cmd/llm-workload-proxy/main.go",
-      "source_location": "L23",
+      "source_location": "L22",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_operator",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "cmd_llm_workload_proxy_main",
+      "source_file": "cmd/llm-workload-proxy/main.go",
+      "source_location": "L23",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -73502,6 +73502,18 @@
       "relation": "imports_from",
       "source": "internal_httptransport_unix",
       "source_file": "internal/httptransport/unix.go",
+      "source_location": "L14",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_httptransport_unix",
+      "source_file": "internal/httptransport/unix.go",
       "source_location": "L4",
       "target": "go_pkg_context",
       "weight": 1.0
@@ -76083,6 +76095,18 @@
       "source": "internal_lock_file",
       "source_file": "internal/lock/file.go",
       "source_location": "L12",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_lock_file",
+      "source_file": "internal/lock/file.go",
+      "source_location": "L14",
       "target": "go_pkg_golang_org_x_sys_unix",
       "weight": 1.0
     },
@@ -79899,7 +79923,7 @@
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
       "source_location": "L10",
-      "target": "go_pkg_golang_org_x_sys_unix",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
       "weight": 1.0
     },
     {
@@ -79911,7 +79935,7 @@
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
       "source_location": "L11",
-      "target": "go_pkg_path_filepath",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_lock",
       "weight": 1.0
     },
     {
@@ -79923,7 +79947,7 @@
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
       "source_location": "L12",
-      "target": "go_pkg_strconv",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -79935,7 +79959,19 @@
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
       "source_location": "L13",
-      "target": "go_pkg_time",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_store",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_operator_service",
+      "source_file": "internal/operator/service.go",
+      "source_location": "L14",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_supervisor",
       "weight": 1.0
     },
     {
@@ -79971,7 +80007,7 @@
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
       "source_location": "L6",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "target": "go_pkg_path_filepath",
       "weight": 1.0
     },
     {
@@ -79983,7 +80019,7 @@
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
       "source_location": "L7",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_lock",
+      "target": "go_pkg_strconv",
       "weight": 1.0
     },
     {
@@ -79995,19 +80031,7 @@
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
       "source_location": "L8",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_store",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "internal_operator_service",
-      "source_file": "internal/operator/service.go",
-      "source_location": "L9",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_supervisor",
+      "target": "go_pkg_time",
       "weight": 1.0
     },
     {
@@ -80248,6 +80272,114 @@
       "source_file": "internal/operator/service_test.go",
       "source_location": "L9",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_runtime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_unix",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L6",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_unix",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L7",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_unix",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L8",
+      "target": "go_pkg_syscall",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_unix_test",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L10",
+      "target": "go_pkg_syscall",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_unix_test",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L11",
+      "target": "go_pkg_testing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_unix_test",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_unix_test",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L7",
+      "target": "go_pkg_fmt",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_unix_test",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_unix_test",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L9",
+      "target": "go_pkg_slices",
       "weight": 1.0
     },
     {
@@ -99494,19 +99626,7 @@
       "relation": "imports_from",
       "source": "internal_setup_binaries",
       "source_file": "internal/setup/binaries.go",
-      "source_location": "L10",
-      "target": "go_pkg_syscall",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "internal_setup_binaries",
-      "source_file": "internal/setup/binaries.go",
-      "source_location": "L12",
+      "source_location": "L11",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
       "weight": 1.0
     },
@@ -99518,8 +99638,20 @@
       "relation": "imports_from",
       "source": "internal_setup_binaries",
       "source_file": "internal/setup/binaries.go",
-      "source_location": "L13",
+      "source_location": "L12",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_deployment",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_setup_binaries",
+      "source_file": "internal/setup/binaries.go",
+      "source_location": "L13",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -102183,7 +102315,7 @@
       "source": "internal_setup_model_check",
       "source_file": "internal/setup/model_check.go",
       "source_location": "L13",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_store",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -102195,7 +102327,7 @@
       "source": "internal_setup_model_check",
       "source_file": "internal/setup/model_check.go",
       "source_location": "L14",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_strictjson",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_store",
       "weight": 1.0
     },
     {
@@ -102207,7 +102339,7 @@
       "source": "internal_setup_model_check",
       "source_file": "internal/setup/model_check.go",
       "source_location": "L15",
-      "target": "go_pkg_golang_org_x_sys_unix",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_strictjson",
       "weight": 1.0
     },
     {
@@ -106910,8 +107042,8 @@
       "relation": "imports_from",
       "source": "internal_setup_transaction",
       "source_file": "internal/setup/transaction.go",
-      "source_location": "L15",
-      "target": "go_pkg_syscall",
+      "source_location": "L16",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_deployment",
       "weight": 1.0
     },
     {
@@ -106923,7 +107055,7 @@
       "source": "internal_setup_transaction",
       "source_file": "internal/setup/transaction.go",
       "source_location": "L17",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_deployment",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -110811,19 +110943,7 @@
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
       "source_location": "L14",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "internal_store_store",
-      "source_file": "internal/store/store.go",
-      "source_location": "L15",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_lock",
+      "target": "go_pkg_modernc_org_sqlite",
       "weight": 1.0
     },
     {
@@ -110835,7 +110955,31 @@
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
       "source_location": "L16",
-      "target": "go_pkg_modernc_org_sqlite",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_store_store",
+      "source_file": "internal/store/store.go",
+      "source_location": "L17",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_lock",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_store_store",
+      "source_file": "internal/store/store.go",
+      "source_location": "L18",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -117578,6 +117722,18 @@
       "relation": "imports_from",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
+      "source_location": "L19",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_vllmkey_vllmkey",
+      "source_file": "internal/vllmkey/vllmkey.go",
       "source_location": "L8",
       "target": "go_pkg_crypto_rand",
       "weight": 1.0
@@ -119714,7 +119870,7 @@
       "relation": "references",
       "source": "cmd_llm_mode_verify_host_verifyhost",
       "source_file": "cmd/llm-mode/verify_host.go",
-      "source_location": "L16",
+      "source_location": "L15",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_runtime_systemdconfig",
       "weight": 1.0
     },
@@ -119726,7 +119882,7 @@
       "relation": "references",
       "source": "cmd_llm_mode_verify_host_verifyhost",
       "source_file": "cmd/llm-mode/verify_host.go",
-      "source_location": "L16",
+      "source_location": "L15",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_supervisor_runtime",
       "weight": 1.0
     },
@@ -119738,7 +119894,7 @@
       "relation": "references",
       "source": "cmd_llm_mode_verify_host_verifyhost",
       "source_file": "cmd/llm-mode/verify_host.go",
-      "source_location": "L16",
+      "source_location": "L15",
       "target": "go_type_time_duration",
       "weight": 1.0
     },
@@ -122822,7 +122978,7 @@
       "relation": "references",
       "source": "internal_httptransport_unix_checkpeer",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L87",
+      "source_location": "L89",
       "target": "go_type_net_conn",
       "weight": 1.0
     },
@@ -122834,7 +122990,7 @@
       "relation": "references",
       "source": "internal_httptransport_unix_owner",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L77",
+      "source_location": "L79",
       "target": "go_type_os_fileinfo",
       "weight": 1.0
     },
@@ -125306,7 +125462,7 @@
       "relation": "references",
       "source": "internal_lock_file_acquirecontext",
       "source_file": "internal/lock/file.go",
-      "source_location": "L62",
+      "source_location": "L64",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -128186,7 +128342,7 @@
       "relation": "references",
       "source": "internal_operator_service_fenceresponse",
       "source_file": "internal/operator/service.go",
-      "source_location": "L124",
+      "source_location": "L125",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -128426,7 +128582,7 @@
       "relation": "references",
       "source": "internal_operator_service_settingsresponse",
       "source_file": "internal/operator/service.go",
-      "source_location": "L210",
+      "source_location": "L211",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_policystate",
       "weight": 1.0
     },
@@ -128498,8 +128654,56 @@
       "relation": "references",
       "source": "internal_operator_service_validcatalog",
       "source_file": "internal/operator/service.go",
-      "source_location": "L244",
+      "source_location": "L245",
       "target": "operator_session",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_unix_fileowner",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L13",
+      "target": "go_type_os_fileinfo",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_unix_test_testfileownerreadstheuid",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L18",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_unix_test_teststopsignals",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L44",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_unix_test_testwouldblockreportsonlylockcontention",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L31",
+      "target": "go_type_testing_t",
       "weight": 1.0
     },
     {
@@ -145200,6 +145404,18 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_setup_binaries_ownedby",
+      "source_file": "internal/setup/binaries.go",
+      "source_location": "L187",
+      "target": "go_type_os_fileinfo",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_setup_bindings_test_checkadoptedcatalog",
       "source_file": "internal/setup/bindings_test.go",
       "source_location": "L61",
@@ -157562,7 +157778,7 @@
       "relation": "references",
       "source": "internal_store_store_formattime",
       "source_file": "internal/store/store.go",
-      "source_location": "L450",
+      "source_location": "L452",
       "target": "go_type_time_time",
       "weight": 1.0
     },
@@ -157574,7 +157790,7 @@
       "relation": "references",
       "source": "internal_store_store_open",
       "source_file": "internal/store/store.go",
-      "source_location": "L59",
+      "source_location": "L61",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -157586,7 +157802,7 @@
       "relation": "references",
       "source": "internal_store_store_open_5fc7e3",
       "source_file": "internal/store/store.go",
-      "source_location": "L74",
+      "source_location": "L76",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -157598,7 +157814,7 @@
       "relation": "references",
       "source": "internal_store_store_open_5fc7e3",
       "source_file": "internal/store/store.go",
-      "source_location": "L74",
+      "source_location": "L76",
       "target": "store_clock",
       "weight": 1.0
     },
@@ -157610,7 +157826,7 @@
       "relation": "references",
       "source": "internal_store_store_openrestored",
       "source_file": "internal/store/store.go",
-      "source_location": "L70",
+      "source_location": "L72",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -157622,7 +157838,7 @@
       "relation": "references",
       "source": "internal_store_store_openwithclock",
       "source_file": "internal/store/store.go",
-      "source_location": "L66",
+      "source_location": "L68",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -157634,7 +157850,7 @@
       "relation": "references",
       "source": "internal_store_store_openwithclock",
       "source_file": "internal/store/store.go",
-      "source_location": "L66",
+      "source_location": "L68",
       "target": "store_clock",
       "weight": 1.0
     },
@@ -157646,7 +157862,7 @@
       "relation": "references",
       "source": "internal_store_store_openwithmode",
       "source_file": "internal/store/store.go",
-      "source_location": "L78",
+      "source_location": "L80",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -157658,7 +157874,7 @@
       "relation": "references",
       "source": "internal_store_store_openwithmode",
       "source_file": "internal/store/store.go",
-      "source_location": "L78",
+      "source_location": "L80",
       "target": "store_clock",
       "weight": 1.0
     },
@@ -157670,7 +157886,7 @@
       "relation": "references",
       "source": "internal_store_store_readcontrolstate",
       "source_file": "internal/store/store.go",
-      "source_location": "L376",
+      "source_location": "L378",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -157682,7 +157898,7 @@
       "relation": "references",
       "source": "internal_store_store_readcontrolstate",
       "source_file": "internal/store/store.go",
-      "source_location": "L376",
+      "source_location": "L378",
       "target": "store_querier",
       "weight": 1.0
     },
@@ -157694,7 +157910,7 @@
       "relation": "references",
       "source": "internal_store_store_readstate",
       "source_file": "internal/store/store.go",
-      "source_location": "L336",
+      "source_location": "L338",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -157706,7 +157922,7 @@
       "relation": "references",
       "source": "internal_store_store_readstate",
       "source_file": "internal/store/store.go",
-      "source_location": "L336",
+      "source_location": "L338",
       "target": "store_querier",
       "weight": 1.0
     },
@@ -157874,7 +158090,7 @@
       "relation": "references",
       "source": "internal_store_store_validaterestoreddatabase",
       "source_file": "internal/store/store.go",
-      "source_location": "L136",
+      "source_location": "L138",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -157886,7 +158102,7 @@
       "relation": "references",
       "source": "internal_store_store_validaterestoreddatabase",
       "source_file": "internal/store/store.go",
-      "source_location": "L136",
+      "source_location": "L138",
       "target": "go_type_database_sql_db",
       "weight": 1.0
     },
@@ -157898,7 +158114,7 @@
       "relation": "references",
       "source": "internal_store_store_writestate",
       "source_file": "internal/store/store.go",
-      "source_location": "L395",
+      "source_location": "L397",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -157910,7 +158126,7 @@
       "relation": "references",
       "source": "internal_store_store_writestate",
       "source_file": "internal/store/store.go",
-      "source_location": "L395",
+      "source_location": "L397",
       "target": "go_type_database_sql_tx",
       "weight": 1.0
     },
@@ -157922,7 +158138,7 @@
       "relation": "references",
       "source": "internal_store_store_writestate",
       "source_file": "internal/store/store.go",
-      "source_location": "L395",
+      "source_location": "L397",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -166058,7 +166274,7 @@
       "relation": "references",
       "source": "internal_vllmkey_vllmkey_checkownership",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L119",
+      "source_location": "L121",
       "target": "go_type_os_fileinfo",
       "weight": 1.0
     },
@@ -166226,7 +166442,7 @@
       "relation": "references",
       "source": "internal_vllmkey_vllmkey_writesynced",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L226",
+      "source_location": "L228",
       "target": "go_type_os_file",
       "weight": 1.0
     },
@@ -167738,7 +167954,7 @@
       "relation": "references",
       "source": "operator_backend_activateworkload",
       "source_file": "internal/operator/service.go",
-      "source_location": "L19",
+      "source_location": "L20",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -167750,7 +167966,7 @@
       "relation": "references",
       "source": "operator_backend_activateworkload",
       "source_file": "internal/operator/service.go",
-      "source_location": "L19",
+      "source_location": "L20",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_operatorprecondition",
       "weight": 1.0
     },
@@ -167762,43 +167978,43 @@
       "relation": "references",
       "source": "operator_backend_activateworkload",
       "source_file": "internal/operator/service.go",
+      "source_location": "L20",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "operator_backend_closegpuprocess",
+      "source_file": "internal/operator/service.go",
+      "source_location": "L23",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "operator_backend_closegpuprocess",
+      "source_file": "internal/operator/service.go",
+      "source_location": "L23",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "operator_backend_operatortransition",
+      "source_file": "internal/operator/service.go",
       "source_location": "L19",
-      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "relation": "references",
-      "source": "operator_backend_closegpuprocess",
-      "source_file": "internal/operator/service.go",
-      "source_location": "L22",
-      "target": "go_type_context_context",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "relation": "references",
-      "source": "operator_backend_closegpuprocess",
-      "source_file": "internal/operator/service.go",
-      "source_location": "L22",
-      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "relation": "references",
-      "source": "operator_backend_operatortransition",
-      "source_file": "internal/operator/service.go",
-      "source_location": "L18",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -167810,7 +168026,7 @@
       "relation": "references",
       "source": "operator_backend_operatortransition",
       "source_file": "internal/operator/service.go",
-      "source_location": "L18",
+      "source_location": "L19",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_operatorprecondition",
       "weight": 1.0
     },
@@ -167822,7 +168038,7 @@
       "relation": "references",
       "source": "operator_backend_operatortransition",
       "source_file": "internal/operator/service.go",
-      "source_location": "L18",
+      "source_location": "L19",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -167834,7 +168050,7 @@
       "relation": "references",
       "source": "operator_backend_status",
       "source_file": "internal/operator/service.go",
-      "source_location": "L17",
+      "source_location": "L18",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -167990,7 +168206,7 @@
       "relation": "references",
       "source": "operator_policystore_setidlepolicy",
       "source_file": "internal/operator/service.go",
-      "source_location": "L29",
+      "source_location": "L30",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -168002,7 +168218,7 @@
       "relation": "references",
       "source": "operator_policystore_setidlepolicy",
       "source_file": "internal/operator/service.go",
-      "source_location": "L29",
+      "source_location": "L30",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_idlepolicy",
       "weight": 1.0
     },
@@ -168014,7 +168230,7 @@
       "relation": "references",
       "source": "operator_policystore_setidlepolicy",
       "source_file": "internal/operator/service.go",
-      "source_location": "L29",
+      "source_location": "L30",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_settingsprecondition",
       "weight": 1.0
     },
@@ -168026,7 +168242,7 @@
       "relation": "references",
       "source": "operator_policystore_settings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L28",
+      "source_location": "L29",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -168086,7 +168302,7 @@
       "relation": "references",
       "source": "operator_service_handle",
       "source_file": "internal/operator/service.go",
-      "source_location": "L49",
+      "source_location": "L50",
       "target": "internal_operator_service_go_request",
       "weight": 1.0
     },
@@ -168098,7 +168314,7 @@
       "relation": "references",
       "source": "operator_session_execute",
       "source_file": "internal/operator/service.go",
-      "source_location": "L144",
+      "source_location": "L145",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -168110,7 +168326,7 @@
       "relation": "references",
       "source": "operator_session_execute",
       "source_file": "internal/operator/service.go",
-      "source_location": "L144",
+      "source_location": "L145",
       "target": "internal_operator_service_go_request",
       "weight": 1.0
     },
@@ -168122,7 +168338,7 @@
       "relation": "references",
       "source": "operator_session_executesettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L167",
+      "source_location": "L168",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -168134,7 +168350,7 @@
       "relation": "references",
       "source": "operator_session_executesettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L167",
+      "source_location": "L168",
       "target": "internal_operator_service_go_request",
       "weight": 1.0
     },
@@ -168146,7 +168362,7 @@
       "relation": "references",
       "source": "operator_session_getsettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L174",
+      "source_location": "L175",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -168158,7 +168374,7 @@
       "relation": "references",
       "source": "operator_session_listedtarget",
       "source_file": "internal/operator/service.go",
-      "source_location": "L231",
+      "source_location": "L232",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -168170,7 +168386,7 @@
       "relation": "references",
       "source": "operator_session_respond",
       "source_file": "internal/operator/service.go",
-      "source_location": "L81",
+      "source_location": "L82",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -168182,7 +168398,7 @@
       "relation": "references",
       "source": "operator_session_respond",
       "source_file": "internal/operator/service.go",
-      "source_location": "L81",
+      "source_location": "L82",
       "target": "internal_operator_protocol_go_operator_response",
       "weight": 1.0
     },
@@ -168194,7 +168410,7 @@
       "relation": "references",
       "source": "operator_session_respond",
       "source_file": "internal/operator/service.go",
-      "source_location": "L81",
+      "source_location": "L82",
       "target": "internal_operator_service_go_request",
       "weight": 1.0
     },
@@ -168242,7 +168458,7 @@
       "relation": "references",
       "source": "operator_session_respondsettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L300",
+      "source_location": "L301",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -168254,7 +168470,7 @@
       "relation": "references",
       "source": "operator_session_respondsettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L300",
+      "source_location": "L301",
       "target": "internal_operator_protocol_go_operator_response",
       "weight": 1.0
     },
@@ -168266,7 +168482,7 @@
       "relation": "references",
       "source": "operator_session_respondsettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L300",
+      "source_location": "L301",
       "target": "internal_operator_service_go_request",
       "weight": 1.0
     },
@@ -168278,7 +168494,7 @@
       "relation": "references",
       "source": "operator_session_setidlepolicy",
       "source_file": "internal/operator/service.go",
-      "source_location": "L186",
+      "source_location": "L187",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -168290,7 +168506,7 @@
       "relation": "references",
       "source": "operator_session_setidlepolicy",
       "source_file": "internal/operator/service.go",
-      "source_location": "L186",
+      "source_location": "L187",
       "target": "internal_operator_service_go_request",
       "weight": 1.0
     },
@@ -168302,7 +168518,7 @@
       "relation": "references",
       "source": "operator_session_status",
       "source_file": "internal/operator/service.go",
-      "source_location": "L240",
+      "source_location": "L241",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -168314,7 +168530,7 @@
       "relation": "references",
       "source": "operator_session_validatetransition",
       "source_file": "internal/operator/service.go",
-      "source_location": "L217",
+      "source_location": "L218",
       "target": "internal_operator_service_go_request",
       "weight": 1.0
     },
@@ -177206,7 +177422,7 @@
       "relation": "references",
       "source": "store_querier_queryrowcontext",
       "source_file": "internal/store/store.go",
-      "source_location": "L333",
+      "source_location": "L335",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -177254,7 +177470,7 @@
       "relation": "references",
       "source": "store_store_acquireuserexecution",
       "source_file": "internal/store/store.go",
-      "source_location": "L461",
+      "source_location": "L463",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -177446,7 +177662,7 @@
       "relation": "references",
       "source": "store_store_appendtransitionevent",
       "source_file": "internal/store/store.go",
-      "source_location": "L282",
+      "source_location": "L284",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -177458,7 +177674,7 @@
       "relation": "references",
       "source": "store_store_appendtransitionevent",
       "source_file": "internal/store/store.go",
-      "source_location": "L282",
+      "source_location": "L284",
       "target": "internal_store_store_go_store_transitionevent",
       "weight": 1.0
     },
@@ -178826,7 +179042,7 @@
       "relation": "references",
       "source": "store_store_rotatefenceandcloseadmission",
       "source_file": "internal/store/store.go",
-      "source_location": "L181",
+      "source_location": "L183",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -178838,7 +179054,7 @@
       "relation": "references",
       "source": "store_store_rotateincarnation",
       "source_file": "internal/store/store.go",
-      "source_location": "L201",
+      "source_location": "L203",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -178850,7 +179066,7 @@
       "relation": "references",
       "source": "store_store_rotateincarnation_c0a08f",
       "source_file": "internal/store/store.go",
-      "source_location": "L211",
+      "source_location": "L213",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -178862,7 +179078,7 @@
       "relation": "references",
       "source": "store_store_rotateincarnation_c0a08f",
       "source_file": "internal/store/store.go",
-      "source_location": "L211",
+      "source_location": "L213",
       "target": "go_type_database_sql_tx",
       "weight": 1.0
     },
@@ -178874,7 +179090,7 @@
       "relation": "references",
       "source": "store_store_rotateincarnation_c0a08f",
       "source_file": "internal/store/store.go",
-      "source_location": "L211",
+      "source_location": "L213",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -179222,7 +179438,7 @@
       "relation": "references",
       "source": "store_store_state",
       "source_file": "internal/store/store.go",
-      "source_location": "L159",
+      "source_location": "L161",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -179234,7 +179450,7 @@
       "relation": "references",
       "source": "store_store_statetx",
       "source_file": "internal/store/store.go",
-      "source_location": "L307",
+      "source_location": "L309",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -179246,7 +179462,7 @@
       "relation": "references",
       "source": "store_store_statetx",
       "source_file": "internal/store/store.go",
-      "source_location": "L307",
+      "source_location": "L309",
       "target": "go_type_database_sql_tx",
       "weight": 1.0
     },
@@ -179258,7 +179474,7 @@
       "relation": "references",
       "source": "store_store_statetx",
       "source_file": "internal/store/store.go",
-      "source_location": "L307",
+      "source_location": "L309",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -179462,7 +179678,7 @@
       "relation": "references",
       "source": "store_store_updatestate",
       "source_file": "internal/store/store.go",
-      "source_location": "L161",
+      "source_location": "L163",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -179474,7 +179690,7 @@
       "relation": "references",
       "source": "store_store_updatestate",
       "source_file": "internal/store/store.go",
-      "source_location": "L161",
+      "source_location": "L163",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -179498,7 +179714,7 @@
       "relation": "references",
       "source": "store_store_withstatetx",
       "source_file": "internal/store/store.go",
-      "source_location": "L323",
+      "source_location": "L325",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -179510,7 +179726,7 @@
       "relation": "references",
       "source": "store_store_withstatetx",
       "source_file": "internal/store/store.go",
-      "source_location": "L323",
+      "source_location": "L325",
       "target": "go_type_database_sql_tx",
       "weight": 1.0
     },
@@ -179522,7 +179738,7 @@
       "relation": "references",
       "source": "store_store_withstatetx",
       "source_file": "internal/store/store.go",
-      "source_location": "L323",
+      "source_location": "L325",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -179534,7 +179750,7 @@
       "relation": "references",
       "source": "store_store_withtx",
       "source_file": "internal/store/store.go",
-      "source_location": "L295",
+      "source_location": "L297",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -179546,7 +179762,7 @@
       "relation": "references",
       "source": "store_store_withtx",
       "source_file": "internal/store/store.go",
-      "source_location": "L295",
+      "source_location": "L297",
       "target": "go_type_database_sql_tx",
       "weight": 1.0
     },
@@ -187130,7 +187346,7 @@
       "relation": "references",
       "source": "internal_httptransport_unix_newunix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L32",
+      "source_location": "L34",
       "target": "go_type_net_http_transport",
       "weight": 1.0
     },
@@ -187490,7 +187706,7 @@
       "relation": "references",
       "source": "internal_lock_file_acquire",
       "source_file": "internal/lock/file.go",
-      "source_location": "L25",
+      "source_location": "L27",
       "target": "internal_lock_file_go_lock_file",
       "weight": 1.0
     },
@@ -187502,7 +187718,7 @@
       "relation": "references",
       "source": "internal_lock_file_acquirecontext",
       "source_file": "internal/lock/file.go",
-      "source_location": "L62",
+      "source_location": "L64",
       "target": "internal_lock_file_go_lock_file",
       "weight": 1.0
     },
@@ -187514,7 +187730,7 @@
       "relation": "references",
       "source": "internal_lock_file_tryacquire",
       "source_file": "internal/lock/file.go",
-      "source_location": "L21",
+      "source_location": "L23",
       "target": "internal_lock_file_go_lock_file",
       "weight": 1.0
     },
@@ -188138,7 +188354,7 @@
       "relation": "references",
       "source": "internal_operator_service_errorcode",
       "source_file": "internal/operator/service.go",
-      "source_location": "L258",
+      "source_location": "L259",
       "target": "operator_code",
       "weight": 1.0
     },
@@ -188150,7 +188366,7 @@
       "relation": "references",
       "source": "internal_operator_service_fenceresponse",
       "source_file": "internal/operator/service.go",
-      "source_location": "L124",
+      "source_location": "L125",
       "target": "operator_fenceresponse",
       "weight": 1.0
     },
@@ -188234,8 +188450,20 @@
       "relation": "references",
       "source": "internal_operator_service_settingsresponse",
       "source_file": "internal/operator/service.go",
-      "source_location": "L210",
+      "source_location": "L211",
       "target": "operator_settingsresponse",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_platform_unix_stopsignals",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L30",
+      "target": "go_type_os_signal",
       "weight": 1.0
     },
     {
@@ -191774,7 +192002,7 @@
       "relation": "references",
       "source": "internal_store_store_open",
       "source_file": "internal/store/store.go",
-      "source_location": "L59",
+      "source_location": "L61",
       "target": "internal_store_store_go_store_store",
       "weight": 1.0
     },
@@ -191786,7 +192014,7 @@
       "relation": "references",
       "source": "internal_store_store_open_5fc7e3",
       "source_file": "internal/store/store.go",
-      "source_location": "L74",
+      "source_location": "L76",
       "target": "internal_store_store_go_store_store",
       "weight": 1.0
     },
@@ -191798,7 +192026,7 @@
       "relation": "references",
       "source": "internal_store_store_openrestored",
       "source_file": "internal/store/store.go",
-      "source_location": "L70",
+      "source_location": "L72",
       "target": "internal_store_store_go_store_store",
       "weight": 1.0
     },
@@ -191810,7 +192038,7 @@
       "relation": "references",
       "source": "internal_store_store_openwithclock",
       "source_file": "internal/store/store.go",
-      "source_location": "L66",
+      "source_location": "L68",
       "target": "internal_store_store_go_store_store",
       "weight": 1.0
     },
@@ -191822,7 +192050,7 @@
       "relation": "references",
       "source": "internal_store_store_openwithmode",
       "source_file": "internal/store/store.go",
-      "source_location": "L78",
+      "source_location": "L80",
       "target": "internal_store_store_go_store_store",
       "weight": 1.0
     },
@@ -191834,7 +192062,7 @@
       "relation": "references",
       "source": "internal_store_store_parsetime",
       "source_file": "internal/store/store.go",
-      "source_location": "L451",
+      "source_location": "L453",
       "target": "go_type_time_time",
       "weight": 1.0
     },
@@ -191846,7 +192074,7 @@
       "relation": "references",
       "source": "internal_store_store_readcontrolstate",
       "source_file": "internal/store/store.go",
-      "source_location": "L376",
+      "source_location": "L378",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -191858,7 +192086,7 @@
       "relation": "references",
       "source": "internal_store_store_readstate",
       "source_file": "internal/store/store.go",
-      "source_location": "L336",
+      "source_location": "L338",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -192710,7 +192938,7 @@
       "relation": "references",
       "source": "internal_vllmkey_vllmkey_host",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L64",
+      "source_location": "L66",
       "target": "vllmkey_system",
       "weight": 1.0
     },
@@ -192722,7 +192950,7 @@
       "relation": "references",
       "source": "internal_vllmkey_vllmkey_hostnamed",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L80",
+      "source_location": "L82",
       "target": "vllmkey_system",
       "weight": 1.0
     },
@@ -192938,7 +193166,7 @@
       "relation": "references",
       "source": "operator_backend_activateworkload",
       "source_file": "internal/operator/service.go",
-      "source_location": "L19",
+      "source_location": "L20",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -192950,7 +193178,7 @@
       "relation": "references",
       "source": "operator_backend_operatortransition",
       "source_file": "internal/operator/service.go",
-      "source_location": "L18",
+      "source_location": "L19",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -192962,7 +193190,7 @@
       "relation": "references",
       "source": "operator_backend_status",
       "source_file": "internal/operator/service.go",
-      "source_location": "L17",
+      "source_location": "L18",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -193034,7 +193262,7 @@
       "relation": "references",
       "source": "operator_policystore_setidlepolicy",
       "source_file": "internal/operator/service.go",
-      "source_location": "L29",
+      "source_location": "L30",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_policystate",
       "weight": 1.0
     },
@@ -193046,7 +193274,7 @@
       "relation": "references",
       "source": "operator_policystore_settings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L28",
+      "source_location": "L29",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_policystate",
       "weight": 1.0
     },
@@ -193082,7 +193310,7 @@
       "relation": "references",
       "source": "operator_service_handle",
       "source_file": "internal/operator/service.go",
-      "source_location": "L49",
+      "source_location": "L50",
       "target": "internal_operator_protocol_go_operator_response",
       "weight": 1.0
     },
@@ -193094,7 +193322,7 @@
       "relation": "references",
       "source": "operator_service_requestbudget",
       "source_file": "internal/operator/service.go",
-      "source_location": "L128",
+      "source_location": "L129",
       "target": "go_type_time_duration",
       "weight": 1.0
     },
@@ -193106,7 +193334,7 @@
       "relation": "references",
       "source": "operator_session_execute",
       "source_file": "internal/operator/service.go",
-      "source_location": "L144",
+      "source_location": "L145",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -193118,7 +193346,7 @@
       "relation": "references",
       "source": "operator_session_executesettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L167",
+      "source_location": "L168",
       "target": "operator_code",
       "weight": 1.0
     },
@@ -193130,7 +193358,7 @@
       "relation": "references",
       "source": "operator_session_executesettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L167",
+      "source_location": "L168",
       "target": "operator_settingsresponse",
       "weight": 1.0
     },
@@ -193142,7 +193370,7 @@
       "relation": "references",
       "source": "operator_session_getsettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L174",
+      "source_location": "L175",
       "target": "operator_code",
       "weight": 1.0
     },
@@ -193154,7 +193382,7 @@
       "relation": "references",
       "source": "operator_session_getsettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L174",
+      "source_location": "L175",
       "target": "operator_settingsresponse",
       "weight": 1.0
     },
@@ -193166,7 +193394,7 @@
       "relation": "references",
       "source": "operator_session_listedtarget",
       "source_file": "internal/operator/service.go",
-      "source_location": "L231",
+      "source_location": "L232",
       "target": "operator_code",
       "weight": 1.0
     },
@@ -193178,7 +193406,7 @@
       "relation": "references",
       "source": "operator_session_setidlepolicy",
       "source_file": "internal/operator/service.go",
-      "source_location": "L186",
+      "source_location": "L187",
       "target": "operator_code",
       "weight": 1.0
     },
@@ -193190,7 +193418,7 @@
       "relation": "references",
       "source": "operator_session_setidlepolicy",
       "source_file": "internal/operator/service.go",
-      "source_location": "L186",
+      "source_location": "L187",
       "target": "operator_settingsresponse",
       "weight": 1.0
     },
@@ -193202,7 +193430,7 @@
       "relation": "references",
       "source": "operator_session_status",
       "source_file": "internal/operator/service.go",
-      "source_location": "L240",
+      "source_location": "L241",
       "target": "internal_operator_service_go_status",
       "weight": 1.0
     },
@@ -193214,7 +193442,7 @@
       "relation": "references",
       "source": "operator_session_validatetransition",
       "source_file": "internal/operator/service.go",
-      "source_location": "L217",
+      "source_location": "L218",
       "target": "operator_code",
       "weight": 1.0
     },
@@ -194642,7 +194870,7 @@
       "relation": "references",
       "source": "store_querier_queryrowcontext",
       "source_file": "internal/store/store.go",
-      "source_location": "L333",
+      "source_location": "L335",
       "target": "go_type_database_sql_row",
       "weight": 1.0
     },
@@ -194678,7 +194906,7 @@
       "relation": "references",
       "source": "store_store_acquireuserexecution",
       "source_file": "internal/store/store.go",
-      "source_location": "L461",
+      "source_location": "L463",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_lock_file",
       "weight": 1.0
     },
@@ -194834,7 +195062,7 @@
       "relation": "references",
       "source": "store_store_rotatefenceandcloseadmission",
       "source_file": "internal/store/store.go",
-      "source_location": "L181",
+      "source_location": "L183",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -194846,7 +195074,7 @@
       "relation": "references",
       "source": "store_store_rotateincarnation",
       "source_file": "internal/store/store.go",
-      "source_location": "L201",
+      "source_location": "L203",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -194966,7 +195194,7 @@
       "relation": "references",
       "source": "store_store_state",
       "source_file": "internal/store/store.go",
-      "source_location": "L159",
+      "source_location": "L161",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -204091,7 +204319,7 @@
       "relation": "contains",
       "source": "cmd_llm_mode_verify_host",
       "source_file": "cmd/llm-mode/verify_host.go",
-      "source_location": "L16",
+      "source_location": "L15",
       "target": "cmd_llm_mode_verify_host_verifyhost",
       "weight": 1.0
     },
@@ -210064,7 +210292,7 @@
       "relation": "contains",
       "source": "internal_httptransport_unix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L32",
+      "source_location": "L34",
       "target": "internal_httptransport_unix_newunix",
       "weight": 1.0
     },
@@ -210075,7 +210303,7 @@
       "relation": "contains",
       "source": "internal_httptransport_unix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L57",
+      "source_location": "L59",
       "target": "internal_httptransport_unix_checksocket",
       "weight": 1.0
     },
@@ -210086,7 +210314,7 @@
       "relation": "contains",
       "source": "internal_httptransport_unix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L77",
+      "source_location": "L79",
       "target": "internal_httptransport_unix_owner",
       "weight": 1.0
     },
@@ -210097,7 +210325,7 @@
       "relation": "contains",
       "source": "internal_httptransport_unix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L87",
+      "source_location": "L89",
       "target": "internal_httptransport_unix_checkpeer",
       "weight": 1.0
     },
@@ -213089,7 +213317,7 @@
       "relation": "contains",
       "source": "internal_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L15",
+      "source_location": "L17",
       "target": "internal_lock_file_go_lock_file",
       "weight": 1.0
     },
@@ -213100,7 +213328,7 @@
       "relation": "contains",
       "source": "internal_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L21",
+      "source_location": "L23",
       "target": "internal_lock_file_tryacquire",
       "weight": 1.0
     },
@@ -213111,7 +213339,7 @@
       "relation": "contains",
       "source": "internal_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L25",
+      "source_location": "L27",
       "target": "internal_lock_file_acquire",
       "weight": 1.0
     },
@@ -213122,7 +213350,7 @@
       "relation": "contains",
       "source": "internal_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L62",
+      "source_location": "L64",
       "target": "internal_lock_file_acquirecontext",
       "weight": 1.0
     },
@@ -216444,7 +216672,7 @@
       "relation": "contains",
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L124",
+      "source_location": "L125",
       "target": "internal_operator_service_fenceresponse",
       "weight": 1.0
     },
@@ -216455,7 +216683,7 @@
       "relation": "contains",
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L140",
+      "source_location": "L141",
       "target": "operator_codeerror",
       "weight": 1.0
     },
@@ -216466,7 +216694,7 @@
       "relation": "contains",
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L16",
+      "source_location": "L17",
       "target": "operator_backend",
       "weight": 1.0
     },
@@ -216477,7 +216705,7 @@
       "relation": "contains",
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L210",
+      "source_location": "L211",
       "target": "internal_operator_service_settingsresponse",
       "weight": 1.0
     },
@@ -216488,7 +216716,7 @@
       "relation": "contains",
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L244",
+      "source_location": "L245",
       "target": "internal_operator_service_validcatalog",
       "weight": 1.0
     },
@@ -216499,7 +216727,7 @@
       "relation": "contains",
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L258",
+      "source_location": "L259",
       "target": "internal_operator_service_errorcode",
       "weight": 1.0
     },
@@ -216510,7 +216738,7 @@
       "relation": "contains",
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L27",
+      "source_location": "L28",
       "target": "operator_policystore",
       "weight": 1.0
     },
@@ -216521,7 +216749,7 @@
       "relation": "contains",
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L31",
+      "source_location": "L32",
       "target": "operator_session",
       "weight": 1.0
     },
@@ -216532,7 +216760,7 @@
       "relation": "contains",
       "source": "internal_operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L43",
+      "source_location": "L44",
       "target": "operator_service",
       "weight": 1.0
     },
@@ -216776,6 +217004,83 @@
       "source_file": "internal/operator/service_test.go",
       "source_location": "L86",
       "target": "internal_operator_service_test_testservicemutationsandfailureboundary",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_unix",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L13",
+      "target": "internal_platform_unix_fileowner",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_unix",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L23",
+      "target": "internal_platform_unix_wouldblock",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_unix",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L30",
+      "target": "internal_platform_unix_stopsignals",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_unix_test",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L14",
+      "target": "platform_plaininfo",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_unix_test",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L18",
+      "target": "internal_platform_unix_test_testfileownerreadstheuid",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_unix_test",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L31",
+      "target": "internal_platform_unix_test_testwouldblockreportsonlylockcontention",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_unix_test",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L44",
+      "target": "internal_platform_unix_test_teststopsignals",
       "weight": 1.0
     },
     {
@@ -234869,6 +235174,17 @@
       "relation": "contains",
       "source": "internal_setup_binaries",
       "source_file": "internal/setup/binaries.go",
+      "source_location": "L187",
+      "target": "internal_setup_binaries_ownedby",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_setup_binaries",
+      "source_file": "internal/setup/binaries.go",
       "source_location": "L49",
       "target": "internal_setup_binaries_copyactivation",
       "weight": 1.0
@@ -245187,7 +245503,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L136",
+      "source_location": "L138",
       "target": "internal_store_store_validaterestoreddatabase",
       "weight": 1.0
     },
@@ -245198,7 +245514,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L26",
+      "source_location": "L28",
       "target": "store_clock",
       "weight": 1.0
     },
@@ -245209,7 +245525,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L28",
+      "source_location": "L30",
       "target": "internal_store_store_go_store_store",
       "weight": 1.0
     },
@@ -245220,7 +245536,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L332",
+      "source_location": "L334",
       "target": "store_querier",
       "weight": 1.0
     },
@@ -245231,7 +245547,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L336",
+      "source_location": "L338",
       "target": "internal_store_store_readstate",
       "weight": 1.0
     },
@@ -245242,18 +245558,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L36",
-      "target": "internal_store_store_go_store_transition",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_store_store",
-      "source_file": "internal/store/store.go",
-      "source_location": "L376",
+      "source_location": "L378",
       "target": "internal_store_store_readcontrolstate",
       "weight": 1.0
     },
@@ -245264,7 +245569,18 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L395",
+      "source_location": "L38",
+      "target": "internal_store_store_go_store_transition",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_store_store",
+      "source_file": "internal/store/store.go",
+      "source_location": "L397",
       "target": "internal_store_store_writestate",
       "weight": 1.0
     },
@@ -245275,7 +245591,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L415",
+      "source_location": "L417",
       "target": "internal_store_store_preparepath",
       "weight": 1.0
     },
@@ -245286,7 +245602,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L450",
+      "source_location": "L452",
       "target": "internal_store_store_formattime",
       "weight": 1.0
     },
@@ -245297,7 +245613,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L451",
+      "source_location": "L453",
       "target": "internal_store_store_parsetime",
       "weight": 1.0
     },
@@ -245308,7 +245624,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L452",
+      "source_location": "L454",
       "target": "internal_store_store_nullable",
       "weight": 1.0
     },
@@ -245319,7 +245635,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L467",
+      "source_location": "L469",
       "target": "internal_store_store_securestatefile",
       "weight": 1.0
     },
@@ -245330,7 +245646,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L49",
+      "source_location": "L51",
       "target": "internal_store_store_go_store_transitionevent",
       "weight": 1.0
     },
@@ -245341,7 +245657,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L59",
+      "source_location": "L61",
       "target": "internal_store_store_open",
       "weight": 1.0
     },
@@ -245352,7 +245668,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L66",
+      "source_location": "L68",
       "target": "internal_store_store_openwithclock",
       "weight": 1.0
     },
@@ -245363,7 +245679,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L70",
+      "source_location": "L72",
       "target": "internal_store_store_openrestored",
       "weight": 1.0
     },
@@ -245374,7 +245690,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L74",
+      "source_location": "L76",
       "target": "internal_store_store_open_5fc7e3",
       "weight": 1.0
     },
@@ -245385,7 +245701,7 @@
       "relation": "contains",
       "source": "internal_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L78",
+      "source_location": "L80",
       "target": "internal_store_store_openwithmode",
       "weight": 1.0
     },
@@ -252282,7 +252598,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L119",
+      "source_location": "L121",
       "target": "internal_vllmkey_vllmkey_checkownership",
       "weight": 1.0
     },
@@ -252293,7 +252609,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L133",
+      "source_location": "L135",
       "target": "internal_vllmkey_vllmkey_parse",
       "weight": 1.0
     },
@@ -252304,7 +252620,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L144",
+      "source_location": "L146",
       "target": "internal_vllmkey_vllmkey_ensure",
       "weight": 1.0
     },
@@ -252315,7 +252631,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L149",
+      "source_location": "L151",
       "target": "internal_vllmkey_vllmkey_ensurenamed",
       "weight": 1.0
     },
@@ -252326,7 +252642,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L217",
+      "source_location": "L219",
       "target": "internal_vllmkey_vllmkey_syncdirectory",
       "weight": 1.0
     },
@@ -252337,7 +252653,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L226",
+      "source_location": "L228",
       "target": "internal_vllmkey_vllmkey_writesynced",
       "weight": 1.0
     },
@@ -252348,7 +252664,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L29",
+      "source_location": "L31",
       "target": "internal_vllmkey_vllmkey_namefor",
       "weight": 1.0
     },
@@ -252359,7 +252675,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L48",
+      "source_location": "L50",
       "target": "vllmkey_system",
       "weight": 1.0
     },
@@ -252370,7 +252686,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L64",
+      "source_location": "L66",
       "target": "internal_vllmkey_vllmkey_host",
       "weight": 1.0
     },
@@ -252381,7 +252697,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L71",
+      "source_location": "L73",
       "target": "internal_vllmkey_vllmkey_read",
       "weight": 1.0
     },
@@ -252392,7 +252708,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L76",
+      "source_location": "L78",
       "target": "internal_vllmkey_vllmkey_readnamed",
       "weight": 1.0
     },
@@ -252403,7 +252719,7 @@
       "relation": "contains",
       "source": "internal_vllmkey_vllmkey",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L80",
+      "source_location": "L82",
       "target": "internal_vllmkey_vllmkey_hostnamed",
       "weight": 1.0
     },
@@ -255320,6 +255636,17 @@
       "source_file": "internal/operator/process_test.go",
       "source_location": "L15",
       "target": "operator_backendfixture",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "embeds",
+      "source": "platform_plaininfo",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L14",
+      "target": "go_type_os_fileinfo",
       "weight": 1.0
     },
     {
@@ -260004,7 +260331,7 @@
       "relation": "method",
       "source": "internal_lock_file_go_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L44",
+      "source_location": "L46",
       "target": "lock_file_close",
       "weight": 1.0
     },
@@ -262699,7 +263026,7 @@
       "relation": "method",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L157",
+      "source_location": "L159",
       "target": "store_store_close",
       "weight": 1.0
     },
@@ -262710,7 +263037,7 @@
       "relation": "method",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L159",
+      "source_location": "L161",
       "target": "store_store_state",
       "weight": 1.0
     },
@@ -262721,7 +263048,7 @@
       "relation": "method",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L161",
+      "source_location": "L163",
       "target": "store_store_updatestate",
       "weight": 1.0
     },
@@ -262732,7 +263059,7 @@
       "relation": "method",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L181",
+      "source_location": "L183",
       "target": "store_store_rotatefenceandcloseadmission",
       "weight": 1.0
     },
@@ -262743,7 +263070,7 @@
       "relation": "method",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L201",
+      "source_location": "L203",
       "target": "store_store_rotateincarnation",
       "weight": 1.0
     },
@@ -262754,7 +263081,7 @@
       "relation": "method",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L211",
+      "source_location": "L213",
       "target": "store_store_rotateincarnation_c0a08f",
       "weight": 1.0
     },
@@ -262765,7 +263092,7 @@
       "relation": "method",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L282",
+      "source_location": "L284",
       "target": "store_store_appendtransitionevent",
       "weight": 1.0
     },
@@ -262776,7 +263103,7 @@
       "relation": "method",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L295",
+      "source_location": "L297",
       "target": "store_store_withtx",
       "weight": 1.0
     },
@@ -262787,7 +263114,7 @@
       "relation": "method",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L307",
+      "source_location": "L309",
       "target": "store_store_statetx",
       "weight": 1.0
     },
@@ -262798,7 +263125,7 @@
       "relation": "method",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L323",
+      "source_location": "L325",
       "target": "store_store_withstatetx",
       "weight": 1.0
     },
@@ -262809,7 +263136,7 @@
       "relation": "method",
       "source": "internal_store_store_go_store_store",
       "source_file": "internal/store/store.go",
-      "source_location": "L461",
+      "source_location": "L463",
       "target": "store_store_acquireuserexecution",
       "weight": 1.0
     },
@@ -265592,7 +265919,7 @@
       "relation": "method",
       "source": "operator_backend",
       "source_file": "internal/operator/service.go",
-      "source_location": "L17",
+      "source_location": "L18",
       "target": "operator_backend_status",
       "weight": 1.0
     },
@@ -265603,7 +265930,7 @@
       "relation": "method",
       "source": "operator_backend",
       "source_file": "internal/operator/service.go",
-      "source_location": "L18",
+      "source_location": "L19",
       "target": "operator_backend_operatortransition",
       "weight": 1.0
     },
@@ -265614,7 +265941,7 @@
       "relation": "method",
       "source": "operator_backend",
       "source_file": "internal/operator/service.go",
-      "source_location": "L19",
+      "source_location": "L20",
       "target": "operator_backend_activateworkload",
       "weight": 1.0
     },
@@ -265625,7 +265952,7 @@
       "relation": "method",
       "source": "operator_backend",
       "source_file": "internal/operator/service.go",
-      "source_location": "L22",
+      "source_location": "L23",
       "target": "operator_backend_closegpuprocess",
       "weight": 1.0
     },
@@ -265680,7 +266007,7 @@
       "relation": "method",
       "source": "operator_codeerror",
       "source_file": "internal/operator/service.go",
-      "source_location": "L142",
+      "source_location": "L143",
       "target": "operator_codeerror_error",
       "weight": 1.0
     },
@@ -265713,7 +266040,7 @@
       "relation": "method",
       "source": "operator_policystore",
       "source_file": "internal/operator/service.go",
-      "source_location": "L28",
+      "source_location": "L29",
       "target": "operator_policystore_settings",
       "weight": 1.0
     },
@@ -265724,7 +266051,7 @@
       "relation": "method",
       "source": "operator_policystore",
       "source_file": "internal/operator/service.go",
-      "source_location": "L29",
+      "source_location": "L30",
       "target": "operator_policystore_setidlepolicy",
       "weight": 1.0
     },
@@ -265757,7 +266084,7 @@
       "relation": "method",
       "source": "operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L128",
+      "source_location": "L129",
       "target": "operator_service_requestbudget",
       "weight": 1.0
     },
@@ -265768,7 +266095,7 @@
       "relation": "method",
       "source": "operator_service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L49",
+      "source_location": "L50",
       "target": "operator_service_handle",
       "weight": 1.0
     },
@@ -265790,7 +266117,7 @@
       "relation": "method",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L144",
+      "source_location": "L145",
       "target": "operator_session_execute",
       "weight": 1.0
     },
@@ -265801,7 +266128,7 @@
       "relation": "method",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L167",
+      "source_location": "L168",
       "target": "operator_session_executesettings",
       "weight": 1.0
     },
@@ -265812,7 +266139,7 @@
       "relation": "method",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L174",
+      "source_location": "L175",
       "target": "operator_session_getsettings",
       "weight": 1.0
     },
@@ -265823,7 +266150,7 @@
       "relation": "method",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L186",
+      "source_location": "L187",
       "target": "operator_session_setidlepolicy",
       "weight": 1.0
     },
@@ -265834,7 +266161,7 @@
       "relation": "method",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L217",
+      "source_location": "L218",
       "target": "operator_session_validatetransition",
       "weight": 1.0
     },
@@ -265845,7 +266172,7 @@
       "relation": "method",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L231",
+      "source_location": "L232",
       "target": "operator_session_listedtarget",
       "weight": 1.0
     },
@@ -265856,7 +266183,7 @@
       "relation": "method",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L240",
+      "source_location": "L241",
       "target": "operator_session_status",
       "weight": 1.0
     },
@@ -265867,7 +266194,7 @@
       "relation": "method",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L300",
+      "source_location": "L301",
       "target": "operator_session_respondsettings",
       "weight": 1.0
     },
@@ -265878,7 +266205,7 @@
       "relation": "method",
       "source": "operator_session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L81",
+      "source_location": "L82",
       "target": "operator_session_respond",
       "weight": 1.0
     },
@@ -265891,6 +266218,17 @@
       "source_file": "internal/operator/process_test.go",
       "source_location": "L19",
       "target": "operator_survivingbackend_operatortransition",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "platform_plaininfo",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L16",
+      "target": "platform_plaininfo_sys",
       "weight": 1.0
     },
     {
@@ -270960,7 +271298,7 @@
       "relation": "method",
       "source": "store_querier",
       "source_file": "internal/store/store.go",
-      "source_location": "L333",
+      "source_location": "L335",
       "target": "store_querier_queryrowcontext",
       "weight": 1.0
     },
@@ -274568,7 +274906,7 @@
       "relation": "method",
       "source": "vllmkey_system",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L153",
+      "source_location": "L155",
       "target": "vllmkey_system_ensure",
       "weight": 1.0
     },
@@ -274579,7 +274917,7 @@
       "relation": "method",
       "source": "vllmkey_system",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L175",
+      "source_location": "L177",
       "target": "vllmkey_system_publish",
       "weight": 1.0
     },
@@ -274590,7 +274928,7 @@
       "relation": "method",
       "source": "vllmkey_system",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L197",
+      "source_location": "L199",
       "target": "vllmkey_system_makedirectories",
       "weight": 1.0
     },
@@ -274601,7 +274939,7 @@
       "relation": "method",
       "source": "vllmkey_system",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L57",
+      "source_location": "L59",
       "target": "vllmkey_system_variable",
       "weight": 1.0
     },
@@ -274612,7 +274950,7 @@
       "relation": "method",
       "source": "vllmkey_system",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L86",
+      "source_location": "L88",
       "target": "vllmkey_system_read",
       "weight": 1.0
     },
@@ -282994,7 +283332,7 @@
       "relation": "calls",
       "source": "internal_httptransport_unix_newunix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L33",
+      "source_location": "L35",
       "target": "internal_httptransport_direct_newdirect",
       "weight": 1.0
     },
@@ -290518,7 +290856,7 @@
       "relation": "calls",
       "source": "internal_operator_service_errorcode",
       "source_file": "internal/operator/service.go",
-      "source_location": "L274",
+      "source_location": "L275",
       "target": "internal_operator_gpu_gpuerrorcode",
       "weight": 1.0
     },
@@ -290638,7 +290976,7 @@
       "relation": "calls",
       "source": "internal_operator_service_validcatalog",
       "source_file": "internal/operator/service.go",
-      "source_location": "L245",
+      "source_location": "L246",
       "target": "internal_operator_protocol_token",
       "weight": 1.0
     },
@@ -290650,8 +290988,44 @@
       "relation": "calls",
       "source": "internal_operator_service_validcatalog",
       "source_file": "internal/operator/service.go",
-      "source_location": "L250",
+      "source_location": "L251",
       "target": "internal_operator_protocol_workloadid",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_unix_test_testfileownerreadstheuid",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L23",
+      "target": "internal_platform_unix_fileowner",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_unix_test_teststopsignals",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L45",
+      "target": "internal_platform_unix_stopsignals",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_unix_test_testwouldblockreportsonlylockcontention",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L33",
+      "target": "internal_platform_unix_wouldblock",
       "weight": 1.0
     },
     {
@@ -325102,7 +325476,7 @@
       "relation": "calls",
       "source": "internal_store_store_readcontrolstate",
       "source_file": "internal/store/store.go",
-      "source_location": "L379",
+      "source_location": "L381",
       "target": "store_querier_queryrowcontext",
       "weight": 1.0
     },
@@ -325114,7 +325488,7 @@
       "relation": "calls",
       "source": "internal_store_store_readstate",
       "source_file": "internal/store/store.go",
-      "source_location": "L342",
+      "source_location": "L344",
       "target": "store_querier_queryrowcontext",
       "weight": 1.0
     },
@@ -325126,7 +325500,7 @@
       "relation": "calls",
       "source": "internal_store_store_readstate",
       "source_file": "internal/store/store.go",
-      "source_location": "L364",
+      "source_location": "L366",
       "target": "store_policystaterow_decode",
       "weight": 1.0
     },
@@ -325138,7 +325512,7 @@
       "relation": "calls",
       "source": "internal_store_store_writestate",
       "source_file": "internal/store/store.go",
-      "source_location": "L412",
+      "source_location": "L414",
       "target": "internal_store_limit_stops_clearunlatchedlimitstop",
       "weight": 1.0
     },
@@ -332146,7 +332520,7 @@
       "relation": "calls",
       "source": "operator_service_handle",
       "source_file": "internal/operator/service.go",
-      "source_location": "L54",
+      "source_location": "L55",
       "target": "operator_service_requestbudget",
       "weight": 1.0
     },
@@ -332158,7 +332532,7 @@
       "relation": "calls",
       "source": "operator_session_execute",
       "source_file": "internal/operator/service.go",
-      "source_location": "L149",
+      "source_location": "L150",
       "target": "operator_session_validatetransition",
       "weight": 1.0
     },
@@ -332170,7 +332544,7 @@
       "relation": "calls",
       "source": "operator_session_executesettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L169",
+      "source_location": "L170",
       "target": "operator_session_getsettings",
       "weight": 1.0
     },
@@ -332182,7 +332556,7 @@
       "relation": "calls",
       "source": "operator_session_executesettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L171",
+      "source_location": "L172",
       "target": "operator_session_setidlepolicy",
       "weight": 1.0
     },
@@ -332194,7 +332568,7 @@
       "relation": "calls",
       "source": "operator_session_getsettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L178",
+      "source_location": "L179",
       "target": "operator_policystore_settings",
       "weight": 1.0
     },
@@ -332206,7 +332580,7 @@
       "relation": "calls",
       "source": "operator_session_respond",
       "source_file": "internal/operator/service.go",
-      "source_location": "L101",
+      "source_location": "L102",
       "target": "internal_operator_protocol_token",
       "weight": 1.0
     },
@@ -332218,7 +332592,7 @@
       "relation": "calls",
       "source": "operator_session_respond",
       "source_file": "internal/operator/service.go",
-      "source_location": "L102",
+      "source_location": "L103",
       "target": "operator_session_status",
       "weight": 1.0
     },
@@ -332230,7 +332604,7 @@
       "relation": "calls",
       "source": "operator_session_respond",
       "source_file": "internal/operator/service.go",
-      "source_location": "L86",
+      "source_location": "L87",
       "target": "operator_session_respondsettings",
       "weight": 1.0
     },
@@ -332242,7 +332616,7 @@
       "relation": "calls",
       "source": "operator_session_respond",
       "source_file": "internal/operator/service.go",
-      "source_location": "L89",
+      "source_location": "L90",
       "target": "operator_session_respondclose",
       "weight": 1.0
     },
@@ -332254,7 +332628,7 @@
       "relation": "calls",
       "source": "operator_session_respond",
       "source_file": "internal/operator/service.go",
-      "source_location": "L91",
+      "source_location": "L92",
       "target": "operator_session_execute",
       "weight": 1.0
     },
@@ -332266,7 +332640,7 @@
       "relation": "calls",
       "source": "operator_session_respond",
       "source_file": "internal/operator/service.go",
-      "source_location": "L95",
+      "source_location": "L96",
       "target": "internal_operator_gpu_gpucheck",
       "weight": 1.0
     },
@@ -332326,7 +332700,7 @@
       "relation": "calls",
       "source": "operator_session_respondsettings",
       "source_file": "internal/operator/service.go",
-      "source_location": "L301",
+      "source_location": "L302",
       "target": "operator_session_executesettings",
       "weight": 1.0
     },
@@ -332338,7 +332712,7 @@
       "relation": "calls",
       "source": "operator_session_setidlepolicy",
       "source_file": "internal/operator/service.go",
-      "source_location": "L203",
+      "source_location": "L204",
       "target": "operator_policystore_setidlepolicy",
       "weight": 1.0
     },
@@ -332350,7 +332724,7 @@
       "relation": "calls",
       "source": "operator_session_validatetransition",
       "source_file": "internal/operator/service.go",
-      "source_location": "L225",
+      "source_location": "L226",
       "target": "operator_session_listedtarget",
       "weight": 1.0
     },
@@ -338206,7 +338580,7 @@
       "relation": "calls",
       "source": "store_store_rotatefenceandcloseadmission",
       "source_file": "internal/store/store.go",
-      "source_location": "L183",
+      "source_location": "L185",
       "target": "internal_store_training_trainingpending",
       "weight": 1.0
     },
@@ -338218,7 +338592,7 @@
       "relation": "calls",
       "source": "store_store_rotateincarnation_c0a08f",
       "source_file": "internal/store/store.go",
-      "source_location": "L212",
+      "source_location": "L214",
       "target": "internal_store_training_trainingpending",
       "weight": 1.0
     },
@@ -338230,7 +338604,7 @@
       "relation": "calls",
       "source": "store_store_rotateincarnation_c0a08f",
       "source_file": "internal/store/store.go",
-      "source_location": "L247",
+      "source_location": "L249",
       "target": "internal_store_demand_cancelreserveddemands",
       "weight": 1.0
     },
@@ -338422,7 +338796,7 @@
       "relation": "calls",
       "source": "store_store_updatestate",
       "source_file": "internal/store/store.go",
-      "source_location": "L166",
+      "source_location": "L168",
       "target": "internal_store_training_trainingpending",
       "weight": 1.0
     },
@@ -340324,10 +340698,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "ed14da2eb09939defb04a2a33e73a4156154830d40154f679f78e6328150f5db",
+    "content_sha256": "24e4ef29e1019fe0470aa9d7ccf29fec3e1140dda2f4c760ffbe313a45e84271",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "a6d771d1c1d23577bfe40e6aa653e2221057a5fec2cea5dcf55d2ce95a08d5d3",
+    "source_sha256": "f13058375ee3a401d40268eeaedd6941e474464af5b50d71e6c31143d95bb9dc",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -341115,7 +341489,7 @@
       "label": "File",
       "norm_label": "file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L15"
+      "source_location": "L17"
     },
     {
       "_callable": true,
@@ -341907,7 +342281,7 @@
       "label": "Store",
       "norm_label": "store",
       "source_file": "internal/store/store.go",
-      "source_location": "L28"
+      "source_location": "L30"
     },
     {
       "_callable": true,
@@ -341919,7 +342293,7 @@
       "label": "Transition",
       "norm_label": "transition",
       "source_file": "internal/store/store.go",
-      "source_location": "L36"
+      "source_location": "L38"
     },
     {
       "_callable": true,
@@ -341931,7 +342305,7 @@
       "label": "TransitionEvent",
       "norm_label": "transitionevent",
       "source_file": "internal/store/store.go",
-      "source_location": "L49"
+      "source_location": "L51"
     },
     {
       "_callable": true,
@@ -343263,7 +343637,7 @@
       },
       "norm_label": "backend",
       "source_file": "internal/operator/service.go",
-      "source_location": "L16"
+      "source_location": "L17"
     },
     {
       "_callable": true,
@@ -343311,7 +343685,7 @@
       "label": "codeError",
       "norm_label": "codeerror",
       "source_file": "internal/operator/service.go",
-      "source_location": "L140"
+      "source_location": "L141"
     },
     {
       "_callable": true,
@@ -343411,7 +343785,7 @@
       },
       "norm_label": "policystore",
       "source_file": "internal/operator/service.go",
-      "source_location": "L27"
+      "source_location": "L28"
     },
     {
       "_callable": true,
@@ -343435,7 +343809,7 @@
       "label": "Service",
       "norm_label": "service",
       "source_file": "internal/operator/service.go",
-      "source_location": "L43"
+      "source_location": "L44"
     },
     {
       "_callable": true,
@@ -343447,7 +343821,7 @@
       "label": "Session",
       "norm_label": "session",
       "source_file": "internal/operator/service.go",
-      "source_location": "L31"
+      "source_location": "L32"
     },
     {
       "_callable": true,
@@ -343508,6 +343882,18 @@
       "norm_label": "workload",
       "source_file": "internal/operator/protocol.go",
       "source_location": "L79"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "platform_plaininfo",
+      "label": "plainInfo",
+      "norm_label": "plaininfo",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L14"
     },
     {
       "_callable": true,
@@ -346363,7 +346749,7 @@
       "label": "Clock",
       "norm_label": "clock",
       "source_file": "internal/store/store.go",
-      "source_location": "L26"
+      "source_location": "L28"
     },
     {
       "_callable": true,
@@ -346439,7 +346825,7 @@
       },
       "norm_label": "querier",
       "source_file": "internal/store/store.go",
-      "source_location": "L332"
+      "source_location": "L334"
     },
     {
       "_callable": true,
@@ -347700,7 +348086,7 @@
       "label": "system",
       "norm_label": "system",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L48"
+      "source_location": "L50"
     },
     {
       "_callable": true,
@@ -356148,7 +356534,7 @@
       "label": "verifyHost()",
       "norm_label": "verifyhost()",
       "source_file": "cmd/llm-mode/verify_host.go",
-      "source_location": "L16"
+      "source_location": "L15"
     },
     {
       "_callable": true,
@@ -360306,7 +360692,7 @@
       "label": "checkPeer()",
       "norm_label": "checkpeer()",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L87"
+      "source_location": "L89"
     },
     {
       "_callable": true,
@@ -360317,7 +360703,7 @@
       "label": "CheckSocket()",
       "norm_label": "checksocket()",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L57"
+      "source_location": "L59"
     },
     {
       "_callable": true,
@@ -360328,7 +360714,7 @@
       "label": "NewUnix()",
       "norm_label": "newunix()",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L32"
+      "source_location": "L34"
     },
     {
       "_callable": true,
@@ -360339,7 +360725,7 @@
       "label": "owner()",
       "norm_label": "owner()",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L77"
+      "source_location": "L79"
     },
     {
       "_callable": true,
@@ -363012,7 +363398,7 @@
       "label": "acquire()",
       "norm_label": "acquire()",
       "source_file": "internal/lock/file.go",
-      "source_location": "L25"
+      "source_location": "L27"
     },
     {
       "_callable": true,
@@ -363023,7 +363409,7 @@
       "label": "AcquireContext()",
       "norm_label": "acquirecontext()",
       "source_file": "internal/lock/file.go",
-      "source_location": "L62"
+      "source_location": "L64"
     },
     {
       "_callable": true,
@@ -363122,7 +363508,7 @@
       "label": "TryAcquire()",
       "norm_label": "tryacquire()",
       "source_file": "internal/lock/file.go",
-      "source_location": "L21"
+      "source_location": "L23"
     },
     {
       "_callable": true,
@@ -365894,7 +366280,7 @@
       "label": "errorCode()",
       "norm_label": "errorcode()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L258"
+      "source_location": "L259"
     },
     {
       "_callable": true,
@@ -365905,7 +366291,7 @@
       "label": "fenceResponse()",
       "norm_label": "fenceresponse()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L124"
+      "source_location": "L125"
     },
     {
       "_callable": true,
@@ -366081,7 +366467,7 @@
       "label": "settingsResponse()",
       "norm_label": "settingsresponse()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L210"
+      "source_location": "L211"
     },
     {
       "_callable": true,
@@ -366147,7 +366533,73 @@
       "label": "validCatalog()",
       "norm_label": "validcatalog()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L244"
+      "source_location": "L245"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_unix_fileowner",
+      "label": "FileOwner()",
+      "norm_label": "fileowner()",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L13"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_unix_stopsignals",
+      "label": "StopSignals()",
+      "norm_label": "stopsignals()",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L30"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_unix_test_testfileownerreadstheuid",
+      "label": "TestFileOwnerReadsTheUID()",
+      "norm_label": "testfileownerreadstheuid()",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L18"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_unix_test_teststopsignals",
+      "label": "TestStopSignals()",
+      "norm_label": "teststopsignals()",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L44"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_unix_test_testwouldblockreportsonlylockcontention",
+      "label": "TestWouldBlockReportsOnlyLockContention()",
+      "norm_label": "testwouldblockreportsonlylockcontention()",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L31"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_unix_wouldblock",
+      "label": "WouldBlock()",
+      "norm_label": "wouldblock()",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L23"
     },
     {
       "_callable": true,
@@ -382137,6 +382589,17 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_setup_binaries_ownedby",
+      "label": "ownedBy()",
+      "norm_label": "ownedby()",
+      "source_file": "internal/setup/binaries.go",
+      "source_location": "L187"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_setup_binaries_writeactivationbackup",
       "label": "writeActivationBackup()",
       "norm_label": "writeactivationbackup()",
@@ -391876,7 +392339,7 @@
       "label": "formatTime()",
       "norm_label": "formattime()",
       "source_file": "internal/store/store.go",
-      "source_location": "L450"
+      "source_location": "L452"
     },
     {
       "_callable": true,
@@ -391887,7 +392350,7 @@
       "label": "nullable()",
       "norm_label": "nullable()",
       "source_file": "internal/store/store.go",
-      "source_location": "L452"
+      "source_location": "L454"
     },
     {
       "_callable": true,
@@ -391898,7 +392361,7 @@
       "label": "Open()",
       "norm_label": "open()",
       "source_file": "internal/store/store.go",
-      "source_location": "L59"
+      "source_location": "L61"
     },
     {
       "_callable": true,
@@ -391909,7 +392372,7 @@
       "label": "open()",
       "norm_label": "open()",
       "source_file": "internal/store/store.go",
-      "source_location": "L74"
+      "source_location": "L76"
     },
     {
       "_callable": true,
@@ -391920,7 +392383,7 @@
       "label": "OpenRestored()",
       "norm_label": "openrestored()",
       "source_file": "internal/store/store.go",
-      "source_location": "L70"
+      "source_location": "L72"
     },
     {
       "_callable": true,
@@ -391931,7 +392394,7 @@
       "label": "OpenWithClock()",
       "norm_label": "openwithclock()",
       "source_file": "internal/store/store.go",
-      "source_location": "L66"
+      "source_location": "L68"
     },
     {
       "_callable": true,
@@ -391942,7 +392405,7 @@
       "label": "openWithMode()",
       "norm_label": "openwithmode()",
       "source_file": "internal/store/store.go",
-      "source_location": "L78"
+      "source_location": "L80"
     },
     {
       "_callable": true,
@@ -391953,7 +392416,7 @@
       "label": "parseTime()",
       "norm_label": "parsetime()",
       "source_file": "internal/store/store.go",
-      "source_location": "L451"
+      "source_location": "L453"
     },
     {
       "_callable": true,
@@ -391964,7 +392427,7 @@
       "label": "preparePath()",
       "norm_label": "preparepath()",
       "source_file": "internal/store/store.go",
-      "source_location": "L415"
+      "source_location": "L417"
     },
     {
       "_callable": true,
@@ -391975,7 +392438,7 @@
       "label": "readControlState()",
       "norm_label": "readcontrolstate()",
       "source_file": "internal/store/store.go",
-      "source_location": "L376"
+      "source_location": "L378"
     },
     {
       "_callable": true,
@@ -391986,7 +392449,7 @@
       "label": "readState()",
       "norm_label": "readstate()",
       "source_file": "internal/store/store.go",
-      "source_location": "L336"
+      "source_location": "L338"
     },
     {
       "_callable": true,
@@ -391997,7 +392460,7 @@
       "label": "secureStateFile()",
       "norm_label": "securestatefile()",
       "source_file": "internal/store/store.go",
-      "source_location": "L467"
+      "source_location": "L469"
     },
     {
       "_callable": true,
@@ -392173,7 +392636,7 @@
       "label": "validateRestoredDatabase()",
       "norm_label": "validaterestoreddatabase()",
       "source_file": "internal/store/store.go",
-      "source_location": "L136"
+      "source_location": "L138"
     },
     {
       "_callable": true,
@@ -392184,7 +392647,7 @@
       "label": "writeState()",
       "norm_label": "writestate()",
       "source_file": "internal/store/store.go",
-      "source_location": "L395"
+      "source_location": "L397"
     },
     {
       "_callable": true,
@@ -397794,7 +398257,7 @@
       "label": "checkOwnership()",
       "norm_label": "checkownership()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L119"
+      "source_location": "L121"
     },
     {
       "_callable": true,
@@ -397805,7 +398268,7 @@
       "label": "Ensure()",
       "norm_label": "ensure()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L144"
+      "source_location": "L146"
     },
     {
       "_callable": true,
@@ -397816,7 +398279,7 @@
       "label": "EnsureNamed()",
       "norm_label": "ensurenamed()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L149"
+      "source_location": "L151"
     },
     {
       "_callable": true,
@@ -397827,7 +398290,7 @@
       "label": "host()",
       "norm_label": "host()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L64"
+      "source_location": "L66"
     },
     {
       "_callable": true,
@@ -397838,7 +398301,7 @@
       "label": "hostNamed()",
       "norm_label": "hostnamed()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L80"
+      "source_location": "L82"
     },
     {
       "_callable": true,
@@ -397849,7 +398312,7 @@
       "label": "NameFor()",
       "norm_label": "namefor()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L29"
+      "source_location": "L31"
     },
     {
       "_callable": true,
@@ -397860,7 +398323,7 @@
       "label": "parse()",
       "norm_label": "parse()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L133"
+      "source_location": "L135"
     },
     {
       "_callable": true,
@@ -397871,7 +398334,7 @@
       "label": "Read()",
       "norm_label": "read()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L71"
+      "source_location": "L73"
     },
     {
       "_callable": true,
@@ -397882,7 +398345,7 @@
       "label": "ReadNamed()",
       "norm_label": "readnamed()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L76"
+      "source_location": "L78"
     },
     {
       "_callable": true,
@@ -397893,7 +398356,7 @@
       "label": "syncDirectory()",
       "norm_label": "syncdirectory()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L217"
+      "source_location": "L219"
     },
     {
       "_callable": true,
@@ -398036,7 +398499,7 @@
       "label": "writeSynced()",
       "norm_label": "writesynced()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L226"
+      "source_location": "L228"
     },
     {
       "_callable": true,
@@ -398916,7 +399379,7 @@
       "label": ".Close()",
       "norm_label": ".close()",
       "source_file": "internal/lock/file.go",
-      "source_location": "L44"
+      "source_location": "L46"
     },
     {
       "_callable": true,
@@ -399554,7 +400017,7 @@
       "label": ".Error()",
       "norm_label": ".error()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L142"
+      "source_location": "L143"
     },
     {
       "_callable": true,
@@ -399609,7 +400072,7 @@
       "label": ".Handle()",
       "norm_label": ".handle()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L49"
+      "source_location": "L50"
     },
     {
       "_callable": true,
@@ -399620,7 +400083,7 @@
       "label": ".requestBudget()",
       "norm_label": ".requestbudget()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L128"
+      "source_location": "L129"
     },
     {
       "_callable": true,
@@ -399631,7 +400094,7 @@
       "label": ".execute()",
       "norm_label": ".execute()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L144"
+      "source_location": "L145"
     },
     {
       "_callable": true,
@@ -399642,7 +400105,7 @@
       "label": ".executeSettings()",
       "norm_label": ".executesettings()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L167"
+      "source_location": "L168"
     },
     {
       "_callable": true,
@@ -399653,7 +400116,7 @@
       "label": ".getSettings()",
       "norm_label": ".getsettings()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L174"
+      "source_location": "L175"
     },
     {
       "_callable": true,
@@ -399664,7 +400127,7 @@
       "label": ".listedTarget()",
       "norm_label": ".listedtarget()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L231"
+      "source_location": "L232"
     },
     {
       "_callable": true,
@@ -399675,7 +400138,7 @@
       "label": ".respond()",
       "norm_label": ".respond()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L81"
+      "source_location": "L82"
     },
     {
       "_callable": true,
@@ -399697,7 +400160,7 @@
       "label": ".respondSettings()",
       "norm_label": ".respondsettings()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L300"
+      "source_location": "L301"
     },
     {
       "_callable": true,
@@ -399708,7 +400171,7 @@
       "label": ".setIdlePolicy()",
       "norm_label": ".setidlepolicy()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L186"
+      "source_location": "L187"
     },
     {
       "_callable": true,
@@ -399719,7 +400182,7 @@
       "label": ".status()",
       "norm_label": ".status()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L240"
+      "source_location": "L241"
     },
     {
       "_callable": true,
@@ -399730,7 +400193,7 @@
       "label": ".validateTransition()",
       "norm_label": ".validatetransition()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L217"
+      "source_location": "L218"
     },
     {
       "_callable": true,
@@ -399742,6 +400205,17 @@
       "norm_label": ".operatortransition()",
       "source_file": "internal/operator/process_test.go",
       "source_location": "L19"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "platform_plaininfo_sys",
+      "label": ".Sys()",
+      "norm_label": ".sys()",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L16"
     },
     {
       "_callable": true,
@@ -406759,7 +407233,7 @@
       "label": ".AcquireUserExecution()",
       "norm_label": ".acquireuserexecution()",
       "source_file": "internal/store/store.go",
-      "source_location": "L461"
+      "source_location": "L463"
     },
     {
       "_callable": true,
@@ -406825,7 +407299,7 @@
       "label": ".AppendTransitionEvent()",
       "norm_label": ".appendtransitionevent()",
       "source_file": "internal/store/store.go",
-      "source_location": "L282"
+      "source_location": "L284"
     },
     {
       "_callable": true,
@@ -406979,7 +407453,7 @@
       "label": ".Close()",
       "norm_label": ".close()",
       "source_file": "internal/store/store.go",
-      "source_location": "L157"
+      "source_location": "L159"
     },
     {
       "_callable": true,
@@ -407441,7 +407915,7 @@
       "label": ".RotateFenceAndCloseAdmission()",
       "norm_label": ".rotatefenceandcloseadmission()",
       "source_file": "internal/store/store.go",
-      "source_location": "L181"
+      "source_location": "L183"
     },
     {
       "_callable": true,
@@ -407452,7 +407926,7 @@
       "label": ".RotateIncarnation()",
       "norm_label": ".rotateincarnation()",
       "source_file": "internal/store/store.go",
-      "source_location": "L201"
+      "source_location": "L203"
     },
     {
       "_callable": true,
@@ -407463,7 +407937,7 @@
       "label": ".rotateIncarnation()",
       "norm_label": ".rotateincarnation()",
       "source_file": "internal/store/store.go",
-      "source_location": "L211"
+      "source_location": "L213"
     },
     {
       "_callable": true,
@@ -407606,7 +408080,7 @@
       "label": ".State()",
       "norm_label": ".state()",
       "source_file": "internal/store/store.go",
-      "source_location": "L159"
+      "source_location": "L161"
     },
     {
       "_callable": true,
@@ -407617,7 +408091,7 @@
       "label": ".stateTx()",
       "norm_label": ".statetx()",
       "source_file": "internal/store/store.go",
-      "source_location": "L307"
+      "source_location": "L309"
     },
     {
       "_callable": true,
@@ -407705,7 +408179,7 @@
       "label": ".UpdateState()",
       "norm_label": ".updatestate()",
       "source_file": "internal/store/store.go",
-      "source_location": "L161"
+      "source_location": "L163"
     },
     {
       "_callable": true,
@@ -407727,7 +408201,7 @@
       "label": ".withStateTx()",
       "norm_label": ".withstatetx()",
       "source_file": "internal/store/store.go",
-      "source_location": "L323"
+      "source_location": "L325"
     },
     {
       "_callable": true,
@@ -407738,7 +408212,7 @@
       "label": ".withTx()",
       "norm_label": ".withtx()",
       "source_file": "internal/store/store.go",
-      "source_location": "L295"
+      "source_location": "L297"
     },
     {
       "_callable": true,
@@ -414492,7 +414966,7 @@
       "label": ".ensure()",
       "norm_label": ".ensure()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L153"
+      "source_location": "L155"
     },
     {
       "_callable": true,
@@ -414514,7 +414988,7 @@
       "label": ".makeDirectories()",
       "norm_label": ".makedirectories()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L197"
+      "source_location": "L199"
     },
     {
       "_callable": true,
@@ -414525,7 +414999,7 @@
       "label": ".publish()",
       "norm_label": ".publish()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L175"
+      "source_location": "L177"
     },
     {
       "_callable": true,
@@ -414536,7 +415010,7 @@
       "label": ".read()",
       "norm_label": ".read()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L86"
+      "source_location": "L88"
     },
     {
       "_callable": true,
@@ -414547,7 +415021,7 @@
       "label": ".variable()",
       "norm_label": ".variable()",
       "source_file": "internal/vllmkey/vllmkey.go",
-      "source_location": "L57"
+      "source_location": "L59"
     },
     {
       "_go_fields": {
@@ -420584,6 +421058,16 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "go_type_os_signal",
+      "label": "os.Signal",
+      "norm_label": "os.signal",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "go_type_regexp_regexp",
       "label": "regexp.Regexp",
       "norm_label": "regexp.regexp",
@@ -421015,8 +421499,8 @@
       "community": null,
       "file_type": "code",
       "id": "internal_httptransport_unix",
-      "label": "unix.go",
-      "norm_label": "unix.go",
+      "label": "httptransport/unix.go",
+      "norm_label": "httptransport/unix.go",
       "source_file": "internal/httptransport/unix.go",
       "source_location": "L1"
     },
@@ -421025,8 +421509,8 @@
       "community": null,
       "file_type": "code",
       "id": "internal_httptransport_unix_test",
-      "label": "unix_test.go",
-      "norm_label": "unix_test.go",
+      "label": "httptransport/unix_test.go",
+      "norm_label": "httptransport/unix_test.go",
       "source_file": "internal/httptransport/unix_test.go",
       "source_location": "L1"
     },
@@ -421619,6 +422103,36 @@
       "norm_label": "request",
       "source_file": "",
       "source_location": ""
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_platform",
+      "label": "platform.go",
+      "norm_label": "platform.go",
+      "source_file": "internal/platform/platform.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_unix",
+      "label": "platform/unix.go",
+      "norm_label": "platform/unix.go",
+      "source_file": "internal/platform/unix.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_unix_test",
+      "label": "platform/unix_test.go",
+      "norm_label": "platform/unix_test.go",
+      "source_file": "internal/platform/unix_test.go",
+      "source_location": "L1"
     },
     {
       "_origin": "ast",
@@ -426178,7 +426692,7 @@
       "label": ".ActivateWorkload()",
       "norm_label": ".activateworkload()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L19"
+      "source_location": "L20"
     },
     {
       "_origin": "ast",
@@ -426188,7 +426702,7 @@
       "label": ".CloseGPUProcess()",
       "norm_label": ".closegpuprocess()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L22"
+      "source_location": "L23"
     },
     {
       "_origin": "ast",
@@ -426198,7 +426712,7 @@
       "label": ".OperatorTransition()",
       "norm_label": ".operatortransition()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L18"
+      "source_location": "L19"
     },
     {
       "_origin": "ast",
@@ -426208,7 +426722,7 @@
       "label": ".Status()",
       "norm_label": ".status()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L17"
+      "source_location": "L18"
     },
     {
       "_origin": "ast",
@@ -426218,7 +426732,7 @@
       "label": ".SetIdlePolicy()",
       "norm_label": ".setidlepolicy()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L29"
+      "source_location": "L30"
     },
     {
       "_origin": "ast",
@@ -426228,7 +426742,7 @@
       "label": ".Settings()",
       "norm_label": ".settings()",
       "source_file": "internal/operator/service.go",
-      "source_location": "L28"
+      "source_location": "L29"
     },
     {
       "_origin": "ast",
@@ -426518,7 +427032,7 @@
       "label": ".QueryRowContext()",
       "norm_label": ".queryrowcontext()",
       "source_file": "internal/store/store.go",
-      "source_location": "L333"
+      "source_location": "L335"
     },
     {
       "_origin": "ast",
@@ -430383,6 +430897,16 @@
       "id": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_operator",
       "label": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_operator",
       "norm_label": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_operator",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "community": null,
+      "external": true,
+      "file_type": "concept",
+      "id": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
+      "label": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
+      "norm_label": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "source_file": "",
       "type": "external"
     },
