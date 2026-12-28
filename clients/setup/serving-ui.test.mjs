@@ -141,6 +141,36 @@ test('the tokenizer mode check box sets hf and clearing it removes the field', (
     assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1}));
 });
 
+test('an untested parser selection stays as the owner wrote it and shows as untested', () => {
+    const untested = {version: 1, untestedParsers: true, toolCallParser: 'hermes', reasoningParser: 'deepseek_r1'};
+    const plain = value => JSON.parse(JSON.stringify(value));
+    const {form} = formFixture(untested);
+    assert.equal(form.toolCallParser.active, true);
+    assert.match(form.toolCallParser.wrappedLabel.label, /untested parsers \(hermes, deepseek_r1\)/);
+    assert.deepEqual(plain(form.value(true)), untested);
+    // The selected model does not replace the parsers that the owner named.
+    form.offerTools('qwen4');
+    assert.deepEqual(plain(form.value(true)), untested);
+    form.sync({version: 1, untestedParsers: true, toolCallParser: 'granite-20b-fc'});
+    assert.deepEqual(plain(form.value(true)), {version: 1, untestedParsers: true, toolCallParser: 'granite-20b-fc'});
+    // Clearing the box removes the whole selection.
+    form.toolCallParser.active = false;
+    assert.deepEqual(plain(form.value(true)), {version: 1});
+    // A tested selection after an untested one gets its usual label.
+    form.sync({version: 1});
+    assert.equal(form.toolCallParser.wrappedLabel.label, 'Enable automatic tool choice (qwen3_coder)');
+    for (const [serving, problem] of [
+        [{version: 1, untestedParsers: true}, /needs the name of a built-in tool call parser/],
+        [{version: 1, untestedParsers: true, toolCallParser: '/tmp/parser.py'}, /needs the name of a built-in tool call parser/],
+        [{version: 1, untestedParsers: true, toolCallParser: 'plugin.module'}, /needs the name of a built-in tool call parser/],
+        [{version: 1, untestedParsers: true, toolCallParser: 'hermes', reasoningParser: '../r'}, /reasoning parser must be the name/],
+        [{version: 1, untestedParsers: true, toolCallParser: 'qwen4', reasoningParser: 'qwen4'}, /pair is tested/],
+    ]) assert.match(unitServing.checkServing(serving), problem);
+    assert.equal(unitServing.checkServing(untested), null);
+    const summary = unitServing.servingSummary({nativeModel: {owned: {serving: untested}}});
+    assert.match(summary, /automatic tool choice \(hermes, untested\) · reasoning parser deepseek_r1 \(untested\)/);
+});
+
 test('tool choice follows the selected installation and rejects an unknown stored parser', () => {
     const {form} = formFixture({version: 1, toolCallParser: 'qwen3_coder'});
     assert.equal(form.toolCallParser.active, true);

@@ -130,7 +130,7 @@ func servingReservationPercent(p control.WorkloadProfile) (uint32, error) {
 	if len(args) < 2 {
 		return 0, ErrLaunchUnsupported
 	}
-	flags, err := parseServerCommand(args, n.Runtime)
+	flags, err := parseModelServerCommand(args, *n)
 	if err != nil {
 		return 0, err
 	}

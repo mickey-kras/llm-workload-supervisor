@@ -19,6 +19,8 @@ func TestSetupDerivesTheReasoningParserFromTheModel(t *testing.T) {
 		{"qwen3.8", `{"architectures":["Qwen3_5ForConditionalGeneration"]}`, control.ServingOptions{Version: 1}, "qwen3"},
 		{"changed model", `{"architectures":["LlamaForCausalLM"]}`, control.ServingOptions{Version: 1, ReasoningParser: "qwen4"}, ""},
 		{"no config", "", control.ServingOptions{Version: 1}, ""},
+		{"untested selection", `{"architectures":["Qwen4MoeForConditionalGeneration"]}`, control.ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "hermes", ReasoningParser: "deepseek_r1"}, "deepseek_r1"},
+		{"untested without reasoning", `{"architectures":["Qwen4MoeForConditionalGeneration"]}`, control.ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "hermes"}, ""},
 		{"no serving options", `{"architectures":["Qwen4MoeForConditionalGeneration"]}`, control.ServingOptions{}, ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

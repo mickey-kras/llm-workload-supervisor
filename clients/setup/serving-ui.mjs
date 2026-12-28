@@ -27,6 +27,9 @@ const reasoningParsers = Object.freeze({
 });
 const defaultToolParser = toolParsers.Qwen3_5ForConditionalGeneration;
 const toolsLabel = parser => `Enable automatic tool choice (${parser})`;
+// untestedLabel names the parsers of an untested selection. Clearing the box
+// removes the selection.
+const untestedLabel = serving => `Keep the untested parsers (${[serving.toolCallParser, serving.reasoningParser].filter(Boolean).join(', ')}); test them with a real model`;
 
 // toolParserFor returns the tested tool call parser of a model
 // architecture, or '' when there is none.
@@ -40,6 +43,21 @@ function testedToolParser(parser) { return typeof parser === 'string' && Object.
 // pairedParsers reports whether one tested architecture uses both parsers.
 function pairedParsers(tool, reasoning) {
     return Object.entries(toolParsers).some(([architecture, parser]) => parser === tool && reasoningParsers[architecture] === reasoning);
+}
+
+// builtinParserName mirrors control.ValidParserName: the form of a built-in
+// vLLM parser name. A path or a plugin module never has this form.
+function builtinParserName(name) { return typeof name === 'string' && /^[a-z][a-z0-9_-]{0,39}$/.test(name); }
+
+// checkUntestedParsers mirrors the backend rule for an untested selection.
+function checkUntestedParsers(serving) {
+    if (!builtinParserName(serving.toolCallParser))
+        return 'An untested parser selection needs the name of a built-in tool call parser.';
+    if (serving.reasoningParser !== undefined && !builtinParserName(serving.reasoningParser))
+        return 'The reasoning parser must be the name of a built-in parser or unset.';
+    if (pairedParsers(serving.toolCallParser, serving.reasoningParser))
+        return 'This parser pair is tested. Remove the untested selection.';
+    return null;
 }
 
 // parseUtilization reads the exact two-digit fraction that vLLM reads, such
@@ -88,6 +106,7 @@ export function checkServing(serving) {
         return 'Chunked prefill budget must be 256 to 65536 tokens.';
     if (serving.tokenizerMode !== undefined && serving.tokenizerMode !== 'hf')
         return 'Tokenizer mode must be hf or unset.';
+    if (serving.untestedParsers) return checkUntestedParsers(serving);
     if (serving.toolCallParser !== undefined && !testedToolParser(serving.toolCallParser))
         return 'Tool call parser must be a tested parser or unset.';
     // Setup derives the reasoning parser from the model. A draft without
@@ -129,8 +148,8 @@ export class ServingOptionsForm {
         // tokenizer files and the pinned chat template.
         this.tokenizerMode = wrappedCheckButton(Gtk, 'Use the Hugging Face tokenizer and the pinned chat template (--tokenizer-mode hf)', {active: initial?.tokenizerMode === 'hf'});
         this.tokenizerMode.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
-        this.toolParser = testedToolParser(initial?.toolCallParser) ? initial.toolCallParser : defaultToolParser;
-        this.toolCallParser = wrappedCheckButton(Gtk, toolsLabel(this.toolParser), {active: initial?.toolCallParser === this.toolParser});
+        this.toolParser = testedToolParser(initial?.toolCallParser) || initial?.untestedParsers ? initial.toolCallParser : defaultToolParser;
+        this.toolCallParser = wrappedCheckButton(Gtk, initial?.untestedParsers ? untestedLabel(initial) : toolsLabel(this.toolParser), {active: initial?.toolCallParser === this.toolParser});
         this.toolCallParser.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
         const toolNote = new Gtk.Label({label: 'Requires a checked safetensors model, an approved chat template and a compatible vLLM. The client decides which tools can run.', wrap: true, xalign: 0});
         toolNote.add_css_class('dim-label');
@@ -192,7 +211,9 @@ export class ServingOptionsForm {
         }
         this.prefixCaching.active = Boolean(value?.disablePrefixCaching);
         this.tokenizerMode.active = value?.tokenizerMode === 'hf';
-        if (testedToolParser(value?.toolCallParser)) this.offerTools(value.toolCallParser);
+        if (value?.untestedParsers) this.offerUntested(value);
+        else if (testedToolParser(value?.toolCallParser)) this.offerTools(value.toolCallParser);
+        else if (!testedToolParser(this.toolParser)) this.offerTools(defaultToolParser);
         this.toolCallParser.active = Boolean(this.toolParser) && value?.toolCallParser === this.toolParser;
         this.syncing = false;
         this.toggled(false);
@@ -201,7 +222,9 @@ export class ServingOptionsForm {
     // offerTools names the tool call parser of the selected model. A model
     // without a tested parser gets no automatic tool choice.
     offerTools(parser) {
-        if (parser === this.toolParser) return;
+        // The owner named the parsers of an untested selection. The model
+        // does not change them.
+        if (this.stored?.untestedParsers || parser === this.toolParser) return;
         const syncing = this.syncing;
         this.syncing = true;
         this.toolParser = parser;
@@ -209,6 +232,12 @@ export class ServingOptionsForm {
         if (!parser) this.toolCallParser.active = false;
         this.toolCallParser.sensitive = this.enable.active && Boolean(parser);
         this.syncing = syncing;
+    }
+    // offerUntested shows the stored untested selection. The form does not
+    // edit it: the owner sets it in the drafts file.
+    offerUntested(value) {
+        this.toolParser = value.toolCallParser;
+        relabelCheckButton(this.Gtk, this.toolCallParser, untestedLabel(value));
     }
     // value returns the form value. With quiet, it leaves the error text
     // visibility alone.
@@ -228,6 +257,13 @@ export class ServingOptionsForm {
     // readParsers puts the tool choice in the serving object. It keeps an
     // unrecognized stored parser visible to validation.
     readParsers(serving) {
+        if (serving.untestedParsers) {
+            if (this.toolCallParser.active) return;
+            delete serving.untestedParsers;
+            delete serving.toolCallParser;
+            delete serving.reasoningParser;
+            return;
+        }
         if (this.toolCallParser.active && this.toolParser) serving.toolCallParser = this.toolParser;
         else if (testedToolParser(serving.toolCallParser)) delete serving.toolCallParser;
         // Setup derives the reasoning parser from the model. Drop a stored
@@ -300,8 +336,8 @@ export function servingSummary(profile) {
     if (serving.maxNumSeqs) parts.push(`up to ${serving.maxNumSeqs} sequences`);
     if (serving.maxNumBatchedTokens) parts.push(`${serving.maxNumBatchedTokens} batched tokens`);
     if (serving.tokenizerMode) parts.push(`tokenizer ${serving.tokenizerMode}`);
-    if (serving.toolCallParser) parts.push(`automatic tool choice (${serving.toolCallParser})`);
-    if (serving.reasoningParser) parts.push('reasoning kept out of answers');
+    if (serving.toolCallParser) parts.push(`automatic tool choice (${serving.toolCallParser}${serving.untestedParsers ? ', untested' : ''})`);
+    if (serving.reasoningParser) parts.push(serving.untestedParsers ? `reasoning parser ${serving.reasoningParser} (untested)` : 'reasoning kept out of answers');
     return parts.join(' · ');
 }
 

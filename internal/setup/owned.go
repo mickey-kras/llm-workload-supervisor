@@ -89,8 +89,9 @@ func proposeStateModelServing(owned *control.OwnedLaunch) {
 // Without it, vLLM puts the reasoning of the model in the answer. Setup
 // always derives it, so a changed model cannot keep the parser of the
 // earlier one. A launch without serving options keeps its earlier bytes.
+// An untested selection keeps the parser that the owner named.
 func setReasoningParser(owned *control.OwnedLaunch) {
-	if owned.Serving.IsZero() {
+	if owned.Serving.IsZero() || owned.Serving.UntestedParsers {
 		return
 	}
 	owned.Serving.ReasoningParser = ""

@@ -255,3 +255,42 @@ func TestToolCallParserPairsByArchitecture(t *testing.T) {
 		t.Fatal("an untested parser or pair is accepted")
 	}
 }
+
+func TestUntestedParserSelection(t *testing.T) {
+	for name, c := range map[string]struct {
+		options ServingOptions
+		valid   bool
+	}{
+		"tool parser alone":      {ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "hermes"}, true},
+		"both parsers":           {ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "hermes", ReasoningParser: "deepseek_r1"}, true},
+		"tested with other":      {ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "qwen4", ReasoningParser: "qwen3"}, true},
+		"hyphen in the name":     {ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "granite-20b-fc"}, true},
+		"no tool parser":         {ServingOptions{Version: 1, UntestedParsers: true, ReasoningParser: "deepseek_r1"}, false},
+		"no parser":              {ServingOptions{Version: 1, UntestedParsers: true}, false},
+		"tested pair":            {ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "qwen4", ReasoningParser: "qwen4"}, false},
+		"path":                   {ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "/private/parser.py"}, false},
+		"module":                 {ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "plugin.parser"}, false},
+		"upper case":             {ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "Hermes"}, false},
+		"option as the name":     {ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "-hermes"}, false},
+		"long name":              {ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: strings.Repeat("a", 41)}, false},
+		"reasoning path":         {ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "hermes", ReasoningParser: "../r"}, false},
+		"no opt-in, no test":     {ServingOptions{Version: 1, ToolCallParser: "hermes"}, false},
+		"no opt-in, tested pair": {ServingOptions{Version: 1, ToolCallParser: "qwen4", ReasoningParser: "qwen4"}, true},
+	} {
+		if err := c.options.Validate(); (err == nil) != c.valid {
+			t.Errorf("%s: validate = %v, want valid %t", name, err, c.valid)
+		}
+	}
+	options := ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "hermes", ReasoningParser: "deepseek_r1"}
+	raw, err := json.Marshal(options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var decoded ServingOptions
+	if err := json.Unmarshal(raw, &decoded); err != nil || decoded != options {
+		t.Fatalf("round trip = %+v, %v", decoded, err)
+	}
+	if got := strings.Join(options.Args(), " "); !strings.HasSuffix(got, "--enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser deepseek_r1") {
+		t.Fatalf("args = %s", got)
+	}
+}

@@ -186,7 +186,7 @@ A workload from an earlier release keeps its launch. To add the parser, open the
 
 **Automatic tool choice** is optional. In Launch details, enable the serving options and select **Enable automatic tool choice**. The label shows the parser of the selected model. To edit a draft, add `"toolCallParser"` with the parser of the model to the version 1 `serving` object. Keep the other options. Review the flags before you apply.
 
-Each model architecture has one tested tool call parser. It operates together with the reasoning parser of the same architecture. The supervisor refuses all other combinations.
+Each model architecture has one tested tool call parser. It operates together with the reasoning parser of the same architecture. The supervisor refuses all other combinations, unless you select an [untested parser pair](#untested-parser-pair).
 
 | Model | Architecture in `config.json` | Tool call parser | Reasoning parser |
 | --- | --- | --- | --- |
@@ -199,6 +199,22 @@ Without its reasoning parser, Qwen3.8 puts its reasoning in the answer, also whe
 Use an NVFP4 checkpoint, for example the [Qwen3.8-27B NVFP4 checkpoint](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4), with the checked safetensors files and the approved chat template. The supervisor checks the model architecture and quantization. The NVFP4 version floor is vLLM 0.27.0. This floor alone does not prove that a build supports the model.
 
 Check the model and [built-in parser](https://docs.vllm.ai/en/latest/features/tool_calling/) on the installed build. For an adopted unit, set the two tool flags and the reasoning parser exactly once. A plugin path is invalid.
+
+#### Untested parser pair
+
+A model without a row in the table above has no tested parser. For a managed launch, you can name a built-in vLLM parser pair in the draft. Add these fields to the version 1 `serving` object:
+
+| Field | Value |
+| --- | --- |
+| `untestedParsers` | `true` |
+| `toolCallParser` | The name of a built-in vLLM tool call parser, for example `hermes` |
+| `reasoningParser` | Optional. The name of a built-in vLLM reasoning parser |
+
+The supervisor then does not derive a parser from the model, and it does not check the model architecture or the quantization. Setup refuses the selection if the help of the installed vLLM does not list the tool call parser. The vLLM help lists no reasoning parsers, so vLLM checks that name when it starts.
+
+A name has lowercase letters, digits, `_` and `-`. Thus a path or a plugin module is always invalid. An adopted unit cannot use an untested pair.
+
+Setup shows the workload as untested in Launch details and in the review. To remove the selection, clear the checkbox. A wrong pair can fail without an error: the model can put its reasoning in the answer. Thus [test the pair with a real model](GATEWAY.md#test-with-a-real-model) before you use it.
 
 To disable tools, clear the checkbox or remove the field and apply again. For an adopted unit, remove the two tool flags and record the new launch fingerprint. A tool call is a request. Only the client can approve and run it.
 

@@ -332,3 +332,28 @@ func TestDraftsVersionFollowsServingOptions(t *testing.T) {
 		t.Fatalf("invalid serving options = %v", err)
 	}
 }
+
+// The installed vLLM must list an untested tool call parser.
+func TestUntestedParserNeedsListedToolCallParser(t *testing.T) {
+	backend, home, _ := fixture(t)
+	check := func(parser, help string) error {
+		serving := control.ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: parser, ReasoningParser: "deepseek_r1"}
+		profile, raw := servingFixtureProfile(t, home, serving)
+		if profile.NativeModel.Owned.Serving != serving || !strings.Contains(string(raw), "--enable-auto-tool-choice --tool-call-parser "+parser+" --reasoning-parser deepseek_r1") {
+			t.Fatalf("rendered unit lost the selection: %+v\n%s", profile.NativeModel.Owned.Serving, raw)
+		}
+		var runs []string
+		backend.runCommand = servingCommand(home, help, nil, &runs)
+		return backend.checkServingOptions(context.Background(), control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{profile}})
+	}
+	if err := check("hermes", toolHelp); err != nil {
+		t.Fatalf("listed parser refused: %v", err)
+	}
+	if err := check("mistral", toolHelp); !errors.Is(err, ErrServingOptionUnsupported) {
+		t.Fatalf("parser that the help does not list = %v", err)
+	}
+	unlisted := strings.Replace(toolHelp, "{hermes,qwen3_coder}", "TOOL_CALL_PARSER", 1)
+	if err := check("hermes", unlisted); !errors.Is(err, ErrServingOptionUnsupported) {
+		t.Fatalf("help without a parser list = %v", err)
+	}
+}
