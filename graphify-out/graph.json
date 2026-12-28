@@ -28711,6 +28711,102 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatblocksgpucapacity",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L340",
+      "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatdoesnotfit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L294",
+      "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_testasleepingunitisobservedandcountsasreleased",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L196",
+      "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_testsleepisnotconfirmedwithoutevidence",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L109",
+      "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_testsleepmovesthemodeltohostmemory",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L73",
+      "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_testsleepneedsarunningunitwithsleepmode",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L157",
+      "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_teststartwakesarunningsleeper",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L234",
+      "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_testwakeisnotconfirmedwhilethemodelsleeps",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L141",
+      "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_sandboxlaunch_launch_test_testinnerlaunchfailuresneverreportready",
       "source_file": "internal/sandboxlaunch/launch_test.go",
       "source_location": "L124",
@@ -44493,7 +44589,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_checkreleasedprofile",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L69",
+      "source_location": "L82",
       "target": "internal_runtime_catalog_launchsourcereplaced",
       "weight": 1.0
     },
@@ -45035,6 +45131,18 @@
       "source_file": "internal/runtime/training.go",
       "source_location": "L226",
       "target": "internal_runtime_training_validinvocationid",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "runtime_systemdmanager_startunit",
+      "source_file": "internal/runtime/systemd.go",
+      "source_location": "L185",
+      "target": "internal_runtime_systemd_uniterror",
       "weight": 1.0
     },
     {
@@ -47373,7 +47481,7 @@
       "relation": "calls",
       "source": "supervisor_controller_retainedcatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L223",
+      "source_location": "L243",
       "target": "internal_supervisor_catalog_limiteduniterror",
       "weight": 1.0
     },
@@ -56179,9 +56287,45 @@
       "confidence_score": 1.0,
       "context": "field",
       "relation": "references",
+      "source": "runtime_sleepunit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L24",
+      "target": "internal_runtime_vllm_sleep_test_go_systemdmanager",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "relation": "references",
+      "source": "runtime_sleepunit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L25",
+      "target": "runtime_fakerunner",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "relation": "references",
+      "source": "runtime_sleepunit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L26",
+      "target": "runtime_gpuprocfixture",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "relation": "references",
       "source": "runtime_snapshot",
       "source_file": "internal/runtime/runtime.go",
-      "source_location": "L16",
+      "source_location": "L21",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -56193,7 +56337,7 @@
       "relation": "references",
       "source": "runtime_snapshot",
       "source_file": "internal/runtime/runtime.go",
-      "source_location": "L16",
+      "source_location": "L21",
       "target": "runtime_workloadobservation",
       "weight": 1.0
     },
@@ -57537,7 +57681,7 @@
       "relation": "references",
       "source": "supervisor_retainedtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L200",
+      "source_location": "L220",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -96408,6 +96552,234 @@
       "confidence_score": 1.0,
       "context": "import",
       "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L11",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L4",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L5",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L6",
+      "target": "go_pkg_fmt",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L7",
+      "target": "go_pkg_io",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L8",
+      "target": "go_pkg_net_http",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L9",
+      "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L10",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L11",
+      "target": "go_pkg_strconv",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L12",
+      "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L13",
+      "target": "go_pkg_testing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L15",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L16",
+      "target": "go_pkg_golang_org_x_sys_unix",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L4",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L5",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_fmt",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L7",
+      "target": "go_pkg_net_http",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_net_http_httptest",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L9",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
       "source": "internal_sandboxlaunch_launch",
       "source_file": "internal/sandboxlaunch/launch.go",
       "source_location": "L10",
@@ -115968,6 +116340,54 @@
       "confidence_score": 1.0,
       "context": "import",
       "relation": "imports_from",
+      "source": "internal_supervisor_sleep_release_test",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L4",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_supervisor_sleep_release_test",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L5",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_supervisor_sleep_release_test",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_testing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_supervisor_sleep_release_test",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
       "source": "internal_supervisor_status",
       "source_file": "internal/supervisor/status.go",
       "source_location": "L4",
@@ -120890,7 +121310,7 @@
       "relation": "references",
       "source": "control_catalog_ownedconflictunits",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L583",
+      "source_location": "L586",
       "target": "internal_control_catalog_go_control_workloadprofile",
       "weight": 1.0
     },
@@ -121899,6 +122319,18 @@
       "source": "internal_control_serving_options_test_testuntestedparserselection",
       "source_file": "internal/control/serving_options_test.go",
       "source_location": "L263",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_control_sleep_mode_test_testaunitwithsleepmodeisinnoconflictpair",
+      "source_file": "internal/control/sleep_mode_test.go",
+      "source_location": "L94",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -133634,7 +134066,7 @@
       "relation": "references",
       "source": "internal_runtime_catalog_launchsourcereplaced",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L89",
+      "source_location": "L107",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -133670,7 +134102,7 @@
       "relation": "references",
       "source": "internal_runtime_catalog_validobservedunit",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L161",
+      "source_location": "L179",
       "target": "runtime_systemdunitstate",
       "weight": 1.0
     },
@@ -141146,7 +141578,7 @@
       "relation": "references",
       "source": "internal_runtime_systemd_uniterror",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L200",
+      "source_location": "L207",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -142060,6 +142492,114 @@
       "source_file": "internal/runtime/vendor_dropin.go",
       "source_location": "L489",
       "target": "runtime_vendordropin",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L34",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatblocksgpucapacity",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L338",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatdoesnotfit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L276",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_testasleepingunitisobservedandcountsasreleased",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L194",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_testsleepisnotconfirmedwithoutevidence",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L100",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_testsleepmovesthemodeltohostmemory",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L72",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_testsleepneedsarunningunitwithsleepmode",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L155",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_teststartwakesarunningsleeper",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L232",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_testwakeisnotconfirmedwhilethemodelsleeps",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L135",
+      "target": "go_type_testing_t",
       "weight": 1.0
     },
     {
@@ -159362,7 +159902,7 @@
       "relation": "references",
       "source": "internal_supervisor_catalog_limiteduniterror",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L248",
+      "source_location": "L268",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -163911,6 +164451,18 @@
       "source": "internal_supervisor_resource_limits_test_transientafterrejection",
       "source_file": "internal/supervisor/resource_limits_test.go",
       "source_location": "L428",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_supervisor_sleep_release_test_testreleasesleepsonlytheactivemodelforanothermodel",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L22",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -170700,6 +171252,78 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "runtime_systemdmanager_admitonce",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L155",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_admitonce",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L155",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_admitonce",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L155",
+      "target": "runtime_hostcap",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_admitstart",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L143",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_admitstart",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L143",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_admitstart",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L143",
+      "target": "runtime_hostcap",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "runtime_systemdmanager_capacity",
       "source_file": "internal/runtime/capacity.go",
       "source_location": "L21",
@@ -170726,7 +171350,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkawake",
       "source_file": "internal/runtime/owned_socket_client.go",
-      "source_location": "L81",
+      "source_location": "L110",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -170738,7 +171362,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkawake",
       "source_file": "internal/runtime/owned_socket_client.go",
-      "source_location": "L81",
+      "source_location": "L110",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -170798,7 +171422,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkhttpresponse",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L400",
+      "source_location": "L407",
       "target": "go_type_net_http_request",
       "weight": 1.0
     },
@@ -170870,7 +171494,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkreleasedprofile",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L68",
+      "source_location": "L81",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -170882,7 +171506,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkreleasedprofile",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L68",
+      "source_location": "L81",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -170894,7 +171518,31 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkreleasedprofile",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L68",
+      "source_location": "L81",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_checksleeping",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L187",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_checksleeping",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L187",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -171206,7 +171854,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_gethealthy",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L392",
+      "source_location": "L399",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171302,7 +171950,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_healthy",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L108",
+      "source_location": "L126",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171314,7 +171962,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_healthy",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L108",
+      "source_location": "L126",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -171470,7 +172118,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_managercgroup",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L278",
+      "source_location": "L285",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171710,7 +172358,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_prepareprofilestart",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L183",
+      "source_location": "L192",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171722,7 +172370,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_prepareprofilestart",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L183",
+      "source_location": "L192",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -171734,7 +172382,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_preparestart",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L367",
+      "source_location": "L374",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171746,7 +172394,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_preparestart",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L367",
+      "source_location": "L374",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -171842,7 +172490,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_readunitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L306",
+      "source_location": "L313",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171854,7 +172502,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_releasedfor",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L37",
+      "source_location": "L49",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171866,7 +172514,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_releasedfor",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L37",
+      "source_location": "L49",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -171878,7 +172526,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_releasedfor_7b8d94",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L54",
+      "source_location": "L67",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171890,7 +172538,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_releasedfor_7b8d94",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L54",
+      "source_location": "L67",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -171902,7 +172550,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_releasedforsetup",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L42",
+      "source_location": "L55",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171914,7 +172562,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_releasedforsetup",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L42",
+      "source_location": "L55",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -171926,7 +172574,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_releasedforunchangedlaunches",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L50",
+      "source_location": "L63",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171938,7 +172586,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_releasedforunchangedlaunches",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L50",
+      "source_location": "L63",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -171950,7 +172598,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_releasedunit",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L224",
+      "source_location": "L231",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -172010,7 +172658,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_requirestopped",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L329",
+      "source_location": "L336",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -172046,7 +172694,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_resetstoppedfailure",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L351",
+      "source_location": "L358",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -172058,7 +172706,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_resetstoppedfailure",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L351",
+      "source_location": "L358",
       "target": "runtime_systemdunitstate",
       "weight": 1.0
     },
@@ -172116,6 +172764,30 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "runtime_systemdmanager_runningsleepunit",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L41",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_runningsleepunit",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L41",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "runtime_systemdmanager_runpackagecommand",
       "source_file": "internal/runtime/vendor_dropin.go",
       "source_location": "L509",
@@ -172130,7 +172802,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_runsystemctl",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L384",
+      "source_location": "L391",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -172192,6 +172864,138 @@
       "source_file": "internal/runtime/training.go",
       "source_location": "L394",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleep",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L55",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleep",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L55",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleepcontrol",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L223",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleepcontrol",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L223",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleeping",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L71",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleeping",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L71",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleepinggpuuse",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L198",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleepinggpuuse",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L198",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleepprofile",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L29",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleepstatus",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L85",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleepstatus",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L85",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
     {
@@ -172284,6 +173088,30 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "runtime_systemdmanager_startunit",
+      "source_file": "internal/runtime/systemd.go",
+      "source_location": "L164",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_startunit",
+      "source_file": "internal/runtime/systemd.go",
+      "source_location": "L164",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "runtime_systemdmanager_stepvendordropin",
       "source_file": "internal/runtime/host_cap_step.go",
       "source_location": "L311",
@@ -172298,7 +173126,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_stop",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L132",
+      "source_location": "L150",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -172310,7 +173138,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_stop",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L132",
+      "source_location": "L150",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -172322,7 +173150,19 @@
       "relation": "references",
       "source": "runtime_systemdmanager_stopforrecovery",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L205",
+      "source_location": "L212",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_stopsleepunits",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L166",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -172358,7 +173198,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_stopunit",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L377",
+      "source_location": "L384",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -172574,7 +173414,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_unitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L263",
+      "source_location": "L270",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -172959,6 +173799,54 @@
       "source": "runtime_systemdmanager_verifyunitbinding",
       "source_file": "internal/runtime/native_model.go",
       "source_location": "L112",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_wake",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L92",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_wake",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L92",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_wakerunning",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L117",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_wakerunning",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L117",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -179030,7 +179918,7 @@
       "relation": "references",
       "source": "supervisor_catalogsettle_final",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L188",
+      "source_location": "L208",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -179042,7 +179930,7 @@
       "relation": "references",
       "source": "supervisor_catalogsettle_final",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L188",
+      "source_location": "L208",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -179306,7 +180194,7 @@
       "relation": "references",
       "source": "supervisor_controller_checkretainedlimits",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L238",
+      "source_location": "L258",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -179318,7 +180206,7 @@
       "relation": "references",
       "source": "supervisor_controller_checkretainedlimits",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L238",
+      "source_location": "L258",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -180050,7 +180938,7 @@
       "relation": "references",
       "source": "supervisor_controller_observeforreconciliation",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L158",
+      "source_location": "L178",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -180230,7 +181118,7 @@
       "relation": "references",
       "source": "supervisor_controller_reconcilecatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L99",
+      "source_location": "L119",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -180242,7 +181130,7 @@
       "relation": "references",
       "source": "supervisor_controller_reconcilecatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L273",
+      "source_location": "L293",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -180254,7 +181142,7 @@
       "relation": "references",
       "source": "supervisor_controller_reconcilecatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L273",
+      "source_location": "L293",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -180266,7 +181154,7 @@
       "relation": "references",
       "source": "supervisor_controller_reconcilecatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L273",
+      "source_location": "L293",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -180278,7 +181166,7 @@
       "relation": "references",
       "source": "supervisor_controller_reconcilecatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L273",
+      "source_location": "L293",
       "target": "supervisor_catalogsettle",
       "weight": 1.0
     },
@@ -180540,6 +181428,42 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "supervisor_controller_release",
+      "source_file": "internal/supervisor/catalog.go",
+      "source_location": "L70",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "supervisor_controller_release",
+      "source_file": "internal/supervisor/catalog.go",
+      "source_location": "L70",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "supervisor_controller_release",
+      "source_file": "internal/supervisor/catalog.go",
+      "source_location": "L70",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "supervisor_controller_released",
       "source_file": "internal/supervisor/controller.go",
       "source_location": "L360",
@@ -180602,7 +181526,7 @@
       "relation": "references",
       "source": "supervisor_controller_retainedcatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L204",
+      "source_location": "L224",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -180614,7 +181538,7 @@
       "relation": "references",
       "source": "supervisor_controller_retainedcatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L204",
+      "source_location": "L224",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_runtime_snapshot",
       "weight": 1.0
     },
@@ -180662,7 +181586,7 @@
       "relation": "references",
       "source": "supervisor_controller_rollbackcatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L87",
+      "source_location": "L107",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -180674,7 +181598,7 @@
       "relation": "references",
       "source": "supervisor_controller_rollbackcatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L87",
+      "source_location": "L107",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -180698,7 +181622,7 @@
       "relation": "references",
       "source": "supervisor_controller_runlimitprobe",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L263",
+      "source_location": "L283",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -180710,7 +181634,7 @@
       "relation": "references",
       "source": "supervisor_controller_runlimitprobe",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L263",
+      "source_location": "L283",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -180722,7 +181646,7 @@
       "relation": "references",
       "source": "supervisor_controller_runlimitprobe",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L263",
+      "source_location": "L283",
       "target": "supervisor_limitchecker",
       "weight": 1.0
     },
@@ -180794,7 +181718,7 @@
       "relation": "references",
       "source": "supervisor_controller_settlecatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L146",
+      "source_location": "L166",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -180806,7 +181730,7 @@
       "relation": "references",
       "source": "supervisor_controller_settlecatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L146",
+      "source_location": "L166",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -180818,7 +181742,7 @@
       "relation": "references",
       "source": "supervisor_controller_settlecatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L146",
+      "source_location": "L166",
       "target": "supervisor_retainedtarget",
       "weight": 1.0
     },
@@ -181010,7 +181934,7 @@
       "relation": "references",
       "source": "supervisor_controller_stopfailedlimits",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L323",
+      "source_location": "L343",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -181022,7 +181946,7 @@
       "relation": "references",
       "source": "supervisor_controller_stopfailedlimits",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L323",
+      "source_location": "L343",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -181130,7 +182054,7 @@
       "relation": "references",
       "source": "supervisor_controller_stopopposingcatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L332",
+      "source_location": "L352",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -181142,7 +182066,7 @@
       "relation": "references",
       "source": "supervisor_controller_stopopposingcatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L332",
+      "source_location": "L352",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -181526,7 +182450,7 @@
       "relation": "references",
       "source": "supervisor_controller_unloadcatalogcold",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L60",
+      "source_location": "L80",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -181538,7 +182462,7 @@
       "relation": "references",
       "source": "supervisor_controller_unloadcatalogcold",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L60",
+      "source_location": "L80",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_phase",
       "weight": 1.0
     },
@@ -181550,7 +182474,7 @@
       "relation": "references",
       "source": "supervisor_controller_unloadcatalogcold",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L60",
+      "source_location": "L80",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -181562,7 +182486,7 @@
       "relation": "references",
       "source": "supervisor_controller_unloadcatalogcold",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L60",
+      "source_location": "L80",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -181634,7 +182558,7 @@
       "relation": "references",
       "source": "supervisor_controller_waitcoldreleasedfor",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L76",
+      "source_location": "L96",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -181646,7 +182570,7 @@
       "relation": "references",
       "source": "supervisor_controller_waitcoldreleasedfor",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L76",
+      "source_location": "L96",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -181658,7 +182582,7 @@
       "relation": "references",
       "source": "supervisor_controller_waitcoldreleasedfor",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L76",
+      "source_location": "L96",
       "target": "go_type_time_time",
       "weight": 1.0
     },
@@ -182714,7 +183638,7 @@
       "relation": "references",
       "source": "supervisor_limitchecker_verifylaunchlimits",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L258",
+      "source_location": "L278",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -182726,7 +183650,7 @@
       "relation": "references",
       "source": "supervisor_limitchecker_verifylaunchlimits",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L258",
+      "source_location": "L278",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -182738,7 +183662,7 @@
       "relation": "references",
       "source": "supervisor_limitchecker_verifylimitprotection",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L259",
+      "source_location": "L279",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -182750,7 +183674,7 @@
       "relation": "references",
       "source": "supervisor_limitchecker_verifylimitprotection",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L259",
+      "source_location": "L279",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -183712,6 +184636,54 @@
       "source_file": "internal/supervisor/ownership_test.go",
       "source_location": "L414",
       "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "supervisor_sleepruntime_sleep",
+      "source_file": "internal/supervisor/catalog.go",
+      "source_location": "L63",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "supervisor_sleepruntime_sleep",
+      "source_file": "internal/supervisor/catalog.go",
+      "source_location": "L63",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "supervisor_sleepyruntime_sleep",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L17",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "supervisor_sleepyruntime_sleep",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L17",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
     {
@@ -188784,6 +189756,18 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L34",
+      "target": "runtime_sleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
       "source": "internal_sandboxlaunch_launch_new",
       "source_file": "internal/sandboxlaunch/launch.go",
       "source_location": "L48",
@@ -192914,7 +193898,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_profileforunit",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L254",
+      "source_location": "L261",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -192974,7 +193958,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_readunitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L306",
+      "source_location": "L313",
       "target": "runtime_systemdunitstate",
       "weight": 1.0
     },
@@ -192988,6 +193972,18 @@
       "source_file": "internal/runtime/vendor_dropin.go",
       "source_location": "L397",
       "target": "runtime_vendordropin",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_sleepprofile",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L29",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
     {
@@ -193046,7 +194042,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_unitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L263",
+      "source_location": "L270",
       "target": "runtime_systemdunitstate",
       "weight": 1.0
     },
@@ -194222,7 +195218,7 @@
       "relation": "references",
       "source": "supervisor_controller_observeforreconciliation",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L158",
+      "source_location": "L178",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_runtime_snapshot",
       "weight": 1.0
     },
@@ -194270,7 +195266,7 @@
       "relation": "references",
       "source": "supervisor_controller_reconcilecatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L99",
+      "source_location": "L119",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -194366,7 +195362,7 @@
       "relation": "references",
       "source": "supervisor_controller_retainedcatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L204",
+      "source_location": "L224",
       "target": "supervisor_retainedtarget",
       "weight": 1.0
     },
@@ -195602,7 +196598,7 @@
       "relation": "references",
       "source": "internal_supervisor_catalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L271",
+      "source_location": "L291",
       "target": "supervisor_remedystate",
       "weight": 1.0
     },
@@ -206869,7 +207865,7 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L619",
+      "source_location": "L622",
       "target": "internal_control_catalog_validownedconflicts",
       "weight": 1.0
     },
@@ -208279,6 +209275,17 @@
       "source_file": "internal/control/sleep_mode_test.go",
       "source_location": "L82",
       "target": "internal_control_sleep_mode_test_testsleepmodeisthelastservingargument",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_control_sleep_mode_test",
+      "source_file": "internal/control/sleep_mode_test.go",
+      "source_location": "L94",
+      "target": "internal_control_sleep_mode_test_testaunitwithsleepmodeisinnoconflictpair",
       "weight": 1.0
     },
     {
@@ -220806,8 +221813,8 @@
       "relation": "contains",
       "source": "internal_runtime_catalog",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L161",
-      "target": "internal_runtime_catalog_validobservedunit",
+      "source_location": "L107",
+      "target": "internal_runtime_catalog_launchsourcereplaced",
       "weight": 1.0
     },
     {
@@ -220817,8 +221824,8 @@
       "relation": "contains",
       "source": "internal_runtime_catalog",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L89",
-      "target": "internal_runtime_catalog_launchsourcereplaced",
+      "source_location": "L179",
+      "target": "internal_runtime_catalog_validobservedunit",
       "weight": 1.0
     },
     {
@@ -229144,7 +230151,7 @@
       "relation": "contains",
       "source": "internal_runtime_runtime",
       "source_file": "internal/runtime/runtime.go",
-      "source_location": "L15",
+      "source_location": "L20",
       "target": "runtime_snapshot",
       "weight": 1.0
     },
@@ -229474,7 +230481,7 @@
       "relation": "contains",
       "source": "internal_runtime_systemd",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L200",
+      "source_location": "L207",
       "target": "internal_runtime_systemd_uniterror",
       "weight": 1.0
     },
@@ -229485,7 +230492,7 @@
       "relation": "contains",
       "source": "internal_runtime_systemd",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L247",
+      "source_location": "L254",
       "target": "runtime_systemdunitstate",
       "weight": 1.0
     },
@@ -229518,7 +230525,7 @@
       "relation": "contains",
       "source": "internal_runtime_systemd",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L417",
+      "source_location": "L424",
       "target": "runtime_safehttprequesterror",
       "weight": 1.0
     },
@@ -230917,6 +231924,116 @@
       "source_file": "internal/runtime/vendor_dropin_test.go",
       "source_location": "L95",
       "target": "internal_runtime_vendor_dropin_test_vendorequal",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L100",
+      "target": "internal_runtime_vllm_sleep_test_testsleepisnotconfirmedwithoutevidence",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L135",
+      "target": "internal_runtime_vllm_sleep_test_testwakeisnotconfirmedwhilethemodelsleeps",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L155",
+      "target": "internal_runtime_vllm_sleep_test_testsleepneedsarunningunitwithsleepmode",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L194",
+      "target": "internal_runtime_vllm_sleep_test_testasleepingunitisobservedandcountsasreleased",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L23",
+      "target": "runtime_sleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L232",
+      "target": "internal_runtime_vllm_sleep_test_teststartwakesarunningsleeper",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L276",
+      "target": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatdoesnotfit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L338",
+      "target": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatblocksgpucapacity",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L34",
+      "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L72",
+      "target": "internal_runtime_vllm_sleep_test_testsleepmovesthemodeltohostmemory",
       "weight": 1.0
     },
     {
@@ -245699,7 +246816,7 @@
       "relation": "contains",
       "source": "internal_supervisor_catalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L178",
+      "source_location": "L198",
       "target": "supervisor_catalogsettle",
       "weight": 1.0
     },
@@ -245710,7 +246827,7 @@
       "relation": "contains",
       "source": "internal_supervisor_catalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L199",
+      "source_location": "L219",
       "target": "supervisor_retainedtarget",
       "weight": 1.0
     },
@@ -245721,7 +246838,7 @@
       "relation": "contains",
       "source": "internal_supervisor_catalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L248",
+      "source_location": "L268",
       "target": "internal_supervisor_catalog_limiteduniterror",
       "weight": 1.0
     },
@@ -245732,7 +246849,7 @@
       "relation": "contains",
       "source": "internal_supervisor_catalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L257",
+      "source_location": "L277",
       "target": "supervisor_limitchecker",
       "weight": 1.0
     },
@@ -245745,6 +246862,17 @@
       "source_file": "internal/supervisor/catalog.go",
       "source_location": "L32",
       "target": "supervisor_coldreleaseruntime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_supervisor_catalog",
+      "source_file": "internal/supervisor/catalog.go",
+      "source_location": "L62",
+      "target": "supervisor_sleepruntime",
       "weight": 1.0
     },
     {
@@ -249771,6 +250899,28 @@
       "source_file": "internal/supervisor/resource_limits_test.go",
       "source_location": "L671",
       "target": "internal_supervisor_resource_limits_test_testrecovercoldstopslegacyownedretainunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_supervisor_sleep_release_test",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L12",
+      "target": "supervisor_sleepyruntime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_supervisor_sleep_release_test",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L22",
+      "target": "internal_supervisor_sleep_release_test_testreleasesleepsonlytheactivemodelforanothermodel",
       "weight": 1.0
     },
     {
@@ -254783,6 +255933,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "embeds",
+      "source": "supervisor_sleepyruntime",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L13",
+      "target": "internal_supervisor_sleep_release_test_go_fakeruntime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "embeds",
       "source": "supervisor_slowstopruntime",
       "source_file": "internal/supervisor/limit_enforce_test.go",
       "source_location": "L1160",
@@ -258041,7 +259202,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L583",
+      "source_location": "L586",
       "target": "control_catalog_ownedconflictunits",
       "weight": 1.0
     },
@@ -258052,7 +259213,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L598",
+      "source_location": "L601",
       "target": "control_catalog_validateownedconflicts",
       "weight": 1.0
     },
@@ -258899,7 +260060,7 @@
       "relation": "method",
       "source": "internal_runtime_catalog_go_runtime_systemdmanager",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L108",
+      "source_location": "L126",
       "target": "runtime_systemdmanager_healthy",
       "weight": 1.0
     },
@@ -258921,7 +260082,7 @@
       "relation": "method",
       "source": "internal_runtime_catalog_go_runtime_systemdmanager",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L132",
+      "source_location": "L150",
       "target": "runtime_systemdmanager_stop",
       "weight": 1.0
     },
@@ -258954,7 +260115,7 @@
       "relation": "method",
       "source": "internal_runtime_catalog_go_runtime_systemdmanager",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L37",
+      "source_location": "L49",
       "target": "runtime_systemdmanager_releasedfor",
       "weight": 1.0
     },
@@ -258965,7 +260126,7 @@
       "relation": "method",
       "source": "internal_runtime_catalog_go_runtime_systemdmanager",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L42",
+      "source_location": "L55",
       "target": "runtime_systemdmanager_releasedforsetup",
       "weight": 1.0
     },
@@ -258976,7 +260137,7 @@
       "relation": "method",
       "source": "internal_runtime_catalog_go_runtime_systemdmanager",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L50",
+      "source_location": "L63",
       "target": "runtime_systemdmanager_releasedforunchangedlaunches",
       "weight": 1.0
     },
@@ -258987,7 +260148,7 @@
       "relation": "method",
       "source": "internal_runtime_catalog_go_runtime_systemdmanager",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L54",
+      "source_location": "L67",
       "target": "runtime_systemdmanager_releasedfor_7b8d94",
       "weight": 1.0
     },
@@ -258998,7 +260159,7 @@
       "relation": "method",
       "source": "internal_runtime_catalog_go_runtime_systemdmanager",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L68",
+      "source_location": "L81",
       "target": "runtime_systemdmanager_checkreleasedprofile",
       "weight": 1.0
     },
@@ -259713,8 +260874,19 @@
       "relation": "method",
       "source": "internal_runtime_owned_socket_client_go_runtime_systemdmanager",
       "source_file": "internal/runtime/owned_socket_client.go",
-      "source_location": "L81",
+      "source_location": "L110",
       "target": "runtime_systemdmanager_checkawake",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_owned_socket_client_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L85",
+      "target": "runtime_systemdmanager_sleepstatus",
       "weight": 1.0
     },
     {
@@ -260032,7 +261204,18 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L183",
+      "source_location": "L164",
+      "target": "runtime_systemdmanager_startunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_systemd_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/systemd.go",
+      "source_location": "L192",
       "target": "runtime_systemdmanager_prepareprofilestart",
       "weight": 1.0
     },
@@ -260043,7 +261226,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L205",
+      "source_location": "L212",
       "target": "runtime_systemdmanager_stopforrecovery",
       "weight": 1.0
     },
@@ -260054,7 +261237,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L224",
+      "source_location": "L231",
       "target": "runtime_systemdmanager_releasedunit",
       "weight": 1.0
     },
@@ -260065,7 +261248,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L254",
+      "source_location": "L261",
       "target": "runtime_systemdmanager_profileforunit",
       "weight": 1.0
     },
@@ -260076,7 +261259,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L263",
+      "source_location": "L270",
       "target": "runtime_systemdmanager_unitstate",
       "weight": 1.0
     },
@@ -260087,7 +261270,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L278",
+      "source_location": "L285",
       "target": "runtime_systemdmanager_managercgroup",
       "weight": 1.0
     },
@@ -260098,7 +261281,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L306",
+      "source_location": "L313",
       "target": "runtime_systemdmanager_readunitstate",
       "weight": 1.0
     },
@@ -260109,7 +261292,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L329",
+      "source_location": "L336",
       "target": "runtime_systemdmanager_requirestopped",
       "weight": 1.0
     },
@@ -260120,7 +261303,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L351",
+      "source_location": "L358",
       "target": "runtime_systemdmanager_resetstoppedfailure",
       "weight": 1.0
     },
@@ -260131,7 +261314,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L367",
+      "source_location": "L374",
       "target": "runtime_systemdmanager_preparestart",
       "weight": 1.0
     },
@@ -260142,7 +261325,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L377",
+      "source_location": "L384",
       "target": "runtime_systemdmanager_stopunit",
       "weight": 1.0
     },
@@ -260153,7 +261336,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L384",
+      "source_location": "L391",
       "target": "runtime_systemdmanager_runsystemctl",
       "weight": 1.0
     },
@@ -260164,7 +261347,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L392",
+      "source_location": "L399",
       "target": "runtime_systemdmanager_gethealthy",
       "weight": 1.0
     },
@@ -260175,7 +261358,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L400",
+      "source_location": "L407",
       "target": "runtime_systemdmanager_checkhttpresponse",
       "weight": 1.0
     },
@@ -260507,6 +261690,138 @@
       "source_file": "internal/runtime/vendor_dropin_test.go",
       "source_location": "L64",
       "target": "runtime_limitfixture_vendorstep",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L117",
+      "target": "runtime_systemdmanager_wakerunning",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L143",
+      "target": "runtime_systemdmanager_admitstart",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L155",
+      "target": "runtime_systemdmanager_admitonce",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L166",
+      "target": "runtime_systemdmanager_stopsleepunits",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L187",
+      "target": "runtime_systemdmanager_checksleeping",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L198",
+      "target": "runtime_systemdmanager_sleepinggpuuse",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L223",
+      "target": "runtime_systemdmanager_sleepcontrol",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L29",
+      "target": "runtime_systemdmanager_sleepprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L41",
+      "target": "runtime_systemdmanager_runningsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L55",
+      "target": "runtime_systemdmanager_sleep",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L71",
+      "target": "runtime_systemdmanager_sleeping",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L92",
+      "target": "runtime_systemdmanager_wake",
       "weight": 1.0
     },
     {
@@ -267336,7 +268651,7 @@
       "relation": "method",
       "source": "runtime_safehttprequesterror",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L421",
+      "source_location": "L428",
       "target": "runtime_safehttprequesterror_error",
       "weight": 1.0
     },
@@ -267347,7 +268662,7 @@
       "relation": "method",
       "source": "runtime_safehttprequesterror",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L439",
+      "source_location": "L446",
       "target": "runtime_safehttprequesterror_unwrap",
       "weight": 1.0
     },
@@ -267477,9 +268792,20 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "method",
+      "source": "runtime_sleepunit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L65",
+      "target": "runtime_sleepunit_apps",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
       "source": "runtime_snapshot",
       "source_file": "internal/runtime/runtime.go",
-      "source_location": "L19",
+      "source_location": "L24",
       "target": "runtime_snapshot_anyactive",
       "weight": 1.0
     },
@@ -267523,7 +268849,7 @@
       "relation": "method",
       "source": "runtime_systemdconfig",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L441",
+      "source_location": "L448",
       "target": "runtime_systemdconfig_prepareworkloads",
       "weight": 1.0
     },
@@ -267534,7 +268860,7 @@
       "relation": "method",
       "source": "runtime_systemdconfig",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L471",
+      "source_location": "L478",
       "target": "runtime_systemdconfig_measurescapacity",
       "weight": 1.0
     },
@@ -267633,7 +268959,7 @@
       "relation": "method",
       "source": "runtime_workloadobservation",
       "source_file": "internal/runtime/runtime.go",
-      "source_location": "L13",
+      "source_location": "L18",
       "target": "runtime_workloadobservation_running",
       "weight": 1.0
     },
@@ -269613,7 +270939,7 @@
       "relation": "method",
       "source": "supervisor_catalogsettle",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L188",
+      "source_location": "L208",
       "target": "supervisor_catalogsettle_final",
       "weight": 1.0
     },
@@ -269888,7 +271214,7 @@
       "relation": "method",
       "source": "supervisor_limitchecker",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L258",
+      "source_location": "L278",
       "target": "supervisor_limitchecker_verifylaunchlimits",
       "weight": 1.0
     },
@@ -269899,7 +271225,7 @@
       "relation": "method",
       "source": "supervisor_limitchecker",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L259",
+      "source_location": "L279",
       "target": "supervisor_limitchecker_verifylimitprotection",
       "weight": 1.0
     },
@@ -270275,6 +271601,28 @@
       "source_file": "internal/supervisor/ownership_test.go",
       "source_location": "L414",
       "target": "supervisor_shorthandofftimeoutstore_acquireuserexecution",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "supervisor_sleepruntime",
+      "source_file": "internal/supervisor/catalog.go",
+      "source_location": "L63",
+      "target": "supervisor_sleepruntime_sleep",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "supervisor_sleepyruntime",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L17",
+      "target": "supervisor_sleepyruntime_sleep",
       "weight": 1.0
     },
     {
@@ -274942,6 +276290,30 @@
       "confidence_score": 0.75,
       "context": "call",
       "relation": "dispatches_to",
+      "source": "supervisor_sleepruntime_sleep",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L29",
+      "target": "runtime_systemdmanager_sleep",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "context": "call",
+      "relation": "dispatches_to",
+      "source": "supervisor_sleepruntime_sleep",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L12",
+      "target": "supervisor_sleepyruntime_sleep",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "context": "call",
+      "relation": "dispatches_to",
       "source": "supervisor_trainingstopper_signaltraining",
       "source_file": "internal/runtime/training.go",
       "source_location": "L57",
@@ -279072,7 +280444,7 @@
       "relation": "calls",
       "source": "control_catalog_validateownedconflicts",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L609",
+      "source_location": "L612",
       "target": "control_catalog_ownedconflictunits",
       "weight": 1.0
     },
@@ -281054,6 +282426,30 @@
       "source_file": "internal/control/sleep_mode_test.go",
       "source_location": "L14",
       "target": "internal_control_owned_catalog_test_ownedvllmprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_control_sleep_mode_test_testaunitwithsleepmodeisinnoconflictpair",
+      "source_file": "internal/control/sleep_mode_test.go",
+      "source_location": "L100",
+      "target": "control_catalog_ownedconflictunits",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_control_sleep_mode_test_testaunitwithsleepmodeisinnoconflictpair",
+      "source_file": "internal/control/sleep_mode_test.go",
+      "source_location": "L96",
+      "target": "internal_control_state_go_control_workload",
       "weight": 1.0
     },
     {
@@ -305758,6 +307154,66 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L54",
+      "target": "internal_runtime_loaded_sandbox_test_newownedfixturewith",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L59",
+      "target": "runtime_sleepunit_apps",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_testsleepisnotconfirmedwithoutevidence",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L106",
+      "target": "runtime_sleepunit_apps",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_testsleepneedsarunningunitwithsleepmode",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L182",
+      "target": "internal_runtime_loaded_sandbox_test_newownedfixture",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_teststartwakesarunningsleeper",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L268",
+      "target": "internal_runtime_loaded_sandbox_test_newownedfixture",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_sandboxlaunch_launch_new",
       "source_file": "internal/sandboxlaunch/launch.go",
       "source_location": "L49",
@@ -328378,6 +329834,42 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_supervisor_sleep_release_test_testreleasesleepsonlytheactivemodelforanothermodel",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L46",
+      "target": "internal_supervisor_controller_test_openstore",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_supervisor_sleep_release_test_testreleasesleepsonlytheactivemodelforanothermodel",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L46",
+      "target": "internal_supervisor_controller_test_testcontroller",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_supervisor_sleep_release_test_testreleasesleepsonlytheactivemodelforanothermodel",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L51",
+      "target": "internal_supervisor_controller_test_assertcalls",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_supervisor_status_fail_closed_test_teststatuskeepshealthyopenadmissionwhenruntimematches",
       "source_file": "internal/supervisor/status_fail_closed_test.go",
       "source_location": "L75",
@@ -333262,9 +334754,21 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "runtime_sleepunit_apps",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L67",
+      "target": "runtime_gpuprocfixture_add",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "runtime_systemdconfig_prepareworkloads",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L454",
+      "source_location": "L461",
       "target": "internal_runtime_gpu_identity_profilegpuuuid",
       "weight": 1.0
     },
@@ -333276,7 +334780,7 @@
       "relation": "calls",
       "source": "runtime_systemdconfig_prepareworkloads",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L465",
+      "source_location": "L472",
       "target": "runtime_systemdconfig_measurescapacity",
       "weight": 1.0
     },
@@ -333336,8 +334840,20 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_checkreleasedprofile",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L72",
+      "source_location": "L85",
       "target": "internal_runtime_gpu_identity_profilegpuuuid",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "runtime_systemdmanager_checkreleasedprofile",
+      "source_file": "internal/runtime/catalog.go",
+      "source_location": "L99",
+      "target": "internal_runtime_owned_socket_client_sleeplaunch",
       "weight": 1.0
     },
     {
@@ -333456,7 +334972,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_managercgroup",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L286",
+      "source_location": "L293",
       "target": "internal_runtime_cgroup_validatecgroup",
       "weight": 1.0
     },
@@ -333468,7 +334984,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_managercgroup",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L296",
+      "source_location": "L303",
       "target": "internal_runtime_owned_launch_ownedcgroup",
       "weight": 1.0
     },
@@ -333480,7 +334996,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_managercgroup",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L301",
+      "source_location": "L308",
       "target": "internal_runtime_errors_safeerror",
       "weight": 1.0
     },
@@ -333493,6 +335009,18 @@
       "source": "runtime_systemdmanager_nativeready",
       "source_file": "internal/runtime/native_model.go",
       "source_location": "L271",
+      "target": "internal_runtime_owned_socket_client_sleeplaunch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "runtime_systemdmanager_observe_4f4224",
+      "source_file": "internal/runtime/catalog.go",
+      "source_location": "L36",
       "target": "internal_runtime_owned_socket_client_sleeplaunch",
       "weight": 1.0
     },
@@ -333564,7 +335092,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_readunitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L310",
+      "source_location": "L317",
       "target": "internal_runtime_errors_safeerror",
       "weight": 1.0
     },
@@ -333624,7 +335152,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_runsystemctl",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L387",
+      "source_location": "L394",
       "target": "internal_runtime_errors_safeerror",
       "weight": 1.0
     },
@@ -333658,10 +335186,58 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "runtime_systemdmanager_sleepinggpuuse",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L207",
+      "target": "internal_runtime_gpu_processes_gpucheckfailure",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "runtime_systemdmanager_sleepprofile",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L34",
+      "target": "internal_runtime_owned_socket_client_sleeplaunch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "runtime_systemdmanager_slicememoryusage",
       "source_file": "internal/runtime/limit_reserve.go",
       "source_location": "L211",
       "target": "internal_runtime_cgroup_parsecgroupuint",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "runtime_systemdmanager_stopsleepunits",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L169",
+      "target": "internal_runtime_owned_socket_client_sleeplaunch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "runtime_systemdmanager_stopsleepunits",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L180",
+      "target": "internal_runtime_systemd_uniterror",
       "weight": 1.0
     },
     {
@@ -333974,6 +335550,30 @@
       "source_file": "internal/runtime/native_model.go",
       "source_location": "L148",
       "target": "internal_runtime_external_launch_checknativebindingsources",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "runtime_systemdmanager_wakerunning",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L118",
+      "target": "internal_runtime_owned_socket_client_sleeplaunch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "runtime_systemdmanager_wakerunning",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L132",
+      "target": "internal_runtime_systemd_uniterror",
       "weight": 1.0
     },
     {
@@ -336612,7 +338212,7 @@
       "relation": "calls",
       "source": "supervisor_catalogsettle_final",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L189",
+      "source_location": "L209",
       "target": "internal_supervisor_transitions_stabletarget",
       "weight": 1.0
     },
@@ -336624,7 +338224,7 @@
       "relation": "calls",
       "source": "supervisor_catalogsettle_final",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L191",
+      "source_location": "L211",
       "target": "internal_supervisor_controller_closedreconciling",
       "weight": 1.0
     },
@@ -336900,7 +338500,7 @@
       "relation": "calls",
       "source": "supervisor_controller_observeforreconciliation",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L164",
+      "source_location": "L184",
       "target": "supervisor_controller_observe",
       "weight": 1.0
     },
@@ -336936,20 +338536,8 @@
       "relation": "calls",
       "source": "supervisor_controller_reconcilecatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L115",
+      "source_location": "L135",
       "target": "supervisor_controller_latchobservationfailure",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "supervisor_controller_reconcilecatalog",
-      "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L118",
-      "target": "supervisor_controller_beginrecovery",
       "weight": 1.0
     },
     {
@@ -336961,6 +338549,18 @@
       "source": "supervisor_controller_reconcilecatalog",
       "source_file": "internal/supervisor/catalog.go",
       "source_location": "L138",
+      "target": "supervisor_controller_beginrecovery",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "supervisor_controller_reconcilecatalog",
+      "source_file": "internal/supervisor/catalog.go",
+      "source_location": "L158",
       "target": "internal_supervisor_limit_remedy_limitremedy",
       "weight": 1.0
     },
@@ -336972,7 +338572,7 @@
       "relation": "calls",
       "source": "supervisor_controller_reconcilecatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L282",
+      "source_location": "L302",
       "target": "supervisor_controller_latchobservationfailure",
       "weight": 1.0
     },
@@ -336984,7 +338584,7 @@
       "relation": "calls",
       "source": "supervisor_controller_reconcilecatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L285",
+      "source_location": "L305",
       "target": "supervisor_controller_checkready",
       "weight": 1.0
     },
@@ -336996,7 +338596,7 @@
       "relation": "calls",
       "source": "supervisor_controller_reconcilecatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L291",
+      "source_location": "L311",
       "target": "supervisor_controller_enterreconciliation",
       "weight": 1.0
     },
@@ -337008,7 +338608,7 @@
       "relation": "calls",
       "source": "supervisor_controller_reconcilecatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L296",
+      "source_location": "L316",
       "target": "supervisor_controller_waitforwork",
       "weight": 1.0
     },
@@ -337020,7 +338620,7 @@
       "relation": "calls",
       "source": "supervisor_controller_reconcilecatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L305",
+      "source_location": "L325",
       "target": "supervisor_controller_waitready",
       "weight": 1.0
     },
@@ -337032,7 +338632,7 @@
       "relation": "calls",
       "source": "supervisor_controller_reconcilecatalogtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L310",
+      "source_location": "L330",
       "target": "supervisor_catalogsettle_final",
       "weight": 1.0
     },
@@ -337128,7 +338728,7 @@
       "relation": "calls",
       "source": "supervisor_controller_rollbackcatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L93",
+      "source_location": "L113",
       "target": "supervisor_controller_effect",
       "weight": 1.0
     },
@@ -337140,7 +338740,7 @@
       "relation": "calls",
       "source": "supervisor_controller_rollbackcatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L97",
+      "source_location": "L117",
       "target": "supervisor_controller_waitready",
       "weight": 1.0
     },
@@ -337176,7 +338776,7 @@
       "relation": "calls",
       "source": "supervisor_controller_settlecatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L153",
+      "source_location": "L173",
       "target": "internal_supervisor_limit_remedy_limitremedy",
       "weight": 1.0
     },
@@ -337260,7 +338860,7 @@
       "relation": "calls",
       "source": "supervisor_controller_stopfailedlimits",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L329",
+      "source_location": "L349",
       "target": "supervisor_controller_runaction",
       "weight": 1.0
     },
@@ -337284,7 +338884,7 @@
       "relation": "calls",
       "source": "supervisor_controller_stopopposingcatalog",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L335",
+      "source_location": "L355",
       "target": "supervisor_controller_runaction",
       "weight": 1.0
     },
@@ -337344,7 +338944,7 @@
       "relation": "calls",
       "source": "supervisor_controller_unloadcatalogcold",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L69",
+      "source_location": "L89",
       "target": "supervisor_controller_effect",
       "weight": 1.0
     },
@@ -337380,7 +338980,7 @@
       "relation": "calls",
       "source": "supervisor_controller_waitcoldreleasedfor",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L77",
+      "source_location": "L97",
       "target": "supervisor_controller_polluntil",
       "weight": 1.0
     },
@@ -338502,10 +340102,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "7c21017fe116c0ee8d225b231ebb85ad5469ea1cff1657ca53c4b9047378cef8",
+    "content_sha256": "94d61d05889c0f8dcdf6dde88724f6ced35115a5f7d378e1af7505d0ed8d43da",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "afa8d2802457f5689713face5e029345fd412c66c5a08b526a25348ace19d5da",
+    "source_sha256": "026b7604f3a159a4bdc27bd880b0ea0b9f79db5597d0adf3fb8fbcbec062e149",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -339641,7 +341241,7 @@
       "label": "SystemdManager",
       "norm_label": "systemdmanager",
       "source_file": "internal/runtime/owned_socket_client.go",
-      "source_location": "L81"
+      "source_location": "L85"
     },
     {
       "_callable": true,
@@ -339750,6 +341350,18 @@
       "norm_label": "limitfixture",
       "source_file": "internal/runtime/vendor_dropin_test.go",
       "source_location": "L45"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_go_runtime_systemdmanager",
+      "label": "SystemdManager",
+      "norm_label": "systemdmanager",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L29"
     },
     {
       "_callable": true,
@@ -343397,7 +345009,7 @@
       "label": "safeHTTPRequestError",
       "norm_label": "safehttprequesterror",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L417"
+      "source_location": "L424"
     },
     {
       "_callable": true,
@@ -343453,6 +345065,18 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "runtime_sleepunit",
+      "label": "sleepUnit",
+      "norm_label": "sleepunit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L23"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "runtime_slicememory",
       "label": "sliceMemory",
       "norm_label": "slicememory",
@@ -343469,7 +345093,7 @@
       "label": "Snapshot",
       "norm_label": "snapshot",
       "source_file": "internal/runtime/runtime.go",
-      "source_location": "L15"
+      "source_location": "L20"
     },
     {
       "_callable": true,
@@ -343529,7 +345153,7 @@
       "label": "systemdUnitState",
       "norm_label": "systemdunitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L247"
+      "source_location": "L254"
     },
     {
       "_callable": true,
@@ -344749,7 +346373,7 @@
       "label": "catalogSettle",
       "norm_label": "catalogsettle",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L178"
+      "source_location": "L198"
     },
     {
       "_callable": true,
@@ -344945,7 +346569,7 @@
       },
       "norm_label": "limitchecker",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L257"
+      "source_location": "L277"
     },
     {
       "_callable": true,
@@ -345189,7 +346813,7 @@
       "label": "retainedTarget",
       "norm_label": "retainedtarget",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L199"
+      "source_location": "L219"
     },
     {
       "_callable": true,
@@ -345226,6 +346850,34 @@
       "norm_label": "shorthandofftimeoutstore",
       "source_file": "internal/supervisor/ownership_test.go",
       "source_location": "L410"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "supervisor_sleepruntime",
+      "label": "sleepRuntime",
+      "metadata": {
+        "kind": "interface",
+        "language": "go"
+      },
+      "norm_label": "sleepruntime",
+      "source_file": "internal/supervisor/catalog.go",
+      "source_location": "L62"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "supervisor_sleepyruntime",
+      "label": "sleepyRuntime",
+      "norm_label": "sleepyruntime",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L12"
     },
     {
       "_callable": true,
@@ -355671,7 +357323,7 @@
       "label": ".OwnedConflictUnits()",
       "norm_label": ".ownedconflictunits()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L583"
+      "source_location": "L586"
     },
     {
       "_callable": true,
@@ -355704,7 +357356,7 @@
       "label": ".validateOwnedConflicts()",
       "norm_label": ".validateownedconflicts()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L598"
+      "source_location": "L601"
     },
     {
       "_callable": true,
@@ -356914,7 +358566,7 @@
       "label": "ValidOwnedConflicts()",
       "norm_label": "validownedconflicts()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L619"
+      "source_location": "L622"
     },
     {
       "_callable": true,
@@ -357905,6 +359557,17 @@
       "norm_label": "sleepprofile()",
       "source_file": "internal/control/sleep_mode_test.go",
       "source_location": "L13"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_control_sleep_mode_test_testaunitwithsleepmodeisinnoconflictpair",
+      "label": "TestAUnitWithSleepModeIsInNoConflictPair()",
+      "norm_label": "testaunitwithsleepmodeisinnoconflictpair()",
+      "source_file": "internal/control/sleep_mode_test.go",
+      "source_location": "L94"
     },
     {
       "_callable": true,
@@ -368629,7 +370292,7 @@
       "label": "launchSourceReplaced()",
       "norm_label": "launchsourcereplaced()",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L89"
+      "source_location": "L107"
     },
     {
       "_callable": true,
@@ -368662,7 +370325,7 @@
       "label": "validObservedUnit()",
       "norm_label": "validobservedunit()",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L161"
+      "source_location": "L179"
     },
     {
       "_callable": true,
@@ -376769,7 +378432,7 @@
       "label": "UnitError()",
       "norm_label": "uniterror()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L200"
+      "source_location": "L207"
     },
     {
       "_callable": true,
@@ -377716,6 +379379,105 @@
       "norm_label": "worseverdict()",
       "source_file": "internal/runtime/vendor_dropin.go",
       "source_location": "L489"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "label": "newSleepUnit()",
+      "norm_label": "newsleepunit()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L34"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatblocksgpucapacity",
+      "label": "TestAdmissionStopsASleeperThatBlocksGPUCapacity()",
+      "norm_label": "testadmissionstopsasleeperthatblocksgpucapacity()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L338"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatdoesnotfit",
+      "label": "TestAdmissionStopsASleeperThatDoesNotFit()",
+      "norm_label": "testadmissionstopsasleeperthatdoesnotfit()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L276"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_testasleepingunitisobservedandcountsasreleased",
+      "label": "TestASleepingUnitIsObservedAndCountsAsReleased()",
+      "norm_label": "testasleepingunitisobservedandcountsasreleased()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L194"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_testsleepisnotconfirmedwithoutevidence",
+      "label": "TestSleepIsNotConfirmedWithoutEvidence()",
+      "norm_label": "testsleepisnotconfirmedwithoutevidence()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L100"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_testsleepmovesthemodeltohostmemory",
+      "label": "TestSleepMovesTheModelToHostMemory()",
+      "norm_label": "testsleepmovesthemodeltohostmemory()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L72"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_testsleepneedsarunningunitwithsleepmode",
+      "label": "TestSleepNeedsARunningUnitWithSleepMode()",
+      "norm_label": "testsleepneedsarunningunitwithsleepmode()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L155"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_teststartwakesarunningsleeper",
+      "label": "TestStartWakesARunningSleeper()",
+      "norm_label": "teststartwakesarunningsleeper()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L232"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_testwakeisnotconfirmedwhilethemodelsleeps",
+      "label": "TestWakeIsNotConfirmedWhileTheModelSleeps()",
+      "norm_label": "testwakeisnotconfirmedwhilethemodelsleeps()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L135"
     },
     {
       "_callable": true,
@@ -391531,7 +393293,7 @@
       "label": "limitedUnitError()",
       "norm_label": "limiteduniterror()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L248"
+      "source_location": "L268"
     },
     {
       "_callable": true,
@@ -394766,6 +396528,17 @@
       "norm_label": "transientafterrejection()",
       "source_file": "internal/supervisor/resource_limits_test.go",
       "source_location": "L428"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_supervisor_sleep_release_test_testreleasesleepsonlytheactivemodelforanothermodel",
+      "label": "TestReleaseSleepsOnlyTheActiveModelForAnotherModel()",
+      "norm_label": "testreleasesleepsonlytheactivemodelforanothermodel()",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L22"
     },
     {
       "_callable": true,
@@ -400793,7 +402566,7 @@
       "label": ".Error()",
       "norm_label": ".error()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L421"
+      "source_location": "L428"
     },
     {
       "_callable": true,
@@ -400804,7 +402577,7 @@
       "label": ".Unwrap()",
       "norm_label": ".unwrap()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L439"
+      "source_location": "L446"
     },
     {
       "_callable": true,
@@ -400932,11 +402705,22 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "runtime_sleepunit_apps",
+      "label": ".apps()",
+      "norm_label": ".apps()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L65"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "runtime_snapshot_anyactive",
       "label": ".AnyActive()",
       "norm_label": ".anyactive()",
       "source_file": "internal/runtime/runtime.go",
-      "source_location": "L19"
+      "source_location": "L24"
     },
     {
       "_callable": true,
@@ -400980,7 +402764,7 @@
       "label": ".measuresCapacity()",
       "norm_label": ".measurescapacity()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L471"
+      "source_location": "L478"
     },
     {
       "_callable": true,
@@ -400991,7 +402775,7 @@
       "label": ".prepareWorkloads()",
       "norm_label": ".prepareworkloads()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L441"
+      "source_location": "L448"
     },
     {
       "_callable": true,
@@ -401020,6 +402804,28 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "runtime_systemdmanager_admitonce",
+      "label": ".admitOnce()",
+      "norm_label": ".admitonce()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L155"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_systemdmanager_admitstart",
+      "label": ".admitStart()",
+      "norm_label": ".admitstart()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L143"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "runtime_systemdmanager_capacity",
       "label": ".capacity()",
       "norm_label": ".capacity()",
@@ -401035,7 +402841,7 @@
       "label": ".checkAwake()",
       "norm_label": ".checkawake()",
       "source_file": "internal/runtime/owned_socket_client.go",
-      "source_location": "L81"
+      "source_location": "L110"
     },
     {
       "_callable": true,
@@ -401068,7 +402874,7 @@
       "label": ".checkHTTPResponse()",
       "norm_label": ".checkhttpresponse()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L400"
+      "source_location": "L407"
     },
     {
       "_callable": true,
@@ -401101,7 +402907,18 @@
       "label": ".checkReleasedProfile()",
       "norm_label": ".checkreleasedprofile()",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L68"
+      "source_location": "L81"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_systemdmanager_checksleeping",
+      "label": ".checkSleeping()",
+      "norm_label": ".checksleeping()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L187"
     },
     {
       "_callable": true,
@@ -401288,7 +403105,7 @@
       "label": ".getHealthy()",
       "norm_label": ".gethealthy()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L392"
+      "source_location": "L399"
     },
     {
       "_callable": true,
@@ -401354,7 +403171,7 @@
       "label": ".Healthy()",
       "norm_label": ".healthy()",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L108"
+      "source_location": "L126"
     },
     {
       "_callable": true,
@@ -401453,7 +403270,7 @@
       "label": ".managerCgroup()",
       "norm_label": ".managercgroup()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L278"
+      "source_location": "L285"
     },
     {
       "_callable": true,
@@ -401662,7 +403479,7 @@
       "label": ".prepareProfileStart()",
       "norm_label": ".prepareprofilestart()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L183"
+      "source_location": "L192"
     },
     {
       "_callable": true,
@@ -401673,7 +403490,7 @@
       "label": ".prepareStart()",
       "norm_label": ".preparestart()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L367"
+      "source_location": "L374"
     },
     {
       "_callable": true,
@@ -401684,7 +403501,7 @@
       "label": ".profileForUnit()",
       "norm_label": ".profileforunit()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L254"
+      "source_location": "L261"
     },
     {
       "_callable": true,
@@ -401772,7 +403589,7 @@
       "label": ".readUnitState()",
       "norm_label": ".readunitstate()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L306"
+      "source_location": "L313"
     },
     {
       "_callable": true,
@@ -401794,7 +403611,7 @@
       "label": ".ReleasedFor()",
       "norm_label": ".releasedfor()",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L37"
+      "source_location": "L49"
     },
     {
       "_callable": true,
@@ -401805,7 +403622,7 @@
       "label": ".releasedFor()",
       "norm_label": ".releasedfor()",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L54"
+      "source_location": "L67"
     },
     {
       "_callable": true,
@@ -401816,7 +403633,7 @@
       "label": ".ReleasedForSetup()",
       "norm_label": ".releasedforsetup()",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L42"
+      "source_location": "L55"
     },
     {
       "_callable": true,
@@ -401827,7 +403644,7 @@
       "label": ".ReleasedForUnchangedLaunches()",
       "norm_label": ".releasedforunchangedlaunches()",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L50"
+      "source_location": "L63"
     },
     {
       "_callable": true,
@@ -401838,7 +403655,7 @@
       "label": ".releasedUnit()",
       "norm_label": ".releasedunit()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L224"
+      "source_location": "L231"
     },
     {
       "_callable": true,
@@ -401882,7 +403699,7 @@
       "label": ".requireStopped()",
       "norm_label": ".requirestopped()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L329"
+      "source_location": "L336"
     },
     {
       "_callable": true,
@@ -401904,7 +403721,7 @@
       "label": ".resetStoppedFailure()",
       "norm_label": ".resetstoppedfailure()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L351"
+      "source_location": "L358"
     },
     {
       "_callable": true,
@@ -401933,6 +403750,17 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "runtime_systemdmanager_runningsleepunit",
+      "label": ".runningSleepUnit()",
+      "norm_label": ".runningsleepunit()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L41"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "runtime_systemdmanager_runpackagecommand",
       "label": ".runPackageCommand()",
       "norm_label": ".runpackagecommand()",
@@ -401948,7 +403776,7 @@
       "label": ".runSystemctl()",
       "norm_label": ".runsystemctl()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L384"
+      "source_location": "L391"
     },
     {
       "_callable": true,
@@ -401982,6 +403810,72 @@
       "norm_label": ".signaltraining()",
       "source_file": "internal/runtime/training.go",
       "source_location": "L394"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_systemdmanager_sleep",
+      "label": ".Sleep()",
+      "norm_label": ".sleep()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L55"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_systemdmanager_sleepcontrol",
+      "label": ".sleepControl()",
+      "norm_label": ".sleepcontrol()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L223"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_systemdmanager_sleeping",
+      "label": ".Sleeping()",
+      "norm_label": ".sleeping()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L71"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_systemdmanager_sleepinggpuuse",
+      "label": ".sleepingGPUUse()",
+      "norm_label": ".sleepinggpuuse()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L198"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_systemdmanager_sleepprofile",
+      "label": ".sleepProfile()",
+      "norm_label": ".sleepprofile()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L29"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_systemdmanager_sleepstatus",
+      "label": ".sleepStatus()",
+      "norm_label": ".sleepstatus()",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L85"
     },
     {
       "_callable": true,
@@ -402032,6 +403926,17 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "runtime_systemdmanager_startunit",
+      "label": ".startUnit()",
+      "norm_label": ".startunit()",
+      "source_file": "internal/runtime/systemd.go",
+      "source_location": "L164"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "runtime_systemdmanager_stepvendordropin",
       "label": ".stepVendorDropIn()",
       "norm_label": ".stepvendordropin()",
@@ -402047,7 +403952,7 @@
       "label": ".Stop()",
       "norm_label": ".stop()",
       "source_file": "internal/runtime/catalog.go",
-      "source_location": "L132"
+      "source_location": "L150"
     },
     {
       "_callable": true,
@@ -402058,7 +403963,18 @@
       "label": ".StopForRecovery()",
       "norm_label": ".stopforrecovery()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L205"
+      "source_location": "L212"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_systemdmanager_stopsleepunits",
+      "label": ".stopSleepUnits()",
+      "norm_label": ".stopsleepunits()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L166"
     },
     {
       "_callable": true,
@@ -402080,7 +403996,7 @@
       "label": ".stopUnit()",
       "norm_label": ".stopunit()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L377"
+      "source_location": "L384"
     },
     {
       "_callable": true,
@@ -402190,7 +404106,7 @@
       "label": ".unitState()",
       "norm_label": ".unitstate()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L263"
+      "source_location": "L270"
     },
     {
       "_callable": true,
@@ -402395,6 +404311,28 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "runtime_systemdmanager_wake",
+      "label": ".Wake()",
+      "norm_label": ".wake()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L92"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_systemdmanager_wakerunning",
+      "label": ".wakeRunning()",
+      "norm_label": ".wakerunning()",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L117"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "runtime_temporaryunitrunner_run",
       "label": ".Run()",
       "norm_label": ".run()",
@@ -402487,7 +404425,7 @@
       "label": ".Running()",
       "norm_label": ".running()",
       "source_file": "internal/runtime/runtime.go",
-      "source_location": "L13"
+      "source_location": "L18"
     },
     {
       "_callable": true,
@@ -405875,7 +407813,7 @@
       "label": ".final()",
       "norm_label": ".final()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L188"
+      "source_location": "L208"
     },
     {
       "_callable": true,
@@ -405974,7 +407912,7 @@
       "label": ".checkRetainedLimits()",
       "norm_label": ".checkretainedlimits()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L238"
+      "source_location": "L258"
     },
     {
       "_callable": true,
@@ -406304,7 +408242,7 @@
       "label": ".observeForReconciliation()",
       "norm_label": ".observeforreconciliation()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L158"
+      "source_location": "L178"
     },
     {
       "_callable": true,
@@ -406414,7 +408352,7 @@
       "label": ".reconcileCatalog()",
       "norm_label": ".reconcilecatalog()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L99"
+      "source_location": "L119"
     },
     {
       "_callable": true,
@@ -406425,7 +408363,7 @@
       "label": ".reconcileCatalogTarget()",
       "norm_label": ".reconcilecatalogtarget()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L273"
+      "source_location": "L293"
     },
     {
       "_callable": true,
@@ -406564,6 +408502,17 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "supervisor_controller_release",
+      "label": ".release()",
+      "norm_label": ".release()",
+      "source_file": "internal/supervisor/catalog.go",
+      "source_location": "L70"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "supervisor_controller_released",
       "label": ".released()",
       "norm_label": ".released()",
@@ -406612,7 +408561,7 @@
       "label": ".retainedCatalogTarget()",
       "norm_label": ".retainedcatalogtarget()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L204"
+      "source_location": "L224"
     },
     {
       "_callable": true,
@@ -406634,7 +408583,7 @@
       "label": ".rollbackCatalog()",
       "norm_label": ".rollbackcatalog()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L87"
+      "source_location": "L107"
     },
     {
       "_callable": true,
@@ -406656,7 +408605,7 @@
       "label": ".runLimitProbe()",
       "norm_label": ".runlimitprobe()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L263"
+      "source_location": "L283"
     },
     {
       "_callable": true,
@@ -406689,7 +408638,7 @@
       "label": ".settleCatalog()",
       "norm_label": ".settlecatalog()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L146"
+      "source_location": "L166"
     },
     {
       "_callable": true,
@@ -406766,7 +408715,7 @@
       "label": ".stopFailedLimits()",
       "norm_label": ".stopfailedlimits()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L323"
+      "source_location": "L343"
     },
     {
       "_callable": true,
@@ -406799,7 +408748,7 @@
       "label": ".stopOpposingCatalog()",
       "norm_label": ".stopopposingcatalog()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L332"
+      "source_location": "L352"
     },
     {
       "_callable": true,
@@ -406953,7 +408902,7 @@
       "label": ".unloadCatalogCold()",
       "norm_label": ".unloadcatalogcold()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L60"
+      "source_location": "L80"
     },
     {
       "_callable": true,
@@ -406975,7 +408924,7 @@
       "label": ".waitColdReleasedFor()",
       "norm_label": ".waitcoldreleasedfor()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L76"
+      "source_location": "L96"
     },
     {
       "_callable": true,
@@ -408043,6 +409992,17 @@
       "norm_label": ".acquireuserexecution()",
       "source_file": "internal/supervisor/ownership_test.go",
       "source_location": "L414"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "supervisor_sleepyruntime_sleep",
+      "label": ".Sleep()",
+      "norm_label": ".sleep()",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L17"
     },
     {
       "_callable": true,
@@ -413528,6 +415488,23 @@
       "label": "owned_socket_client_test.go",
       "norm_label": "owned_socket_client_test.go",
       "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L1"
+    },
+    {
+      "_go_fields": {
+        "runtime_sleepunit": {
+          "m": "SystemdManager",
+          "proc": "gpuProcFixture",
+          "r": "fakeRunner"
+        }
+      },
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test",
+      "label": "vllm_sleep_test.go",
+      "norm_label": "vllm_sleep_test.go",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
       "source_location": "L1"
     },
     {
@@ -421060,6 +423037,26 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_runtime_vllm_sleep",
+      "label": "vllm_sleep.go",
+      "norm_label": "vllm_sleep.go",
+      "source_file": "internal/runtime/vllm_sleep.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_go_systemdmanager",
+      "label": "SystemdManager",
+      "norm_label": "systemdmanager",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_sandboxlaunch_launch_go_system",
       "label": "system",
       "norm_label": "system",
@@ -423740,6 +425737,26 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_supervisor_sleep_release_test",
+      "label": "sleep_release_test.go",
+      "norm_label": "sleep_release_test.go",
+      "source_file": "internal/supervisor/sleep_release_test.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_supervisor_sleep_release_test_go_fakeruntime",
+      "label": "fakeRuntime",
+      "norm_label": "fakeruntime",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_supervisor_status",
       "label": "supervisor/status.go",
       "norm_label": "supervisor/status.go",
@@ -424284,7 +426301,7 @@
       "label": ".VerifyLaunchLimits()",
       "norm_label": ".verifylaunchlimits()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L258"
+      "source_location": "L278"
     },
     {
       "_origin": "ast",
@@ -424294,7 +426311,7 @@
       "label": ".VerifyLimitProtection()",
       "norm_label": ".verifylimitprotection()",
       "source_file": "internal/supervisor/catalog.go",
-      "source_location": "L259"
+      "source_location": "L279"
     },
     {
       "_origin": "ast",
@@ -424395,6 +426412,16 @@
       "norm_label": ".stopforrecovery()",
       "source_file": "internal/supervisor/controller.go",
       "source_location": "L45"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "supervisor_sleepruntime_sleep",
+      "label": ".Sleep()",
+      "norm_label": ".sleep()",
+      "source_file": "internal/supervisor/catalog.go",
+      "source_location": "L63"
     },
     {
       "_origin": "ast",
