@@ -78,4 +78,4 @@ The test ran with the installed release, the installed proxy and the deployment 
 | Qwen4-35B-A3B NVFP4 | `qwen4`, `qwen4` | 123 s | 1.2 s | 0.3 s | Pass |
 | Muse Glimmer 1.5 30B NVFP4 | `muse_glimmer`, `muse_glimmer` | 113 s | 11.5 s | 2.7 s | Pass |
 
-Each run had zero unfinished requests before and after the test. Each switch to Idle took 1 second. This is one run for each model, thus it does not show how frequently a turn fails.
+Each run had zero unfinished requests before and after the test. Each switch to Idle took 1 second. This is one run for each model, thus it does not show how often a turn fails.
