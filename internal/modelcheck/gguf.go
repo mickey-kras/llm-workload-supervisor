@@ -368,14 +368,8 @@ func GGUFLaunch(ctx context.Context, root string) (GGUFLaunchFiles, error) {
 // ggufLaunchTemplate returns the template text of the launch, or the
 // reason that the folder has no usable one.
 func ggufLaunchTemplate(ctx context.Context, root string, found GGUFLaunchFiles) (string, string, error) {
-	if found.Sidecar {
-		raw, err := readSmallFile(filepath.Join(root, compatTemplate), MaxTemplateBytes)
-		if err != nil {
-			return "", ReasonTemplateTooLarge, nil
-		}
-		text, _, reason := templateText(compatTemplate, raw)
-		return text, reason, nil
-	}
+	// The metadata of the GGUF file must be readable also when a template
+	// file supplies the template, as in the model check.
 	path := filepath.Join(root, found.File)
 	stat, err := statPath(path)
 	if err != nil {
@@ -387,6 +381,16 @@ func ggufLaunchTemplate(ctx context.Context, root string, found GGUFLaunchFiles)
 		return "", "", ctx.Err()
 	case err != nil:
 		return "", ReasonInvalidGGUF, nil
+	}
+	if found.Sidecar {
+		raw, err := readSmallFile(filepath.Join(root, compatTemplate), MaxTemplateBytes)
+		if err != nil {
+			return "", ReasonTemplateTooLarge, nil
+		}
+		text, _, reason := templateText(compatTemplate, raw)
+		return text, reason, nil
+	}
+	switch {
 	case !ok:
 		return "", ReasonNoTemplate, nil
 	case len(text) > MaxTemplateBytes:

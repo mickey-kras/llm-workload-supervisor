@@ -257,15 +257,16 @@ func TestGGUFLaunchReadsTheFileAndTheTemplatePin(t *testing.T) {
 		files  map[string]string
 		reason string
 	}{
-		"no GGUF file":               {map[string]string{"chat_template.jinja": "{{ messages }}"}, ReasonNoGGUF},
-		"two GGUF files":             {map[string]string{"a.gguf": valid, "mmproj.gguf": valid}, ReasonSeveralGGUF},
-		"safetensors beside":         {map[string]string{"a.gguf": valid, "model.safetensors": "w"}, ReasonMixedWeights},
-		"no template":                {map[string]string{"a.gguf": ggufModel("")}, ReasonNoTemplate},
-		"file that is no GGUF":       {map[string]string{"a.gguf": "not a GGUF file"}, ReasonInvalidGGUF},
-		"long template file":         {map[string]string{"a.gguf": valid, "chat_template.jinja": long}, ReasonTemplateTooLarge},
-		"long template in the file":  {map[string]string{"a.gguf": ggufModel(long)}, ReasonTemplateTooLarge},
-		"empty template file":        {map[string]string{"a.gguf": valid, "chat_template.jinja": ""}, ReasonTemplateInvalid},
-		"template that is not UTF-8": {map[string]string{"a.gguf": ggufModel("\xff\xfe")}, ReasonTemplateInvalid},
+		"no GGUF file":         {map[string]string{"chat_template.jinja": "{{ messages }}"}, ReasonNoGGUF},
+		"two GGUF files":       {map[string]string{"a.gguf": valid, "mmproj.gguf": valid}, ReasonSeveralGGUF},
+		"safetensors beside":   {map[string]string{"a.gguf": valid, "model.safetensors": "w"}, ReasonMixedWeights},
+		"no template":          {map[string]string{"a.gguf": ggufModel("")}, ReasonNoTemplate},
+		"file that is no GGUF": {map[string]string{"a.gguf": "not a GGUF file"}, ReasonInvalidGGUF},
+		"file that is no GGUF beside a template file": {map[string]string{"a.gguf": "not a GGUF file", "chat_template.jinja": "{{ messages }}"}, ReasonInvalidGGUF},
+		"long template file":                          {map[string]string{"a.gguf": valid, "chat_template.jinja": long}, ReasonTemplateTooLarge},
+		"long template in the file":                   {map[string]string{"a.gguf": ggufModel(long)}, ReasonTemplateTooLarge},
+		"empty template file":                         {map[string]string{"a.gguf": valid, "chat_template.jinja": ""}, ReasonTemplateInvalid},
+		"template that is not UTF-8":                  {map[string]string{"a.gguf": ggufModel("\xff\xfe")}, ReasonTemplateInvalid},
 	}
 	for name, c := range refused {
 		root := writeModel(t, c.files)
