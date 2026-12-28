@@ -30,17 +30,30 @@ func (m *SystemdManager) observe(ctx context.Context, recovering bool) (Snapshot
 		if !validObservedUnit(st, p.Trainer != nil, recovering) {
 			return Snapshot{}, fmt.Errorf("%s is neither running nor stopped", p.Unit)
 		}
-		s.Workloads[p.ID] = WorkloadObservation{Active: st.active == "active", Exclusive: p.Adapter != control.AdapterMediaUnload}
+		observed := WorkloadObservation{Active: st.active == "active", Exclusive: p.Adapter != control.AdapterMediaUnload}
+		// A sleep state that is not confirmed leaves the unit active, and
+		// the supervisor then stops it as a second active workload.
+		if observed.Active && sleepLaunch(p.NativeModel) {
+			if sleeping, err := m.Sleeping(ctx, p.ID); err == nil && sleeping {
+				observed.Active, observed.Sleeping = false, true
+			}
+		}
+		s.Workloads[p.ID] = observed
 	}
 	return s, nil
 }
+
+// ReleasedFor requires that each other workload released the GPU for
+// target. For an inference target, a unit whose model sleeps counts as
+// released: see Sleeping. For Idle and for a trainer, each unit is stopped.
 func (m *SystemdManager) ReleasedFor(ctx context.Context, target control.Workload) error {
-	return m.releasedFor(ctx, target, nil)
+	p, _ := m.config.Catalog.Profile(target)
+	return m.releasedFor(ctx, target, nil, target != control.WorkloadIdle && p.Trainer == nil)
 }
 
 // ReleasedForSetup requires stopped units before setup changes their definitions.
 func (m *SystemdManager) ReleasedForSetup(ctx context.Context, target control.Workload) error {
-	return m.releasedFor(ctx, target, nil)
+	return m.releasedFor(ctx, target, nil, false)
 }
 
 // ReleasedForUnchangedLaunches rechecks accepted workloads during setup. Only
@@ -48,24 +61,24 @@ func (m *SystemdManager) ReleasedForSetup(ctx context.Context, target control.Wo
 // separately verify and prove release of the replacement catalog before
 // calling this method.
 func (m *SystemdManager) ReleasedForUnchangedLaunches(ctx context.Context, target control.Workload, replaced map[string]bool) error {
-	return m.releasedFor(ctx, target, replaced)
+	return m.releasedFor(ctx, target, replaced, false)
 }
 
-func (m *SystemdManager) releasedFor(ctx context.Context, target control.Workload, replaced map[string]bool) error {
+func (m *SystemdManager) releasedFor(ctx context.Context, target control.Workload, replaced map[string]bool, sleepers bool) error {
 	if target != control.WorkloadIdle {
 		if _, ok := m.config.Catalog.Profile(target); !ok {
 			return errors.New("unconfigured release target")
 		}
 	}
 	for _, p := range m.config.Catalog.Profiles {
-		if err := m.checkReleasedProfile(ctx, p, target, replaced); err != nil {
+		if err := m.checkReleasedProfile(ctx, p, target, replaced, sleepers); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func (m *SystemdManager) checkReleasedProfile(ctx context.Context, p control.WorkloadProfile, target control.Workload, replaced map[string]bool) error {
+func (m *SystemdManager) checkReleasedProfile(ctx context.Context, p control.WorkloadProfile, target control.Workload, replaced map[string]bool, sleepers bool) error {
 	if launchSourceReplaced(p, replaced) {
 		return nil
 	}
@@ -82,6 +95,11 @@ func (m *SystemdManager) checkReleasedProfile(ctx context.Context, p control.Wor
 	}
 	if p.ID == target {
 		return nil
+	}
+	if sleepers && sleepLaunch(p.NativeModel) {
+		if sleeping, err := m.Sleeping(ctx, p.ID); err == nil && sleeping {
+			return nil
+		}
 	}
 	return m.releasedUnit(ctx, p.Unit, p.Cgroup, p.Adapter == control.AdapterMediaUnload)
 }

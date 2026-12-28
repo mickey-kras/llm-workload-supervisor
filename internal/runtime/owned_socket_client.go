@@ -76,27 +76,41 @@ func withOwnedSockets(client *http.Client, catalog *control.Catalog) (*http.Clie
 	return &routed, nil
 }
 
-// checkAwake requires that the vLLM of a launch with sleep mode holds its
-// weights on the GPU. A reply that does not say so counts as sleeping.
-func (m *SystemdManager) checkAwake(ctx context.Context, n control.NativeModel) error {
+// errSleepStatusUnknown reports an answer of /is_sleeping that does not
+// state the sleep status.
+var errSleepStatusUnknown = errors.New("the sleep status is unknown")
+
+// sleepStatus reads whether the vLLM of a launch with sleep mode holds its
+// weights in host memory.
+func (m *SystemdManager) sleepStatus(ctx context.Context, n control.NativeModel) (bool, error) {
 	request, err := http.NewRequestWithContext(ctx, http.MethodGet, n.Endpoint+"/is_sleeping", nil)
 	if err != nil {
-		return err
+		return false, err
 	}
 	response, err := m.client.Do(request)
 	if err != nil {
-		return &safeHTTPRequestError{cause: err}
+		return false, &safeHTTPRequestError{cause: err}
 	}
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusOK {
-		return fmt.Errorf("sleep status %d", response.StatusCode)
+		return false, fmt.Errorf("sleep status %d", response.StatusCode)
 	}
 	var status struct {
 		Sleeping *bool `json:"is_sleeping"`
 	}
 	raw, err := io.ReadAll(io.LimitReader(response.Body, 4097))
-	if err != nil || len(raw) > 4096 || json.Unmarshal(raw, &status) != nil || status.Sleeping == nil || *status.Sleeping {
+	if err != nil || len(raw) > 4096 || json.Unmarshal(raw, &status) != nil || status.Sleeping == nil {
+		return false, errSleepStatusUnknown
+	}
+	return *status.Sleeping, nil
+}
+
+// checkAwake requires that the vLLM of a launch with sleep mode holds its
+// weights on the GPU. A reply that does not say so counts as sleeping.
+func (m *SystemdManager) checkAwake(ctx context.Context, n control.NativeModel) error {
+	sleeping, err := m.sleepStatus(ctx, n)
+	if sleeping || errors.Is(err, errSleepStatusUnknown) {
 		return ErrModelSleeping
 	}
-	return nil
+	return err
 }

@@ -153,6 +153,15 @@ func (m *SystemdManager) Start(ctx context.Context, workload control.Workload) e
 		}
 		return err
 	}
+	if woke, err := m.wakeRunning(ctx, p); woke || err != nil {
+		return err
+	}
+	return m.startUnit(ctx, p)
+}
+
+// startUnit starts the unit of an admitted profile and reads back its
+// binding and limits. A failed readback stops the unit.
+func (m *SystemdManager) startUnit(ctx context.Context, p control.WorkloadProfile) error {
 	limited := p.HasLimits()
 	sandboxed := p.HasArtifactSandbox()
 	err := m.runSystemctl(ctx, "start", p.Unit)
@@ -186,13 +195,11 @@ func (m *SystemdManager) prepareProfileStart(ctx context.Context, p control.Work
 		if err != nil {
 			return err
 		}
-		if err := m.admitMemory(limitCap, p.NativeModel.Owned.Limits); err != nil {
-			return err
-		}
+		return m.admitStart(ctx, p, &limitCap)
 	} else if err := m.verifyNativeBinding(ctx, p); err != nil {
 		return err
 	}
-	return m.prepareStart(ctx, p.ID)
+	return m.admitStart(ctx, p, nil)
 }
 
 // UnitError names the workload and the unit of err, as "id (unit): ". The

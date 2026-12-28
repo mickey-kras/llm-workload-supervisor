@@ -580,10 +580,13 @@ func profilesOverlap(p, q WorkloadProfile) bool {
 }
 
 // OwnedConflictUnits returns the unique owned units that must exclude p's unit.
+// A unit with sleep mode stays up while another workload uses the GPU, so
+// it is in no conflict pair. The supervisor alone then keeps one workload on
+// the GPU.
 func (c Catalog) OwnedConflictUnits(p WorkloadProfile) string {
 	units := map[string]bool{}
 	for _, q := range c.Profiles {
-		if q.NativeModel != nil && q.NativeModel.Owned != nil && q.Unit != p.Unit {
+		if q.NativeModel != nil && q.NativeModel.Owned != nil && q.Unit != p.Unit && !p.HasSleepMode() && !q.HasSleepMode() {
 			units[q.Unit] = true
 		}
 	}

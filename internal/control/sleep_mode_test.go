@@ -90,3 +90,17 @@ func TestSleepModeIsTheLastServingArgument(t *testing.T) {
 		t.Fatal("serving options with sleep mode alone read as absent")
 	}
 }
+
+func TestAUnitWithSleepModeIsInNoConflictPair(t *testing.T) {
+	owned := func(unit string, sleep bool) WorkloadProfile {
+		return WorkloadProfile{ID: Workload(unit), Unit: unit, NativeModel: &NativeModel{Owned: &OwnedLaunch{Serving: ServingOptions{SleepMode: sleep}}}}
+	}
+	a, b, s := owned("a.service", false), owned("b.service", false), owned("s.service", true)
+	c := Catalog{Profiles: []WorkloadProfile{a, b, s}}
+	if got := c.OwnedConflictUnits(a); got != "b.service" {
+		t.Fatalf("conflicts of a = %q", got)
+	}
+	if got := c.OwnedConflictUnits(s); got != "" {
+		t.Fatalf("conflicts of the sleeper = %q", got)
+	}
+}

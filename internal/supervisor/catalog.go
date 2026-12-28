@@ -50,11 +50,31 @@ func (c *Controller) unloadCatalog(ctx context.Context, id string, phase control
 		if p.ID == target {
 			continue
 		}
-		if err = c.effectWithOutcome(ctx, id, phase, "stop "+string(p.ID), func(ctx context.Context) (string, error) { return "ok", c.runtime.Stop(ctx, p.ID) }); err != nil {
+		if err = c.effectWithOutcome(ctx, id, phase, "stop "+string(p.ID), func(ctx context.Context) (string, error) { return c.release(ctx, p, active, target) }); err != nil {
 			return active, err
 		}
 	}
 	return active, c.waitReleasedFor(ctx, target, c.now().Add(c.config.VerifyTimeout))
+}
+
+// sleepRuntime is a runtime that can keep the weights of a model in host
+// memory while another workload uses the GPU.
+type sleepRuntime interface {
+	Sleep(context.Context, control.Workload) error
+}
+
+// release makes p give the GPU to target. The active model sleeps when its
+// launch has sleep mode and target is another inference workload. Each
+// other workload stops, so at most one model sleeps. A sleep that the
+// runtime does not confirm becomes a stop.
+func (c *Controller) release(ctx context.Context, p control.WorkloadProfile, active, target control.Workload) (string, error) {
+	next, ok := c.config.Catalog.Catalog.Profile(target)
+	if s, can := c.runtime.(sleepRuntime); can && ok && next.Trainer == nil && p.ID == active && p.HasSleepMode() {
+		if s.Sleep(ctx, p.ID) == nil {
+			return "asleep", nil
+		}
+	}
+	return "ok", c.runtime.Stop(ctx, p.ID)
 }
 
 func (c *Controller) unloadCatalogCold(ctx context.Context, id string, phase control.Phase, current control.State, target control.Workload) (control.Workload, error) {
