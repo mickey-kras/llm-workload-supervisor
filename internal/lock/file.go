@@ -10,8 +10,6 @@ import (
 	"time"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
-
-	"golang.org/x/sys/unix"
 )
 
 type File struct {
@@ -21,22 +19,21 @@ type File struct {
 
 // TryAcquire takes an exclusive lock without waiting for active proxies.
 func TryAcquire(path string) (*File, error) {
-	return acquire(path, unix.LOCK_EX|unix.LOCK_NB)
+	return acquire(path, false)
 }
 
-func acquire(path string, operation int) (*File, error) {
+func acquire(path string, shared bool) (*File, error) {
 	if path == "" {
 		return nil, errors.New("lock path is empty")
 	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return nil, err
 	}
-	fd, err := unix.Open(path, unix.O_CREAT|unix.O_RDWR|unix.O_CLOEXEC|unix.O_NOFOLLOW, 0o600)
+	file, err := platform.OpenLockFile(path)
 	if err != nil {
 		return nil, fmt.Errorf("open lock: %w", err)
 	}
-	file := os.NewFile(uintptr(fd), path)
-	if err := unix.Flock(fd, operation); err != nil {
+	if err := platform.TryLock(file, shared); err != nil {
 		file.Close()
 		return nil, fmt.Errorf("acquire lock: %w", err)
 	}
@@ -52,7 +49,7 @@ func (f *File) Close() error {
 	if f.file == nil {
 		return nil
 	}
-	unlockErr := unix.Flock(int(f.file.Fd()), unix.LOCK_UN)
+	unlockErr := platform.Unlock(f.file)
 	closeErr := f.file.Close()
 	f.file = nil
 	return errors.Join(unlockErr, closeErr)
@@ -62,15 +59,11 @@ func (f *File) Close() error {
 // Each acquisition has its own descriptor so concurrent readers release only
 // their own shared lock.
 func AcquireContext(ctx context.Context, path string, shared bool) (*File, error) {
-	operation := unix.LOCK_EX | unix.LOCK_NB
-	if shared {
-		operation = unix.LOCK_SH | unix.LOCK_NB
-	}
 	for {
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
-		gate, err := acquire(path, operation)
+		gate, err := acquire(path, shared)
 		if err == nil {
 			return gate, nil
 		}
