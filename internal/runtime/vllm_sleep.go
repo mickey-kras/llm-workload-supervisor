@@ -1,0 +1,167 @@
+package runtime
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"strings"
+
+	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
+)
+
+// ErrSleepUnsupported reports a workload that has no sleep mode. The caller
+// stops or starts its unit.
+var ErrSleepUnsupported = errors.New("the workload has no sleep mode")
+
+// ErrSleepUnverified reports a sleep or a wake that the supervisor could
+// not confirm. The caller stops the unit.
+var ErrSleepUnverified = errors.New("the sleep state of the model is not confirmed")
+
+// MaxSleepingGPUMiB bounds the GPU memory that the processes of a sleeping
+// vLLM keep: the CUDA context and allocator state. A real host kept 1.1 to
+// 1.5 GiB for three tested models.
+const MaxSleepingGPUMiB = 2048
+
+// sleepProfile returns the profile of id when its unit runs a launch with
+// sleep mode.
+func (m *SystemdManager) sleepProfile(id control.Workload) (control.WorkloadProfile, error) {
+	p, ok := m.config.Catalog.Profile(id)
+	if !ok {
+		return p, errors.New("unconfigured workload")
+	}
+	if !sleepLaunch(p.NativeModel) {
+		return p, ErrSleepUnsupported
+	}
+	return p, nil
+}
+
+// runningSleepUnit requires a running unit with the recorded launch.
+func (m *SystemdManager) runningSleepUnit(ctx context.Context, p control.WorkloadProfile) error {
+	state, err := m.unitState(ctx, p.Unit)
+	if err != nil {
+		return err
+	}
+	if state.active != "active" || state.sub != "running" {
+		return fmt.Errorf("%w: %s is not running", ErrSleepUnverified, p.Unit)
+	}
+	return m.verifyNativeBinding(ctx, p)
+}
+
+// Sleep moves the weights of a running vLLM with sleep mode to host memory
+// and discards its KV cache (level 1). It returns nil only when vLLM reports
+// sleep and its processes keep at most MaxSleepingGPUMiB of GPU memory.
+func (m *SystemdManager) Sleep(ctx context.Context, id control.Workload) error {
+	p, err := m.sleepProfile(id)
+	if err != nil {
+		return err
+	}
+	if err := m.runningSleepUnit(ctx, p); err != nil {
+		return err
+	}
+	if err := m.sleepControl(ctx, *p.NativeModel, "/sleep?level=1"); err != nil {
+		return err
+	}
+	return m.checkSleeping(ctx, p)
+}
+
+// Sleeping reports whether the unit of id runs a vLLM that sleeps and that
+// released the GPU. An error means that the state is not confirmed.
+func (m *SystemdManager) Sleeping(ctx context.Context, id control.Workload) (bool, error) {
+	p, err := m.sleepProfile(id)
+	if errors.Is(err, ErrSleepUnsupported) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	state, err := m.unitState(ctx, p.Unit)
+	if err != nil || state.active != "active" || state.sub != "running" {
+		return false, err
+	}
+	sleeping, err := m.sleepStatus(ctx, *p.NativeModel)
+	if err != nil || !sleeping {
+		return false, err
+	}
+	return true, m.sleepingGPUUse(ctx, p)
+}
+
+// Wake moves the weights of a sleeping vLLM back to the GPU. The caller
+// proves free GPU memory first, and checks readiness after.
+func (m *SystemdManager) Wake(ctx context.Context, id control.Workload) error {
+	if m.config.ObservationOnly {
+		return errObservationOnly
+	}
+	p, err := m.sleepProfile(id)
+	if err != nil {
+		return err
+	}
+	if err := m.runningSleepUnit(ctx, p); err != nil {
+		return err
+	}
+	if err := m.sleepControl(ctx, *p.NativeModel, "/wake_up"); err != nil {
+		return err
+	}
+	sleeping, err := m.sleepStatus(ctx, *p.NativeModel)
+	if err != nil || sleeping {
+		return errors.Join(ErrSleepUnverified, err)
+	}
+	return nil
+}
+
+func (m *SystemdManager) checkSleeping(ctx context.Context, p control.WorkloadProfile) error {
+	sleeping, err := m.sleepStatus(ctx, *p.NativeModel)
+	if err != nil || !sleeping {
+		return errors.Join(ErrSleepUnverified, err)
+	}
+	return m.sleepingGPUUse(ctx, p)
+}
+
+// sleepingGPUUse requires that the GPU processes of the unit have a known
+// memory use within the bound. The sleep status of vLLM alone is not
+// evidence of release.
+func (m *SystemdManager) sleepingGPUUse(ctx context.Context, p control.WorkloadProfile) error {
+	apps, err := m.computeApps(ctx, m.gpuDevice(p))
+	if err != nil {
+		return err
+	}
+	var used uint64
+	for _, app := range apps {
+		group, err := m.gpuHost.processCgroup(app.pid)
+		if err != nil {
+			return gpuCheckFailure(fmt.Sprintf("the cgroup of GPU process %d could not be read", app.pid), err)
+		}
+		if group != p.Cgroup && !strings.HasPrefix(group, p.Cgroup+"/") {
+			continue
+		}
+		if !app.memoryKnown || app.usedMiB > MaxSleepingGPUMiB-used {
+			return fmt.Errorf("%w: %s keeps GPU memory", ErrSleepUnverified, p.Unit)
+		}
+		used += app.usedMiB
+	}
+	return nil
+}
+
+// sleepControl sends one sleep or wake request. These routes of vLLM need
+// no API key, so the request carries none. The context bounds the request:
+// a wake reads the weights back to the GPU and can be slow.
+func (m *SystemdManager) sleepControl(ctx context.Context, n control.NativeModel, route string) error {
+	request, err := http.NewRequestWithContext(ctx, http.MethodPost, n.Endpoint+route, nil)
+	if err != nil {
+		return err
+	}
+	client := &http.Client{Transport: m.client.Transport, CheckRedirect: m.client.CheckRedirect}
+	response, err := client.Do(request)
+	if err != nil {
+		return errors.Join(ErrSleepUnverified, &safeHTTPRequestError{cause: err})
+	}
+	defer response.Body.Close()
+	if _, err := io.Copy(io.Discard, io.LimitReader(response.Body, 4096)); err != nil {
+		return errors.Join(ErrSleepUnverified, err)
+	}
+	if response.StatusCode < 200 || response.StatusCode >= 300 {
+		return fmt.Errorf("%w: vLLM answered status %d", ErrSleepUnverified, response.StatusCode)
+	}
+	return nil
+}
