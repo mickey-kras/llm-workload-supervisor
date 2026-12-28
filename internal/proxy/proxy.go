@@ -16,11 +16,9 @@ import (
 	"time"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
-	"github.com/mickey-kras/llm-workload-supervisor/internal/httptransport"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/lock"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/store"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
-	"github.com/mickey-kras/llm-workload-supervisor/internal/vllmkey"
 )
 
 const (
@@ -152,7 +150,10 @@ func NewWithContext(ctx context.Context, stateStore StateStore, config Config) (
 		return nil, err
 	}
 	reverseProxy := httputil.NewSingleHostReverseProxy(config.Upstream)
-	reverseProxy.Transport = upstreamTransport(config, native)
+	reverseProxy.Transport, err = upstreamTransport(config, native)
+	if err != nil {
+		return nil, err
+	}
 	if config.IngressMode == IngressAdapter {
 		reverseProxy.Transport = ingressTransport{requesterCredentials: requesterSecrets(config.RequesterPolicy), base: reverseProxy.Transport, executionCredential: config.ExecutionCredential, completionCredential: config.CompletionCredential}
 	}
@@ -179,28 +180,6 @@ func NewWithContext(ctx context.Context, stateStore StateStore, config Config) (
 		handler.nativeFinishes = newNativeFinishes(config.MaxNativeCompletions, config.ReportNativeCompletionFailure)
 	}
 	return handler, nil
-}
-
-// upstreamTransport returns the configured or direct transport. For a native
-// model it verifies the upstream peer of each connection and adds the vLLM
-// API key. The ingress transport, when used, wraps it
-// and strips client credentials first.
-func upstreamTransport(config Config, native *control.NativeModel) http.RoundTripper {
-	transport := config.Transport
-	if transport == nil {
-		direct := httptransport.NewDirect()
-		if config.ResponseHeaderTimeout > 0 {
-			direct.ResponseHeaderTimeout = config.ResponseHeaderTimeout
-		}
-		if native != nil {
-			direct.DialContext = ownedPeerDial(direct.DialContext)
-		}
-		transport = direct
-	}
-	if native != nil {
-		transport = upstreamKeyTransport{keyFile: native.EnvironmentFile, name: vllmkey.NameFor(native.Runtime), base: transport}
-	}
-	return transport
 }
 
 func validateConfig(config Config) (map[string]struct{}, map[string]struct{}, map[string]struct{}, string, error) {
