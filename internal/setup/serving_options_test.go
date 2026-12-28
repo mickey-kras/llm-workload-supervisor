@@ -380,7 +380,8 @@ func TestCheckServingOptionsNeedsTheSleepAndSocketOptions(t *testing.T) {
 	profile, _ := servingFixtureProfile(t, home, control.ServingOptions{Version: 1, SleepMode: true})
 	catalog := control.Catalog{Version: control.CatalogVersionSleep, Profiles: []control.WorkloadProfile{profile}}
 	var runs []string
-	sleepHelp := servingHelpFixture + "  --enable-sleep-mode, --disable-sleep-mode\n                        Enable sleep mode.\n  --uds UDS             Unix domain socket path.\n"
+	// The model of the fixture can get a reasoning parser from its files.
+	sleepHelp := servingHelpFixture + "  --reasoning-parser REASONING_PARSER\n                        The parser.\n" + "  --enable-sleep-mode, --disable-sleep-mode\n                        Enable sleep mode.\n  --uds UDS             Unix domain socket path.\n"
 	backend.runCommand = servingCommand(home, sleepHelp, nil, &runs)
 	if err := backend.checkServingOptions(context.Background(), catalog); err != nil {
 		t.Fatal(err)
