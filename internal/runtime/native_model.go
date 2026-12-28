@@ -268,6 +268,11 @@ func (m *SystemdManager) nativeReady(ctx context.Context, n control.NativeModel)
 			return err
 		}
 	}
+	if sleepLaunch(&n) {
+		if err := m.checkAwake(ctx, n); err != nil {
+			return err
+		}
+	}
 	b, err := m.fetchModelList(ctx, n)
 	if err != nil {
 		return err
@@ -281,9 +286,12 @@ func (m *SystemdManager) fetchModelList(ctx context.Context, n control.NativeMod
 		return nil, err
 	}
 	// Send the key only to a listener of the desktop user, never to a
-	// process of another user that holds the port.
-	if err := checkKeyListener(n.Endpoint); err != nil {
-		return nil, err
+	// process of another user that holds the port. The socket transport of
+	// a launch with sleep mode makes the same check on its connection.
+	if !sleepLaunch(&n) {
+		if err := checkKeyListener(n.Endpoint); err != nil {
+			return nil, err
+		}
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, n.Endpoint+"/v1/models", nil)
 	if err != nil {

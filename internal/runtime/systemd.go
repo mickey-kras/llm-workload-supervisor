@@ -123,6 +123,10 @@ func newSystemdManager(config SystemdConfig, runner CommandRunner, client *http.
 	if runner == nil || client == nil {
 		return nil, errors.New("runner and HTTP client are required")
 	}
+	client, err = withOwnedSockets(client, config.Catalog)
+	if err != nil {
+		return nil, err
+	}
 	if config.LimitReserve != nil {
 		if err := config.LimitReserve.Validate(); err != nil {
 			return nil, err
