@@ -207,8 +207,8 @@ A model without a row in the table above has no tested parser. For a managed lau
 | Field | Value |
 | --- | --- |
 | `untestedParsers` | `true` |
-| `toolCallParser` | The name of a built-in vLLM tool call parser, for example `hermes` |
-| `reasoningParser` | Optional. The name of a built-in vLLM reasoning parser |
+| `toolCallParser` | The name of a built-in tool call parser of vLLM, for example `hermes` |
+| `reasoningParser` | Optional. The name of a built-in reasoning parser of vLLM |
 
 The supervisor then does not derive a parser from the model, and it does not check the model architecture or the quantization. Setup refuses the selection if the help of the installed vLLM does not list the tool call parser. The vLLM help lists no reasoning parsers, so vLLM checks that name when it starts.
 
