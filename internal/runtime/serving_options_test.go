@@ -558,3 +558,49 @@ func TestUntestedParserSelectionMustMatchRecord(t *testing.T) {
 		}
 	}
 }
+
+// The fp8 KV cache needs a model architecture that passed a run with it, and
+// an owned launch must have the recorded dtype.
+func TestKVCacheDTypeCheck(t *testing.T) {
+	dir := t.TempDir()
+	write := func(config string) {
+		if err := os.WriteFile(filepath.Join(dir, "config.json"), []byte(config), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	owned := func(dtype string) control.NativeModel {
+		return control.NativeModel{Runtime: "vllm", Owned: &control.OwnedLaunch{Serving: control.ServingOptions{Version: 1, KVCacheDType: dtype}}}
+	}
+	write(`{"architectures":["Qwen4MoeForConditionalGeneration"]}`)
+	for name, c := range map[string]struct {
+		flag string
+		n    control.NativeModel
+		want error
+	}{
+		"recorded fp8":       {"fp8", owned("fp8"), nil},
+		"recorded auto":      {"auto", owned(""), nil},
+		"adopted fp8":        {"fp8", control.NativeModel{Runtime: "vllm"}, nil},
+		"fp8 not recorded":   {"fp8", owned("auto"), ErrLaunchChanged},
+		"fp8 recorded only":  {"auto", owned("fp8"), ErrLaunchChanged},
+		"no serving options": {"", control.NativeModel{Runtime: "vllm", Owned: &control.OwnedLaunch{}}, nil},
+	} {
+		if err := checkKVCacheDType(serverFlags{model: dir, kvCacheDType: c.flag}, c.n); !errors.Is(err, c.want) || (c.want == nil && err != nil) {
+			t.Errorf("%s: check = %v, want %v", name, err, c.want)
+		}
+	}
+	for _, config := range []string{
+		`{"architectures":["Qwen3_5ForConditionalGeneration"]}`,
+		`{"architectures":["Qwen4MoeForConditionalGeneration","Other"]}`,
+		`{"architectures":[]}`,
+		`{}`,
+		`not JSON`,
+	} {
+		write(config)
+		if err := checkKVCacheDType(serverFlags{model: dir, kvCacheDType: "fp8"}, owned("fp8")); !errors.Is(err, ErrLaunchUnsupported) {
+			t.Errorf("fp8 for %s = %v, want unsupported", config, err)
+		}
+		if err := checkKVCacheDType(serverFlags{model: dir, kvCacheDType: "auto"}, owned("")); err != nil {
+			t.Errorf("auto for %s = %v", config, err)
+		}
+	}
+}

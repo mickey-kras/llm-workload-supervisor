@@ -58,8 +58,8 @@ const (
 	MaxBatchedTokens     = 65536
 	// KVCacheDTypeAuto stores the KV cache in the model data type.
 	KVCacheDTypeAuto = "auto"
-	// KVCacheDTypeFP8 needs a qualification run for the model and GPU (#453).
-	// No qualification evidence exists yet, so it is refused.
+	// KVCacheDTypeFP8 stores the KV cache in 8-bit floats. Only tested
+	// model architectures can use it.
 	KVCacheDTypeFP8 = "fp8"
 	// PrefixCachingHashSHA256 is the cryptographic prefix hash. It prevents
 	// hash collisions between prefixes.
@@ -146,7 +146,8 @@ type ServingOptions struct {
 	Version int `json:"version"`
 	// GPUMemoryPercent is --gpu-memory-utilization in percent: 50 to 95.
 	GPUMemoryPercent uint32 `json:"gpuMemoryPercent,omitempty"`
-	// KVCacheDType is "auto". "fp8" is refused until it is qualified.
+	// KVCacheDType is "auto" or "fp8". The launch check allows fp8 only
+	// for a model architecture that passed a run with it.
 	KVCacheDType string `json:"kvCacheDType,omitempty"`
 	// MaxNumSeqs is 1 to 64.
 	MaxNumSeqs uint32 `json:"maxNumSeqs,omitempty"`
@@ -266,17 +267,37 @@ func ValidParserName(name string) bool {
 	return true
 }
 
-// ValidKVCacheDType accepts an empty value, which selects "auto", and
-// "auto". fp8 needs a qualification run for the model and GPU, which does
-// not exist yet (#453).
+// ValidKVCacheDType accepts an empty value, which selects "auto", "auto"
+// and "fp8". The launch check allows fp8 only for a model architecture that
+// passed a run with it.
 func ValidKVCacheDType(value string) error {
 	switch value {
-	case "", KVCacheDTypeAuto:
+	case "", KVCacheDTypeAuto, KVCacheDTypeFP8:
 		return nil
-	case KVCacheDTypeFP8:
-		return errors.New("KV cache dtype fp8 needs a qualification run for this model and GPU (#453); use auto")
 	}
-	return errors.New("KV cache dtype must be auto")
+	return errors.New("KV cache dtype must be auto or fp8")
+}
+
+// kvCacheFP8Architectures are the model architectures that passed a run with
+// the fp8 KV cache on a real host: start, capacity, throughput and tool
+// calls. FlashInfer compiles a kernel at start for the fp8 path of the other
+// tested models, which the read-only sandbox does not allow.
+var kvCacheFP8Architectures = map[string]bool{
+	"Qwen4MoeForConditionalGeneration": true,
+}
+
+// KVCacheFP8Tested reports whether a model architecture passed a run with
+// the fp8 KV cache.
+func KVCacheFP8Tested(architecture string) bool {
+	return kvCacheFP8Architectures[architecture]
+}
+
+// EffectiveKVCacheDType is the rendered KV cache dtype.
+func (s ServingOptions) EffectiveKVCacheDType() string {
+	if s.KVCacheDType == "" {
+		return KVCacheDTypeAuto
+	}
+	return s.KVCacheDType
 }
 
 // ValidGPUMemoryPercent reports whether a GPU memory utilization percentage
@@ -307,7 +328,7 @@ func (s ServingOptions) Args() []string {
 	}
 	args := []string{
 		FlagGPUMemoryUtilization, FormatGPUMemoryUtilization(s.EffectiveGPUMemoryPercent()),
-		FlagKVCacheDType, KVCacheDTypeAuto,
+		FlagKVCacheDType, s.EffectiveKVCacheDType(),
 		FlagEnableChunkedPrefill,
 	}
 	if s.DisablePrefixCaching {
