@@ -437,7 +437,7 @@ func (f *serverFlags) checkTogether(seen map[string]bool) error {
 	if seen[control.FlagToolCallParser] && !f.untestedParsers && !control.ToolCallParserPairs(f.toolCallParser, f.reasoningParser) {
 		return fmt.Errorf("%w: the tool call parser and the reasoning parser belong to different models", ErrLaunchUnsupported)
 	}
-	if f.socket != "" && !(seen[control.FlagEnableSleepMode] && seen[control.FlagUDS]) {
+	if f.socket != "" && (!seen[control.FlagEnableSleepMode] || !seen[control.FlagUDS]) {
 		return fmt.Errorf("%w: a launch with sleep mode needs %s and %s", ErrLaunchChanged, control.FlagEnableSleepMode, control.FlagUDS)
 	}
 	if seen[control.FlagEnableAutoToolChoice] != seen[control.FlagToolCallParser] {
