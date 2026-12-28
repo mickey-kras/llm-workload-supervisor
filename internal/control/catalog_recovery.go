@@ -10,8 +10,14 @@ import (
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
 )
 
+// RemovedRuntime reports a profile of a runtime form that no release runs
+// now: Ollama, and the llama.cpp form of an earlier release. That form has
+// no llama-server options, which each current llama.cpp profile has.
 func (p WorkloadProfile) RemovedRuntime() bool {
-	return p.NativeModel != nil && (p.NativeModel.Runtime == "ollama" || p.NativeModel.Runtime == "llama.cpp")
+	if p.NativeModel == nil {
+		return false
+	}
+	return p.NativeModel.Runtime == "ollama" || (p.NativeModel.Runtime == RuntimeLlamaCpp && !p.HasLlama())
 }
 
 // RetiredBinding reports a binding that can no longer run: a removed runtime,
@@ -88,12 +94,19 @@ func decodeStoredProfile(raw []byte) (WorkloadProfile, error) {
 	// Probe only to select the retired schema; both paths then decode strictly.
 	var identity struct {
 		Runtime string `json:"runtime"`
+		Owned   *struct {
+			Llama *LlamaOptions `json:"llama"`
+		} `json:"owned"`
 	}
 	if err := json.Unmarshal(wire.NativeModel, &identity); err != nil {
 		return p, err
 	}
 	p.NativeModel = &NativeModel{Runtime: identity.Runtime}
+	if identity.Owned != nil && identity.Owned.Llama != nil {
+		p.NativeModel.Owned = &OwnedLaunch{Llama: identity.Owned.Llama}
+	}
 	if !p.RemovedRuntime() {
+		p.NativeModel = &NativeModel{}
 		if err := decodeRecoveryJSON(wire.NativeModel, p.NativeModel); err != nil {
 			return p, err
 		}

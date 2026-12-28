@@ -24,7 +24,7 @@ func TestNativePolicyCatalogVersionGuard(t *testing.T) {
 			t.Fatalf("catalog version %d refused: %v", version, err)
 		}
 	}
-	for _, version := range []int{0, 3, 9, 99} {
+	for _, version := range []int{0, 3, 10, 99} {
 		s := &nativeStore{fakeStore: fakeStore{state: admittedState(control.OwnerSupervisor)}, catalog: profile(version)}
 		if _, err := NewWithContext(context.Background(), s, Config{Upstream: u, Workload: "media", ExecutionRoutes: []Route{{Method: "POST", Path: "/v1/completions"}}}); err == nil {
 			t.Fatalf("catalog version %d accepted", version)

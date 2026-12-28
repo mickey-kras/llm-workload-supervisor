@@ -8,7 +8,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import {applicationHeader, roundedCard} from './presentation.mjs';
 import {createShell, createSettings, createApplicationCards, createFooter} from './setup-layout.mjs';
-import {ReviewedConfiguration, draftsVersion, hasLimits, lowestCatalogVersion} from './review.mjs';
+import {ReviewedConfiguration, draftsVersion, hasLimits, lowestCatalogVersion, removedRuntime} from './review.mjs';
 import {createProfileEditor} from './profile-ui.mjs';
 import {addDraftEditor, modelMissing} from './discovery-ui.mjs';
 import {configuredMessage, applications, candidateDiagnostics, recordFingerprint} from './onboarding.mjs';
@@ -124,10 +124,10 @@ class SetupWindow {
         const current = {...profile};
         if (this.editedLabels.has(profile)) this.editedLabels.set(current, this.editedLabels.get(profile));
         this.profiles.push(current);
-        const removalOnly = ['ollama', 'llama.cpp'].includes(current.nativeModel?.runtime);
+        const removalOnly = removedRuntime(current);
         const parent = this.profileContainer(current);
         const group = createProfileEditor({current, Adw, Gtk, GLib, units: this.units, field: this.field, invalidate: this.invalidate,
-            applicationRuntime: this.profileApps.get(current.id), removalOnly,
+            applicationRuntime: this.profileApps.get(current.id), removalOnly, keepOrRemove: Boolean(current.nativeModel?.owned?.llama),
             onLabelEdit: label => this.editedLabels.set(current, label),
             onRemove: group => {
                 this.profiles.splice(this.profiles.indexOf(current), 1);
@@ -140,7 +140,7 @@ class SetupWindow {
     }
 
     profileContainer(profile) {
-        return ['ollama', 'llama.cpp'].includes(profile.nativeModel?.runtime) ? this.draftRows : this.rows;
+        return removedRuntime(profile) || profile.nativeModel?.owned?.llama ? this.draftRows : this.rows;
     }
 
     setStep(next) {

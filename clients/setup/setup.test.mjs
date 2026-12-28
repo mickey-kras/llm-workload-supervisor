@@ -399,6 +399,25 @@ test('unsupported saved applications can be removed while preserving other draft
     assert.equal(ui.calls.some(call => call.argv[1] === 'apply'), false);
 });
 
+test('a llama-server workload stays in the configuration and has a visible remove control', async () => {
+    const images = {id: 'images', label: 'Images', adapter: 'comfyui', unit: 'images.service', launchBinding: {runtime: 'comfyui', endpoint: 'http://127.0.0.1:8188'}};
+    const gguf = {id: 'gguf', label: 'GGUF', adapter: 'systemd', unit: 'lws-owned-gguf.service', nativeModel: {runtime: 'llama.cpp', instance: 'gguf', model: 'gguf',
+        owned: {executable: '/opt/llama.cpp/llama-server', modelPath: '/models/gguf', port: 8013, maxModelLen: 4096, alias: 'gguf', llama: {file: 'model.gguf'}}}};
+    const kept = await launch({profiles: [gguf, images], deferAction: 'unused'});
+    const remove = kept.by('Remove from supervisor');
+    assert.ok(kept.visible(remove), 'the remove control must be reachable from the initial page');
+    const group = kept.widgets.find(widget => widget.children.includes(remove));
+    assert.deepEqual(group.children, [remove], 'setup has no editor for a llama-server workload yet');
+    assert.match(group.description, /cannot edit this workload yet/);
+    await kept.click('Continue');
+    assert.deepEqual(JSON.parse(kept.calls.find(call => call.argv[1] === 'validate').input).catalog.profiles, [gguf, images]);
+
+    const removed = await launch({profiles: [gguf, images], deferAction: 'unused'});
+    await removed.click('Remove from supervisor');
+    await removed.click('Continue');
+    assert.deepEqual(JSON.parse(removed.calls.find(call => call.argv[1] === 'validate').input).catalog.profiles, [images]);
+});
+
 test('legacy catalog workloads have visible removal-only controls and supported profiles survive setup', async () => {
     const images = {id: 'images', label: 'Images', adapter: 'comfyui', unit: 'images.service', launchBinding: {runtime: 'comfyui', endpoint: 'http://127.0.0.1:8188'}};
     const chat = {id: 'chat', label: 'Chat', adapter: 'systemd', unit: 'chat.service', nativeModel: {runtime: 'vllm', instance: 'chat', model: 'current', owned: {executable: '/opt/vllm/bin/vllm', modelPath: '/models/current', port: 8000}}};

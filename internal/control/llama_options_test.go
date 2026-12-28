@@ -87,7 +87,7 @@ func TestLlamaBindingRules(t *testing.T) {
 	}
 }
 
-func TestLlamaOptionsStayOutOfVLLMAndTheCatalog(t *testing.T) {
+func TestLlamaOptionsStayOutOfVLLM(t *testing.T) {
 	if !ValidOwnedExecutable(RuntimeLlamaCpp, "/opt/llama.cpp/llama-server") || ValidOwnedExecutable(RuntimeLlamaCpp, "/opt/vllm/bin/vllm") ||
 		ValidOwnedExecutable(nativeRuntimeVLLM, "/opt/llama.cpp/llama-server") || ValidOwnedExecutable("ollama", "/usr/bin/ollama") {
 		t.Fatal("the executable name does not follow the runtime")
@@ -108,14 +108,65 @@ func TestLlamaOptionsStayOutOfVLLMAndTheCatalog(t *testing.T) {
 	if vllm.validate() == nil {
 		t.Fatal("a vLLM launch accepted llama-server options")
 	}
-	// The catalog does not accept the runtime yet.
-	profile := WorkloadProfile{ID: "qwen-gguf", Adapter: "systemd", NativeModel: new(llamaBinding())}
-	if err := profile.validateNativeBinding(); err == nil || !strings.Contains(err.Error(), "no longer supported") {
-		t.Fatalf("catalog gate = %v", err)
-	}
 	// The options have one JSON form.
 	raw, err := json.Marshal(llamaBinding().Owned)
 	if err != nil || !strings.Contains(string(raw), `"llama":{"file":"qwen-Q6_K.gguf"}`) {
 		t.Fatalf("JSON = %s, %v", raw, err)
+	}
+}
+
+func llamaProfile() WorkloadProfile {
+	unit := OwnedUnitName("qwen-gguf")
+	return WorkloadProfile{
+		ID: "qwen-gguf", Label: "Qwen GGUF", Adapter: "systemd", Unit: unit,
+		Cgroup:    "/user.slice/user-1000.slice/user@1000.service/app.slice/" + unit,
+		HealthURL: "http://127.0.0.1:8003/health", NativeModel: new(llamaBinding()),
+	}
+}
+
+func TestCatalogAcceptsALlamaLaunchFromVersion9(t *testing.T) {
+	p := llamaProfile()
+	p.NativeModel.LaunchFile = "/home/u/.config/systemd/user/" + p.Unit
+	current := Catalog{Version: CatalogVersionLlama, Profiles: []WorkloadProfile{p}}
+	if err := current.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	if got := LowestCatalogVersion(current); got != CatalogVersionLlama {
+		t.Fatalf("lowest version = %d", got)
+	}
+	raw, err := json.Marshal(current)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, decode := range map[string]func([]byte) (Catalog, error){"current": DecodeCatalogBytes, "stored": DecodeStoredCatalog} {
+		decoded, err := decode(raw)
+		if err != nil || !decoded.Profiles[0].HasLlama() || decoded.Profiles[0].RemovedRuntime() || decoded.Profiles[0].RetiredBinding() {
+			t.Fatalf("%s decode = %+v, %v", name, decoded, err)
+		}
+	}
+	earlier := current
+	earlier.Version = CatalogVersionModelView
+	if err := earlier.Validate(); err == nil || !strings.Contains(err.Error(), "catalog version 9") {
+		t.Fatalf("version 8 = %v", err)
+	}
+	// The llama.cpp form of an earlier release has no llama-server options.
+	// It stays removed: no reader runs it, and setup can still remove it.
+	old := strings.Replace(string(raw), `,"llama":{"file":"qwen-Q6_K.gguf"}`, `,"ctxSize":4096,"gpuLayers":99`, 1)
+	if old == string(raw) {
+		t.Fatal("the test did not change the catalog")
+	}
+	if _, err := DecodeCatalogBytes([]byte(old)); err == nil || !strings.Contains(err.Error(), "no longer supported") {
+		t.Fatalf("earlier llama.cpp form = %v", err)
+	}
+	stored, err := DecodeStoredCatalog([]byte(old))
+	if err != nil || !stored.Profiles[0].RemovedRuntime() || stored.Profiles[0].HasLlama() {
+		t.Fatalf("stored earlier form = %+v, %v", stored, err)
+	}
+	// An unknown field in the options is an error in each reader.
+	unknown := strings.Replace(string(raw), `"llama":{`, `"llama":{"tools":"all",`, 1)
+	for name, decode := range map[string]func([]byte) (Catalog, error){"current": DecodeCatalogBytes, "stored": DecodeStoredCatalog} {
+		if _, err := decode([]byte(unknown)); err == nil {
+			t.Fatalf("%s decode accepted an unknown llama-server option", name)
+		}
 	}
 }

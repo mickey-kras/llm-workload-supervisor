@@ -178,6 +178,40 @@ func TestGGUFFormatStaysApartFromSafetensors(t *testing.T) {
 	}
 }
 
+func TestLlamaLaunchGate(t *testing.T) {
+	plain := runGGUF(t, map[string]string{"model.gguf": ggufModel("{{ messages }}"), "README.md": "notes"})
+	if err := plain.AllowLlamaLaunchRecord(plain.Root, plain.ChatTemplateSHA256, "model.gguf", false); err != nil {
+		t.Fatal(err)
+	}
+	// llama-server reads only the checked files, so the gate compares only them.
+	if err := plain.FilesUnchanged(true); err != nil {
+		t.Fatal(err)
+	}
+	sidecar := runGGUF(t, map[string]string{"model.gguf": ggufModel(""), "chat_template.jinja": "{{ messages }}"})
+	if err := sidecar.AllowLlamaLaunchRecord(sidecar.Root, sidecar.ChatTemplateSHA256, "model.gguf", true); err != nil {
+		t.Fatal(err)
+	}
+	other := strings.Repeat("d", 64)
+	refused := map[string]error{
+		"other directory":      plain.AllowLlamaLaunchRecord("/other", plain.ChatTemplateSHA256, "model.gguf", false),
+		"other file":           plain.AllowLlamaLaunchRecord(plain.Root, plain.ChatTemplateSHA256, "other.gguf", false),
+		"file that is no GGUF": plain.AllowLlamaLaunchRecord(plain.Root, plain.ChatTemplateSHA256, "README.md", false),
+		"other template":       plain.AllowLlamaLaunchRecord(plain.Root, other, "model.gguf", false),
+		"no template pin":      plain.AllowLlamaLaunchRecord(plain.Root, "", "model.gguf", false),
+		"launch names a template file that the check did not see": plain.AllowLlamaLaunchRecord(plain.Root, plain.ChatTemplateSHA256, "model.gguf", true),
+		"check saw a template file that the launch does not name": sidecar.AllowLlamaLaunchRecord(sidecar.Root, sidecar.ChatTemplateSHA256, "model.gguf", false),
+	}
+	safetensors := run(t, testChecker(), writeModel(t, modelFiles()))
+	refused["safetensors result"] = safetensors.AllowLlamaLaunchRecord(safetensors.Root, safetensors.ChatTemplateSHA256, "model.gguf", false)
+	failed := runGGUF(t, map[string]string{"model.gguf": ggufModel("")})
+	refused["result with no template"] = failed.AllowLlamaLaunchRecord(failed.Root, failed.ChatTemplateSHA256, "model.gguf", false)
+	for name, err := range refused {
+		if !errors.Is(err, ErrLaunchRefused) || strings.Contains(err.Error(), plain.Root) {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}
+
 func TestGGUFResultFollowsItsFiles(t *testing.T) {
 	root := writeModel(t, map[string]string{"model.gguf": ggufModel("{{ messages }}")})
 	checker := testChecker()

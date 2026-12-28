@@ -267,7 +267,11 @@ func ValidNativeModelIdentity(model string) bool {
 // unsupportedNativeRuntime names the profile and runtime so the operator knows
 // which stored profile to remove or replace.
 func unsupportedNativeRuntime(id Workload, runtime string) error {
-	return fmt.Errorf("workload %s uses native runtime %q, which is no longer supported (vLLM only); remove or replace this profile", id, runtime)
+	return fmt.Errorf("workload %s uses native runtime %q, which is no longer supported; remove or replace this profile", id, runtime)
+}
+
+func supportedNativeRuntime(runtime string) bool {
+	return runtime == nativeRuntimeVLLM || runtime == RuntimeLlamaCpp
 }
 
 // rejectUnsupportedNativeRuntimes reads only profile IDs and native runtimes.
@@ -279,6 +283,9 @@ func rejectUnsupportedNativeRuntimes(raw []byte) error {
 			ID          Workload `json:"id"`
 			NativeModel *struct {
 				Runtime string `json:"runtime"`
+				Owned   *struct {
+					Llama json.RawMessage `json:"llama"`
+				} `json:"owned"`
 			} `json:"nativeModel"`
 		} `json:"profiles"`
 	}
@@ -286,15 +293,21 @@ func rejectUnsupportedNativeRuntimes(raw []byte) error {
 		return nil // The strict decode reports malformed catalogs.
 	}
 	for _, p := range probe.Profiles {
-		if p.NativeModel != nil && p.NativeModel.Runtime != nativeRuntimeVLLM {
-			return unsupportedNativeRuntime(p.ID, p.NativeModel.Runtime)
+		n := p.NativeModel
+		if n == nil || n.Runtime == nativeRuntimeVLLM {
+			continue
+		}
+		// A llama.cpp profile of an earlier release has no llama-server
+		// options. That runtime form stays removed.
+		if n.Runtime != RuntimeLlamaCpp || n.Owned == nil || len(n.Owned.Llama) == 0 {
+			return unsupportedNativeRuntime(p.ID, n.Runtime)
 		}
 	}
 	return nil
 }
 
 func (n NativeModel) validate() error {
-	if n.Runtime != nativeRuntimeVLLM && n.Runtime != RuntimeLlamaCpp {
+	if !supportedNativeRuntime(n.Runtime) {
 		return errors.New("unsupported native runtime")
 	}
 	if !ValidInstanceID(n.Instance) || !ValidNativeModelIdentity(n.Model) {

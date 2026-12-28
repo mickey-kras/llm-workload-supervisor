@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 )
 
 // ErrLaunchRefused marks a launch that a stored model check result refuses.
@@ -71,6 +72,36 @@ func (r Record) AllowLaunchRecord(root, templateSHA256 string, view []string, co
 	case view != nil && !slices.Equal(view, sortedNames(r.Files)):
 		return fmt.Errorf("%w: the checked files differ from the files of the model view; finish setup again", ErrLaunchRefused)
 	}
+	return r.passedWithPin(templateSHA256)
+}
+
+// AllowLlamaLaunchRecord is the launch gate for a llama-server launch,
+// without the read of the model directory. The result must be for a GGUF
+// model folder at root, for the GGUF file of the launch, and for the same
+// chat template: the template file of the folder when sidecar is true, else
+// the template in the GGUF file. llama-server reads only these files, so
+// other files in the folder do not block the launch.
+func (r Record) AllowLlamaLaunchRecord(root, templateSHA256, file string, sidecar bool) error {
+	if err := r.Validate(); err != nil {
+		return fmt.Errorf("%w: the stored result is not valid", ErrLaunchRefused)
+	}
+	if r.Format != FormatGGUF {
+		return fmt.Errorf("%w: the result is not for a GGUF model; check the model again", ErrLaunchRefused)
+	}
+	if root != r.Root {
+		return fmt.Errorf("%w: the result is for another model directory; check the model again", ErrLaunchRefused)
+	}
+	_, checkedFile := r.Files[file]
+	_, checkedTemplate := r.Files[compatTemplate]
+	if !checkedFile || !strings.HasSuffix(file, ggufSuffix) || sidecar != checkedTemplate {
+		return fmt.Errorf("%w: the checked files differ from the files of the launch; finish setup again", ErrLaunchRefused)
+	}
+	return r.passedWithPin(templateSHA256)
+}
+
+// passedWithPin requires each launch check to pass, the chat template of
+// the launch, and a file fingerprint.
+func (r Record) passedWithPin(templateSHA256 string) error {
 	for i, name := range launchChecks {
 		if check := r.Checks[i]; check.Name != name || check.Outcome != OutcomePassed {
 			return fmt.Errorf("%w: status %s, check %s gave %s %s", ErrLaunchRefused, r.Status, check.Name, check.Outcome, check.Reason)

@@ -53,6 +53,9 @@ func (c *Controller) refuseModelCheck(ctx context.Context, target control.Worklo
 	if err != nil {
 		return gpuruntime.UnitError(p, fmt.Errorf("read the model check result: %w", err))
 	}
+	if p.HasLlama() {
+		return c.refuseLlamaModelCheck(p, record)
+	}
 	root := ""
 	var view []string
 	compat := false
@@ -63,6 +66,20 @@ func (c *Controller) refuseModelCheck(ctx context.Context, target control.Worklo
 		return gpuruntime.UnitError(p, err)
 	}
 	if err := c.modelFilesUnchanged(record, view != nil); err != nil {
+		return gpuruntime.UnitError(p, err)
+	}
+	return nil
+}
+
+// refuseLlamaModelCheck is the gate for a llama-server launch: the result
+// must be for the GGUF file and the chat template of the launch, and those
+// files must be unchanged. llama-server reads no other file of the folder.
+func (c *Controller) refuseLlamaModelCheck(p control.WorkloadProfile, record modelcheck.Record) error {
+	n := p.NativeModel
+	if err := record.AllowLlamaLaunchRecord(n.Owned.ModelPath, n.ChatTemplateSHA256, n.Owned.Llama.File, n.ChatTemplate != ""); err != nil {
+		return gpuruntime.UnitError(p, err)
+	}
+	if err := c.modelFilesUnchanged(record, true); err != nil {
 		return gpuruntime.UnitError(p, err)
 	}
 	return nil

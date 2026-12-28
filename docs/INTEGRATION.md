@@ -110,6 +110,7 @@ An enabled catalog contains 1-32 profiles:
 | 6 | Version 5 plus vLLM `serving` options |
 | 7 | Version 6 plus `artifactSandbox` on owned vLLM launches |
 | 8 | Version 7 plus `modelFiles`, the [model view](MODEL-CHECKS.md#model-view) of an owned vLLM launch |
+| 9 | Version 8 plus `llama`, the `llama-server` options of an owned `llama.cpp` launch |
 | Later | Rejected until a separate feature adds support |
 
 Setup writes the lowest version that supports all profiles in the catalog. The validator rejects unknown versions and fields that need a later version. Setup upgrades hardened managed vLLM launches to version 8 when you apply the configuration and the model folder holds its weights and chat template.

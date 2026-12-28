@@ -130,16 +130,19 @@ const CatalogVersionArtifactSandbox = 7
 // owned artifact sandbox.
 const CatalogVersionModelView = 8
 
+// CatalogVersionLlama is the first version with a llama-server launch.
+const CatalogVersionLlama = 9
+
 // ErrUnsupportedCatalogVersion rejects a catalog version that no reader knows.
 var ErrUnsupportedCatalogVersion = errors.New("unsupported catalog version")
 
 // SupportedCatalogVersion reports whether v is a known catalog version.
 func SupportedCatalogVersion(v int) bool {
-	return v == CatalogVersionLegacy || v == CatalogVersionOwned || v == CatalogVersionTrainer || v == CatalogVersionLimits || v == CatalogVersionServing || v == CatalogVersionArtifactSandbox || v == CatalogVersionModelView
+	return v == CatalogVersionLegacy || v == CatalogVersionOwned || v == CatalogVersionTrainer || v == CatalogVersionLimits || v == CatalogVersionServing || v == CatalogVersionArtifactSandbox || v == CatalogVersionModelView || v == CatalogVersionLlama
 }
 
 // LowestCatalogVersion is the one version rule for every catalog writer:
-// 8 with a model view, 7 with an artifact sandbox, 6 with serving options, 5 with limits, 4 with a
+// 9 with a llama-server launch, 8 with a model view, 7 with an artifact sandbox, 6 with serving options, 5 with limits, 4 with a
 // trainer binding, 2 with an owned launch, else 1.
 // The setup client mirrors it in clients/setup/review.mjs; the backend
 // recomputes the version before preview and apply.
@@ -147,8 +150,10 @@ func LowestCatalogVersion(c Catalog) int {
 	version := CatalogVersionLegacy
 	for _, p := range c.Profiles {
 		switch {
+		case p.HasLlama():
+			return CatalogVersionLlama
 		case p.HasModelView():
-			return CatalogVersionModelView
+			version = max(version, CatalogVersionModelView)
 		case p.HasArtifactSandbox():
 			version = max(version, CatalogVersionArtifactSandbox)
 		case p.HasServingOptions():
@@ -162,6 +167,11 @@ func LowestCatalogVersion(c Catalog) int {
 		}
 	}
 	return version
+}
+
+// HasLlama reports whether the owned inference unit runs llama-server.
+func (p WorkloadProfile) HasLlama() bool {
+	return p.NativeModel != nil && p.NativeModel.Owned != nil && p.NativeModel.Owned.Llama != nil
 }
 
 // HasModelView reports whether the artifact sandbox of the owned inference
@@ -292,6 +302,8 @@ func (c Catalog) validateSize() error {
 // predates.
 func validateProfileVersion(version int, p WorkloadProfile) error {
 	switch {
+	case version < CatalogVersionLlama && p.HasLlama():
+		return errors.New("a llama-server launch requires catalog version 9 or later")
 	case version < CatalogVersionModelView && p.HasModelView():
 		return errors.New("owned model view requires catalog version 8 or later")
 	case version < CatalogVersionArtifactSandbox && p.HasArtifactSandbox():
@@ -368,7 +380,7 @@ func (p WorkloadProfile) validateNativeBinding() error {
 	if p.Adapter != "systemd" {
 		return errors.New("native models require stop-service bindings")
 	}
-	if p.NativeModel.Runtime != nativeRuntimeVLLM {
+	if p.RemovedRuntime() || !supportedNativeRuntime(p.NativeModel.Runtime) {
 		return unsupportedNativeRuntime(p.ID, p.NativeModel.Runtime)
 	}
 	return p.NativeModel.validate()
