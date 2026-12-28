@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ReviewedConfiguration, draftsVersion, lowestCatalogVersion} from './review.mjs';
+import {ReviewedConfiguration, draftsVersion, lowestCatalogVersion, removedRuntime} from './review.mjs';
 
 test('editing while validation runs retires its reply', () => {
     const review = new ReviewedConfiguration();
@@ -53,4 +53,17 @@ test('drafts version follows serving options and limits', () => {
     assert.equal(draftsVersion([owned({port: 8000})]), 1);
     assert.equal(draftsVersion([owned({limits: {version: 1}})]), 2);
     assert.equal(draftsVersion([owned({limits: {version: 1}}), owned({serving: {version: 1}})]), 3);
+});
+
+test('a llama-server launch needs catalog version 9 and is not a removed runtime', () => {
+    const llama = {nativeModel: {runtime: 'llama.cpp', owned: {llama: {file: 'model.gguf'}}}};
+    const view = {nativeModel: {runtime: 'vllm', owned: {artifactSandbox: true, modelFiles: 'model.safetensors'}}};
+    assert.equal(lowestCatalogVersion([view]), 8);
+    assert.equal(lowestCatalogVersion([view, llama]), 9);
+    assert.equal(removedRuntime(llama), false);
+    assert.equal(removedRuntime({nativeModel: {runtime: 'llama.cpp', owned: {port: 8080}}}), true);
+    assert.equal(removedRuntime({nativeModel: {runtime: 'llama.cpp'}}), true);
+    assert.equal(removedRuntime({nativeModel: {runtime: 'ollama'}}), true);
+    assert.equal(removedRuntime({nativeModel: {runtime: 'vllm'}}), false);
+    assert.equal(removedRuntime({}), false);
 });

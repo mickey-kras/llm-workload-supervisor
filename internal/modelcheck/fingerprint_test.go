@@ -15,6 +15,9 @@ func TestAllowLaunchComparesFileFingerprints(t *testing.T) {
 	for name, change := range map[string]func(t *testing.T, root string){
 		"rewritten file": func(t *testing.T, root string) {
 			path := filepath.Join(root, weightFile(t, root))
+			// A file system with coarse timestamps gives a write in the
+			// same clock tick the times of the record.
+			time.Sleep(20 * time.Millisecond)
 			writeFile(t, path, readFile(t, path))
 		},
 		"replaced file": func(t *testing.T, root string) {

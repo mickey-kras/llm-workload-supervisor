@@ -252,3 +252,82 @@ type modelGateCase struct {
 	files    error
 	refused  string
 }
+
+// llamaGateController binds speech to a llama-server launch of
+// /models/speech/model.gguf that pins gatePin.
+func llamaGateController(t *testing.T, sidecar bool) (*Controller, *store.Store, *acceptanceRuntime) {
+	t.Helper()
+	c, s, r, _ := acceptanceController(t)
+	cat := c.config.Catalog.Catalog.Clone()
+	cat.Version = control.CatalogVersionLlama
+	for i := range cat.Profiles {
+		if cat.Profiles[i].ID != "speech" {
+			continue
+		}
+		unit := control.OwnedUnitName("speech")
+		n := &control.NativeModel{
+			Runtime: control.RuntimeLlamaCpp, Instance: "local", Endpoint: "http://127.0.0.1:9000", Model: "speech",
+			LaunchFile: "/home/u/.config/systemd/user/" + unit, LaunchSHA256: strings.Repeat("a", 64),
+			ChatTemplateSHA256: gatePin, EnvironmentFile: "/home/u/llama.env",
+			Owned: &control.OwnedLaunch{
+				Executable: "/opt/llama.cpp/llama-server", ModelPath: "/models/speech", Port: 9000, MaxModelLen: 4096, Alias: "speech",
+				Llama: &control.LlamaOptions{File: "model.gguf"},
+			},
+		}
+		if sidecar {
+			n.ChatTemplate = "/models/speech/chat_template.jinja"
+		}
+		cat.Profiles[i].Unit, cat.Profiles[i].Cgroup, cat.Profiles[i].NativeModel = unit, "/user.slice/app.slice/"+unit, n
+		cat.Profiles[i].HealthURL = "http://127.0.0.1:9000/health"
+	}
+	snap, err := s.ReplaceCatalog(context.Background(), c.config.Catalog.Revision, cat)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.config.Catalog = &snap
+	return c, s, r
+}
+
+func TestModelCheckGateForALlamaLaunch(t *testing.T) {
+	gguf := gateRecord()
+	gguf.Format = modelcheck.FormatGGUF
+	gguf.Files = map[string]string{"model.gguf": strings.Repeat("b", 64)}
+	gguf.FileStats = map[string]modelcheck.FileStat{"model.gguf": {Size: 1, Inode: 1}}
+	gguf.TemplateFile = "model.gguf"
+	safetensors := gateRecord()
+	otherPin := gguf
+	otherPin.ChatTemplateSHA256 = strings.Repeat("d", 64)
+	for name, tc := range map[string]struct {
+		record  modelcheck.Record
+		sidecar bool
+		files   error
+		refused string
+	}{
+		"GGUF result launches":            {gguf, false, nil, ""},
+		"safetensors result refuses":      {safetensors, false, nil, "not for a GGUF model"},
+		"changed template refuses":        {otherPin, false, nil, "chat template changed"},
+		"unchecked template file refuses": {gguf, true, nil, "checked files differ"},
+		"changed GGUF file refuses":       {gguf, false, fmt.Errorf("%w: files changed", modelcheck.ErrLaunchRefused), "files changed"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			ctx := context.Background()
+			c, s, r := llamaGateController(t, tc.sidecar)
+			inView := false
+			c.modelFilesUnchanged = func(_ modelcheck.Record, view bool) error { inView = view; return tc.files }
+			if err := s.PutModelCheck(ctx, tc.record); err != nil {
+				t.Fatal(err)
+			}
+			r.calls = nil
+			state, err := c.Switch(ctx, "speech", "test")
+			if tc.refused == "" {
+				if err != nil || state.ActiveWorkload != "speech" || !inView {
+					t.Fatalf("switch = %+v, %v, checked files only = %v", state, err, inView)
+				}
+				return
+			}
+			if !errors.Is(err, ErrModelRefused) || !strings.Contains(err.Error(), tc.refused) || slices.Contains(r.calls, "start speech") {
+				t.Fatalf("switch = %v, calls %v; want a refusal that names %q", err, r.calls, tc.refused)
+			}
+		})
+	}
+}

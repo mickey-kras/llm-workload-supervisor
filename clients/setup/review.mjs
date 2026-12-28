@@ -50,10 +50,21 @@ export function draftsVersion(drafts) {
     return drafts.some(draft => draft.binding?.owned?.limits) ? 2 : 1;
 }
 
+// Mirror of WorkloadProfile.RemovedRuntime in
+// internal/control/catalog_recovery.go: Ollama, and the llama.cpp form of an
+// earlier release, which has no llama-server options. Setup can only remove
+// such a profile.
+export function removedRuntime(profile) {
+    const runtime = profile.nativeModel?.runtime;
+    return runtime === 'ollama' || (runtime === 'llama.cpp' && !profile.nativeModel?.owned?.llama);
+}
+
 // Mirror of control.LowestCatalogVersion in internal/control/catalog.go: the
 // lowest catalog version that the profiles need. The backend recomputes it
 // before preview and apply.
 export function lowestCatalogVersion(profiles) {
+    if (profiles.some(profile => profile.nativeModel?.owned?.llama))
+        return 9;
     if (profiles.some(profile => profile.nativeModel?.owned?.artifactSandbox === true && profile.nativeModel.owned.modelFiles))
         return 8;
     if (profiles.some(profile => profile.nativeModel?.owned?.artifactSandbox === true))
