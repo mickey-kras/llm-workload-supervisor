@@ -20,7 +20,7 @@ var ErrModelSleeping = errors.New("the model sleeps")
 // sleepLaunch reports an owned launch with sleep mode. Its vLLM listens
 // only on the Unix socket of its unit.
 func sleepLaunch(n *control.NativeModel) bool {
-	return n != nil && n.Owned != nil && n.Owned.Serving.SleepMode
+	return n != nil && n.HasSleepMode()
 }
 
 // socketRouter sends each request for the address of a launch with sleep

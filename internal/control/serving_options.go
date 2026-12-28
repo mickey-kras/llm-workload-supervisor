@@ -396,7 +396,13 @@ func (p WorkloadProfile) HasServingOptions() bool {
 // HasSleepMode reports whether the owned inference unit starts vLLM with
 // sleep mode. The setup client mirrors it in clients/setup/review.mjs.
 func (p WorkloadProfile) HasSleepMode() bool {
-	return p.HasServingOptions() && p.NativeModel.Owned.Serving.SleepMode
+	return p.NativeModel != nil && p.NativeModel.HasSleepMode()
+}
+
+// HasSleepMode reports an owned launch with sleep mode. Its vLLM listens
+// only on the Unix socket of its unit.
+func (n NativeModel) HasSleepMode() bool {
+	return n.Owned != nil && n.Owned.Serving.SleepMode
 }
 
 // HasServingOptions reports whether any owned launch carries serving options.
