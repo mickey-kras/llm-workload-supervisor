@@ -55,6 +55,7 @@ func qualifyHardenedServing(flags serverFlags, unit parsedLaunchUnit, n control.
 		problems.add(fmt.Errorf("%w: vLLM requires --load-format safetensors", ErrLaunchUnsupported))
 	}
 	problems.add(checkParserSelection(flags, n))
+	problems.add(checkKVCacheDType(flags, n))
 	switch {
 	case flags.chatTemplate == "":
 		problems.add(fmt.Errorf("%w: vLLM requires --chat-template with a template file", ErrLaunchUnsupported))
@@ -77,6 +78,39 @@ func qualifyHardenedServing(flags serverFlags, unit parsedLaunchUnit, n control.
 		problems.add(checkKeyFile(n.EnvironmentFile))
 	}
 	return problems.err()
+}
+
+// checkKVCacheDType requires the recorded KV cache dtype of an owned launch.
+// The fp8 dtype needs a model architecture that passed a run with it.
+func checkKVCacheDType(flags serverFlags, n control.NativeModel) error {
+	if n.Owned != nil && !n.Owned.Serving.IsZero() && flags.kvCacheDType != n.Owned.Serving.EffectiveKVCacheDType() {
+		return fmt.Errorf("%w: the KV cache dtype differs from the recorded selection", ErrLaunchChanged)
+	}
+	if flags.kvCacheDType != control.KVCacheDTypeFP8 {
+		return nil
+	}
+	architectures, err := modelArchitectures(flags.model)
+	if err != nil {
+		return err
+	}
+	if len(architectures) != 1 || !control.KVCacheFP8Tested(architectures[0]) {
+		return fmt.Errorf("%w: the fp8 KV cache has no passed run for this model architecture; use auto", ErrLaunchUnsupported)
+	}
+	return nil
+}
+
+// modelArchitectures reads the architectures of the model configuration.
+func modelArchitectures(dir string) ([]string, error) {
+	raw, err := readModelMetadata(filepath.Join(dir, modelConfigName))
+	if err != nil {
+		return nil, err
+	}
+	var fields map[string]json.RawMessage
+	var architectures []string
+	if strictjson.DecodeLimited(bytes.NewReader(raw), maxModelMetaBytes, &fields) != nil || json.Unmarshal(fields["architectures"], &architectures) != nil {
+		return nil, fmt.Errorf("%w: the model configuration has no readable architectures", ErrLaunchUnsupported)
+	}
+	return architectures, nil
 }
 
 // checkParserSelection requires the recorded tool call parser. A tested

@@ -168,7 +168,7 @@ A managed launch can have a `serving` object in its owned launch. Without the ob
 | Option | Rendered value | Setting in `serving` |
 | --- | --- | --- |
 | `--gpu-memory-utilization` | `0.90` | `gpuMemoryPercent`: 50 to 95 |
-| `--kv-cache-dtype` | `auto` | `kvCacheDType`: `auto` only |
+| `--kv-cache-dtype` | `auto` | `kvCacheDType`: `auto`, or `fp8` for a tested model |
 | `--enable-chunked-prefill` | Always | None |
 | `--enable-prefix-caching` | Always, except for diagnosis | `disablePrefixCaching: true` renders `--no-enable-prefix-caching` |
 | `--prefix-caching-hash-algo` | `sha256`, with prefix caching | None. SHA-256 prevents hash collisions between prefixes |
@@ -200,6 +200,31 @@ Use an NVFP4 checkpoint, for example the [Qwen3.8-27B NVFP4 checkpoint](https://
 
 Check the model and [built-in parser](https://docs.vllm.ai/en/latest/features/tool_calling/) on the installed build. For an adopted unit, set the two tool flags and the reasoning parser exactly once. A plugin path is invalid.
 
+#### The fp8 KV cache
+
+The `fp8` dtype stores the KV cache in 8-bit floats. The same GPU memory then holds more context. We measured it on one host on 2026-12-28.
+
+| Item | Value |
+| --- | --- |
+| Host | Ubuntu 26.04, NVIDIA RTX 5090 with 32 GB, driver 595.112.07 |
+| Options | Context 32768, GPU memory use 0.90, 64 sequences |
+| Tests | The [real model test](GATEWAY.md#test-with-a-real-model) and the OpenCode test, three times each |
+
+| Model | vLLM | Dtype | Start | KV cache tokens | Tokens per second at 1, 8 and 32 requests | Tests |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.8-27B NVFP4 | 0.36.0rc1.dev87 | `auto` | 95 s | 76904 | 60, 451, 819 | 6 of 6 |
+| Qwen3.8-27B NVFP4 | 0.36.0rc1.dev87 | `fp8` | No start | | | |
+| Qwen4-35B-A3B NVFP4 | 0.36.0rc1.dev87 | `auto` | 125 s | 86388 | 164, 952, 1561 | 5 of 6 |
+| Qwen4-35B-A3B NVFP4 | 0.36.0rc1.dev87 | `fp8` | 124 s | 132201 | 166, 967, 1564 | 6 of 6 |
+| Muse Glimmer 1.5 30B NVFP4 | 0.36.0rc1.dev481 | `auto` | 91 s | 447897 | 62, 495, 1836 | 6 of 6 |
+| Muse Glimmer 1.5 30B NVFP4 | 0.36.0rc1.dev481 | `fp8` | No start | | | |
+
+For Qwen4 MoE, `fp8` holds 53% more KV cache tokens. The throughput and the start time did not change. Thus the supervisor accepts `fp8` for the architecture `Qwen4MoeForConditionalGeneration`.
+
+Qwen3.8 and Muse Glimmer did not start with `fp8`. FlashInfer compiles a kernel for their `fp8` path at start, and it found no `nvcc` compiler. The sandbox of a managed unit is read-only, so this step cannot run there. The supervisor refuses `fp8` for these models and for all other models.
+
+The one failed test for Qwen4 with `auto` was an OpenCode read turn. The same turn passed in two more runs.
+
 #### Untested parser pair
 
 A model without a row in the table above has no tested parser. For a managed launch, you can name a built-in vLLM parser pair in the draft. Add these fields to the version 1 `serving` object:
@@ -226,7 +251,7 @@ A model can also have a plain tokenizer in a `tokenizer-compat` folder. With `to
 
 When the option is on and the launch has no `tokenizerMode`, setup sets `tokenizerMode: "hf"`, and the review shows it. Setup refuses the option for a model directory without a usable `tokenizer-compat` folder.
 
-`--max-model-len` (`maxModelLen`) stays the main control of the KV cache size. The `fp8` KV cache needs a qualification run for the model and the GPU ([#453](https://github.com/mickey-kras/llm-workload-supervisor/issues/453)). Until that run exists, the supervisor refuses `fp8`. The supervisor does not support CPU offload of the KV cache, disaggregated prefill or `--calculate-kv-scales`.
+`--max-model-len` (`maxModelLen`) stays the main control of the KV cache size. The supervisor accepts the `fp8` KV cache only for a model architecture that passed a run with it. See [the fp8 KV cache](#the-fp8-kv-cache). The supervisor does not support CPU offload of the KV cache, disaggregated prefill or `--calculate-kv-scales`.
 
 Before preview and apply, setup runs `vllm serve --help=all` with the executable of the managed launch. A plain `--help` shows only the option groups. Setup reads at most 1 MiB of output and stops the command after 2 minutes. Setup refuses the launch if the help does not show an option or a rendered value. It never passes an unknown option to vLLM.
 
@@ -237,7 +262,9 @@ Adopted launches are grammar-bounded but not help-checked: by design, no pinned 
 
 In setup, the Launch details page of a managed vLLM launch has a "KV cache and batching" group. A new managed draft carries the pinned defaults, so the unit renders them explicitly from the first apply. An earlier draft without the object keeps its earlier bytes until the operator enables the group. Disabling the group restores the earlier bytes again.
 
-GPU memory use is 0.50 to 0.95, shown as the exact rendered value (default 0.90). Maximum concurrent sequences is 1 to 64. The chunked prefill budget is 256 to 65536 tokens. An empty field keeps the vLLM default, and the KV cache dtype stays `auto`. `fp8` needs a qualification run first ([#453](https://github.com/mickey-kras/llm-workload-supervisor/issues/453)). The diagnosis-only switch disables prefix caching (`--no-enable-prefix-caching`) and never combines with the prefix caching flags.
+GPU memory use is 0.50 to 0.95, shown as the exact rendered value (default 0.90). Maximum concurrent sequences is 1 to 64. The chunked prefill budget is 256 to 65536 tokens. An empty field keeps the vLLM default.
+
+The KV cache dtype is `auto` or `fp8`. Setup refuses `fp8` for a model without a passed run. The diagnosis-only switch disables prefix caching (`--no-enable-prefix-caching`) and never combines with the prefix caching flags.
 
 A check box sets the `hf` tokenizer mode (`--tokenizer-mode hf`). Keep it off, unless vLLM picks a mode that refuses the pinned chat template.
 

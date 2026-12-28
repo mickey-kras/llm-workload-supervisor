@@ -338,6 +338,8 @@ type serverFlags struct {
 	chatTemplate    string
 	toolCallParser  string
 	reasoningParser string
+	// kvCacheDType is the explicit --kv-cache-dtype, or empty.
+	kvCacheDType string
 	// untestedParsers accepts each built-in parser name. The qualification
 	// then requires the recorded selection.
 	untestedParsers bool
@@ -464,9 +466,10 @@ func (f *serverFlags) applyServing(key, value string) error {
 		}
 		f.gpuMemoryPercent = percent
 	case control.FlagKVCacheDType:
-		if value != control.KVCacheDTypeAuto {
+		if value != control.KVCacheDTypeAuto && value != control.KVCacheDTypeFP8 {
 			return ErrLaunchUnsupported
 		}
+		f.kvCacheDType = value
 	case control.FlagPrefixCachingHash:
 		if value != control.PrefixCachingHashSHA256 {
 			return ErrLaunchUnsupported

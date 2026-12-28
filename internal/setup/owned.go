@@ -103,6 +103,23 @@ func setReasoningParser(owned *control.OwnedLaunch) {
 	}
 }
 
+// ErrKVCacheUntested refuses the fp8 KV cache for a model architecture that
+// has no passed run with it.
+var ErrKVCacheUntested = errors.New("the fp8 KV cache has no passed run for this model architecture; use auto")
+
+// checkKVCacheModel refuses the fp8 KV cache before setup renders a unit. The
+// launch check has the same rule.
+func checkKVCacheModel(owned control.OwnedLaunch) error {
+	if owned.Serving.KVCacheDType != control.KVCacheDTypeFP8 {
+		return nil
+	}
+	architectures := modelArchitectures(owned.ModelPath)
+	if len(architectures) != 1 || !control.KVCacheFP8Tested(architectures[0]) {
+		return ErrKVCacheUntested
+	}
+	return nil
+}
+
 // ErrNoCompatTokenizer refuses a launch with the compatible tokenizer for a
 // model folder that has no usable tokenizer-compat folder.
 var ErrNoCompatTokenizer = errors.New("the model folder has no usable tokenizer-compat folder with a chat template; turn off the compatible tokenizer, or choose a model that has one")
@@ -155,6 +172,9 @@ func OwnedProfile(d Draft, managerCgroup, home string) (control.WorkloadProfile,
 	proposeStateModelServing(&owned)
 	proposeCompatTokenizerMode(&owned)
 	setReasoningParser(&owned)
+	if err := checkKVCacheModel(owned); err != nil {
+		return control.WorkloadProfile{}, nil, err
+	}
 	model := ownedProfileModel(owned)
 	id := control.Workload(d.ID)
 	template := filepath.Join(owned.TemplateDirectory(), ownedChatTemplateName)

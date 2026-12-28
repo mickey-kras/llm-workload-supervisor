@@ -205,6 +205,23 @@ func TestOwnedProfileRendersServingOptions(t *testing.T) {
 	if _, _, err := OwnedProfile(servingDraft("vision", 9100, control.ServingOptions{Version: 1, KVCacheDType: "fp8"}), "/user.slice/user-1000.slice/user@1000.service", home); err == nil {
 		t.Fatal("unqualified fp8 KV cache accepted")
 	}
+	// The fp8 KV cache passed a run for the Qwen4 MoE architecture only.
+	for architecture, tested := range map[string]bool{"Qwen4MoeForConditionalGeneration": true, "Qwen3_5ForConditionalGeneration": false} {
+		draft := servingDraft("vision", 9100, control.ServingOptions{Version: 1, KVCacheDType: "fp8"})
+		if err := os.WriteFile(filepath.Join(draft.Binding.Owned.ModelPath, "config.json"), []byte(`{"architectures":["`+architecture+`"]}`), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		profile, raw, err := OwnedProfile(draft, "/user.slice/user-1000.slice/user@1000.service", home)
+		if !tested {
+			if !errors.Is(err, ErrKVCacheUntested) {
+				t.Fatalf("%s: fp8 = %v, want the untested refusal", architecture, err)
+			}
+			continue
+		}
+		if err != nil || profile.NativeModel.Owned.Serving.KVCacheDType != "fp8" || !strings.Contains(string(raw), "--kv-cache-dtype fp8 ") {
+			t.Fatalf("%s: fp8 = %v, serving %+v", architecture, err, profile.NativeModel)
+		}
+	}
 	if err := validateDraftBinding(servingDraft("vision", 9100, control.ServingOptions{Version: 1, GPUMemoryPercent: 96}).Binding); err == nil {
 		t.Fatal("draft accepted an out-of-range utilization")
 	}
