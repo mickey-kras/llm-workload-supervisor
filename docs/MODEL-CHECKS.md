@@ -272,7 +272,11 @@ The checks can also read a GGUF model folder for `llama-server`. The launch gate
 
 The launch gate of a `llama-server` launch accepts only a GGUF result. The result must be for the model folder, the GGUF file and the chat template of the launch. If the launch names the `chat_template.jinja` file, the result must include that file. The gate then compares the fingerprints of the checked files. `llama-server` reads no other file of the folder, so a different file in the folder does not block the launch.
 
-The setup interface cannot create a `llama-server` launch yet. The setup commands accept one: `llm-setup render-owned` makes the profile and the unit from a draft with the application `llama.cpp`.
+The setup interface creates a `llama-server` launch from the llama.cpp application card. Choose the `llama-server` executable, then choose a GGUF model folder. The models folder lists each folder that holds a GGUF file.
+
+The launch details set the port, the context size, the served model name, the GPU layers and the number of slots. They also set the folder of the CUDA libraries, for an installation that keeps them outside the folder of `llama-server`. Setup does not adopt a `llama-server` that the owner started, and it does not download GGUF models.
+
+The setup commands accept the same launch: `llm-setup render-owned` makes the profile and the unit from a draft with the application `llama.cpp`.
 
 Setup reads the GGUF file and the chat template from the model folder. It refuses a folder that the GGUF check refuses: no GGUF file, more than one GGUF file, a safetensors file, or no chat template.
 

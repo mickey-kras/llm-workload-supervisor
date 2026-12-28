@@ -47,12 +47,19 @@ export function roundedCard(Gtk, orientation = Gtk.Orientation.VERTICAL, spacing
     return card;
 }
 
+// applicationGIcon is the artwork of the application. An application with
+// no artwork of its own gets the plain program icon of the theme.
+function applicationGIcon(appID) {
+    if (!icons[appID]) return new Gio.ThemedIcon({name: 'application-x-executable'});
+    const source = Gio.File.new_for_uri(import.meta.url).get_parent().get_child(`icons/${icons[appID]}`);
+    if (!source.query_exists(null)) throw new Error(`Application icon is missing: ${icons[appID]}`);
+    return new Gio.FileIcon({file: source});
+}
+
 function applicationIcon(Gtk, appID) {
     const tile = new Gtk.Box({valign: Gtk.Align.CENTER});
     tile.add_css_class('setup-icon-tile');
-    const source = Gio.File.new_for_uri(import.meta.url).get_parent().get_child(`icons/${icons[appID]}`);
-    if (!source.query_exists(null)) throw new Error(`Application icon is missing: ${icons[appID]}`);
-    const icon = new Gio.FileIcon({file: source});
+    const icon = applicationGIcon(appID);
     const image = new Gtk.Picture({width_request: 44, height_request: 44, can_shrink: true,
         content_fit: Gtk.ContentFit.CONTAIN, halign: Gtk.Align.CENTER, valign: Gtk.Align.CENTER,
         accessible_role: Gtk.AccessibleRole.PRESENTATION});

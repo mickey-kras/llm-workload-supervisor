@@ -1,7 +1,23 @@
 export const applications = Object.freeze([
     {id: 'comfyui', label: 'ComfyUI'},
     {id: 'vllm', label: 'vLLM'},
+    {id: 'llama.cpp', label: 'llama.cpp'},
 ]);
+
+// managedOnly names an application that setup starts with a managed launch
+// only. Setup does not adopt its running server or a service of the owner.
+export function managedOnly(app) { return app === 'llama.cpp'; }
+
+// Mirror of validateDraft in internal/setup/drafts.go: a draft of an
+// application that setup does not support, or a llama.cpp draft of an
+// earlier release that names an address or a service of the owner. Setup
+// can only remove such a draft. A draft with a managed launch can carry the
+// address of its workload.
+export function unsupportedDraft(draft) {
+    if (!applications.some(app => app.id === draft.app)) return true;
+    if (!managedOnly(draft.app) || draft.binding?.owned) return false;
+    return Boolean(draft.endpoint || draft.referenceKind === 'configuration' || draft.binding);
+}
 
 // Discovery is evidence for an editable draft, never permission to start work.
 export class ApplicationDraft {
@@ -30,7 +46,11 @@ export class ApplicationDraft {
     begin() {
         const {app, endpoint, reference, referenceKind} = this.input;
         const request = {app};
+        // Setup checks a managed-only application by its executable. The
+        // draft of a workload carries an address, which setup does not probe.
+        const executable = managedOnly(app) ? this.input.binding?.owned?.executable : undefined;
         if (reference) Object.assign(request, {reference, referenceKind});
+        else if (executable) Object.assign(request, {reference: executable, referenceKind: 'application'});
         else if (endpoint) request.endpoint = endpoint;
         return {generation: ++this.generation, request};
     }

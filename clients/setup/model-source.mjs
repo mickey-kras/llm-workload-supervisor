@@ -84,8 +84,9 @@ export function mergeLibraryModels(models, found) {
 
 // libraryStatus says what setup found in the models folder. Only a vLLM
 // that Supervisor starts can use another model from the folder.
-export function libraryStatus({folder, models}, managed) {
-    if (!models.length) return `No model folder is in ${folder}. A model folder holds a config.json file. Choose the folder that holds your model folders.`;
+export function libraryStatus({folder, models}, managed, app = 'vllm') {
+    const holds = app === 'llama.cpp' ? 'one GGUF file' : 'a config.json file';
+    if (!models.length) return `No model folder is in ${folder}. A model folder holds ${holds}. Choose the folder that holds your model folders.`;
     const found = models.length === 1 ? '1 model' : `${models.length} models`;
     if (!managed) return `Setup found ${found} in ${folder}. This installation keeps the model of its service. The list is for a vLLM that Supervisor starts.`;
     return `Setup found ${found} in ${folder}. Choose one in the Model list.`;

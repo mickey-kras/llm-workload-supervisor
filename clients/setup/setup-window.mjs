@@ -11,7 +11,7 @@ import {createShell, createSettings, createApplicationCards, createFooter} from 
 import {ReviewedConfiguration, draftsVersion, hasLimits, lowestCatalogVersion, removedRuntime} from './review.mjs';
 import {createProfileEditor} from './profile-ui.mjs';
 import {addDraftEditor, modelMissing} from './discovery-ui.mjs';
-import {configuredMessage, applications, candidateDiagnostics, recordFingerprint} from './onboarding.mjs';
+import {configuredMessage, applications, candidateDiagnostics, recordFingerprint, unsupportedDraft} from './onboarding.mjs';
 import {labelledLimitCheck, limitSummary, refuseAdoptedLimits} from './limits-ui.mjs';
 import {servingSummary, servingSummaries} from './serving-ui.mjs';
 import {hostRequest} from './host-protection.mjs';
@@ -127,7 +127,7 @@ class SetupWindow {
         const removalOnly = removedRuntime(current);
         const parent = this.profileContainer(current);
         const group = createProfileEditor({current, Adw, Gtk, GLib, units: this.units, field: this.field, invalidate: this.invalidate,
-            applicationRuntime: this.profileApps.get(current.id), removalOnly, keepOrRemove: Boolean(current.nativeModel?.owned?.llama),
+            applicationRuntime: this.profileApps.get(current.id), removalOnly,
             onLabelEdit: label => this.editedLabels.set(current, label),
             onRemove: group => {
                 this.profiles.splice(this.profiles.indexOf(current), 1);
@@ -140,7 +140,7 @@ class SetupWindow {
     }
 
     profileContainer(profile) {
-        return removedRuntime(profile) || profile.nativeModel?.owned?.llama ? this.draftRows : this.rows;
+        return removedRuntime(profile) ? this.draftRows : this.rows;
     }
 
     setStep(next) {
@@ -217,7 +217,7 @@ class SetupWindow {
             this.suspendedApplications.delete(choice.id); this.draftGeneration++; this.saveDrafts.sensitive = !this.pending;
             if (suspended.profiles.length || suspended.drafts.length) return;
         }
-        if (this.drafts.some(draft => draft.app === choice.id) || this.profiles.some(profile => this.runtimeOf(profile) === choice.id)) return;
+        if (this.drafts.some(draft => draft.app === choice.id) || this.profiles.some(profile => this.cardOf(profile) === choice.id)) return;
         this.appendDraft({id: `draft-${GLib.uuid_string_random()}`, label: choice.label, app: choice.id});
         this.draftGeneration++; this.saveDrafts.sensitive = true;
     }
@@ -364,7 +364,7 @@ class SetupWindow {
     }
 
     async continueSetup() {
-        if (this.drafts.some(draft => !applications.some(app => app.id === draft.app))) {
+        if (this.drafts.some(unsupportedDraft)) {
             this.status.label = 'Remove unsupported saved selections, then save before continuing.'; this.status.visible = true; return;
         }
         if (!this.request || this.closed) return;
@@ -435,7 +435,7 @@ class SetupWindow {
             const known = candidates.filter(candidate => candidate.recognized);
             card.detection.label = this.detectionMessage(known, candidates, appID);
             card.select.sensitive = !this.pending; card.gear.sensitive = !this.pending;
-            card.select.active = this.drafts.some(draft => draft.app === appID) || this.profiles.some(profile => this.runtimeOf(profile) === appID);
+            card.select.active = this.drafts.some(draft => draft.app === appID) || this.profiles.some(profile => this.cardOf(profile) === appID);
         }
     }
 
@@ -473,6 +473,10 @@ class SetupWindow {
     }
 
     runtimeOf(profile) { return profile.nativeModel?.runtime ?? profile.launchBinding?.runtime ?? this.profileApps.get(profile.id) ?? (profile.adapter === 'comfyui' ? 'comfyui' : undefined); }
+
+    // cardOf names the application card of a profile. A profile of a
+    // removed runtime has no card: setup can only remove it.
+    cardOf(profile) { return removedRuntime(profile) ? undefined : this.runtimeOf(profile); }
 
     catalogFor(items) { return ({...this.request.catalog, version: lowestCatalogVersion(items), profiles: items, disabled: items.length === 0}); }
 
@@ -628,8 +632,8 @@ class SetupWindow {
                 this.draftRevision = saved.revision ?? '';
                 draftWarning = saved.warning ?? '';
                 for (const draft of saved.drafts ?? []) {
-                    if (applications.some(app => app.id === draft.app)) this.appendDraft(draft);
-                    else this.appendUnsupportedDraft(draft);
+                    if (unsupportedDraft(draft)) this.appendUnsupportedDraft(draft);
+                    else this.appendDraft(draft);
                 }
             }
             this.applicationGroup.sensitive = !this.pending;

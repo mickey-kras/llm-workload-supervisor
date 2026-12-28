@@ -90,7 +90,7 @@ func TestDraftWithRemovedApplicationIsReplaceable(t *testing.T) {
 			if err := mkdirTrusted(root); err != nil {
 				t.Fatal(err)
 			}
-			stored := []byte(`{"version":1,"drafts":[{"id":"old-chat","label":"Old chat","app":"` + app + `"}]}`)
+			stored := []byte(`{"version":1,"drafts":[{"id":"old-chat","label":"Old chat","app":"` + app + `","endpoint":"http://127.0.0.1:11434"}]}`)
 			if err := os.WriteFile(filepath.Join(root, "drafts.json"), stored, 0600); err != nil {
 				t.Fatal(err)
 			}

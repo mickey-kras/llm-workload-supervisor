@@ -52,6 +52,23 @@ export function draftsVersion(drafts) {
     return drafts.some(draft => draft.binding?.owned?.limits) ? 2 : 1;
 }
 
+// Mirror of LlamaOptions.Validate in internal/control/llama_options.go.
+const maxLlamaParallel = 64;
+
+// ownedNumbersProblem returns the problem of the numbers of a managed
+// launch in plain words, or an empty text: a launch number that is not a
+// whole number, or llama-server options that the backend refuses.
+export function ownedNumbersProblem(input) {
+    const owned = input.binding?.owned;
+    if (!owned) return '';
+    const numbers = [owned.port, owned.maxModelLen, owned.llama?.parallel].filter(value => value !== undefined);
+    if (numbers.some(value => !Number.isSafeInteger(value) || value < 0)) return 'Launch numbers must be nonnegative whole numbers.';
+    const layers = owned.llama?.gpuLayers;
+    if (layers !== undefined && layers !== 'all' && !(/^\d{1,4}$/.test(String(layers)))) return 'GPU layers must be all, or a number from 0 to 9999.';
+    if ((owned.llama?.parallel ?? 0) > maxLlamaParallel) return `llama-server accepts at most ${maxLlamaParallel} slots.`;
+    return '';
+}
+
 // Mirror of WorkloadProfile.RemovedRuntime in
 // internal/control/catalog_recovery.go: Ollama, and the llama.cpp form of an
 // earlier release, which has no llama-server options. Setup can only remove

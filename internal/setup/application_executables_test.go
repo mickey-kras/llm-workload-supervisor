@@ -15,7 +15,7 @@ import (
 func TestExecutableDiscoveryPathsAreBoundedExplicitCandidates(t *testing.T) {
 	path := strings.Join([]string{"", ".", "relative/bin", "/env/bin/../bin", "/env/bin", "/env/bin", "/usr/bin"}, string(os.PathListSeparator))
 	requests := executableDiscoveryPaths(path)
-	if len(requests) != 4 {
+	if len(requests) != 8 {
 		t.Fatalf("unexpected bounded locations: %+v", requests)
 	}
 	for _, request := range requests {
@@ -26,14 +26,14 @@ func TestExecutableDiscoveryPathsAreBoundedExplicitCandidates(t *testing.T) {
 			t.Fatalf("not explicit executable evidence: %+v", request)
 		}
 	}
-	if got := len(executableDiscoveryPaths(strings.Repeat("/env/bin:", 100000))); got != 4 {
+	if got := len(executableDiscoveryPaths(strings.Repeat("/env/bin:", 100000))); got != 8 {
 		t.Fatalf("duplicate or unbounded PATH candidates: %d", got)
 	}
 	entries := make([]string, 100)
 	for i := range entries {
 		entries[i] = filepath.Join("/environments", strings.Repeat("a", i+1))
 	}
-	if got := len(executableDiscoveryPaths(strings.Join(entries, ":"))); got != 3+32 {
+	if got := len(executableDiscoveryPaths(strings.Join(entries, ":"))); got != 2*(3+32) {
 		t.Fatalf("PATH discovery exceeds 32 directories: %d", got)
 	}
 }
@@ -146,7 +146,7 @@ func TestFolderFallbackFindsBlockedInstallationWithoutExecutionOrTraversal(t *te
 func TestRelevantRootsAndSavedSelectionsRemainBounded(t *testing.T) {
 	home := t.TempDir()
 	result := relevantExecutablePaths(home)
-	if len(result) != 7 {
+	if len(result) != 10 {
 		t.Fatalf("unexpected fixed candidates %d", len(result))
 	}
 	for _, request := range result {
@@ -218,7 +218,7 @@ func TestSavedExecutableSelectionIsRediscoveredWithoutHomeScan(t *testing.T) {
 			count++
 		}
 	}
-	if count != 1 || len(paths) != 8 {
+	if count != 1 || len(paths) != 11 {
 		t.Fatalf("saved explicit reference omitted/unbounded: %+v", paths)
 	}
 }

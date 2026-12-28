@@ -3,9 +3,8 @@ import assert from 'node:assert/strict';
 import {ApplicationDraft, applications, candidateMessage, profileIDFromModel, recordFingerprint} from './onboarding.mjs';
 
 test('app choices never become executable profiles through discovery', () => {
-    assert.deepEqual(applications.map(app => app.id), ['comfyui', 'vllm']);
+    assert.deepEqual(applications.map(app => app.id), ['comfyui', 'vllm', 'llama.cpp']);
     assert.throws(() => new ApplicationDraft('ollama'), /supported application/);
-    assert.throws(() => new ApplicationDraft('llama.cpp'), /supported application/);
     for (const app of applications) {
         const draft = new ApplicationDraft(app.id);
         const probe = draft.begin();
