@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
 	"strings"
 	"time"
 
@@ -20,9 +21,23 @@ import (
 
 const (
 	chatRoute = "/v1/chat/completions"
-	modelID   = "local-coder"
 	maxBody   = 4 << 20
 )
+
+// The fixture serves one model of one workload. A live run can name the
+// workload and the exact served model of the deployment. Leave both unset
+// for the CPU tests.
+var (
+	modelID  = envOr("LWS_MODEL", "local-coder")
+	workload = control.Workload(envOr("LWS_WORKLOAD", "coding"))
+)
+
+func envOr(name, fallback string) string {
+	if value := os.Getenv(name); value != "" {
+		return value
+	}
+	return fallback
+}
 
 func reject(w http.ResponseWriter, status int) {
 	w.Header().Set("X-Should-Retry", "false")

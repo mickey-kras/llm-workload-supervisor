@@ -9,7 +9,7 @@ Use [OpenCode v2.6.7](https://github.com/anomalyco/opencode/releases/tag/v2.6.7)
 | Provider | `supervised` with `@opencode/ai/providers/openai-compatible` |
 | Base URL | `http://127.0.0.1:8787/v1` on the client. On a separate host, forward only the [gateway](GATEWAY.md) over an authenticated private channel |
 | Credential | `{env:LWS_GATEWAY_TOKEN}` for the read-only client. The live test reads the client copy from `LWS_CLIENT_FILE` |
-| Model | Select `supervised/coder`. The request uses the exact model ID `local-coder` |
+| Model | Select `supervised/coder`. The request uses the exact model ID `local-coder`. In a live test, `LWS_MODEL` replaces this ID with the served model name of the deployment |
 | Limits | 32768 tokens of context, 4096 tokens of output. Use the same limits on the server |
 | Capabilities | Text input, text output and function calls. No model discovery |
 | Timeouts | 300000 ms for headers, 60000 ms between chunks, 600000 ms total. The gateway allows 240 seconds per turn |
@@ -42,6 +42,8 @@ go test -count=1 -v -run '^TestOpenCodeCLI$/^edit$' ./examples/opencode
 ```
 
 The test first checks that the Go test fails. The client must read `answer.go`, change only `return 41` to `return 42` and run `go test ./...`. The harness checks the complete file contents and repeats the test. Both runs use a scripted model behind the real proxy and SQLite store.
+
+To use a real model in place of the scripted model, set `LWS_MODEL` and `LWS_MODEL_URL` as in [Test with a real model](GATEWAY.md#test-with-a-real-model). The gateway approves only the exact tool calls of the two exercises. Thus a different call from the model fails the test and runs nothing.
 
 Shell tools can inherit client environment variables. The scripted edit test uses only a temporary synthetic key in a private configuration file outside the repository. It checks that the command receives no key in its environment. Do not give a shell tool a live credential. A separate tool identity and a credential broker are necessary for general use.
 
@@ -77,7 +79,7 @@ Record each case below. Keep only versions, elapsed time, counts, status and the
 
 | Case | Required result |
 | --- | --- |
-| Cold start | Idle refuses a start by default. With explicit permission, the broker starts only `coding` |
+| Cold start | Idle refuses a start by default. With explicit permission, the broker starts only the configured workload |
 | Busy or recovery | A media job, trainer, User ownership or failed recovery leaves the current workload unchanged |
 | Offline | Stop the test gateway before a request. Stop the client at its deadline. No other provider receives the request |
 | Invalid key | A different test key gets 401 before activation |

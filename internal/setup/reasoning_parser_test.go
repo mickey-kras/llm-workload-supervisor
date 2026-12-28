@@ -16,6 +16,7 @@ func TestSetupDerivesTheReasoningParserFromTheModel(t *testing.T) {
 	}{
 		{"glimmer", `{"architectures":["MuseGlimmerForConditionalGeneration"]}`, control.ServingOptions{Version: 1}, "muse_glimmer"},
 		{"qwen4", `{"architectures":["Qwen4MoeForConditionalGeneration"]}`, control.ServingOptions{Version: 1}, "qwen4"},
+		{"qwen3.8", `{"architectures":["Qwen3_5ForConditionalGeneration"]}`, control.ServingOptions{Version: 1}, "qwen3"},
 		{"changed model", `{"architectures":["LlamaForCausalLM"]}`, control.ServingOptions{Version: 1, ReasoningParser: "qwen4"}, ""},
 		{"no config", "", control.ServingOptions{Version: 1}, ""},
 		{"no serving options", `{"architectures":["Qwen4MoeForConditionalGeneration"]}`, control.ServingOptions{}, ""},

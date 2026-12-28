@@ -12,7 +12,7 @@ const owned = {id: 'vllm-qwen', label: 'Qwen', adapter: 'systemd', bootPolicy: '
     nativeModel: {runtime: 'vllm', instance: 'local', model: 'qwen', endpoint: 'http://127.0.0.1:8000',
         launchFile: '/home/user/.config/systemd/user/lws-owned-vllm-qwen.service', launchSHA256: 'digest', owned: {port: 8000, modelPath: '/models/qwen'}}};
 const rendered = ({draft}) => ({profile: {...owned, nativeModel: {...owned.nativeModel, owned: draft.binding.owned}}});
-const toolsLabel = 'Enable automatic tool choice for Qwen3.8-27B NVFP4 (qwen3_coder)';
+const toolsLabel = 'Enable automatic tool choice (qwen3_coder)';
 
 function start(profiles = [owned], deferAction = 'unused') {
     return launch({deferAction, responses: {
@@ -149,11 +149,38 @@ test('tool choice follows the selected installation and rejects an unknown store
     form.sync({version: 1, toolCallParser: 'qwen3_coder'});
     assert.equal(form.toolCallParser.active, true);
     form.sync({version: 1, reasoningParser: 'qwen4', toolCallParser: 'qwen3_coder'});
-    assert.match(form.value(true).error, /different parser/);
+    assert.equal(form.value(true).reasoningParser, undefined);
     for (const toolCallParser of ['other', '/tmp/parser.py', 'qwen3_coder --extra', true, null]) {
         form.sync({version: 1, toolCallParser});
-        assert.match(form.value().error, /Tool call parser must be qwen3_coder or unset/);
+        assert.match(form.value().error, /Tool call parser must be a tested parser or unset/);
     }
+    // Each reasoning model has its own tested tool call parser.
+    for (const parser of ['qwen4', 'muse_glimmer']) {
+        form.sync({version: 1, reasoningParser: parser, toolCallParser: parser});
+        assert.equal(form.toolCallParser.active, true);
+        assert.equal(form.toolCallParser.wrappedLabel.label, `Enable automatic tool choice (${parser})`);
+        assert.equal(form.value(true).toolCallParser, parser);
+    }
+    form.sync({version: 1, reasoningParser: 'qwen3', toolCallParser: 'qwen3_coder'});
+    assert.equal(form.value(true).toolCallParser, 'qwen3_coder');
+    // The form drops a stored reasoning parser of a different model. Setup derives it again.
+    form.sync({version: 1, reasoningParser: 'muse_glimmer', toolCallParser: 'qwen4'});
+    assert.deepEqual([form.value(true).toolCallParser, form.value(true).reasoningParser], ['qwen4', undefined]);
+    assert.match(unitServing.checkServing({version: 1, reasoningParser: 'muse_glimmer', toolCallParser: 'qwen4'}), /different parser/);
+    // The selected model names the parser. A model without one gets none.
+    form.sync({version: 1, reasoningParser: 'qwen4'});
+    form.offerTools(unitServing.toolParserFor('Qwen4MoeForConditionalGeneration'));
+    form.toolCallParser.active = true;
+    assert.equal(form.value(true).toolCallParser, 'qwen4');
+    // A change of model drops the reasoning parser of the model before.
+    form.offerTools(unitServing.toolParserFor('MuseGlimmerForConditionalGeneration'));
+    form.toolCallParser.active = true;
+    assert.deepEqual([form.value(true).toolCallParser, form.value(true).reasoningParser], ['muse_glimmer', undefined]);
+    form.offerTools(unitServing.toolParserFor('Other'));
+    assert.equal(form.toolCallParser.active, false);
+    assert.equal(form.toolCallParser.sensitive, false);
+    assert.equal(form.value(true).toolCallParser, undefined);
+    assert.equal(unitServing.toolParserFor('constructor'), '');
 });
 
 test('withFormServing pins the value into the draft input and cancels a pending render', () => {

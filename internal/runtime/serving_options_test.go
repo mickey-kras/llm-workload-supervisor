@@ -107,7 +107,8 @@ func TestServingOptionsBindFingerprint(t *testing.T) {
 }
 
 const (
-	toolChoiceArgs   = "--enable-auto-tool-choice --tool-call-parser qwen3_coder"
+	toolChoiceFlags  = "--enable-auto-tool-choice --tool-call-parser qwen3_coder"
+	toolChoiceArgs   = toolChoiceFlags + " --reasoning-parser qwen3"
 	toolChoiceConfig = `{"architectures":["Qwen3_5ForConditionalGeneration"],"model_type":"qwen3_5","quantization_config":{"quant_algo":"MIXED_PRECISION","quantized_layers":{"mlp":{"quant_algo":"NVFP4"},"attention":{"quant_algo":"FP8"}}}}`
 )
 
@@ -115,14 +116,28 @@ func TestToolChoiceLaunchGrammar(t *testing.T) {
 	parse := func(options string) (serverFlags, error) {
 		return parseServerCommand(strings.Fields("/bin/vllm serve /model "+options), "vllm")
 	}
-	for _, args := range []string{toolChoiceArgs, "--tool-call-parser qwen3_coder --max-num-seqs 1 --enable-auto-tool-choice"} {
+	for _, args := range []string{toolChoiceArgs, "--tool-call-parser qwen3_coder --max-num-seqs 1 --reasoning-parser qwen3 --enable-auto-tool-choice"} {
 		if flags, err := parse(args); err != nil || flags.toolCallParser != control.ToolCallParserQwen3Coder {
 			t.Fatalf("parser for %q = %q, %v", args, flags.toolCallParser, err)
+		}
+	}
+	for parser, args := range map[string]string{
+		"qwen4":        "--enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4",
+		"muse_glimmer": "--reasoning-parser muse_glimmer --tool-call-parser muse_glimmer --enable-auto-tool-choice",
+	} {
+		if flags, err := parse(args); err != nil || flags.toolCallParser != parser || flags.reasoningParser != parser {
+			t.Fatalf("parsers for %q = %q and %q, %v", args, flags.toolCallParser, flags.reasoningParser, err)
 		}
 	}
 	for _, args := range []string{
 		"--enable-auto-tool-choice",
 		"--tool-call-parser qwen3_coder",
+		"--enable-auto-tool-choice --tool-call-parser qwen4",
+		toolChoiceFlags,
+		toolChoiceFlags + " --reasoning-parser qwen4",
+		"--reasoning-parser muse_glimmer " + toolChoiceFlags,
+		"--enable-auto-tool-choice --tool-call-parser muse_glimmer --reasoning-parser qwen4",
+		"--enable-auto-tool-choice --tool-call-parser hermes",
 		"--enable-auto-tool-choice --tool-call-parser",
 		"--enable-auto-tool-choice --tool-call-parser unknown",
 		"--enable-auto-tool-choice --tool-call-parser /private/parser.py",
@@ -143,7 +158,7 @@ func TestOwnedToolChoiceBinding(t *testing.T) {
 	t.Setenv("XDG_RUNTIME_DIR", t.TempDir())
 	m, _ := newOwnedFixtureWith(t, "http://127.0.0.1:9114", func(o *control.OwnedLaunch) {
 		o.ArtifactSandbox, o.ModelFiles = true, compatViewFiles
-		o.Serving.ToolCallParser = control.ToolCallParserQwen3Coder
+		o.Serving.ToolCallParser, o.Serving.ReasoningParser = control.ToolCallParserQwen3Coder, "qwen3"
 		if err := os.WriteFile(filepath.Join(o.ModelPath, "config.json"), []byte(toolChoiceConfig), 0o600); err != nil {
 			t.Fatal(err)
 		}
@@ -157,7 +172,7 @@ func TestOwnedToolChoiceBinding(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	launch.execStart = strings.Replace(launch.execStart, " "+toolChoiceArgs, "", 1)
+	launch.execStart = strings.Replace(launch.execStart, " "+toolChoiceFlags, "", 1)
 	if err := qualifyParsedLaunch(launch, *n, fixtureExecutableValidator); !errors.Is(err, ErrLaunchChanged) {
 		t.Fatalf("missing recorded tool choice: %v", err)
 	}
@@ -180,6 +195,8 @@ func TestAdoptedToolChoiceChecksModelBeforeLaunch(t *testing.T) {
 		strings.Replace(toolChoiceConfig, "NVFP4", "FP8", 1),
 		strings.Replace(toolChoiceConfig, "NVFP4", "not-NVFP4", 1),
 		strings.Replace(toolChoiceConfig, "{", `{"architectures":["Other"],`, 1),
+		strings.Replace(toolChoiceConfig, "Qwen3_5ForConditionalGeneration", "Qwen4MoeForConditionalGeneration", 1),
+		strings.Replace(toolChoiceConfig, `["Qwen3_5ForConditionalGeneration"]`, `["Qwen3_5ForConditionalGeneration","Qwen4MoeForConditionalGeneration"]`, 1),
 		toolChoiceConfig,
 	} {
 		if err := os.WriteFile(filepath.Join(dir, "config.json"), []byte(config), 0o600); err != nil {
@@ -448,5 +465,35 @@ func TestHeadroomAcceptsOwnedServingReservation(t *testing.T) {
 	}}}
 	if !config.measuresCapacity() {
 		t.Fatal("owned serving reservation does not count as a measured requirement")
+	}
+}
+
+// The model architecture selects the one tested tool call parser.
+func TestToolCallModelMatchesParser(t *testing.T) {
+	dir := t.TempDir()
+	for architecture, parser := range map[string]string{
+		"Qwen3_5ForConditionalGeneration":     "qwen3_coder",
+		"Qwen4MoeForConditionalGeneration":    "qwen4",
+		"MuseGlimmerForConditionalGeneration": "muse_glimmer",
+	} {
+		config := strings.Replace(toolChoiceConfig, "Qwen3_5ForConditionalGeneration", architecture, 1)
+		if err := os.WriteFile(filepath.Join(dir, "config.json"), []byte(config), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if err := checkToolCallModel(dir, parser); err != nil {
+			t.Fatalf("%s with %s: %v", architecture, parser, err)
+		}
+		for _, other := range []string{"qwen3_coder", "qwen4", "muse_glimmer", "hermes", ""} {
+			if err := checkToolCallModel(dir, other); other != parser && !errors.Is(err, ErrLaunchUnsupported) {
+				t.Errorf("%s with %q: %v", architecture, other, err)
+			}
+		}
+		fp8 := strings.Replace(config, "NVFP4", "FP8", 1)
+		if err := os.WriteFile(filepath.Join(dir, "config.json"), []byte(fp8), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if err := checkToolCallModel(dir, parser); !errors.Is(err, ErrLaunchUnsupported) {
+			t.Errorf("%s without NVFP4: %v", architecture, err)
+		}
 	}
 }

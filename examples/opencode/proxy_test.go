@@ -40,7 +40,7 @@ func codingStatus(state control.State, revision string) operator.Status {
 			Incarnation: state.LeaseFence.Incarnation, Version: strconv.FormatUint(state.Version, 10),
 			Owner: state.Owner, ConfigurationRevision: revision,
 		},
-		Workloads: []operator.Workload{{ID: control.WorkloadIdle, Label: "Idle"}, {ID: "coding", Label: "Coding"}},
+		Workloads: []operator.Workload{{ID: control.WorkloadIdle, Label: "Idle"}, {ID: workload, Label: "Coding"}},
 	}
 }
 
@@ -80,7 +80,7 @@ func fixtureGateway(t *testing.T, upstream http.Handler) (string, string) {
 		t.Fatal(err)
 	}
 	h, err := proxy.NewWithContext(t.Context(), db, proxy.Config{
-		Upstream: target, Workload: "coding", ExecutionRoutes: []proxy.Route{{Method: http.MethodPost, Path: chatRoute}},
+		Upstream: target, Workload: workload, ExecutionRoutes: []proxy.Route{{Method: http.MethodPost, Path: chatRoute}},
 		IngressMode: proxy.IngressAdapter, RequireSupervisorLease: true,
 		ExecutionCredential: f.execution, CompletionCredential: f.completion,
 	})
@@ -151,7 +151,7 @@ func (f *gatewayFixture) openStore(t *testing.T, nativeURL string) (*store.Store
 	}
 	t.Cleanup(func() { db.Close() })
 	catalog, err := db.ReplaceCatalog(t.Context(), "", control.Catalog{Version: 1, Profiles: []control.WorkloadProfile{{
-		ID: "coding", Label: "Coding", Adapter: "systemd", Unit: "coding.service", Cgroup: "/user/coding", HealthURL: nativeURL + "/health",
+		ID: workload, Label: "Coding", Adapter: "systemd", Unit: "coding.service", Cgroup: "/user/coding", HealthURL: nativeURL + "/health",
 		NativeModel: &control.NativeModel{
 			Runtime: "vllm", Instance: "local", Model: modelID, Endpoint: nativeURL, EnvironmentFile: f.env,
 			LaunchFile: filepath.Join(f.dir, "coding.service"), LaunchSHA256: strings.Repeat("a", 64),
@@ -165,7 +165,7 @@ func (f *gatewayFixture) openStore(t *testing.T, nativeURL string) (*store.Store
 	if err != nil {
 		t.Fatal(err)
 	}
-	state.ActiveWorkload, state.DesiredWorkload = "coding", "coding"
+	state.ActiveWorkload, state.DesiredWorkload = workload, workload
 	state.Health, state.Phase, state.Admission = control.HealthHealthy, control.PhaseStable, control.AdmissionOpen
 	state, err = db.UpdateState(t.Context(), state.Version, state)
 	if err != nil {
@@ -182,7 +182,7 @@ func (f *gatewayFixture) broker(t *testing.T, state control.State, revision stri
 		case "status":
 			f.statusReads.Add(1)
 		case "activate-workload":
-			if req.Expected == nil || *req.Expected != status.Expected || req.Target != "coding" {
+			if req.Expected == nil || *req.Expected != status.Expected || req.Target != workload {
 				t.Error("activation did not match observed coding state")
 				return operator.Response{}
 			}
@@ -208,8 +208,8 @@ func (f *gatewayFixture) checkCompletions(ctx context.Context, t *testing.T) {
 	defer rows.Close()
 	var registered, completed int64
 	err = rows.QueryRowContext(ctx, `SELECT COUNT(*), COUNT(DISTINCT registration_token)
-		FILTER (WHERE workload='coding' AND completed_at IS NOT NULL AND completion_outcome='completed')
-		FROM registered_work`).Scan(&registered, &completed)
+		FILTER (WHERE workload=? AND completed_at IS NOT NULL AND completion_outcome='completed')
+		FROM registered_work`, string(workload)).Scan(&registered, &completed)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -241,7 +241,7 @@ func TestGatewayNativeToolConversation(t *testing.T) {
 	origin, token := fixtureGateway(t, conversationModel(t, turns, &dispatched))
 	client := &http.Client{Timeout: 5 * time.Second}
 	for i, turn := range turns {
-		checkConversationTurn(t, i, turn, sendTurn(t, client, origin, token, i, turn))
+		checkConversationTurn(t, i, turn, sendTurn(t, client, origin, token, i, turn.history))
 	}
 	if int(dispatched.Load()) != len(turns) {
 		t.Fatal("expected each turn to reach the model once")
@@ -259,7 +259,7 @@ func conversationModel(t *testing.T, turns []conversationTurn, dispatched *atomi
 		turn := turns[i]
 		var req chatTurn
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil || req.Stream || req.Model != modelID {
-			t.Error("expected buffered local-coder turn")
+			t.Error("expected a buffered turn for the served model")
 			return
 		}
 		history, err := json.Marshal(req.Messages)
@@ -267,14 +267,14 @@ func conversationModel(t *testing.T, turns []conversationTurn, dispatched *atomi
 			t.Errorf("turn %d changed the conversation or tool", i)
 		}
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = fmt.Fprintf(w, `{"model":"local-coder","choices":[{"index":0,"message":%s,"finish_reason":%q}]}`, turn.answer, turn.finish)
+		_, _ = fmt.Fprintf(w, `{"model":%q,"choices":[{"index":0,"message":%s,"finish_reason":%q}]}`, modelID, turn.answer, turn.finish)
 	}
 }
 
 // sendTurn sends one streamed turn and returns the body of its response.
-func sendTurn(t *testing.T, client *http.Client, origin, token string, i int, turn conversationTurn) string {
+func sendTurn(t *testing.T, client *http.Client, origin, token string, i int, history string) string {
 	t.Helper()
-	body := fmt.Sprintf(`{"model":"local-coder","stream":true,"messages":[%s],"tools":[%s],"tool_choice":"auto"}`, turn.history, lookupTool)
+	body := fmt.Sprintf(`{"model":%q,"stream":true,"temperature":0,"messages":[%s],"tools":[%s],"tool_choice":"auto"}`, modelID, history, lookupTool)
 	r, err := http.NewRequestWithContext(t.Context(), http.MethodPost, origin+chatRoute, strings.NewReader(body))
 	if err != nil {
 		t.Fatal(err)
@@ -301,7 +301,8 @@ func sendTurn(t *testing.T, client *http.Client, origin, token string, i int, tu
 	return string(data)
 }
 
-func checkConversationTurn(t *testing.T, i int, turn conversationTurn, data string) {
+// decodeTurn returns the one choice of a streamed gateway response.
+func decodeTurn(t *testing.T, i int, data string) choice {
 	t.Helper()
 	event, prefix := strings.CutPrefix(data, "data: ")
 	event, done := strings.CutSuffix(event, "\n\ndata: [DONE]\n\n")
@@ -313,7 +314,16 @@ func checkConversationTurn(t *testing.T, i int, turn conversationTurn, data stri
 		t.Fatalf("turn %d invalid SSE", i)
 	}
 	c := chunk.Choices[0]
-	if c.Finish != turn.finish || c.Delta == nil || c.Delta.Role != "assistant" || c.Delta.Content != turn.content {
+	if c.Delta == nil || c.Delta.Role != "assistant" {
+		t.Fatalf("turn %d has no assistant delta", i)
+	}
+	return c
+}
+
+func checkConversationTurn(t *testing.T, i int, turn conversationTurn, data string) {
+	t.Helper()
+	c := decodeTurn(t, i, data)
+	if c.Finish != turn.finish || c.Delta.Content != turn.content {
 		t.Fatalf("turn %d incorrect assistant delta", i)
 	}
 	if c.Finish == "tool_calls" {

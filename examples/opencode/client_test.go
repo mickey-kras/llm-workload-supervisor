@@ -23,6 +23,7 @@ import (
 const (
 	clientURL        = "http://127.0.0.1:8787"
 	clientModel      = "supervised/coder"
+	profileModel     = "local-coder"
 	clientCredential = "{env:LWS_GATEWAY_TOKEN}"
 )
 
@@ -73,7 +74,7 @@ func clientProfile(t *testing.T, file string) []byte {
 	s, m := provider.Settings, provider.Models["coder"]
 	if len(p.Providers) != 1 || provider.Package != "@opencode/ai/providers/openai-compatible" ||
 		s.BaseURL != clientURL+"/v1" || s.APIKey != clientCredential || s.HeaderTimeout != 300000 || s.ChunkTimeout != 60000 || s.Timeout != 600000 ||
-		len(provider.Models) != 1 || p.Model != clientModel || m.ModelID != modelID || !m.Capabilities.Tools ||
+		len(provider.Models) != 1 || p.Model != clientModel || m.ModelID != profileModel || !m.Capabilities.Tools ||
 		!slices.Equal(m.Capabilities.Input, []string{"text"}) || !slices.Equal(m.Capabilities.Output, []string{"text"}) ||
 		m.Limit.Context != 32768 || m.Limit.Output != 4096 {
 		t.Fatal("unexpected model or gateway settings")
@@ -128,10 +129,10 @@ func scriptedModel(t *testing.T, steps []clientStep, answer string) http.Handler
 		}
 		w.Header().Set("Content-Type", "application/json")
 		if i == len(steps) {
-			_, _ = fmt.Fprintf(w, `{"model":"local-coder","choices":[{"index":0,"message":{"role":"assistant","content":%q},"finish_reason":"stop"}]}`, answer)
+			_, _ = fmt.Fprintf(w, `{"model":%q,"choices":[{"index":0,"message":{"role":"assistant","content":%q},"finish_reason":"stop"}]}`, modelID, answer)
 			return
 		}
-		_, _ = fmt.Fprintf(w, `{"model":"local-coder","choices":[{"index":0,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"call_%d","type":"function","function":{"name":%q,"arguments":%q}}]},"finish_reason":"tool_calls"}]}`, i+1, steps[i].tool, steps[i].args)
+		_, _ = fmt.Fprintf(w, `{"model":%q,"choices":[{"index":0,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"call_%d","type":"function","function":{"name":%q,"arguments":%q}}]},"finish_reason":"tool_calls"}]}`, modelID, i+1, steps[i].tool, steps[i].args)
 	})
 }
 
@@ -268,9 +269,17 @@ func runClient(t *testing.T, edit, live bool) {
 	task.write(t, dir)
 	config := clientProfile(t, task.profile)
 	url, token := clientURL, ""
-	if live {
+	// The profiles name the default model. A run names the served model.
+	config = bytes.Replace(config, fmt.Appendf(nil, `"modelID": %q`, profileModel), fmt.Appendf(nil, `"modelID": %q`, modelID), 1)
+	if !bytes.Contains(config, fmt.Appendf(nil, `"modelID": %q`, modelID)) {
+		t.Fatal("the profile does not name the served model")
+	}
+	switch {
+	case live:
 		token = liveCredential(t, edit)
-	} else {
+	case os.Getenv(modelURLVariable) != "":
+		url, token = fixtureGateway(t, realModel(t))
+	default:
 		url, token = fixtureGateway(t, scriptedModel(t, task.steps, task.answer))
 	}
 	config = bytes.ReplaceAll(config, []byte(clientURL), []byte(url))
@@ -347,6 +356,9 @@ func checkClientEvents(t *testing.T, out []byte, steps []clientStep, answer stri
 				t.Fatal("unexpected or failed tool")
 			}
 			seen++
+			// A model can write a note beside a tool call. The answer
+			// is the text after the last tool.
+			response = ""
 		case "text":
 			response += ev.Part.Text
 		}

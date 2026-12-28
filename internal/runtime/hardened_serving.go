@@ -58,7 +58,7 @@ func qualifyHardenedServing(flags serverFlags, unit parsedLaunchUnit, n control.
 		problems.add(fmt.Errorf("%w: the tool call parser differs from the recorded selection", ErrLaunchChanged))
 	}
 	if flags.toolCallParser != "" {
-		problems.add(checkToolCallModel(flags.model))
+		problems.add(checkToolCallModel(flags.model, flags.toolCallParser))
 	}
 	switch {
 	case flags.chatTemplate == "":
@@ -86,7 +86,7 @@ func qualifyHardenedServing(flags serverFlags, unit parsedLaunchUnit, n control.
 
 // The served alias is arbitrary. Check the actual model's architecture and
 // quantization after mapping a managed model view back to its source.
-func checkToolCallModel(dir string) error {
+func checkToolCallModel(dir, parser string) error {
 	raw, err := readModelMetadata(filepath.Join(dir, modelConfigName))
 	if err != nil {
 		return err
@@ -95,11 +95,11 @@ func checkToolCallModel(dir string) error {
 	var architectures []string
 	if strictjson.DecodeLimited(bytes.NewReader(raw), maxModelMetaBytes, &fields) != nil ||
 		json.Unmarshal(fields["architectures"], &architectures) != nil ||
-		!slices.Equal(architectures, []string{"Qwen3_5ForConditionalGeneration"}) {
-		return fmt.Errorf("%w: qwen3_coder requires the Qwen3_5ForConditionalGeneration architecture", ErrLaunchUnsupported)
+		len(architectures) != 1 || control.ToolCallParserFor(architectures[0]) != parser {
+		return fmt.Errorf("%w: the tool call parser %s is not the tested parser of this model architecture", ErrLaunchUnsupported, parser)
 	}
 	if !toolChoiceNVFP4(fields["quantization_config"]) {
-		return fmt.Errorf("%w: qwen3_coder requires an NVFP4 build", ErrLaunchUnsupported)
+		return fmt.Errorf("%w: the tool call parser %s requires an NVFP4 build", ErrLaunchUnsupported, parser)
 	}
 	return nil
 }

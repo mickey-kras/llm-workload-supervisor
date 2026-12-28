@@ -213,6 +213,7 @@ func TestOwnedProfileRendersServingOptions(t *testing.T) {
 const toolHelp = servingHelpFixture + `
   --enable-auto-tool-choice
   --tool-call-parser {hermes,qwen3_coder}
+  --reasoning-parser REASONING_PARSER
 `
 
 func TestAutomaticToolChoiceRequiresBothOptions(t *testing.T) {
@@ -249,7 +250,8 @@ func TestApplyServingOptionsRollbackAndHelpRefusal(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(servedRaw), " --max-num-seqs 4 --enable-auto-tool-choice --tool-call-parser qwen3_coder") || served.NativeModel.LaunchSHA256 == plain.NativeModel.LaunchSHA256 {
+	// Setup derives the reasoning parser of the model. It stays last.
+	if !strings.HasSuffix(strings.TrimSpace(string(servedRaw)), " --max-num-seqs 4 --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3") || served.NativeModel.LaunchSHA256 == plain.NativeModel.LaunchSHA256 {
 		t.Fatal("tool flags missing from launch identity")
 	}
 	r.Catalog = control.Catalog{Version: control.CatalogVersionArtifactSandbox, Profiles: []control.WorkloadProfile{served}}

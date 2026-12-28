@@ -1,5 +1,5 @@
 import {PlainLimitError, parseCount} from './limits-ui.mjs';
-import {wrappedCheckButton} from './presentation.mjs';
+import {relabelCheckButton, wrappedCheckButton} from './presentation.mjs';
 
 // Serving options of the Launch details page: the bounded vLLM KV cache and
 // batching options of one supervisor-owned launch, the shared number formats
@@ -11,7 +11,36 @@ import {wrappedCheckButton} from './presentation.mjs';
 // them. An unedited field keeps its stored value, so a draft without it
 // keeps its exact bytes.
 export const servingDefaults = Object.freeze({gpuMemoryPercent: 90});
-const qwenToolParser = 'qwen3_coder';
+
+// The built-in vLLM tool call parsers, by model architecture, and the
+// reasoning parser that setup derives for the same architecture. They
+// mirror toolCallParsers and reasoningParsers of the backend.
+const toolParsers = Object.freeze({
+    MuseGlimmerForConditionalGeneration: 'muse_glimmer',
+    Qwen3_5ForConditionalGeneration: 'qwen3_coder',
+    Qwen4MoeForConditionalGeneration: 'qwen4',
+});
+const reasoningParsers = Object.freeze({
+    MuseGlimmerForConditionalGeneration: 'muse_glimmer',
+    Qwen3_5ForConditionalGeneration: 'qwen3',
+    Qwen4MoeForConditionalGeneration: 'qwen4',
+});
+const defaultToolParser = toolParsers.Qwen3_5ForConditionalGeneration;
+const toolsLabel = parser => `Enable automatic tool choice (${parser})`;
+
+// toolParserFor returns the tested tool call parser of a model
+// architecture, or '' when there is none.
+export function toolParserFor(architecture) {
+    return Object.hasOwn(toolParsers, architecture) ? toolParsers[architecture] : '';
+}
+
+function testedReasoningParser(parser) { return typeof parser === 'string' && Object.values(reasoningParsers).includes(parser); }
+function testedToolParser(parser) { return typeof parser === 'string' && Object.values(toolParsers).includes(parser); }
+
+// pairedParsers reports whether one tested architecture uses both parsers.
+function pairedParsers(tool, reasoning) {
+    return Object.entries(toolParsers).some(([architecture, parser]) => parser === tool && reasoningParsers[architecture] === reasoning);
+}
 
 // parseUtilization reads the exact two-digit fraction that vLLM reads, such
 // as 0.90, and returns the whole percentage it stores. The rendered value is
@@ -59,10 +88,12 @@ export function checkServing(serving) {
         return 'Chunked prefill budget must be 256 to 65536 tokens.';
     if (serving.tokenizerMode !== undefined && serving.tokenizerMode !== 'hf')
         return 'Tokenizer mode must be hf or unset.';
-    if (serving.toolCallParser && serving.reasoningParser)
+    if (serving.toolCallParser !== undefined && !testedToolParser(serving.toolCallParser))
+        return 'Tool call parser must be a tested parser or unset.';
+    // Setup derives the reasoning parser from the model. A draft without
+    // one gets it before the backend checks the pair.
+    if (serving.toolCallParser && serving.reasoningParser && !pairedParsers(serving.toolCallParser, serving.reasoningParser))
         return 'The selected model uses a different parser. Disable automatic tool choice.';
-    if (serving.toolCallParser !== undefined && serving.toolCallParser !== qwenToolParser)
-        return `Tool call parser must be ${qwenToolParser} or unset.`;
     return null;
 }
 
@@ -75,6 +106,7 @@ export class ServingOptionsForm {
         this.stored = initial ? {...initial} : {};
         this.initial = initial ?? null;
         this.changed = changed;
+        this.Gtk = Gtk;
         this.syncing = false;
         this.header = new Adw.PreferencesGroup({title: 'KV cache and batching',
             description: 'Pin the vLLM KV cache and batching defaults so a vLLM update cannot change them silently. Without it, the unit keeps its earlier bytes and fingerprint.'});
@@ -97,7 +129,8 @@ export class ServingOptionsForm {
         // tokenizer files and the pinned chat template.
         this.tokenizerMode = wrappedCheckButton(Gtk, 'Use the Hugging Face tokenizer and the pinned chat template (--tokenizer-mode hf)', {active: initial?.tokenizerMode === 'hf'});
         this.tokenizerMode.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
-        this.toolCallParser = wrappedCheckButton(Gtk, `Enable automatic tool choice for Qwen3.8-27B NVFP4 (${qwenToolParser})`, {active: initial?.toolCallParser === qwenToolParser});
+        this.toolParser = testedToolParser(initial?.toolCallParser) ? initial.toolCallParser : defaultToolParser;
+        this.toolCallParser = wrappedCheckButton(Gtk, toolsLabel(this.toolParser), {active: initial?.toolCallParser === this.toolParser});
         this.toolCallParser.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
         const toolNote = new Gtk.Label({label: 'Requires a checked safetensors model, an approved chat template and a compatible vLLM. The client decides which tools can run.', wrap: true, xalign: 0});
         toolNote.add_css_class('dim-label');
@@ -136,7 +169,7 @@ export class ServingOptionsForm {
         this.dtype.sensitive = active;
         this.prefixCaching.sensitive = active;
         this.tokenizerMode.sensitive = active;
-        this.toolCallParser.sensitive = active;
+        this.toolCallParser.sensitive = active && Boolean(this.toolParser);
         if (notify) this.changed?.();
     }
     // sync adopts the serving options of a selected candidate. The probe
@@ -159,10 +192,23 @@ export class ServingOptionsForm {
         }
         this.prefixCaching.active = Boolean(value?.disablePrefixCaching);
         this.tokenizerMode.active = value?.tokenizerMode === 'hf';
-        this.toolCallParser.active = value?.toolCallParser === qwenToolParser;
+        if (testedToolParser(value?.toolCallParser)) this.offerTools(value.toolCallParser);
+        this.toolCallParser.active = Boolean(this.toolParser) && value?.toolCallParser === this.toolParser;
         this.syncing = false;
         this.toggled(false);
         this.state = formState(this.value(true));
+    }
+    // offerTools names the tool call parser of the selected model. A model
+    // without a tested parser gets no automatic tool choice.
+    offerTools(parser) {
+        if (parser === this.toolParser) return;
+        const syncing = this.syncing;
+        this.syncing = true;
+        this.toolParser = parser;
+        relabelCheckButton(this.Gtk, this.toolCallParser, parser ? toolsLabel(parser) : 'Automatic tool choice has no tested parser for this model');
+        if (!parser) this.toolCallParser.active = false;
+        this.toolCallParser.sensitive = this.enable.active && Boolean(parser);
+        this.syncing = syncing;
     }
     // value returns the form value. With quiet, it leaves the error text
     // visibility alone.
@@ -175,8 +221,12 @@ export class ServingOptionsForm {
         if (this.prefixCaching.active) serving.disablePrefixCaching = true; else delete serving.disablePrefixCaching;
         if (this.tokenizerMode.active) serving.tokenizerMode = 'hf'; else delete serving.tokenizerMode;
         // Keep unrecognized stored parsers visible to validation.
-        if (this.toolCallParser.active) serving.toolCallParser = qwenToolParser;
-        else if (serving.toolCallParser === qwenToolParser) delete serving.toolCallParser;
+        if (this.toolCallParser.active && this.toolParser) serving.toolCallParser = this.toolParser;
+        else if (testedToolParser(serving.toolCallParser)) delete serving.toolCallParser;
+        // Setup derives the reasoning parser from the model. Drop a stored
+        // one that belongs to the model before a change.
+        if (serving.toolCallParser && testedReasoningParser(serving.reasoningParser) && !pairedParsers(serving.toolCallParser, serving.reasoningParser))
+            delete serving.reasoningParser;
         const problem = checkServing(serving);
         if (!problem) return serving;
         return quiet ? {error: problem} : this.fail(problem);
