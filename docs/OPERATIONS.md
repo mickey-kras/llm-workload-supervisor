@@ -177,10 +177,21 @@ A managed launch can have a `serving` object in its owned launch. Without the ob
 | `--tokenizer-mode` | Not set | `tokenizerMode`: `hf` only |
 | `--enable-auto-tool-choice` and `--tool-call-parser` | Off | `toolCallParser`: the tested parser of the model |
 | `--reasoning-parser` | The parser of the model, if we tested one | `reasoningParser`. Setup sets it. Rendered last |
+| `--enable-sleep-mode` and `--uds` | Off | `sleepMode: true`. Needs catalog version 10 |
 
 Some models write their reasoning before the answer. Without a reasoning parser, vLLM puts that reasoning in the answer. Setup reads the model architecture and selects a parser that is part of vLLM. The parser moves the reasoning to a different field of the response.
 
 Setup uses `muse_glimmer` for Muse Glimmer, `qwen3` for Qwen3.8 and `qwen4` for Qwen4 MoE. A different model gets no reasoning parser. The supervisor refuses parser plugins, because a plugin is Python code.
+
+### Sleep mode
+
+Sleep mode is off by default. With `sleepMode: true`, the model does not stop when you switch to another model. vLLM moves its weights to host memory and frees the GPU. A switch back to the model then takes about one second.
+
+- The sleeping model keeps its full size in host memory. The tested models kept 17 to 24 GB. It also keeps about 1.5 GB of GPU memory.
+- At most one model sleeps. A switch to Idle, a training job, setup and recovery stop each unit.
+- The supervisor confirms each sleep. If it cannot confirm the sleep, it stops the unit.
+- If the next model does not fit with the sleeper, the supervisor stops the sleeper and tries again.
+- vLLM listens only on a Unix socket in a private directory. Clients use the supervisor proxy.
 
 A workload from an earlier release keeps its launch. To add the parser, open the settings of the workload, select **Use installation** and finish setup.
 
