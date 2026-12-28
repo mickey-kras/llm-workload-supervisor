@@ -115,6 +115,18 @@ test('llama.cpp: a workload opens in the editor with its llama-server options an
     assert.equal(JSON.parse(again.calls.find(call => call.argv[1] === 'render-owned').input).draft.binding.owned.llama.parallel, 4);
 });
 
+test('llama.cpp: Check again checks the executable of a workload, not its address', async () => {
+    const gguf = {id: 'gguf', label: 'GGUF', adapter: 'systemd', bootPolicy: 'stop-to-idle', unit: 'lws-owned-gguf.service', nativeModel: {runtime: 'llama.cpp', instance: 'gguf', model: 'gguf', endpoint: 'http://127.0.0.1:8013',
+        owned: {executable, modelPath: '/models/gguf', port: 8013, maxModelLen: 4096, alias: 'gguf', llama: {file: 'model.gguf', gpuLayers: 'all'}}}};
+    const ui = await launch({profiles: [gguf], deferAction: 'unused', responses: {probe: installed({port: 8013, modelPath: '/models/gguf'}), 'render-owned': ownedProfile}});
+    await ui.click('Settings for llama.cpp'); await ui.click('View details'); await ui.click('Check again');
+    assert.deepEqual(JSON.parse(ui.calls.find(call => call.argv[1] === 'probe').input), {app: 'llama.cpp', reference: executable, referenceKind: 'application'});
+    // The check keeps the launch of the workload.
+    await ui.click('Back'); await ui.click('Advanced settings'); await ui.click('Launch details');
+    assert.equal(ui.by('Launch port').text, '8013');
+    assert.equal(ui.by('Model directory').text, '/models/gguf');
+});
+
 test('llama.cpp: a draft in progress opens in the editor, and a draft of an earlier release can only be removed', async () => {
     assert.equal(unsupportedDraft({id: 'a', app: 'llama.cpp'}), false);
     assert.equal(unsupportedDraft({id: 'a', app: 'llama.cpp', reference: executable, referenceKind: 'application', binding: {instance: 'local', owned: {executable, port: 8080}}}), false);

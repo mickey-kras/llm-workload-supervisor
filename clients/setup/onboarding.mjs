@@ -46,7 +46,11 @@ export class ApplicationDraft {
     begin() {
         const {app, endpoint, reference, referenceKind} = this.input;
         const request = {app};
+        // Setup checks a managed-only application by its executable. The
+        // draft of a workload carries an address, which setup does not probe.
+        const executable = managedOnly(app) ? this.input.binding?.owned?.executable : undefined;
         if (reference) Object.assign(request, {reference, referenceKind});
+        else if (executable) Object.assign(request, {reference: executable, referenceKind: 'application'});
         else if (endpoint) request.endpoint = endpoint;
         return {generation: ++this.generation, request};
     }
