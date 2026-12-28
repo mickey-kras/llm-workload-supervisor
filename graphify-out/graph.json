@@ -200922,6 +200922,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "contains",
+      "source": "docs_tool_calling_ubuntu_gpu_test",
+      "source_file": "docs/TOOL-CALLING.md",
+      "source_location": "L64",
+      "target": "docs_tool_calling_results",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
       "source": "docs_training",
       "source_file": "docs/TRAINING.md",
       "source_location": "L1",
@@ -266605,17 +266616,6 @@
       "relation": "references",
       "source": "docs_tool_calling",
       "source_file": "docs/TOOL-CALLING.md",
-      "source_location": "L19",
-      "target": "docs_gateway",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "references",
-      "source": "docs_tool_calling",
-      "source_file": "docs/TOOL-CALLING.md",
       "source_location": "L22",
       "target": "docs_model_checks",
       "weight": 1.0
@@ -328912,10 +328912,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "c395cf2734b8cf4872b8d5ce1fa2721aefa3c6229f16d0b7824ee90d93a985fd",
+    "content_sha256": "d06292d5df86f787e8dbb0304c7b75fe6fc386e307ba17805919998414b7788c",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "62cf19a3ae2aef3c1cbe8ecbb8cf33aea9c4f574831cad0efc8324f714bbd19c",
+    "source_sha256": "aede161bc34c4221317ed6df4fea543378948ee0f77f045692decdb4a6f0595c",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -415437,6 +415437,17 @@
       "norm_label": "cpu test",
       "source_file": "docs/TOOL-CALLING.md",
       "source_location": "L5"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "document",
+      "id": "docs_tool_calling_results",
+      "label": "Results",
+      "node_kind": "heading",
+      "norm_label": "results",
+      "source_file": "docs/TOOL-CALLING.md",
+      "source_location": "L64"
     },
     {
       "_origin": "ast",
