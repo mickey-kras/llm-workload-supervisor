@@ -266,6 +266,27 @@ equal.
 The check does not find an instruction in the template text. The behavioral
 scan covers the model, not the template.
 
+### GGUF model folder
+
+The checks can also read a GGUF model folder for `llama-server`. No launch uses this result yet: the supervisor starts only vLLM, and the launch gate refuses a GGUF result.
+
+A GGUF model folder holds exactly one `.gguf` file. The other file rules stay the same, and the check reads each JSON file as for a safetensors model. A safetensors check still leaves a `.gguf` file out.
+
+The file allowlist check reads the metadata of the GGUF file, not its tensors. The file must start with `GGUF`, have version 2 or 3, and have complete metadata.
+
+The chat template check pins one template:
+
+- The file `chat_template.jinja`, when the folder has one.
+- If not, the key `tokenizer.chat_template` in the metadata of the GGUF file.
+
+| Reason | Rule |
+| --- | --- |
+| `no-gguf-weights` | The folder has no `.gguf` file (`unsupported`) |
+| `several-gguf-files` | The folder has more than one `.gguf` file, such as a split model or a vision projector (`unsupported`) |
+| `safetensors-and-gguf-weights` | The folder has `.safetensors` weights and a `.gguf` file (`unsupported`) |
+| `invalid-gguf-file` | The `.gguf` file has no valid GGUF metadata |
+| `other-model-format` | The stored result is for another model format than the launch |
+
 ## Results
 
 | Status | Cause |

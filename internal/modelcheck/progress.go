@@ -50,7 +50,7 @@ func trackerOf(ctx context.Context) *tracker {
 func (t *tracker) plan(l layout, entries, compat []os.DirEntry) {
 	for _, entry := range entries {
 		name := entry.Name()
-		if !entry.Type().IsRegular() || LeftOut(name) || l.leavesOut(name) || (allowed(name) == "" && !bindableName(name)) {
+		if !entry.Type().IsRegular() || l.leftOut(name) || l.leavesOut(name) || (l.allowed(name) == "" && !bindableName(name)) {
 			continue
 		}
 		t.count(entry)

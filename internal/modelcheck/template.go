@@ -39,7 +39,10 @@ type templateResult struct {
 // checkTemplate reads the one chat template of the model and gives its pin,
 // or the reason of the first problem. The check does not read the template
 // structure: vLLM renders templates in a sandboxed Jinja environment.
-func checkTemplate(ctx context.Context, l layout, digests map[string]string) (templateResult, string, error) {
+func checkTemplate(ctx context.Context, l layout, digests map[string]string, stats map[string]FileStat) (templateResult, string, error) {
+	if l.gguf {
+		return checkGGUFTemplate(ctx, l, digests, stats)
+	}
 	text, file, reason, err := chatTemplate(ctx, l, digests)
 	if err != nil || reason != "" {
 		return templateResult{}, reason, err

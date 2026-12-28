@@ -17,6 +17,9 @@ type Request struct {
 	// files of CompatDirectory take the place of the top-level tokenizer
 	// files, and the check leaves out the top-level Python files.
 	TokenizerCompat bool
+	// Format is empty for a safetensors model or FormatGGUF for a GGUF
+	// model folder. A GGUF model has no compatible tokenizer.
+	Format string
 }
 
 // Checker runs the checks. They read only the local model files.
@@ -40,7 +43,10 @@ func (c Checker) Run(ctx context.Context, r Request) (Record, error) {
 	if !modelPattern.MatchString(r.Model) || !cleanAbsolute(r.Root) {
 		return Record{}, errors.New("model check needs a model ID and a clean absolute root")
 	}
-	l := layout{root: r.Root, compat: r.TokenizerCompat}
+	if !validFormat(r.Format) || (r.Format != "" && r.TokenizerCompat) {
+		return Record{}, errors.New("model check needs a supported format")
+	}
+	l := layout{root: r.Root, compat: r.TokenizerCompat, gguf: r.Format == FormatGGUF}
 	listing, err := inventory(withTracker(ctx, c.Progress), l)
 	if err := Stopped(ctx); err != nil {
 		return Record{}, err
@@ -50,17 +56,17 @@ func (c Checker) Run(ctx context.Context, r Request) (Record, error) {
 	}
 	record := Record{
 		Version: RecordVersion, Model: r.Model, Root: r.Root, Files: listing.Files, FileStats: listing.Stats, LeftOut: listing.LeftOut,
-		ProblemFiles: listing.ProblemFiles, TokenizerCompat: r.TokenizerCompat, CompatLeftOut: listing.CompatLeftOut,
+		ProblemFiles: listing.ProblemFiles, Format: r.Format, TokenizerCompat: r.TokenizerCompat, CompatLeftOut: listing.CompatLeftOut,
 		Checker: c.Version, Configuration: CurrentConfiguration(), CheckedAt: c.now(),
 	}
 	allow := outcome(CheckAllowlist, listing.Reason, err)
 	if allow.Outcome == OutcomePassed {
-		names, reason, err := checkAllowlist(ctx, l, listing.Files)
+		names, reason, err := checkAllowlist(ctx, l, listing.Files, listing.Stats)
 		allow, record.ProblemFiles = outcome(CheckAllowlist, reason, err), names
 	}
 	results := []Check{allow}
 	if allow.Outcome == OutcomePassed {
-		result, reason, err := checkTemplate(ctx, l, listing.Files)
+		result, reason, err := checkTemplate(ctx, l, listing.Files, listing.Stats)
 		check := outcome(CheckTemplate, reason, err)
 		if check.Outcome == OutcomePassed {
 			record.ChatTemplateSHA256, record.TemplateFile = result.pin, result.file
@@ -107,6 +113,7 @@ func (c Checker) now() time.Time {
 var unsupportedReasons = map[string]bool{
 	ReasonNoWeights: true, ReasonNoConfiguration: true, ReasonTooManyFiles: true, ReasonShardTooLarge: true, ReasonJSONTooLarge: true,
 	ReasonNoTemplate: true, ReasonNamedTemplates: true, ReasonTemplateTooLarge: true,
+	ReasonNoGGUF: true, ReasonSeveralGGUF: true, ReasonMixedWeights: true,
 }
 
 // outcome maps a reason to a failed or unsupported check and an error to an

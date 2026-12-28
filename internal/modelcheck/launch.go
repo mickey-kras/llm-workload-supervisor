@@ -41,7 +41,7 @@ func (r Record) AllowLaunch(root, templateSHA256 string, view []string, compat b
 // inView false, no file is extra either. With inView true, other files can
 // come and go: the model view of the launch shows only the checked files.
 func (r Record) FilesUnchanged(inView bool) error {
-	if err := filesUnchanged(layout{root: r.Root, compat: r.TokenizerCompat}, r.FileStats, inView); err != nil {
+	if err := filesUnchanged(r.layout(), r.FileStats, inView); err != nil {
 		return fmt.Errorf("%w: %w", ErrLaunchRefused, err)
 	}
 	return nil
@@ -51,6 +51,10 @@ func (r Record) FilesUnchanged(inView bool) error {
 func (r Record) AllowLaunchRecord(root, templateSHA256 string, view []string, compat bool) error {
 	if err := r.Validate(); err != nil {
 		return fmt.Errorf("%w: the stored result is not valid", ErrLaunchRefused)
+	}
+	if r.Format != "" {
+		// The launch gate is for a vLLM launch, which loads safetensors.
+		return fmt.Errorf("%w: the result is for a %s model; check the model again", ErrLaunchRefused, r.Format)
 	}
 	if root != "" && root != r.Root {
 		return fmt.Errorf("%w: the result is for another model directory; check the model again", ErrLaunchRefused)

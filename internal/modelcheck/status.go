@@ -46,6 +46,8 @@ func StoredStatus(r Record, model, root, pin string, compat bool) (Status, strin
 		return StatusNotScanned, ReasonOtherDirectory
 	case r.Checker != CheckerVersion || r.Configuration != CurrentConfiguration():
 		return StatusNotScanned, ReasonCheckerChanged
+	case r.Format != "":
+		return StatusNotScanned, ReasonOtherFormat
 	case r.TokenizerCompat != compat:
 		return StatusNotScanned, ReasonTokenizerChanged
 	case len(r.Checks) == len(checkOrder) && r.Checks[templateIndex].Outcome == OutcomePassed && r.ChatTemplateSHA256 != pin:
