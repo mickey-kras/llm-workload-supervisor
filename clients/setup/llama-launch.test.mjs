@@ -127,6 +127,24 @@ test('llama.cpp: Check again checks the executable of a workload, not its addres
     assert.equal(ui.by('Model directory').text, '/models/gguf');
 });
 
+test('llama.cpp: a service of the owner is not an installation choice', async () => {
+    const service = {app: 'llama.cpp', label: 'llama.cpp', sourceKind: 'configuration', unit: 'llama.service', cgroup: '/user/llama.service', reference: 'llama.service', referenceKind: 'configuration',
+        recognized: false, instanceStatus: 'unsupported', configurationStatus: 'unsupported', models: []};
+    const paths = [executable, '/models/qwen-gguf'];
+    const ui = await launch({deferAction: 'unused', filePath: () => paths.shift(), responses: {discover: discover([service]), 'render-owned': ownedProfile}});
+    await ui.click('Settings for llama.cpp'); await ui.click('Change installation…');
+    assert.equal(ui.widgets.some(widget => (widget.accessibleProperties?.label ?? '').includes('llama.service')), false);
+    // The owner can choose the executable in its place.
+    await ui.click('Choose installed executable…');
+    await ui.click('Back'); await ui.click('Advanced settings'); await ui.click('Launch details');
+    assert.equal(ui.by('Installed executable').text, executable);
+    ui.edit(ui.by('Model directory'), 'text', '/models/qwen-gguf');
+    await ui.click('Preview managed launch and add for review');
+    const rendered = JSON.parse(ui.calls.find(call => call.argv[1] === 'render-owned').input).draft;
+    assert.equal(rendered.binding.unit, undefined);
+    assert.equal(rendered.binding.owned.executable, executable);
+});
+
 test('llama.cpp: a draft in progress opens in the editor, and a draft of an earlier release can only be removed', async () => {
     assert.equal(unsupportedDraft({id: 'a', app: 'llama.cpp'}), false);
     assert.equal(unsupportedDraft({id: 'a', app: 'llama.cpp', reference: executable, referenceKind: 'application', binding: {instance: 'local', owned: {executable, port: 8080}}}), false);

@@ -77,7 +77,7 @@ class DraftEditor {
             if (!this.group.visible) this.reportProblem?.(summary, error);
         };
         this.probeGuidance = null;
-        this.instances = this.detected.filter(candidate => candidate.app === this.initial.app);
+        this.instances = this.offered(this.detected);
         const original = this.instances.find(candidate => candidate.unit === this.initial.binding?.unit);
         for (const [key, value] of Object.entries(this.initial.binding ?? {})) {
             if (value && value !== original?.binding?.[key]) this.bindingEdits.add(key);
@@ -106,6 +106,12 @@ class DraftEditor {
         });
         this.reference = new this.Gtk.Label({label: this.initial.reference ?? 'No file or folder selected', wrap: true, xalign: 0, selectable: true}); this.settings.selection.add(this.reference);
     }
+    // offered returns the detected installations of this application that
+    // setup can use. A managed-only application has no service to adopt, so
+    // a service of the owner is not a choice.
+    offered(detected) {
+        return detected.filter(candidate => candidate.app === this.initial.app && !(managedOnly(this.initial.app) && candidate.unit));
+    }
     instanceIndex(candidate) {
         if (!candidate) return 0;
         return this.instances.findIndex(instance => candidate.unit ? instance.unit === candidate.unit : candidateIdentity(instance) === candidateIdentity(candidate)) + 1;
@@ -114,7 +120,7 @@ class DraftEditor {
         const selected = this.instances[this.instance.selected - 1];
         // Selection listeners retain this array; refresh its contents without
         // selecting or adopting any newly discovered installation.
-        this.instances.splice(0, this.instances.length, ...detected.filter(candidate => candidate.app === this.initial.app));
+        this.instances.splice(0, this.instances.length, ...this.offered(detected));
         const syncing = this.syncing;
         this.syncing = true;
         this.instance.model = this.Gtk.StringList.new(['Choose an instance...', ...this.instances.map(candidateChoice)]);
