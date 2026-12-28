@@ -9,6 +9,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
+
 	"golang.org/x/sys/unix"
 )
 
@@ -72,7 +74,7 @@ func AcquireContext(ctx context.Context, path string, shared bool) (*File, error
 		if err == nil {
 			return gate, nil
 		}
-		if !errors.Is(err, unix.EWOULDBLOCK) && !errors.Is(err, unix.EAGAIN) {
+		if !platform.WouldBlock(err) {
 			return nil, err
 		}
 		timer := time.NewTimer(10 * time.Millisecond)

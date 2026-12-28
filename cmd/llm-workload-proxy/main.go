@@ -13,7 +13,6 @@ import (
 	"os"
 	"os/signal"
 	"strings"
-	"syscall"
 	"time"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
@@ -21,6 +20,7 @@ import (
 	"github.com/mickey-kras/llm-workload-supervisor/internal/httptransport"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/lock"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/operator"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 	workloadproxy "github.com/mickey-kras/llm-workload-supervisor/internal/proxy"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/store"
 )
@@ -180,7 +180,7 @@ func serveProxy(proxyConfig workloadproxy.Config, settings proxyServerSettings) 
 	if err := validateLoopbackAddress(settings.listen); err != nil {
 		return err
 	}
-	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	ctx, cancel := signal.NotifyContext(context.Background(), platform.StopSignals()...)
 	defer cancel()
 	// Hold the shared lock until HTTP handlers and native writes finish. Recovery
 	// takes its exclusive counterpart before it can abandon unresolved work.

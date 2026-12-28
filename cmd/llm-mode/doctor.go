@@ -7,12 +7,12 @@ import (
 	"io"
 	"os"
 	"os/signal"
-	"syscall"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/lock"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/operator"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 	gpuruntime "github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/store"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/supervisor"
@@ -58,7 +58,7 @@ func runDoctor(newRuntime func(gpuruntime.SystemdConfig) (supervisor.Runtime, er
 	if err != nil {
 		return err
 	}
-	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	ctx, cancel := signal.NotifyContext(context.Background(), platform.StopSignals()...)
 	defer cancel()
 	processLock, err := lock.AcquireContext(ctx, options.statePath+".lock", false)
 	if err != nil {

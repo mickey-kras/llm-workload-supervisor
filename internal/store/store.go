@@ -11,9 +11,11 @@ import (
 	"syscall"
 	"time"
 
+	_ "modernc.org/sqlite"
+
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/lock"
-	_ "modernc.org/sqlite"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 var (
@@ -430,8 +432,8 @@ func preparePath(path string) error {
 	if parentInfo.Mode().Perm()&0o022 != 0 {
 		return errors.New("database parent must not be group or world writable")
 	}
-	stat, ok := parentInfo.Sys().(*syscall.Stat_t)
-	if !ok || int(stat.Uid) != os.Geteuid() {
+	owner, ok := platform.FileOwner(parentInfo)
+	if !ok || int(owner) != os.Geteuid() {
 		return errors.New("database parent must be owned by the current user")
 	}
 	if info, err := os.Lstat(path); err == nil {

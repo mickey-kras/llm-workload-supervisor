@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"syscall"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 var binaries = []string{"llm-mode", "llm-workload-proxy", "llm-operator", "llm-setup"}
@@ -32,7 +32,7 @@ func (b Backend) retainBinaries(root string) error {
 		if err != nil {
 			return err
 		}
-		if !info.Mode().IsRegular() || info.Mode().Perm()&0022 != 0 || info.Sys().(*syscall.Stat_t).Uid != b.packageBinaryUID {
+		if !info.Mode().IsRegular() || info.Mode().Perm()&0022 != 0 || !ownedBy(info, b.packageBinaryUID) {
 			return errors.New("package executable is not trusted")
 		}
 		data, err := os.ReadFile(path)
@@ -181,4 +181,10 @@ func writeActivationBackup(destination string, files map[string][]byte) error {
 	// owned-units directory entry in the tuple root before originals can be
 	// removed by the successful activation.
 	return syncDirectory(destination)
+}
+
+// ownedBy reports whether the user uid owns the file.
+func ownedBy(info os.FileInfo, uid uint32) bool {
+	owner, ok := platform.FileOwner(info)
+	return ok && owner == uid
 }

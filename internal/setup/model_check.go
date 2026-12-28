@@ -10,9 +10,9 @@ import (
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/lock"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/modelcheck"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/store"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
-	"golang.org/x/sys/unix"
 )
 
 // MaxModelCheckRequestBytes bounds the JSON of a model check request
@@ -138,7 +138,7 @@ func acquireGate(ctx context.Context, statePath string) (*lock.File, error) {
 		if err == nil {
 			return gate, nil
 		}
-		if !errors.Is(err, unix.EWOULDBLOCK) && !errors.Is(err, unix.EAGAIN) {
+		if !platform.WouldBlock(err) {
 			return nil, err
 		}
 		timer := time.NewTimer(delay)

@@ -8,12 +8,12 @@ import (
 	"io"
 	"os"
 	"os/signal"
-	"syscall"
 	"time"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/modelcheck"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/setup"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
@@ -294,11 +294,11 @@ func actionContext(action string) (context.Context, context.CancelFunc) {
 	case cmdModelStatus:
 		return context.WithTimeout(context.Background(), recheckTimeout)
 	case cmdModelCheck:
-		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+		ctx, stop := signal.NotifyContext(context.Background(), platform.StopSignals()...)
 		ctx, cancel := context.WithTimeout(ctx, modelCheckTimeout)
 		return ctx, func() { cancel(); stop() }
 	case cmdModelDownload:
-		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+		ctx, stop := signal.NotifyContext(context.Background(), platform.StopSignals()...)
 		ctx, cancel := context.WithTimeout(ctx, modelDownloadTimeout)
 		return ctx, func() { cancel(); stop() }
 	}
