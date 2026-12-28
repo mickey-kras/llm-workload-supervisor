@@ -28713,7 +28713,7 @@
       "relation": "calls",
       "source": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatblocksgpucapacity",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L340",
+      "source_location": "L346",
       "target": "internal_runtime_vllm_sleep_test_newsleepunit",
       "weight": 1.0
     },
@@ -28725,7 +28725,7 @@
       "relation": "calls",
       "source": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatdoesnotfit",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L294",
+      "source_location": "L300",
       "target": "internal_runtime_vllm_sleep_test_newsleepunit",
       "weight": 1.0
     },
@@ -28783,10 +28783,46 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_teststartdoesnotwakeaunitthatneedsastart",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L263",
+      "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_teststartdoesnotwakeaunitthatneedsastart",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L266",
+      "target": "internal_runtime_vllm_sleep_test_requirewake",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_runtime_vllm_sleep_test_teststartwakesarunningsleeper",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L234",
+      "source_location": "L242",
       "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_teststartwakesarunningsleeper",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L244",
+      "target": "internal_runtime_vllm_sleep_test_requirewake",
       "weight": 1.0
     },
     {
@@ -142512,9 +142548,33 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_requirewake",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L233",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_requirewake",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L233",
+      "target": "internal_runtime_vllm_sleep_test_go_systemdmanager",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatblocksgpucapacity",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L338",
+      "source_location": "L344",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -142526,7 +142586,7 @@
       "relation": "references",
       "source": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatdoesnotfit",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L276",
+      "source_location": "L293",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -142584,9 +142644,21 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_runtime_vllm_sleep_test_teststartdoesnotwakeaunitthatneedsastart",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L262",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_runtime_vllm_sleep_test_teststartwakesarunningsleeper",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L232",
+      "source_location": "L241",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -171159,6 +171231,18 @@
       "source": "runtime_sleepserver_manager",
       "source_file": "internal/runtime/owned_socket_client_test.go",
       "source_location": "L67",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_sleepunit_sliceuse",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L274",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -231988,7 +232072,18 @@
       "relation": "contains",
       "source": "internal_runtime_vllm_sleep_test",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L232",
+      "source_location": "L233",
+      "target": "internal_runtime_vllm_sleep_test_requirewake",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L241",
       "target": "internal_runtime_vllm_sleep_test_teststartwakesarunningsleeper",
       "weight": 1.0
     },
@@ -231999,8 +232094,8 @@
       "relation": "contains",
       "source": "internal_runtime_vllm_sleep_test",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L276",
-      "target": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatdoesnotfit",
+      "source_location": "L262",
+      "target": "internal_runtime_vllm_sleep_test_teststartdoesnotwakeaunitthatneedsastart",
       "weight": 1.0
     },
     {
@@ -232010,8 +232105,8 @@
       "relation": "contains",
       "source": "internal_runtime_vllm_sleep_test",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L338",
-      "target": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatblocksgpucapacity",
+      "source_location": "L293",
+      "target": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatdoesnotfit",
       "weight": 1.0
     },
     {
@@ -232023,6 +232118,17 @@
       "source_file": "internal/runtime/vllm_sleep_test.go",
       "source_location": "L34",
       "target": "internal_runtime_vllm_sleep_test_newsleepunit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_vllm_sleep_test",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L344",
+      "target": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatblocksgpucapacity",
       "weight": 1.0
     },
     {
@@ -268785,6 +268891,28 @@
       "source_file": "internal/runtime/owned_socket_client_test.go",
       "source_location": "L67",
       "target": "runtime_sleepserver_manager",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "runtime_sleepunit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L274",
+      "target": "runtime_sleepunit_sliceuse",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "runtime_sleepunit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L287",
+      "target": "runtime_sleepunit_stopped",
       "weight": 1.0
     },
     {
@@ -307178,6 +307306,30 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatdoesnotfit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L298",
+      "target": "runtime_sleepunit_sliceuse",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatdoesnotfit",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L299",
+      "target": "runtime_sleepunit_stopped",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_runtime_vllm_sleep_test_testsleepisnotconfirmedwithoutevidence",
       "source_file": "internal/runtime/vllm_sleep_test.go",
       "source_location": "L106",
@@ -307202,9 +307354,9 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_runtime_vllm_sleep_test_teststartwakesarunningsleeper",
+      "source": "internal_runtime_vllm_sleep_test_teststartdoesnotwakeaunitthatneedsastart",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L268",
+      "source_location": "L269",
       "target": "internal_runtime_loaded_sandbox_test_newownedfixture",
       "weight": 1.0
     },
@@ -340102,10 +340254,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "94d61d05889c0f8dcdf6dde88724f6ced35115a5f7d378e1af7505d0ed8d43da",
+    "content_sha256": "5ac571d5531ed893b921bb37043b834f3db148aeed7fee23ee3b3b37b23758c8",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "026b7604f3a159a4bdc27bd880b0ea0b9f79db5597d0adf3fb8fbcbec062e149",
+    "source_sha256": "782dcfa6100bf840339acc03570575b78b8fd06667c04836cca7ad97183ff79b",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -379396,11 +379548,22 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_requirewake",
+      "label": "requireWake()",
+      "norm_label": "requirewake()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L233"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_runtime_vllm_sleep_test_testadmissionstopsasleeperthatblocksgpucapacity",
       "label": "TestAdmissionStopsASleeperThatBlocksGPUCapacity()",
       "norm_label": "testadmissionstopsasleeperthatblocksgpucapacity()",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L338"
+      "source_location": "L344"
     },
     {
       "_callable": true,
@@ -379411,7 +379574,7 @@
       "label": "TestAdmissionStopsASleeperThatDoesNotFit()",
       "norm_label": "testadmissionstopsasleeperthatdoesnotfit()",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L276"
+      "source_location": "L293"
     },
     {
       "_callable": true,
@@ -379462,11 +379625,22 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_runtime_vllm_sleep_test_teststartdoesnotwakeaunitthatneedsastart",
+      "label": "TestStartDoesNotWakeAUnitThatNeedsAStart()",
+      "norm_label": "teststartdoesnotwakeaunitthatneedsastart()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L262"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_runtime_vllm_sleep_test_teststartwakesarunningsleeper",
       "label": "TestStartWakesARunningSleeper()",
       "norm_label": "teststartwakesarunningsleeper()",
       "source_file": "internal/runtime/vllm_sleep_test.go",
-      "source_location": "L232"
+      "source_location": "L241"
     },
     {
       "_callable": true,
@@ -402710,6 +402884,28 @@
       "norm_label": ".apps()",
       "source_file": "internal/runtime/vllm_sleep_test.go",
       "source_location": "L65"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_sleepunit_sliceuse",
+      "label": ".sliceUse()",
+      "norm_label": ".sliceuse()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L274"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_sleepunit_stopped",
+      "label": ".stopped()",
+      "norm_label": ".stopped()",
+      "source_file": "internal/runtime/vllm_sleep_test.go",
+      "source_location": "L287"
     },
     {
       "_callable": true,
