@@ -6849,7 +6849,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_checkformserving",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L284",
+      "source_location": "L288",
       "target": "clients_setup_limits_ui_plainlimiterror",
       "weight": 1.0
     },
@@ -6993,8 +6993,44 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_readfields",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L238",
+      "source_location": "L242",
       "target": "clients_setup_serving_ui_readfield",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_serving_ui_servingoptionsform_readparsers",
+      "source_file": "clients/setup/serving-ui.mjs",
+      "source_location": "L232",
+      "target": "clients_setup_serving_ui_testedtoolparser",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_serving_ui_servingoptionsform_readparsers",
+      "source_file": "clients/setup/serving-ui.mjs",
+      "source_location": "L235",
+      "target": "clients_setup_serving_ui_pairedparsers",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_serving_ui_servingoptionsform_readparsers",
+      "source_file": "clients/setup/serving-ui.mjs",
+      "source_location": "L235",
+      "target": "clients_setup_serving_ui_testedreasoningparser",
       "weight": 1.0
     },
     {
@@ -7089,8 +7125,8 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_value",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L225",
-      "target": "clients_setup_serving_ui_testedtoolparser",
+      "source_location": "L223",
+      "target": "clients_setup_serving_ui_servingoptionsform_readparsers",
       "weight": 1.0
     },
     {
@@ -7101,31 +7137,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingoptionsform_value",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L228",
-      "target": "clients_setup_serving_ui_pairedparsers",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_serving_ui_servingoptionsform_value",
-      "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L228",
-      "target": "clients_setup_serving_ui_testedreasoningparser",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "clients_setup_serving_ui_servingoptionsform_value",
-      "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L230",
+      "source_location": "L224",
       "target": "clients_setup_serving_ui_checkserving",
       "weight": 1.0
     },
@@ -7137,7 +7149,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingsummaries",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L310",
+      "source_location": "L314",
       "target": "clients_setup_serving_ui_servingsummary",
       "weight": 1.0
     },
@@ -7149,7 +7161,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_servingsummary",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L294",
+      "source_location": "L298",
       "target": "clients_setup_serving_ui_formatutilization",
       "weight": 1.0
     },
@@ -7233,7 +7245,7 @@
       "relation": "calls",
       "source": "clients_setup_serving_ui_withformserving",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L261",
+      "source_location": "L265",
       "target": "clients_setup_serving_ui_formstate",
       "weight": 1.0
     },
@@ -194523,7 +194535,7 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L256",
+      "source_location": "L260",
       "target": "clients_setup_serving_ui_withformserving",
       "weight": 1.0
     },
@@ -194534,7 +194546,7 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L274",
+      "source_location": "L278",
       "target": "clients_setup_serving_ui_formstate",
       "weight": 1.0
     },
@@ -194545,7 +194557,7 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L282",
+      "source_location": "L286",
       "target": "clients_setup_serving_ui_checkformserving",
       "weight": 1.0
     },
@@ -194567,7 +194579,7 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L291",
+      "source_location": "L295",
       "target": "clients_setup_serving_ui_servingsummary",
       "weight": 1.0
     },
@@ -194578,7 +194590,7 @@
       "relation": "contains",
       "source": "clients_setup_serving_ui",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L307",
+      "source_location": "L311",
       "target": "clients_setup_serving_ui_servingsummaries",
       "weight": 1.0
     },
@@ -249721,7 +249733,18 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L236",
+      "source_location": "L230",
+      "target": "clients_setup_serving_ui_servingoptionsform_readparsers",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "clients_setup_serving_ui_servingoptionsform",
+      "source_file": "clients/setup/serving-ui.mjs",
+      "source_location": "L240",
       "target": "clients_setup_serving_ui_servingoptionsform_readfields",
       "weight": 1.0
     },
@@ -249732,7 +249755,7 @@
       "relation": "method",
       "source": "clients_setup_serving_ui_servingoptionsform",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L244",
+      "source_location": "L248",
       "target": "clients_setup_serving_ui_servingoptionsform_fail",
       "weight": 1.0
     },
@@ -327932,10 +327955,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "036d1975e32ed1d4c6b73e60890f1dec6233b0bd37055614c65ef8586e662475",
+    "content_sha256": "e6dcd85249791d079e230bdcfba4156c9b4c3c2ea24d9c9dfb09dfc202888b61",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "b78a4ae1ff3e531ed9950cbe923ac1a32c83adf1c2ac06f72fff70a8199b1c71",
+    "source_sha256": "130caa7a413a05056d9b6e7d7165785b02f3ab303c95aff718d4110732e74b05",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -340651,7 +340674,7 @@
       "label": "checkFormServing()",
       "norm_label": "checkformserving()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L282"
+      "source_location": "L286"
     },
     {
       "_callable": true,
@@ -340684,7 +340707,7 @@
       "label": "formState()",
       "norm_label": "formstate()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L274"
+      "source_location": "L278"
     },
     {
       "_callable": true,
@@ -340750,7 +340773,7 @@
       "label": ".fail()",
       "norm_label": ".fail()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L244"
+      "source_location": "L248"
     },
     {
       "_callable": true,
@@ -340772,7 +340795,18 @@
       "label": ".readFields()",
       "norm_label": ".readfields()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L236"
+      "source_location": "L240"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_serving_ui_servingoptionsform_readparsers",
+      "label": ".readParsers()",
+      "norm_label": ".readparsers()",
+      "source_file": "clients/setup/serving-ui.mjs",
+      "source_location": "L230"
     },
     {
       "_callable": true,
@@ -340816,7 +340850,7 @@
       "label": "servingSummaries()",
       "norm_label": "servingsummaries()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L307"
+      "source_location": "L311"
     },
     {
       "_callable": true,
@@ -340827,7 +340861,7 @@
       "label": "servingSummary()",
       "norm_label": "servingsummary()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L291"
+      "source_location": "L295"
     },
     {
       "_callable": true,
@@ -340959,7 +340993,7 @@
       "label": "withFormServing()",
       "norm_label": "withformserving()",
       "source_file": "clients/setup/serving-ui.mjs",
-      "source_location": "L256"
+      "source_location": "L260"
     },
     {
       "_callable": true,
