@@ -1,6 +1,7 @@
-// Package vllmkey reads and creates the private file that gives vLLM its API
-// key. The key reaches vLLM only through VLLM_API_KEY in a systemd
-// EnvironmentFile, never through the command line.
+// Package vllmkey reads and creates the private file that gives a model
+// server its API key. The key reaches vLLM only through VLLM_API_KEY, and
+// llama-server only through LLAMA_API_KEY, in a systemd EnvironmentFile,
+// never through the command line.
 package vllmkey
 
 import (
@@ -16,8 +17,21 @@ import (
 	"syscall"
 )
 
-// Name is the only variable that the key file can set.
+// Name is the only variable that the key file of vLLM can set.
 const Name = "VLLM_API_KEY"
+
+// LlamaName is the only variable that the key file of llama-server can set.
+const LlamaName = "LLAMA_API_KEY"
+
+// NameFor returns the key variable of a native runtime. Each runtime reads
+// only its own variable, so a key file of another runtime would start the
+// server without a key.
+func NameFor(runtime string) string {
+	if runtime == "llama.cpp" {
+		return LlamaName
+	}
+	return Name
+}
 
 const maxFileBytes = 512
 
@@ -26,7 +40,7 @@ const keyFileErrorFormat = "%w: %s: %w"
 var (
 	// ErrInvalid reports that the key file is missing, unsafe or malformed.
 	// Messages never contain the key.
-	ErrInvalid = errors.New("vLLM API key file is not usable")
+	ErrInvalid = errors.New("API key file is not usable")
 	token      = regexp.MustCompile(`^[A-Za-z0-9_-]{32,256}$`)
 )
 
@@ -36,6 +50,15 @@ type system struct {
 	randomRead    func([]byte) (int, error)
 	syncDirectory func(string) error
 	procNet       string
+	// name is the variable of the key file; empty means Name.
+	name string
+}
+
+func (s system) variable() string {
+	if s.name == "" {
+		return Name
+	}
+	return s.name
 }
 
 func host() system {
@@ -49,13 +72,24 @@ func Read(path string) (string, error) {
 	return host().read(path)
 }
 
+// ReadNamed is Read for a key file that holds one assignment of name.
+func ReadNamed(path, name string) (string, error) {
+	return hostNamed(name).read(path)
+}
+
+func hostNamed(name string) system {
+	s := host()
+	s.name = name
+	return s
+}
+
 func (s system) read(path string) (string, error) {
 	if !filepath.IsAbs(path) || filepath.Clean(path) != path {
 		return "", fmt.Errorf("%w: %s: path must be absolute and clean", ErrInvalid, path)
 	}
 	file, err := os.OpenFile(path, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
 	if errors.Is(err, os.ErrNotExist) {
-		return "", fmt.Errorf("%w: %s does not exist; create it with mode 0600 and one line %s=<key>, or run setup again for a supervisor-managed model", ErrInvalid, path, Name)
+		return "", fmt.Errorf("%w: %s does not exist; create it with mode 0600 and one line %s=<key>, or run setup again for a supervisor-managed model", ErrInvalid, path, s.variable())
 	}
 	if err != nil {
 		return "", fmt.Errorf("%w: %w", ErrInvalid, err)
@@ -75,7 +109,7 @@ func (s system) read(path string) (string, error) {
 	if len(raw) > maxFileBytes {
 		return "", fmt.Errorf("%w: %s: the file is larger than %d bytes", ErrInvalid, path, maxFileBytes)
 	}
-	key, err := parse(raw)
+	key, err := parse(raw, s.variable())
 	if err != nil {
 		return "", fmt.Errorf(keyFileErrorFormat, ErrInvalid, path, err)
 	}
@@ -96,11 +130,11 @@ func checkOwnership(info os.FileInfo, uid int) error {
 	return nil
 }
 
-func parse(raw []byte) (string, error) {
+func parse(raw []byte, name string) (string, error) {
 	content := strings.TrimSuffix(string(raw), "\n")
-	value, ok := strings.CutPrefix(content, Name+"=")
+	value, ok := strings.CutPrefix(content, name+"=")
 	if !ok || !token.MatchString(value) {
-		return "", fmt.Errorf("the file must hold one line %s=<key>; the key has 32 to 256 letters, digits, '-' or '_', without '=' padding", Name)
+		return "", fmt.Errorf("the file must hold one line %s=<key>; the key has 32 to 256 letters, digits, '-' or '_', without '=' padding", name)
 	}
 	return value, nil
 }
@@ -109,6 +143,11 @@ func parse(raw []byte) (string, error) {
 // exists. It never replaces a file that exists but is not usable.
 func Ensure(path string) error {
 	return host().ensure(path)
+}
+
+// EnsureNamed is Ensure for a key file that holds one assignment of name.
+func EnsureNamed(path, name string) error {
+	return hostNamed(name).ensure(path)
 }
 
 func (s system) ensure(path string) error {
@@ -127,7 +166,7 @@ func (s system) ensure(path string) error {
 	if _, err := s.randomRead(secret); err != nil {
 		return fmt.Errorf("generate key: %w", err)
 	}
-	content := Name + "=" + base64.RawURLEncoding.EncodeToString(secret) + "\n"
+	content := s.variable() + "=" + base64.RawURLEncoding.EncodeToString(secret) + "\n"
 	return s.publish(dir, path, []byte(content))
 }
 

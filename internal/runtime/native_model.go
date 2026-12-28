@@ -261,8 +261,12 @@ func (m *SystemdManager) nativeReady(ctx context.Context, n control.NativeModel)
 	if err := m.getHealthy(ctx, n.Endpoint+"/health"); err != nil {
 		return err
 	}
-	if err := m.fetchServingVersion(ctx, n); err != nil {
-		return err
+	// llama-server has no /version route. Its model list needs the key, so
+	// the list also proves the key.
+	if n.Runtime != control.RuntimeLlamaCpp {
+		if err := m.fetchServingVersion(ctx, n); err != nil {
+			return err
+		}
 	}
 	b, err := m.fetchModelList(ctx, n)
 	if err != nil {
@@ -272,7 +276,7 @@ func (m *SystemdManager) nativeReady(ctx context.Context, n control.NativeModel)
 }
 
 func (m *SystemdManager) fetchModelList(ctx context.Context, n control.NativeModel) ([]byte, error) {
-	key, err := vllmkey.Read(n.EnvironmentFile)
+	key, err := vllmkey.ReadNamed(n.EnvironmentFile, vllmkey.NameFor(n.Runtime))
 	if err != nil {
 		return nil, err
 	}

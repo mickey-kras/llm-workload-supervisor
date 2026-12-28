@@ -237,3 +237,41 @@ func TestDocumentedKeyFileCommandCreatesAUsableFile(t *testing.T) {
 		t.Fatal("docs/INTEGRATION.md does not show the tested command")
 	}
 }
+
+func TestKeyFileVariableFollowsTheRuntime(t *testing.T) {
+	t.Parallel()
+	if NameFor("vllm") != Name || NameFor("") != Name || NameFor("llama.cpp") != LlamaName {
+		t.Fatalf("names = %q %q %q", NameFor("vllm"), NameFor(""), NameFor("llama.cpp"))
+	}
+	key := strings.Repeat("c", 43)
+	llama := writeKeyFile(t, LlamaName+"="+key+"\n", 0o600)
+	if got, err := ReadNamed(llama, LlamaName); err != nil || got != key {
+		t.Fatalf("ReadNamed() = %q, %v", got, err)
+	}
+	// A server reads only its own variable. The other file would start it
+	// without a key, so each read refuses the file of the other runtime.
+	if _, err := Read(llama); !errors.Is(err, ErrInvalid) || !strings.Contains(err.Error(), Name+"=<key>") {
+		t.Fatalf("Read() of a llama-server key file = %v", err)
+	}
+	vllm := writeKeyFile(t, Name+"="+key+"\n", 0o600)
+	if _, err := ReadNamed(vllm, LlamaName); !errors.Is(err, ErrInvalid) || !strings.Contains(err.Error(), LlamaName+"=<key>") {
+		t.Fatalf("ReadNamed() of a vLLM key file = %v", err)
+	}
+	if got, err := ReadNamed(vllm, ""); err != nil || got != key {
+		t.Fatalf("ReadNamed() with no name = %q, %v", got, err)
+	}
+	created := filepath.Join(t.TempDir(), "keys", "model.env")
+	if err := EnsureNamed(created, LlamaName); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(created)
+	if err != nil || !strings.HasPrefix(string(raw), LlamaName+"=") {
+		t.Fatalf("created file = %v", err)
+	}
+	if _, err := ReadNamed(created, LlamaName); err != nil {
+		t.Fatal(err)
+	}
+	if err := EnsureNamed(vllm, LlamaName); err == nil {
+		t.Fatal("EnsureNamed accepted the key file of another runtime")
+	}
+}

@@ -10,18 +10,20 @@ import (
 
 var errUpstreamKey = errors.New("native model API key is not sent")
 
-// upstreamKeyTransport sends the vLLM API key to the loopback upstream. It
+// upstreamKeyTransport sends the API key of the model server to the loopback upstream. It
 // reads the private key file for each request, so a new key applies without a
 // restart, and it replaces any Authorization header from the client. Its base
 // transport dials through ownedPeerDial, so the key goes only on a connection
 // that a socket of the desktop user accepted.
 type upstreamKeyTransport struct {
 	keyFile string
-	base    http.RoundTripper
+	// name is the variable of the key file, by the runtime of the binding.
+	name string
+	base http.RoundTripper
 }
 
 func (t upstreamKeyTransport) RoundTrip(request *http.Request) (*http.Response, error) {
-	key, err := vllmkey.Read(t.keyFile)
+	key, err := vllmkey.ReadNamed(t.keyFile, t.name)
 	if err != nil {
 		if request.Body != nil {
 			_ = request.Body.Close()
