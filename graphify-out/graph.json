@@ -15297,7 +15297,7 @@
       "relation": "calls",
       "source": "internal_lock_file_acquirecontext",
       "source_file": "internal/lock/file.go",
-      "source_location": "L73",
+      "source_location": "L66",
       "target": "internal_lock_file_acquire",
       "weight": 1.0
     },
@@ -15321,7 +15321,7 @@
       "relation": "calls",
       "source": "internal_lock_file_tryacquire",
       "source_file": "internal/lock/file.go",
-      "source_location": "L24",
+      "source_location": "L22",
       "target": "internal_lock_file_acquire",
       "weight": 1.0
     },
@@ -53097,7 +53097,7 @@
       "relation": "references",
       "source": "internal_lock_file_go_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L18",
+      "source_location": "L16",
       "target": "go_type_sync_mutex",
       "weight": 1.0
     },
@@ -53109,7 +53109,7 @@
       "relation": "references",
       "source": "internal_lock_file_go_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L19",
+      "source_location": "L17",
       "target": "go_type_os_file",
       "weight": 1.0
     },
@@ -76142,18 +76142,6 @@
       "relation": "imports_from",
       "source": "internal_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L14",
-      "target": "go_pkg_golang_org_x_sys_unix",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "internal_lock_file",
-      "source_file": "internal/lock/file.go",
       "source_location": "L4",
       "target": "go_pkg_context",
       "weight": 1.0
@@ -76275,7 +76263,7 @@
       "source": "internal_lock_file_test",
       "source_file": "internal/lock/file_test.go",
       "source_location": "L15",
-      "target": "go_pkg_golang_org_x_sys_unix",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -80296,6 +80284,66 @@
       "source_file": "internal/operator/service_test.go",
       "source_location": "L9",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_runtime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_lock_unix",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L6",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_lock_unix",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L8",
+      "target": "go_pkg_golang_org_x_sys_unix",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_lock_unix_test",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_lock_unix_test",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L7",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_lock_unix_test",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_testing",
       "weight": 1.0
     },
     {
@@ -125594,7 +125642,7 @@
       "relation": "references",
       "source": "internal_lock_file_acquirecontext",
       "source_file": "internal/lock/file.go",
-      "source_location": "L64",
+      "source_location": "L61",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -125606,7 +125654,7 @@
       "relation": "references",
       "source": "internal_lock_file_test_checklockcontention",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L44",
+      "source_location": "L45",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -125618,7 +125666,7 @@
       "relation": "references",
       "source": "internal_lock_file_test_testacquirecreatesprivatefilesandrejectssymlink",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L151",
+      "source_location": "L152",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -125630,7 +125678,7 @@
       "relation": "references",
       "source": "internal_lock_file_test_testacquirerejectsinvalidlockpath",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L185",
+      "source_location": "L186",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -125642,7 +125690,7 @@
       "relation": "references",
       "source": "internal_lock_file_test_testacquireserializesprocesses",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L65",
+      "source_location": "L66",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -125654,7 +125702,7 @@
       "relation": "references",
       "source": "internal_lock_file_test_testcloseisidempotentwhileanotherlockisheld",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L240",
+      "source_location": "L241",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -125666,7 +125714,7 @@
       "relation": "references",
       "source": "internal_lock_file_test_testcontextlocktimesoutandreleasesreadersindependently",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L202",
+      "source_location": "L203",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -125690,7 +125738,7 @@
       "relation": "references",
       "source": "internal_lock_file_test_testsharedproxylocksblockexclusiveresolution",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L120",
+      "source_location": "L121",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -128788,6 +128836,54 @@
       "source_file": "internal/operator/service.go",
       "source_location": "L245",
       "target": "operator_session",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_lock_unix_test_testlockfileexcludesanotherholder",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L11",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_lock_unix_test_testopenlockfilerefusesasymboliclink",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L47",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_lock_unix_trylock",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L24",
+      "target": "go_type_os_file",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_lock_unix_unlock",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L33",
+      "target": "go_type_os_file",
       "weight": 1.0
     },
     {
@@ -187958,7 +188054,7 @@
       "relation": "references",
       "source": "internal_lock_file_acquire",
       "source_file": "internal/lock/file.go",
-      "source_location": "L27",
+      "source_location": "L25",
       "target": "internal_lock_file_go_lock_file",
       "weight": 1.0
     },
@@ -187970,7 +188066,7 @@
       "relation": "references",
       "source": "internal_lock_file_acquirecontext",
       "source_file": "internal/lock/file.go",
-      "source_location": "L64",
+      "source_location": "L61",
       "target": "internal_lock_file_go_lock_file",
       "weight": 1.0
     },
@@ -187982,7 +188078,7 @@
       "relation": "references",
       "source": "internal_lock_file_tryacquire",
       "source_file": "internal/lock/file.go",
-      "source_location": "L23",
+      "source_location": "L21",
       "target": "internal_lock_file_go_lock_file",
       "weight": 1.0
     },
@@ -188704,6 +188800,18 @@
       "source_file": "internal/operator/service.go",
       "source_location": "L211",
       "target": "operator_settingsresponse",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_platform_lock_unix_openlockfile",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L13",
+      "target": "go_type_os_file",
       "weight": 1.0
     },
     {
@@ -213581,7 +213689,7 @@
       "relation": "contains",
       "source": "internal_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L17",
+      "source_location": "L15",
       "target": "internal_lock_file_go_lock_file",
       "weight": 1.0
     },
@@ -213592,7 +213700,7 @@
       "relation": "contains",
       "source": "internal_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L23",
+      "source_location": "L21",
       "target": "internal_lock_file_tryacquire",
       "weight": 1.0
     },
@@ -213603,7 +213711,7 @@
       "relation": "contains",
       "source": "internal_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L27",
+      "source_location": "L25",
       "target": "internal_lock_file_acquire",
       "weight": 1.0
     },
@@ -213614,7 +213722,7 @@
       "relation": "contains",
       "source": "internal_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L64",
+      "source_location": "L61",
       "target": "internal_lock_file_acquirecontext",
       "weight": 1.0
     },
@@ -213625,7 +213733,7 @@
       "relation": "contains",
       "source": "internal_lock_file_test",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L120",
+      "source_location": "L121",
       "target": "internal_lock_file_test_testsharedproxylocksblockexclusiveresolution",
       "weight": 1.0
     },
@@ -213636,7 +213744,7 @@
       "relation": "contains",
       "source": "internal_lock_file_test",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L151",
+      "source_location": "L152",
       "target": "internal_lock_file_test_testacquirecreatesprivatefilesandrejectssymlink",
       "weight": 1.0
     },
@@ -213658,7 +213766,7 @@
       "relation": "contains",
       "source": "internal_lock_file_test",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L185",
+      "source_location": "L186",
       "target": "internal_lock_file_test_testacquirerejectsinvalidlockpath",
       "weight": 1.0
     },
@@ -213669,7 +213777,7 @@
       "relation": "contains",
       "source": "internal_lock_file_test",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L202",
+      "source_location": "L203",
       "target": "internal_lock_file_test_testcontextlocktimesoutandreleasesreadersindependently",
       "weight": 1.0
     },
@@ -213680,7 +213788,7 @@
       "relation": "contains",
       "source": "internal_lock_file_test",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L240",
+      "source_location": "L241",
       "target": "internal_lock_file_test_testcloseisidempotentwhileanotherlockisheld",
       "weight": 1.0
     },
@@ -213691,7 +213799,7 @@
       "relation": "contains",
       "source": "internal_lock_file_test",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L44",
+      "source_location": "L45",
       "target": "internal_lock_file_test_checklockcontention",
       "weight": 1.0
     },
@@ -213702,7 +213810,7 @@
       "relation": "contains",
       "source": "internal_lock_file_test",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L65",
+      "source_location": "L66",
       "target": "internal_lock_file_test_testacquireserializesprocesses",
       "weight": 1.0
     },
@@ -217268,6 +217376,61 @@
       "source_file": "internal/operator/service_test.go",
       "source_location": "L86",
       "target": "internal_operator_service_test_testservicemutationsandfailureboundary",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_lock_unix",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L13",
+      "target": "internal_platform_lock_unix_openlockfile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_lock_unix",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L24",
+      "target": "internal_platform_lock_unix_trylock",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_lock_unix",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L33",
+      "target": "internal_platform_lock_unix_unlock",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_lock_unix_test",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L11",
+      "target": "internal_platform_lock_unix_test_testlockfileexcludesanotherholder",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_lock_unix_test",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L47",
+      "target": "internal_platform_lock_unix_test_testopenlockfilerefusesasymboliclink",
       "weight": 1.0
     },
     {
@@ -260716,7 +260879,7 @@
       "relation": "method",
       "source": "internal_lock_file_go_lock_file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L46",
+      "source_location": "L43",
       "target": "lock_file_close",
       "weight": 1.0
     },
@@ -287641,7 +287804,7 @@
       "relation": "calls",
       "source": "internal_lock_file_test_checklockcontention",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L46",
+      "source_location": "L47",
       "target": "internal_lock_file_tryacquire",
       "weight": 1.0
     },
@@ -287653,7 +287816,7 @@
       "relation": "calls",
       "source": "internal_lock_file_test_checklockcontention",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L55",
+      "source_location": "L56",
       "target": "internal_lock_file_acquire",
       "weight": 1.0
     },
@@ -287665,7 +287828,7 @@
       "relation": "calls",
       "source": "internal_lock_file_test_testacquirecreatesprivatefilesandrejectssymlink",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L154",
+      "source_location": "L155",
       "target": "internal_lock_file_acquire",
       "weight": 1.0
     },
@@ -287677,7 +287840,7 @@
       "relation": "calls",
       "source": "internal_lock_file_test_testacquirerejectsinvalidlockpath",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L186",
+      "source_location": "L187",
       "target": "internal_lock_file_acquire",
       "weight": 1.0
     },
@@ -287689,7 +287852,7 @@
       "relation": "calls",
       "source": "internal_lock_file_test_testcloseisidempotentwhileanotherlockisheld",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L242",
+      "source_location": "L243",
       "target": "internal_lock_file_acquire",
       "weight": 1.0
     },
@@ -287701,7 +287864,7 @@
       "relation": "calls",
       "source": "internal_lock_file_test_testcloseisidempotentwhileanotherlockisheld",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L263",
+      "source_location": "L264",
       "target": "internal_lock_file_tryacquire",
       "weight": 1.0
     },
@@ -287713,7 +287876,7 @@
       "relation": "calls",
       "source": "internal_lock_file_test_testcontextlocktimesoutandreleasesreadersindependently",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L204",
+      "source_location": "L205",
       "target": "internal_lock_file_acquirecontext",
       "weight": 1.0
     },
@@ -287725,19 +287888,7 @@
       "relation": "calls",
       "source": "internal_lock_file_test_testlockhelper",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L26",
-      "target": "internal_lock_file_acquire",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_lock_file_test_testsharedproxylocksblockexclusiveresolution",
-      "source_file": "internal/lock/file_test.go",
-      "source_location": "L122",
+      "source_location": "L27",
       "target": "internal_lock_file_acquirecontext",
       "weight": 1.0
     },
@@ -287749,7 +287900,19 @@
       "relation": "calls",
       "source": "internal_lock_file_test_testsharedproxylocksblockexclusiveresolution",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L130",
+      "source_location": "L123",
+      "target": "internal_lock_file_acquirecontext",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_lock_file_test_testsharedproxylocksblockexclusiveresolution",
+      "source_file": "internal/lock/file_test.go",
+      "source_location": "L131",
       "target": "internal_lock_file_tryacquire",
       "weight": 1.0
     },
@@ -291375,6 +291538,66 @@
       "source_file": "internal/operator/service.go",
       "source_location": "L251",
       "target": "internal_operator_protocol_workloadid",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_lock_unix_test_testlockfileexcludesanotherholder",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L13",
+      "target": "internal_platform_lock_unix_openlockfile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_lock_unix_test_testlockfileexcludesanotherholder",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L26",
+      "target": "internal_platform_lock_unix_trylock",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_lock_unix_test_testlockfileexcludesanotherholder",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L33",
+      "target": "internal_platform_lock_unix_unlock",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_lock_unix_test_testlockfileexcludesanotherholder",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L36",
+      "target": "internal_platform_unix_wouldblock",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_lock_unix_test_testopenlockfilerefusesasymboliclink",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L53",
+      "target": "internal_platform_lock_unix_openlockfile",
       "weight": 1.0
     },
     {
@@ -341131,10 +341354,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "0e0f6477910859bdb58c677c1ebbacd9abcffe86041b1c97c8894ff3a531eee2",
+    "content_sha256": "b060c687f856627ebfe7da15693940ecb441483d9f63a87a53bf1798014833c4",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "4ab6ec5e8ab35961b2dd95d2abae47bcec63bc84622b222e8813fc4ef59a4422",
+    "source_sha256": "7740b14bfd269d6dcba524c9c31504e1117961ae8349b04a71803c9e28b12139",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -341922,7 +342145,7 @@
       "label": "File",
       "norm_label": "file",
       "source_file": "internal/lock/file.go",
-      "source_location": "L17"
+      "source_location": "L15"
     },
     {
       "_callable": true,
@@ -363831,7 +364054,7 @@
       "label": "acquire()",
       "norm_label": "acquire()",
       "source_file": "internal/lock/file.go",
-      "source_location": "L27"
+      "source_location": "L25"
     },
     {
       "_callable": true,
@@ -363842,7 +364065,7 @@
       "label": "AcquireContext()",
       "norm_label": "acquirecontext()",
       "source_file": "internal/lock/file.go",
-      "source_location": "L64"
+      "source_location": "L61"
     },
     {
       "_callable": true,
@@ -363853,7 +364076,7 @@
       "label": "checkLockContention()",
       "norm_label": "checklockcontention()",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L44"
+      "source_location": "L45"
     },
     {
       "_callable": true,
@@ -363864,7 +364087,7 @@
       "label": "TestAcquireCreatesPrivateFilesAndRejectsSymlink()",
       "norm_label": "testacquirecreatesprivatefilesandrejectssymlink()",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L151"
+      "source_location": "L152"
     },
     {
       "_callable": true,
@@ -363875,7 +364098,7 @@
       "label": "TestAcquireRejectsInvalidLockPath()",
       "norm_label": "testacquirerejectsinvalidlockpath()",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L185"
+      "source_location": "L186"
     },
     {
       "_callable": true,
@@ -363886,7 +364109,7 @@
       "label": "TestAcquireSerializesProcesses()",
       "norm_label": "testacquireserializesprocesses()",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L65"
+      "source_location": "L66"
     },
     {
       "_callable": true,
@@ -363897,7 +364120,7 @@
       "label": "TestCloseIsIdempotentWhileAnotherLockIsHeld()",
       "norm_label": "testcloseisidempotentwhileanotherlockisheld()",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L240"
+      "source_location": "L241"
     },
     {
       "_callable": true,
@@ -363908,7 +364131,7 @@
       "label": "TestContextLockTimesOutAndReleasesReadersIndependently()",
       "norm_label": "testcontextlocktimesoutandreleasesreadersindependently()",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L202"
+      "source_location": "L203"
     },
     {
       "_callable": true,
@@ -363930,7 +364153,7 @@
       "label": "TestSharedProxyLocksBlockExclusiveResolution()",
       "norm_label": "testsharedproxylocksblockexclusiveresolution()",
       "source_file": "internal/lock/file_test.go",
-      "source_location": "L120"
+      "source_location": "L121"
     },
     {
       "_callable": true,
@@ -363941,7 +364164,7 @@
       "label": "TryAcquire()",
       "norm_label": "tryacquire()",
       "source_file": "internal/lock/file.go",
-      "source_location": "L23"
+      "source_location": "L21"
     },
     {
       "_callable": true,
@@ -366967,6 +367190,61 @@
       "norm_label": "validcatalog()",
       "source_file": "internal/operator/service.go",
       "source_location": "L245"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_lock_unix_openlockfile",
+      "label": "OpenLockFile()",
+      "norm_label": "openlockfile()",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L13"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_lock_unix_test_testlockfileexcludesanotherholder",
+      "label": "TestLockFileExcludesAnotherHolder()",
+      "norm_label": "testlockfileexcludesanotherholder()",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L11"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_lock_unix_test_testopenlockfilerefusesasymboliclink",
+      "label": "TestOpenLockFileRefusesASymbolicLink()",
+      "norm_label": "testopenlockfilerefusesasymboliclink()",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L47"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_lock_unix_trylock",
+      "label": "TryLock()",
+      "norm_label": "trylock()",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L24"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_lock_unix_unlock",
+      "label": "Unlock()",
+      "norm_label": "unlock()",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L33"
     },
     {
       "_callable": true,
@@ -399933,7 +400211,7 @@
       "label": ".Close()",
       "norm_label": ".close()",
       "source_file": "internal/lock/file.go",
-      "source_location": "L46"
+      "source_location": "L43"
     },
     {
       "_callable": true,
@@ -422667,6 +422945,26 @@
       "norm_label": "request",
       "source_file": "",
       "source_location": ""
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_lock_unix",
+      "label": "lock_unix.go",
+      "norm_label": "lock_unix.go",
+      "source_file": "internal/platform/lock_unix.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_lock_unix_test",
+      "label": "lock_unix_test.go",
+      "norm_label": "lock_unix_test.go",
+      "source_file": "internal/platform/lock_unix_test.go",
+      "source_location": "L1"
     },
     {
       "_origin": "ast",
