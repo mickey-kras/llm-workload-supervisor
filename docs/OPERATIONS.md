@@ -221,7 +221,7 @@ The `fp8` dtype stores the KV cache in 8-bit floats. The same GPU memory then ho
 
 For Qwen4 MoE, `fp8` holds 53% more KV cache tokens. The throughput and the start time did not change. Thus the supervisor accepts `fp8` for the architecture `Qwen4MoeForConditionalGeneration`.
 
-Qwen3.8 and Muse Glimmer did not start with `fp8`. FlashInfer compiles a kernel for their `fp8` path at start, and it found no `nvcc` compiler. The sandbox of a managed unit is read-only, so it does not permit this step. The supervisor refuses `fp8` for these models and for all other models.
+Qwen3.8 and Muse Glimmer did not start with `fp8`. FlashInfer compiles a kernel for their `fp8` path at start, and it found no `nvcc` compiler. The sandbox of a managed unit is read-only, so this step cannot run there. The supervisor refuses `fp8` for these models and for all other models.
 
 The one failed test for Qwen4 with `auto` was an OpenCode read turn. The same turn passed in two more runs.
 
@@ -262,7 +262,9 @@ Adopted launches are grammar-bounded but not help-checked: by design, no pinned 
 
 In setup, the Launch details page of a managed vLLM launch has a "KV cache and batching" group. A new managed draft carries the pinned defaults, so the unit renders them explicitly from the first apply. An earlier draft without the object keeps its earlier bytes until the operator enables the group. Disabling the group restores the earlier bytes again.
 
-GPU memory use is 0.50 to 0.95, shown as the exact rendered value (default 0.90). Maximum concurrent sequences is 1 to 64. The chunked prefill budget is 256 to 65536 tokens. An empty field keeps the vLLM default. The KV cache dtype is `auto` or `fp8`. Setup refuses `fp8` for a model without a passed run. The diagnosis-only switch disables prefix caching (`--no-enable-prefix-caching`) and never combines with the prefix caching flags.
+GPU memory use is 0.50 to 0.95, shown as the exact rendered value (default 0.90). Maximum concurrent sequences is 1 to 64. The chunked prefill budget is 256 to 65536 tokens. An empty field keeps the vLLM default.
+
+The KV cache dtype is `auto` or `fp8`. Setup refuses `fp8` for a model without a passed run. The diagnosis-only switch disables prefix caching (`--no-enable-prefix-caching`) and never combines with the prefix caching flags.
 
 A check box sets the `hf` tokenizer mode (`--tokenizer-mode hf`). Keep it off, unless vLLM picks a mode that refuses the pinned chat template.
 
