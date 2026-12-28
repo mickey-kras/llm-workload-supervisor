@@ -143,7 +143,7 @@ func TestGPUCheckProcessOfAnotherUserCannotBeClosed(t *testing.T) {
 }
 
 func TestGPUCheckRootUserClosesNothing(t *testing.T) {
-	m, _, f, handle, _ := gpuCheckManager(t, "77, tool, 10\n")
+	m, _, f, handle, _ := gpuCheckManager(t, "77, tool, 4096\n")
 	m.gpuHost.currentUID = func() int { return 0 }
 	f.add(77, "/system.slice/tool.service", 0)
 	if got := requireInUse(t, m.CheckGPUFree(context.Background(), control.WorkloadText)).Processes; got[0].Closable {
@@ -155,7 +155,7 @@ func TestGPUCheckRootUserClosesNothing(t *testing.T) {
 }
 
 func TestGPUCheckUnreadableProcessBlocksWithUnknownUser(t *testing.T) {
-	m, _, _, _, _ := gpuCheckManager(t, "99, hidden, 5\n")
+	m, _, _, _, _ := gpuCheckManager(t, "99, hidden, 4096\n")
 	got := requireInUse(t, m.CheckGPUFree(context.Background(), control.WorkloadText)).Processes
 	if len(got) != 1 || got[0].User != "" || got[0].UID != -1 || got[0].Closable {
 		t.Fatalf("processes = %+v", got)
@@ -220,8 +220,69 @@ func TestGPUCheckWithoutProbeBlocks(t *testing.T) {
 	}
 }
 
+// Light desktop use never blocks a start. Heavier use, and a process with an
+// unknown memory use, keep the refusal.
+func TestGPUCheckAllowsLightDesktopUse(t *testing.T) {
+	for name, c := range map[string]struct {
+		apps  string
+		light bool
+	}{
+		"desktop programs":   {"1, claude-desktop, 115\n2, 1password, 20\n3, gnome-software, 36\n4, opencode, 40\n", true},
+		"at the limit":       {"1, a, 1000\n2, b, 24\n", true},
+		"total over limit":   {"1, a, 1000\n2, b, 25\n", false},
+		"one heavy process":  {"1, game, 6000\n", false},
+		"unknown memory use": {"1, a, 10\n2, b, [N/A]\n", false},
+		"hidden process":     {"99, hidden, 5\n", true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			m, r, f, _, _ := gpuCheckManager(t, c.apps)
+			for pid := 1; pid <= 4; pid++ {
+				f.add(pid, "/user.slice/user-1000.slice/session-2.scope", testUID)
+			}
+			err := m.Start(context.Background(), control.WorkloadText)
+			if !c.light {
+				if got := requireInUse(t, err).Processes; len(got) != strings.Count(c.apps, "\n") {
+					t.Fatalf("processes = %+v", got)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("light use blocked the start: %v", err)
+			}
+			if !strings.Contains(strings.Join(r.calls, "\n"), " start ") {
+				t.Fatalf("no start ran: %v", r.calls)
+			}
+		})
+	}
+}
+
+// A release check ignores light desktop use, but never a supervised process.
+func TestGPUIdleIgnoresOnlyLightUnsupervisedUse(t *testing.T) {
+	p := control.WorkloadProfile{ID: control.WorkloadText}
+	for name, c := range map[string]struct {
+		apps string
+		idle bool
+	}{
+		"no process":         {"", true},
+		"desktop programs":   {"1, claude-desktop, 115\n2, 1password, 20\n", true},
+		"supervised process": {"10, vllm, 5\n", false},
+		"heavy use":          {"1, game, 6000\n", false},
+		"unknown memory use": {"1, a, [N/A]\n", false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			m, _, f, _, _ := gpuCheckManager(t, c.apps)
+			f.add(1, "/user.slice/user-1000.slice/session-2.scope", testUID)
+			f.add(2, "/user.slice/user-1000.slice/session-2.scope", testUID)
+			f.add(10, "/workloads/text.service", testUID)
+			if err := m.gpuIdle(context.Background(), p); (err == nil) != c.idle {
+				t.Fatalf("idle = %v, want idle %t", err, c.idle)
+			}
+		})
+	}
+}
+
 func TestGPUCheckIgnoresSupervisedProcesses(t *testing.T) {
-	m, _, f, _, _ := gpuCheckManager(t, "10, vllm, 9000\n11, comfy, 3000\n12, worker, 100\n")
+	m, _, f, _, _ := gpuCheckManager(t, "10, vllm, 9000\n11, comfy, 3000\n12, worker, 4096\n")
 	f.add(10, "/workloads/text.service", testUID)
 	f.add(11, "/workloads/media.service/child", testUID)
 	// A prefix that is not a path boundary is not supervised.
@@ -250,7 +311,7 @@ func TestGPUCheckCgroupReadFailureBlocks(t *testing.T) {
 func TestGPUCheckUsesProfileGPU(t *testing.T) {
 	uuid := "GPU-11111111-2222-3333-4444-555555555555"
 	m, r, _, _, _ := gpuCheckManager(t, "")
-	r.outputs["/usr/bin/true --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits -i "+uuid] = []byte("5, x, 1\n")
+	r.outputs["/usr/bin/true --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits -i "+uuid] = []byte("5, x, 4096\n")
 	p := control.WorkloadProfile{ID: "vision", NativeModel: &control.NativeModel{GPUUUID: uuid}}
 	if err := m.checkProfileGPUFree(context.Background(), p); requireInUse(t, err).Device != uuid {
 		t.Fatalf("device = %v", err)

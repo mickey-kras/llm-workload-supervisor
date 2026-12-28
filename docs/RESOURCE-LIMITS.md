@@ -489,11 +489,11 @@ A low `MemoryHigh` does not kill the unit. The kernel reclaims the mapped pages 
 
 ### Checks before admission release
 
-Limit kill never proves release. Trainer release needs an `inactive/dead` unit, then an empty or absent recursive cgroup. Next, check for no compute process on its GPU, then capacity for admission. Inference release needs `inactive/dead` first. Its recursive cgroup must then be absent or show `cgroup.events` `populated 0`.
+Limit kill never proves release. Trainer release needs an `inactive/dead` unit, then an empty or absent recursive cgroup. Next, check for no compute process on its GPU except [light desktop use](OPERATIONS.md#other-programs-on-the-gpu), then capacity for admission. Inference release needs `inactive/dead` first. Its recursive cgroup must then be absent or show `cgroup.events` `populated 0`.
 
 The limit stop has a stricter release check, because a limit kill proves no release. Each unit must show `inactive/dead`, and its recursive cgroup must have no process.
 
-The launch binding of each unit with a GPU UUID must match. Then the GPU of the stopped unit must have no compute process, and the stopped unit must have its capacity. When the runtime has no `nvidia-smi` path, this check fails. After a binding failure, the check runs one time. Restore the binding. Then run `recover`.
+The launch binding of each unit with a GPU UUID must match. Then the GPU of the stopped unit must have no compute process except light desktop use, and the stopped unit must have its capacity. When the runtime has no `nvidia-smi` path, this check fails. After a binding failure, the check runs one time. Restore the binding. Then run `recover`.
 
 Other than after a limit stop, capacity and compute-app queries are not inference release checks. Shared owned Ollama can idle `active/running` with no loaded models, but daemon kill must reach `inactive/dead`. Uninterruptible driver waits can keep processes after kill: keep admission closed and cleanup fail-closed.
 
