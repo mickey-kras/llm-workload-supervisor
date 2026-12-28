@@ -20,6 +20,23 @@ go test -race -count=1 ./examples/opencode ./internal/proxy ./cmd/llm-workload-p
 
 The tests use an operator fixture, SQLite and a local model fixture. They check the HTTP and tool contracts. They cannot prove network isolation on your host.
 
+<a id="test-with-a-real-model"></a>
+
+## Test with a real model
+
+This test puts a real vLLM server behind the same gateway, adapter, proxy and SQLite store. It needs a GPU. It needs no supervisor deployment, thus it does not check GPU transitions or release.
+
+1. Stop other GPU work. Start one vLLM server on `127.0.0.1` with the [tool call parser and the reasoning parser](OPERATIONS.md#vllm-kv-cache-and-batching-options) of the model.
+2. Set `LWS_MODEL` to the served model name and `LWS_MODEL_URL` to the origin of the server, for example `http://127.0.0.1:8000`.
+3. If the server requires a key, set `LWS_MODEL_KEY_FILE` to a private file that contains only the key.
+
+```sh
+export LWS_MODEL LWS_MODEL_URL LWS_MODEL_KEY_FILE
+go test -count=1 -v -run '^TestGatewayModel$' ./examples/opencode
+```
+
+The test sends a plain turn, one tool call and its result. It runs no tool. The gateway must approve each answer of the model. With `LWS_OPENCODE_BIN` set, `TestOpenCodeCLI` uses the same server in place of the scripted model. See [Repeat the tests](OPENCODE.md#repeat-the-tests). Stop the server after the test.
+
 ## Run on Ubuntu
 
 1. Complete the [tool test](TOOL-CALLING.md). Stop the trusted proxy. Keep the workload, the served model name and the same private state. Keep `LWS_WORKLOAD` and `LWS_MODEL` if you set them for the tool test. The gateway then accepts only that model and starts only that workload.

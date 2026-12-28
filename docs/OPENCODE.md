@@ -43,6 +43,8 @@ go test -count=1 -v -run '^TestOpenCodeCLI$/^edit$' ./examples/opencode
 
 The test first checks that the Go test fails. The client must read `answer.go`, change only `return 41` to `return 42` and run `go test ./...`. The harness checks the complete file contents and repeats the test. Both runs use a scripted model behind the real proxy and SQLite store.
 
+To use a real model in place of the scripted model, set `LWS_MODEL` and `LWS_MODEL_URL` as in [Test with a real model](GATEWAY.md#test-with-a-real-model). The gateway approves only the exact tool calls of the two exercises. Thus a different call from the model fails the test and runs nothing.
+
 Shell tools can inherit client environment variables. The scripted edit test uses only a temporary synthetic key in a private configuration file outside the repository. It checks that the command receives no key in its environment. Do not give a shell tool a live credential. A separate tool identity and a credential broker are necessary for general use.
 
 ## Check a separate client against Ubuntu

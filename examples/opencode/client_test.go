@@ -128,10 +128,10 @@ func scriptedModel(t *testing.T, steps []clientStep, answer string) http.Handler
 		}
 		w.Header().Set("Content-Type", "application/json")
 		if i == len(steps) {
-			_, _ = fmt.Fprintf(w, `{"model":"local-coder","choices":[{"index":0,"message":{"role":"assistant","content":%q},"finish_reason":"stop"}]}`, answer)
+			_, _ = fmt.Fprintf(w, `{"model":%q,"choices":[{"index":0,"message":{"role":"assistant","content":%q},"finish_reason":"stop"}]}`, modelID, answer)
 			return
 		}
-		_, _ = fmt.Fprintf(w, `{"model":"local-coder","choices":[{"index":0,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"call_%d","type":"function","function":{"name":%q,"arguments":%q}}]},"finish_reason":"tool_calls"}]}`, i+1, steps[i].tool, steps[i].args)
+		_, _ = fmt.Fprintf(w, `{"model":%q,"choices":[{"index":0,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"call_%d","type":"function","function":{"name":%q,"arguments":%q}}]},"finish_reason":"tool_calls"}]}`, modelID, i+1, steps[i].tool, steps[i].args)
 	})
 }
 
@@ -268,13 +268,16 @@ func runClient(t *testing.T, edit, live bool) {
 	task.write(t, dir)
 	config := clientProfile(t, task.profile)
 	url, token := clientURL, ""
-	if live {
+	config = bytes.Replace(config, []byte(`"modelID": "local-coder"`), fmt.Appendf(nil, `"modelID": %q`, modelID), 1)
+	if !bytes.Contains(config, fmt.Appendf(nil, `"modelID": %q`, modelID)) {
+		t.Fatal("the profile does not name the served model")
+	}
+	switch {
+	case live:
 		token = liveCredential(t, edit)
-		config = bytes.Replace(config, []byte(`"modelID": "local-coder"`), fmt.Appendf(nil, `"modelID": %q`, modelID), 1)
-		if !bytes.Contains(config, fmt.Appendf(nil, `"modelID": %q`, modelID)) {
-			t.Fatal("the profile does not name the served model")
-		}
-	} else {
+	case os.Getenv(modelURLVariable) != "":
+		url, token = fixtureGateway(t, realModel(t))
+	default:
 		url, token = fixtureGateway(t, scriptedModel(t, task.steps, task.answer))
 	}
 	config = bytes.ReplaceAll(config, []byte(clientURL), []byte(url))
