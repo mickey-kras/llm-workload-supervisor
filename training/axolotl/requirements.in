@@ -24,7 +24,7 @@ pillow>=13.0.0
 pydantic==2.13.5
 addict
 fire
-PyYAML==6.0.3
+PyYAML==6.0.5
 requests
 certifi>=2026.10.19
 wandb
