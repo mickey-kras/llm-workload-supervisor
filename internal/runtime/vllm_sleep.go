@@ -134,13 +134,14 @@ func (m *SystemdManager) wakeRunning(ctx context.Context, p control.WorkloadProf
 	return false, nil
 }
 
-// admitStart runs the memory admission of a start. A unit with sleep mode
-// holds its weights in the slice while it runs: the sleeper of another
-// model, or the unit of p itself, whose full memory maximum the admission
-// counts again. So when the admission refuses the start, each running unit
-// with sleep mode stops, and the admission runs again for a cold start.
-func (m *SystemdManager) admitStart(ctx context.Context, p control.WorkloadProfile, limitCap hostCap) error {
-	err := m.admitMemory(limitCap, p.NativeModel.Owned.Limits)
+// admitStart admits the start of p: the memory admission of a unit with
+// limits (limitCap is then set), the release of the other workloads and
+// the GPU capacity. A unit with sleep mode keeps host memory and some GPU
+// memory while it runs: the sleeper of another model, or the unit of p
+// itself. So when the admission refuses the start, each running unit with
+// sleep mode stops, and the admission runs again for a cold start.
+func (m *SystemdManager) admitStart(ctx context.Context, p control.WorkloadProfile, limitCap *hostCap) error {
+	err := m.admitOnce(ctx, p, limitCap)
 	if err == nil {
 		return nil
 	}
@@ -148,7 +149,16 @@ func (m *SystemdManager) admitStart(ctx context.Context, p control.WorkloadProfi
 	if stopErr != nil || !stopped {
 		return errors.Join(err, stopErr)
 	}
-	return m.admitMemory(limitCap, p.NativeModel.Owned.Limits)
+	return m.admitOnce(ctx, p, limitCap)
+}
+
+func (m *SystemdManager) admitOnce(ctx context.Context, p control.WorkloadProfile, limitCap *hostCap) error {
+	if limitCap != nil {
+		if err := m.admitMemory(*limitCap, p.NativeModel.Owned.Limits); err != nil {
+			return err
+		}
+	}
+	return m.prepareStart(ctx, p.ID)
 }
 
 // stopSleepUnits stops each running unit with sleep mode. It reports

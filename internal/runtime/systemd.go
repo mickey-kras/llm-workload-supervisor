@@ -195,13 +195,11 @@ func (m *SystemdManager) prepareProfileStart(ctx context.Context, p control.Work
 		if err != nil {
 			return err
 		}
-		if err := m.admitStart(ctx, p, limitCap); err != nil {
-			return err
-		}
+		return m.admitStart(ctx, p, &limitCap)
 	} else if err := m.verifyNativeBinding(ctx, p); err != nil {
 		return err
 	}
-	return m.prepareStart(ctx, p.ID)
+	return m.admitStart(ctx, p, nil)
 }
 
 // UnitError names the workload and the unit of err, as "id (unit): ". The

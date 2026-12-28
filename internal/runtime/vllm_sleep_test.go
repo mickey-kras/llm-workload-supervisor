@@ -292,16 +292,20 @@ func TestAdmissionStopsASleeperThatDoesNotFit(t *testing.T) {
 		return strings.Contains(strings.Join(u.r.calls, "\n"), "--user stop -- lws-owned-text.service")
 	}
 	u := newSleepUnit(t)
+	// The catalog profile keeps no limits, so only the copy has them.
 	p := u.m.config.Catalog.Profiles[0]
-	p.NativeModel.Owned.Limits = limits
+	model := *p.NativeModel
+	owned := *model.Owned
+	owned.Limits = limits
+	model.Owned, p.NativeModel = &owned, &model
 	usage(u, 2*gib)
-	if err := u.m.admitStart(ctx, p, c); err != nil || stopped(u) {
+	if err := u.m.admitStart(ctx, p, &c); err != nil || stopped(u) {
 		t.Fatalf("a sleeper that fits: %v, stopped %v", err, stopped(u))
 	}
 	// The slice stays full after the stop in this fixture, so the second
 	// admission refuses too. The unit is stopped first.
 	usage(u, 12*gib)
-	if err := u.m.admitStart(ctx, p, c); !errors.Is(err, ErrLimitMemory) || !stopped(u) {
+	if err := u.m.admitStart(ctx, p, &c); !errors.Is(err, ErrLimitMemory) || !stopped(u) {
 		t.Fatalf("a sleeper that does not fit: %v, stopped %v", err, stopped(u))
 	}
 	// A unit that is not running and a launch without sleep mode keep the
@@ -310,21 +314,43 @@ func TestAdmissionStopsASleeperThatDoesNotFit(t *testing.T) {
 	usage(u, 12*gib)
 	show := "/usr/bin/true --user show --property=LoadState --property=ActiveState --property=SubState --property=ControlGroup -- lws-owned-text.service"
 	u.r.outputs[show] = []byte("LoadState=loaded\nActiveState=inactive\nSubState=dead\nControlGroup=\n")
-	if err := u.m.admitStart(ctx, p, c); !errors.Is(err, ErrLimitMemory) || stopped(u) {
+	if err := u.m.admitStart(ctx, p, &c); !errors.Is(err, ErrLimitMemory) || stopped(u) {
 		t.Fatalf("a stopped unit: %v, stopped %v", err, stopped(u))
 	}
 	// The sleeper of another model stops for a target without sleep mode.
 	u = newSleepUnit(t)
 	usage(u, 12*gib)
 	other := control.WorkloadProfile{ID: "other", Unit: "other.service", NativeModel: &control.NativeModel{Owned: &control.OwnedLaunch{Limits: limits}}}
-	if err := u.m.admitStart(ctx, other, c); !errors.Is(err, ErrLimitMemory) || !stopped(u) {
+	if err := u.m.admitStart(ctx, other, &c); !errors.Is(err, ErrLimitMemory) || !stopped(u) {
 		t.Fatalf("the sleeper of another model: %v, stopped %v", err, stopped(u))
 	}
 	// A unit state that cannot be read keeps the refusal.
 	u = newSleepUnit(t)
 	usage(u, 12*gib)
 	u.r.errs[show] = errors.New("exit status 1")
-	if err := u.m.admitStart(ctx, other, c); !errors.Is(err, ErrLimitMemory) || stopped(u) {
+	if err := u.m.admitStart(ctx, other, &c); !errors.Is(err, ErrLimitMemory) || stopped(u) {
 		t.Fatalf("an unreadable unit: %v, stopped %v", err, stopped(u))
+	}
+}
+
+// A sleeper keeps some GPU memory. When the GPU capacity check refuses the
+// start of another model, the sleeper stops and the check runs again.
+func TestAdmissionStopsASleeperThatBlocksGPUCapacity(t *testing.T) {
+	ctx := context.Background()
+	u := newSleepUnit(t)
+	u.sleeping = "true"
+	p := u.m.config.Catalog.Profiles[0]
+	if err := u.m.admitStart(ctx, p, nil); err != nil {
+		t.Fatalf("a start that fits: %v", err)
+	}
+	for _, call := range u.r.calls {
+		if strings.Contains(call, " stop ") {
+			t.Fatalf("a start that fits ran %q", call)
+		}
+	}
+	u.r.outputs["/usr/bin/true --query-gpu=memory.free,memory.total --format=csv,noheader,nounits -i "+ownedGPU] = []byte("1024, 32768\n")
+	err := u.m.admitStart(ctx, p, nil)
+	if err == nil || !strings.Contains(strings.Join(u.r.calls, "\n"), "--user stop -- lws-owned-text.service") {
+		t.Fatalf("a start without GPU capacity: %v, calls %q", err, u.r.calls)
 	}
 }
