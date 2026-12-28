@@ -59,7 +59,8 @@ The boundary uses Unix identities, not a network sandbox:
 - The supervisor has no control socket. Lifecycle commands open the SQLite state. Only the service UID can open the state: it must be a private `0600` file in directories that other users cannot write.
 - In `trusted` ingress, the proxy closes connections from other UIDs. For [gateway access](docs/GATEWAY.md), only the trusted gateway holds the execution credential. Give the agent its own client key. Keep the completion credential with the terminal adapter.
 - The proxy forwards only the configured routes. A native vLLM binding accepts only `POST` to `/v1/chat/completions`, `/v1/completions` and `/v1/embeddings`, and `GET /v1/models`.
-- The vLLM key file is private to the service UID. Setup refuses `VLLM_SERVER_DEV_MODE`, plugins and adapters that load at run time. Thus vLLM does not open its development routes, and a caller cannot load an adapter.
+- The vLLM key file is private to the service UID. Setup refuses plugins and adapters that load at run time, so a caller cannot load an adapter. Setup refuses `VLLM_SERVER_DEV_MODE` in a launch that it does not manage. Thus vLLM does not open its development routes on a TCP port.
+- Sleep mode is an optional setting of a supervisor-managed vLLM launch. It sets `VLLM_SERVER_DEV_MODE=1`, and vLLM then listens only on a Unix socket in a private directory of the service UID. The supervisor and the proxy check the owner of the socket and the UID of its peer. The proxy forwards only the configured routes, so a client cannot reach the development routes.
 - Supervisor-managed vLLM units mount the model files read-only.
 
 Run each agent and tool executor as a different UID. Do not add that UID to the service UID group. Do not mount the state directory, the key files, the user systemd directory or the model directory into its container. Do not run tools as the service UID: file checks do not isolate processes that share a UID.

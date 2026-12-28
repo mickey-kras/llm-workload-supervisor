@@ -62,7 +62,12 @@ func (b Backend) checkServingOptions(ctx context.Context, catalog control.Catalo
 		if serving.UntestedParsers && help[control.FlagToolCallParser] == nil {
 			return fmt.Errorf("%w: %s: the vLLM help lists no tool call parsers, so the untested parser has no check", ErrServingOptionUnsupported, p.ID)
 		}
-		if err := help.check(serving.Args()); err != nil {
+		args := serving.Args()
+		// A launch with sleep mode listens on a Unix socket.
+		if serving.SleepMode {
+			args = append(args, control.FlagUDS, "socket")
+		}
+		if err := help.check(args); err != nil {
 			return fmt.Errorf("%w: %s: %w", ErrServingOptionUnsupported, p.ID, err)
 		}
 	}
