@@ -75,10 +75,13 @@ func TestServingOptionsRenderTokenizerModeLast(t *testing.T) {
 }
 
 func TestToolChoiceCatalogRoundTrip(t *testing.T) {
-	s := ServingOptions{Version: 1, TokenizerMode: TokenizerModeHF}
+	s := ServingOptions{Version: 1, TokenizerMode: TokenizerModeHF, ReasoningParser: "qwen3"}
 	before := s.Args()
 	s.ToolCallParser = ToolCallParserQwen3Coder
-	want := append(slices.Clone(before), "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder")
+	// The reasoning parser stays the last rendered argument.
+	last := len(before) - 2
+	want := append(slices.Clone(before[:last]), "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder")
+	want = append(want, before[last:]...)
 	c := Catalog{Version: CatalogVersionServing, Profiles: []WorkloadProfile{servingProfile(s)}}
 	raw, err := json.Marshal(c)
 	if err != nil {
@@ -127,6 +130,10 @@ func TestServingOptionsBounds(t *testing.T) {
 		{"reasoning parser unknown", ServingOptions{Version: 1, ReasoningParser: "custom"}, false},
 		{"tokenizer mode custom", ServingOptions{Version: 1, TokenizerMode: "custom"}, false},
 		{"incompatible parsers", ServingOptions{Version: 1, ReasoningParser: "qwen4", ToolCallParser: ToolCallParserQwen3Coder}, false},
+		{"tool parser of a reasoning model", ServingOptions{Version: 1, ReasoningParser: "qwen4", ToolCallParser: "qwen4"}, true},
+		{"tool parser of a second reasoning model", ServingOptions{Version: 1, ReasoningParser: "muse_glimmer", ToolCallParser: "muse_glimmer"}, true},
+		{"tool parser before setup derives the reasoning parser", ServingOptions{Version: 1, ToolCallParser: "qwen4"}, true},
+		{"parsers of two reasoning models", ServingOptions{Version: 1, ReasoningParser: "qwen4", ToolCallParser: "muse_glimmer"}, false},
 		{"unknown parser", ServingOptions{Version: 1, ToolCallParser: "auto"}, false},
 		{"parser plugin", ServingOptions{Version: 1, ToolCallParser: "/tmp/plugin.py"}, false},
 		{"parser arguments", ServingOptions{Version: 1, ToolCallParser: "qwen3_coder --plugin"}, false},
@@ -218,5 +225,33 @@ func TestOwnedUnitsConflictWithTheirPeers(t *testing.T) {
 	c := Catalog{Profiles: []WorkloadProfile{p, q}}
 	if c.OwnedConflictUnits(p) != q.Unit || c.OwnedConflictUnits(q) != p.Unit {
 		t.Fatal("owned units lost their conflict backstop")
+	}
+}
+
+// Each tested architecture has one tool call parser. It pairs only with the
+// reasoning parser of the same architecture, and the reasoning parser stays
+// the last rendered argument.
+func TestToolCallParserPairsByArchitecture(t *testing.T) {
+	for architecture, tool := range map[string]string{
+		"Qwen3_5ForConditionalGeneration":     "qwen3_coder",
+		"Qwen4MoeForConditionalGeneration":    "qwen4",
+		"MuseGlimmerForConditionalGeneration": "muse_glimmer",
+	} {
+		reasoning := ReasoningParserFor(architecture)
+		if ToolCallParserFor(architecture) != tool || !ValidToolCallParser(tool) || !ToolCallParserPairs(tool, reasoning) {
+			t.Fatalf("%s: parser %q with reasoning parser %q is not accepted", architecture, ToolCallParserFor(architecture), reasoning)
+		}
+		args := ServingOptions{Version: 1, ToolCallParser: tool, ReasoningParser: reasoning}.Args()
+		want := []string{FlagEnableAutoToolChoice, FlagToolCallParser, tool}
+		if reasoning != "" {
+			want = append(want, FlagReasoningParser, reasoning)
+		}
+		if len(args) < len(want) || !slices.Equal(args[len(args)-len(want):], want) {
+			t.Fatalf("%s: rendered %q, want suffix %q", architecture, args, want)
+		}
+	}
+	if ToolCallParserFor("Other") != "" || ValidToolCallParser("") || ValidToolCallParser("hermes") ||
+		ToolCallParserPairs("qwen3_coder", "qwen4") || ToolCallParserPairs("qwen3_coder", "") || ToolCallParserPairs("qwen4", "") || ToolCallParserPairs("", "") {
+		t.Fatal("an untested parser or pair is accepted")
 	}
 }

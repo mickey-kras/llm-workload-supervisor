@@ -4,7 +4,7 @@ import {watchInstanceSelection, addRefreshButton, addFilePickers} from './discov
 import {addOwnedEditor, addBindingEditor, compatTokenizerField} from './launch-ui.mjs';
 import {ApplicationDraft, applications, candidateChoice, candidateIdentity, profileIDFromModel} from './onboarding.mjs';
 import {PlainLimitError, UnitLimitsForm, checkFormLimits, withFormLimits} from './limits-ui.mjs';
-import {ServingOptionsForm, checkFormServing, withFormServing} from './serving-ui.mjs';
+import {ServingOptionsForm, checkFormServing, toolParserFor, withFormServing} from './serving-ui.mjs';
 import {architectureWarning, choiceLabel} from './model-architecture.mjs';
 import {adviceOf, libraryFolder, libraryStatus, mergeLibraryModels, modelSource, withLibrary} from './model-source.mjs';
 import {ModelDownloader} from './model-download.mjs';
@@ -373,6 +373,9 @@ class DraftEditor {
         if (!this.architectureNote) return;
         const input = this.draft.snapshot();
         const chosen = input.model || input.binding?.owned?.modelPath;
+        // The architecture of the model selects its tool call parser.
+        const architecture = this.models.find(item => item.id === chosen)?.architecture;
+        if (typeof architecture === 'string') this.serving.offerTools(toolParserFor(architecture));
         // Discovery marks the model folders that have a compatible tokenizer.
         const folder = this.models.find(item => item.id === input.binding?.owned?.modelPath);
         this.compatTokenizer.offer(folder?.tokenizerCompat === true);

@@ -19,6 +19,8 @@ import (
 
 // TestQualifyToolGPU uses a trusted, same-user proxy on the GPU host only.
 // It never activates a workload, runs a model-selected command or retries.
+// LWS_WORKLOAD and LWS_MODEL name the workload and the exact served model of
+// a deployment. They default to coding and local-coder.
 func TestQualifyToolGPU(t *testing.T) {
 	if os.Getenv("LWS_QUALIFY_GPU") != "1" {
 		t.Skip("requires the isolated GPU fixture in docs/TOOL-CALLING.md")
@@ -27,13 +29,14 @@ func TestQualifyToolGPU(t *testing.T) {
 	for _, stream := range []bool{false, true} {
 		callID := ""
 		for _, step := range []string{"plain", "tool", "result"} {
-			data := q.send(t, stream, step, qualificationBody(t, stream, step, callID))
+			data := q.send(t, stream, step, qualificationBody(t, q.model, stream, step, callID))
 			callID = checkColorTurn(t, data, stream, step)
 		}
 	}
 }
 
 type qualification struct {
+	model  string
 	port   uint64
 	fence  control.Fence
 	client *http.Client
@@ -41,19 +44,26 @@ type qualification struct {
 
 func newQualification(t *testing.T) qualification {
 	t.Helper()
+	workload, model := control.Workload("coding"), "local-coder"
+	if value := os.Getenv("LWS_WORKLOAD"); value != "" {
+		workload = control.Workload(value)
+	}
+	if value := os.Getenv("LWS_MODEL"); value != "" {
+		model = value
+	}
 	port, err := strconv.ParseUint(os.Getenv("LWS_PROXY_PORT"), 10, 16)
 	var state control.State
 	if err != nil || port == 0 || json.Unmarshal([]byte(os.Getenv("LWS_STATUS")), &state) != nil ||
-		state.Owner != control.OwnerSupervisor || state.ActiveWorkload != "coding" || state.DesiredWorkload != "coding" ||
+		!control.ValidWorkloadID(workload) || state.Owner != control.OwnerSupervisor || state.ActiveWorkload != workload || state.DesiredWorkload != workload ||
 		state.Phase != control.PhaseStable || state.Health != control.HealthHealthy || state.Admission != control.AdmissionOpen || state.LeaseFence.Validate() != nil {
-		t.Fatal("need a loopback proxy port and fresh, admitted coding status")
+		t.Fatal("need a loopback proxy port and fresh, admitted status of the selected workload")
 	}
 	client := &http.Client{Timeout: 3 * time.Minute, Transport: &http.Transport{DisableKeepAlives: true},
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
-	return qualification{port, state.LeaseFence, client}
+	return qualification{model, port, state.LeaseFence, client}
 }
 
-func qualificationBody(t *testing.T, stream bool, step, callID string) string {
+func qualificationBody(t *testing.T, model string, stream bool, step, callID string) string {
 	t.Helper()
 	body := colorRequest(stream, step == "result")
 	if step == "plain" {
@@ -66,7 +76,11 @@ func qualificationBody(t *testing.T, stream bool, step, callID string) string {
 		}
 		body = strings.ReplaceAll(body, `"call_sky"`, string(encoded))
 	}
-	return strings.Replace(body, `"model":"selected"`, `"model":"local-coder","temperature":0,"max_tokens":4096`, 1)
+	name, err := json.Marshal(model)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return strings.Replace(body, `"model":"selected"`, `"model":`+string(name)+`,"temperature":0,"max_tokens":4096`, 1)
 }
 
 // send returns the body of one registered, successful turn.

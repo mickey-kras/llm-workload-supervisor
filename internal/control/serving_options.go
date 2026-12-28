@@ -70,15 +70,53 @@ const (
 	// that encoder is Python code from the checkpoint. "hf" keeps the code-free
 	// tokenizer files and the pinned template.
 	TokenizerModeHF = "hf"
-	// ToolCallParserQwen3Coder is the built-in parser for the approved Qwen model.
+	// ToolCallParserQwen3Coder is the built-in parser for Qwen3.8.
 	ToolCallParserQwen3Coder = "qwen3_coder"
 )
+
+// toolCallParsers are the built-in vLLM tool call parsers, by model
+// architecture. Each one is tested with an NVFP4 model on a real host,
+// together with the reasoning parser of the same architecture. A parser
+// plugin is Python code, so no option selects one.
+var toolCallParsers = map[string]string{
+	"MuseGlimmerForConditionalGeneration": "muse_glimmer",
+	"Qwen3_5ForConditionalGeneration":     ToolCallParserQwen3Coder,
+	"Qwen4MoeForConditionalGeneration":    "qwen4",
+}
+
+// ToolCallParserFor returns the tool call parser of a model architecture, or
+// an empty string when no tested parser exists.
+func ToolCallParserFor(architecture string) string {
+	return toolCallParsers[architecture]
+}
+
+// ValidToolCallParser reports whether a tested built-in parser has the name.
+func ValidToolCallParser(name string) bool {
+	for _, parser := range toolCallParsers {
+		if parser == name {
+			return true
+		}
+	}
+	return false
+}
+
+// ToolCallParserPairs reports whether one tested model architecture uses
+// both parsers.
+func ToolCallParserPairs(tool, reasoning string) bool {
+	for architecture, parser := range toolCallParsers {
+		if parser == tool && reasoningParsers[architecture] == reasoning {
+			return true
+		}
+	}
+	return false
+}
 
 // reasoningParsers are the built-in vLLM reasoning parsers, by model
 // architecture. Each one is tested with a model on a real host. A parser
 // plugin is Python code, so no option selects one.
 var reasoningParsers = map[string]string{
 	"MuseGlimmerForConditionalGeneration": "muse_glimmer",
+	"Qwen3_5ForConditionalGeneration":     "qwen3",
 	"Qwen4MoeForConditionalGeneration":    "qwen4",
 }
 
@@ -170,8 +208,13 @@ func (s ServingOptions) Validate() error {
 	if s.TokenizerMode != "" && s.TokenizerMode != TokenizerModeHF {
 		return errors.New("tokenizer mode must be hf or unset")
 	}
-	if s.ToolCallParser != "" && (s.ToolCallParser != ToolCallParserQwen3Coder || s.ReasoningParser != "") {
-		return errors.New("tool choice requires qwen3_coder without a reasoning parser")
+	if s.ToolCallParser != "" && !ValidToolCallParser(s.ToolCallParser) {
+		return errors.New("tool call parser must be a tested built-in parser or unset")
+	}
+	// Setup derives the reasoning parser from the model, so a draft can
+	// name the tool call parser alone. The launch grammar needs the pair.
+	if s.ToolCallParser != "" && s.ReasoningParser != "" && !ToolCallParserPairs(s.ToolCallParser, s.ReasoningParser) {
+		return errors.New("the tool call parser and the reasoning parser belong to different models")
 	}
 	if s.ReasoningParser != "" && !ValidReasoningParser(s.ReasoningParser) {
 		return errors.New("reasoning parser must be a tested built-in parser or unset")

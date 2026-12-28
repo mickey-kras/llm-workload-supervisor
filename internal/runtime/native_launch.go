@@ -330,13 +330,14 @@ func (f serverFlags) outsideModelView(view string, n control.NativeModel) (serve
 }
 
 type serverFlags struct {
-	model          string
-	alias          string
-	bindHost       string
-	port           string
-	loadFormat     string
-	chatTemplate   string
-	toolCallParser string
+	model           string
+	alias           string
+	bindHost        string
+	port            string
+	loadFormat      string
+	chatTemplate    string
+	toolCallParser  string
+	reasoningParser string
 	// gpuMemoryPercent is an explicit --gpu-memory-utilization in percent;
 	// 0 when the launch does not set it.
 	gpuMemoryPercent uint32
@@ -383,8 +384,8 @@ func (f *serverFlags) parse(args []string) (serverFlags, error) {
 	if seen[control.FlagEnablePrefixCaching] && seen[control.FlagNoPrefixCaching] {
 		return *f, fmt.Errorf("%w: conflicting options %s and %s", ErrLaunchUnsupported, control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching)
 	}
-	if seen[control.FlagToolCallParser] && seen[control.FlagReasoningParser] {
-		return *f, fmt.Errorf("%w: the reasoning parser is incompatible with qwen3_coder", ErrLaunchUnsupported)
+	if seen[control.FlagToolCallParser] && !control.ToolCallParserPairs(f.toolCallParser, f.reasoningParser) {
+		return *f, fmt.Errorf("%w: the tool call parser and the reasoning parser belong to different models", ErrLaunchUnsupported)
 	}
 	if seen[control.FlagEnableAutoToolChoice] != seen[control.FlagToolCallParser] {
 		return *f, fmt.Errorf("%w: %s and %s must be set together", ErrLaunchUnsupported, control.FlagEnableAutoToolChoice, control.FlagToolCallParser)
@@ -457,7 +458,7 @@ func (f *serverFlags) applyServing(key, value string) error {
 			return ErrLaunchUnsupported
 		}
 	case control.FlagToolCallParser:
-		if value != control.ToolCallParserQwen3Coder {
+		if !control.ValidToolCallParser(value) {
 			return ErrLaunchUnsupported
 		}
 		f.toolCallParser = value
@@ -465,6 +466,7 @@ func (f *serverFlags) applyServing(key, value string) error {
 		if !control.ValidReasoningParser(value) {
 			return ErrLaunchUnsupported
 		}
+		f.reasoningParser = value
 	default:
 		return ErrLaunchUnsupported
 	}

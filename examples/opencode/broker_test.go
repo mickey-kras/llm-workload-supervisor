@@ -60,19 +60,19 @@ func (b broker) lease(ctx context.Context) *operator.FenceResponse {
 	if current.Code != operator.OK || !stable(s) {
 		return nil
 	}
-	active := s.ActiveWorkload == "coding" && s.Admission == control.AdmissionOpen
+	active := s.ActiveWorkload == workload && s.Admission == control.AdmissionOpen
 	idle := s.ActiveWorkload == control.WorkloadIdle && s.Admission == control.AdmissionClosed
 	if !active && (!idle || !b.coldStart) {
 		return nil
 	}
-	req := operator.Request{Action: "activate-workload", Expected: &s.Expected, Target: "coding"}
+	req := operator.Request{Action: "activate-workload", Expected: &s.Expected, Target: workload}
 	result := b.call(ctx, req)
 	committed := active && result.Code == operator.Deferred
 	if result.Code != operator.OK && !committed {
 		return nil
 	}
 	next, f := result.Status, result.LeaseFence
-	if !stable(next) || next.ActiveWorkload != "coding" || next.Admission != control.AdmissionOpen ||
+	if !stable(next) || next.ActiveWorkload != workload || next.Admission != control.AdmissionOpen ||
 		next.Expected.ConfigurationRevision != s.Expected.ConfigurationRevision || f == nil || f.Incarnation == "" ||
 		f.Incarnation != next.Expected.Incarnation || f.Incarnation != s.Expected.Incarnation {
 		return nil
@@ -121,6 +121,9 @@ func TestServeGateway(t *testing.T) {
 	token := privateKey(path)
 	if token == "" || execution == "" || token == execution {
 		t.Fatal("two distinct private credentials required")
+	}
+	if !control.ValidWorkloadID(workload) {
+		t.Fatal("LWS_WORKLOAD must name one configured workload")
 	}
 	b := broker{operator: localOperator, coldStart: os.Getenv("LWS_ALLOW_COLD_START") == "1"}
 	allow := liveRead

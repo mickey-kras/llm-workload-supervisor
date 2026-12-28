@@ -86,7 +86,14 @@ export function linkButton(Gtk, label) {
 
 export function wrappedCheckButton(Gtk, label, properties) {
     const button = new Gtk.CheckButton(properties);
-    button.set_child(new Gtk.Label({label, wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0, hexpand: true}));
+    button.wrappedLabel = new Gtk.Label({label, wrap: true, wrap_mode: Pango.WrapMode.WORD_CHAR, xalign: 0, hexpand: true});
+    button.set_child(button.wrappedLabel);
     button.update_property([Gtk.AccessibleProperty.LABEL], [label]);
     return button;
+}
+
+// relabelCheckButton changes the text of a button from wrappedCheckButton.
+export function relabelCheckButton(Gtk, button, label) {
+    button.wrappedLabel.label = label;
+    button.update_property([Gtk.AccessibleProperty.LABEL], [label]);
 }

@@ -270,6 +270,10 @@ func runClient(t *testing.T, edit, live bool) {
 	url, token := clientURL, ""
 	if live {
 		token = liveCredential(t, edit)
+		config = bytes.Replace(config, []byte(`"modelID": "local-coder"`), fmt.Appendf(nil, `"modelID": %q`, modelID), 1)
+		if !bytes.Contains(config, fmt.Appendf(nil, `"modelID": %q`, modelID)) {
+			t.Fatal("the profile does not name the served model")
+		}
 	} else {
 		url, token = fixtureGateway(t, scriptedModel(t, task.steps, task.answer))
 	}
