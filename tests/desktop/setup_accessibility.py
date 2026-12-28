@@ -31,7 +31,7 @@ def validate_tree(tree, screen, expected_focus, disclosure=None, contract=None):
         return any(node['name'] == name and (role is None or node['role'] == role)
                    for node in visible)
     if screen == 'applications':
-        for application in ('ComfyUI', 'vLLM'):
+        for application in ('ComfyUI', 'vLLM', 'llama.cpp'):
             assert present(f'Use {application}', 'check box'), f'missing selection: {application}'
             assert present(f'Settings for {application}', 'push button'), f'missing settings: {application}'
         assert present('Continue', 'push button'), 'missing Continue action'

@@ -205,17 +205,8 @@ func validateDraft(d Draft, ids map[string]bool) error {
 		return errors.New("invalid or duplicate draft identity")
 	}
 	ids[d.ID] = true
-	switch d.App {
-	case "comfyui", "vllm":
-	case control.RuntimeLlamaCpp:
-		// A llama.cpp draft of an earlier release has no managed launch.
-		// It stays a draft of a removed application, which the operator
-		// can replace.
-		if d.Binding == nil || d.Binding.Owned == nil {
-			return fmt.Errorf("%w: draft %s uses application %q without a managed launch", ErrUnsupportedDraftApplication, d.ID, d.App)
-		}
-	default:
-		return fmt.Errorf("%w: draft %s uses application %q (ComfyUI, vLLM and llama.cpp only)", ErrUnsupportedDraftApplication, d.ID, d.App)
+	if err := validateDraftApplication(d); err != nil {
+		return err
 	}
 	if err := validateDraftBinding(d.Binding); err != nil {
 		return err
@@ -236,6 +227,27 @@ func validateDraft(d Draft, ids map[string]bool) error {
 		return err
 	}
 	return validateDraftModels(d)
+}
+
+// validateDraftApplication refuses a draft of an application that setup
+// cannot start.
+func validateDraftApplication(d Draft) error {
+	switch d.App {
+	case "comfyui", "vllm":
+	case control.RuntimeLlamaCpp:
+		// Setup starts llama.cpp with a managed launch only. A draft of an
+		// earlier release that names an address or a service of the owner
+		// stays a draft of a removed application, which the operator can
+		// replace. A draft with no launch yet is a draft in progress. A
+		// draft with a managed launch can carry the address of its workload.
+		managed := d.Binding != nil && d.Binding.Owned != nil
+		if !managed && (d.Endpoint != "" || d.ReferenceKind == "configuration" || d.Binding != nil) {
+			return fmt.Errorf("%w: draft %s uses application %q without a managed launch", ErrUnsupportedDraftApplication, d.ID, d.App)
+		}
+	default:
+		return fmt.Errorf("%w: draft %s uses application %q (ComfyUI, vLLM and llama.cpp only)", ErrUnsupportedDraftApplication, d.ID, d.App)
+	}
+	return nil
 }
 
 func validateDraftResourceChecks(d Draft) error {
@@ -313,9 +325,6 @@ func validateDraftLlama(app string, o *DraftOwnedLaunch) error {
 			return errors.New("only a llama.cpp launch accepts llama-server options")
 		}
 		return nil
-	}
-	if o.Executable == "" {
-		return errors.New("a llama.cpp launch needs the llama-server executable")
 	}
 	if o.hasServing() || o.KeepCache || o.TokenizerCompat {
 		return errors.New("a llama.cpp launch accepts no vLLM serving, cache or tokenizer option")

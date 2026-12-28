@@ -383,7 +383,7 @@ test('Save drafts restores unverified launch fields without fingerprint proof', 
 });
 
 test('unsupported saved applications can be removed while preserving other drafts and the recovery revision', async () => {
-    const drafts = [{id: 'old-chat', label: 'Old chat', app: 'ollama'}, {id: 'old-model', label: 'Old model', app: 'llama.cpp'}, {id: 'images', label: 'Images', app: 'comfyui'}];
+    const drafts = [{id: 'old-chat', label: 'Old chat', app: 'ollama'}, {id: 'old-model', label: 'Old model', app: 'llama.cpp', endpoint: 'http://127.0.0.1:8080'}, {id: 'images', label: 'Images', app: 'comfyui'}];
     const ui = await launch({responses: {drafts: {version: 1, revision: 'saved-revision', drafts, warning: 'Saved application is unsupported.'}, 'save-drafts': {version: 1, revision: 'new-revision'}}});
     assert.ok(ui.by('Remove saved selection: Old chat'));
     assert.ok(ui.by('Remove saved selection: Old model'));
@@ -399,21 +399,23 @@ test('unsupported saved applications can be removed while preserving other draft
     assert.equal(ui.calls.some(call => call.argv[1] === 'apply'), false);
 });
 
-test('a llama-server workload stays in the configuration and has a visible remove control', async () => {
+test('a llama-server workload stays in the configuration as it is, and setup can remove it', async () => {
     const images = {id: 'images', label: 'Images', adapter: 'comfyui', unit: 'images.service', launchBinding: {runtime: 'comfyui', endpoint: 'http://127.0.0.1:8188'}};
     const gguf = {id: 'gguf', label: 'GGUF', adapter: 'systemd', unit: 'lws-owned-gguf.service', nativeModel: {runtime: 'llama.cpp', instance: 'gguf', model: 'gguf',
         owned: {executable: '/opt/llama.cpp/llama-server', modelPath: '/models/gguf', port: 8013, maxModelLen: 4096, alias: 'gguf', llama: {file: 'model.gguf'}}}};
     const kept = await launch({profiles: [gguf, images], deferAction: 'unused'});
-    const remove = kept.by('Remove from supervisor');
-    assert.ok(kept.visible(remove), 'the remove control must be reachable from the initial page');
-    const group = kept.widgets.find(widget => widget.children.includes(remove));
-    assert.deepEqual(group.children, [remove], 'setup has no editor for a llama-server workload yet');
-    assert.match(group.description, /cannot edit this workload yet/);
+    // The workload has the application card of llama.cpp, as a vLLM
+    // workload has the card of vLLM. The card is the visible control.
+    const card = kept.by('Use llama.cpp');
+    assert.ok(kept.visible(card), 'the card must be reachable from the initial page');
+    assert.equal(card.active, true);
+    const group = kept.widgets.find(widget => widget.children.includes(kept.by('Remove from supervisor')));
+    assert.match(group.description, /^llama\.cpp · gguf\./);
     await kept.click('Continue');
     assert.deepEqual(JSON.parse(kept.calls.find(call => call.argv[1] === 'validate').input).catalog.profiles, [gguf, images]);
 
     const removed = await launch({profiles: [gguf, images], deferAction: 'unused'});
-    await removed.click('Remove from supervisor');
+    removed.by('Use llama.cpp').active = false;
     await removed.click('Continue');
     assert.deepEqual(JSON.parse(removed.calls.find(call => call.argv[1] === 'validate').input).catalog.profiles, [images]);
 });

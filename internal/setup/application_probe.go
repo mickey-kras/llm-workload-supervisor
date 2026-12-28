@@ -84,8 +84,37 @@ func appLabel(app string) string {
 		return "ComfyUI"
 	case "vllm":
 		return "vLLM"
+	case control.RuntimeLlamaCpp:
+		return "llama.cpp"
 	}
 	return ""
+}
+
+// nativeApplications are the model runtimes that setup can start with a
+// managed launch.
+var nativeApplications = []string{"vllm", control.RuntimeLlamaCpp}
+
+// executableName is the file name of the executable of a model runtime.
+func executableName(app string) string {
+	if app == control.RuntimeLlamaCpp {
+		return control.LlamaServerName
+	}
+	return app
+}
+
+// defaultLlamaPort is the port of a new llama.cpp launch: the default port
+// of llama-server.
+const defaultLlamaPort = 8080
+
+// newOwnedDraft is the managed launch of a new draft for the executable.
+// A vLLM draft pins the serving defaults explicitly, so a vLLM update
+// cannot change them silently. Clearing the object keeps the legacy
+// byte-preserving form. A llama.cpp draft puts all layers on the GPU.
+func newOwnedDraft(app, executable string) *DraftOwnedLaunch {
+	if app == control.RuntimeLlamaCpp {
+		return &DraftOwnedLaunch{Executable: executable, Port: defaultLlamaPort, Llama: &control.LlamaOptions{GPULayers: "all"}}
+	}
+	return &DraftOwnedLaunch{Executable: executable, Port: 8000, Serving: control.ServingOptions{Version: control.ServingOptionsVersion}}
 }
 func (r ProbeRequest) validate() error {
 	if appLabel(r.App) == "" {
@@ -93,6 +122,11 @@ func (r ProbeRequest) validate() error {
 	}
 	if (r.Endpoint == "") == (r.Reference == "") {
 		return errors.New("select exactly one endpoint or file/directory reference")
+	}
+	// Setup starts llama.cpp with a managed launch only. It does not adopt
+	// a running llama-server or a unit of the owner.
+	if r.App == control.RuntimeLlamaCpp && (r.Endpoint != "" || r.ReferenceKind == "configuration") {
+		return errors.New("llama.cpp needs a llama-server executable or a model folder")
 	}
 	if r.Endpoint != "" {
 		return r.validateEndpoint()
@@ -255,10 +289,7 @@ func probeSelectedExecutable(r ProbeRequest, result ApplicationCandidate, valida
 	result.Recognized = true
 	result.InstanceStatus = "installed"
 	result.ConfigurationStatus = "model-required"
-	// A new owned draft pins the serving defaults explicitly, so a vLLM
-	// update cannot change them silently. Clearing the object keeps the
-	// legacy byte-preserving form.
-	result.Binding = &DraftBinding{Instance: "instance-" + result.ID, Owned: &DraftOwnedLaunch{Executable: r.Reference, Port: 8000, Serving: control.ServingOptions{Version: control.ServingOptionsVersion}}}
+	result.Binding = &DraftBinding{Instance: "instance-" + result.ID, Owned: newOwnedDraft(r.App, r.Reference)}
 	result.NextStep = "Supported executable installed. Select an existing local model, then review creation of a supervisor-owned launch. Nothing has been started."
 	return result
 }
@@ -277,11 +308,13 @@ func referencedCandidate(ctx context.Context, r ProbeRequest, directory bool, re
 		result.Models = []ModelCandidate{{ID: r.Reference, Label: filepath.Base(r.Reference), Source: "directory", Loaded: "unknown", Locality: "local"}}
 		// The other model folders beside the chosen one are offered too.
 		if root := libraryRoot(r.Reference); root != "" {
-			if siblings, err := libraryModels(ctx, []string{root}); err == nil {
+			if siblings, err := libraryModels(ctx, []string{root}, r.App); err == nil {
 				result.Models = mergeModels(result.Models, siblings)
 			}
 		}
-		markTokenizerCompat(ctx, result.Models)
+		if r.App != control.RuntimeLlamaCpp {
+			markTokenizerCompat(ctx, result.Models)
+		}
 	}
 	result.NextStep = "Reference saved as a candidate only. Verify application compatibility and lifecycle control."
 	return result
@@ -327,7 +360,7 @@ func (p applicationHTTP) get(ctx context.Context, path string, destination inter
 func probeExecutableDirectory(ctx context.Context, r ProbeRequest, validate func(string, string) error) ApplicationCandidate {
 	requests := []ProbeRequest{}
 	for _, directory := range []string{r.Reference, filepath.Join(r.Reference, "bin")} {
-		requests = append(requests, ProbeRequest{App: r.App, Reference: filepath.Join(directory, r.App), ReferenceKind: "application"})
+		requests = append(requests, ProbeRequest{App: r.App, Reference: filepath.Join(directory, executableName(r.App)), ReferenceKind: "application"})
 	}
 	found := inspectInstalledExecutables(ctx, requests, os.Lstat, validate, filepath.EvalSymlinks)
 	for _, item := range found {

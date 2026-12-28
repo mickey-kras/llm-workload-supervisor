@@ -55,7 +55,7 @@ export async function launch({units = [], profiles = [], pending = false, fail =
         'gi://GLib': {default: {Bytes: class { constructor(data) { this.data = data; } }, ChecksumType: {SHA256: 2}, compute_checksum_for_string: (type, text) => createHash('sha256').update(text).digest('hex'), PRIORITY_DEFAULT_IDLE: 200, SOURCE_REMOVE: false, idle_add(priority, callback) { callback(); return 1; }, getenv: () => 'GNOME', setenv: (name, value, overwrite) => { environment.push({name, value, overwrite, windows: widgets.length}); return true; }, uuid_string_random: () => uuidSequence++ ? `unique-id-${uuidSequence}` : 'unique-id',
             markup_escape_text: text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
         }},
-        'gi://Gio': {default: {FileIcon, File: {new_for_uri: fileAtURI}, SubprocessFlags: {STDIN_PIPE: 1, STDOUT_PIPE: 2, STDERR_PIPE: 4},
+        'gi://Gio': {default: {FileIcon, ThemedIcon: FileIcon, File: {new_for_uri: fileAtURI}, SubprocessFlags: {STDIN_PIPE: 1, STDOUT_PIPE: 2, STDERR_PIPE: 4},
             Cancellable, DataInputStream, Subprocess: subprocesses({calls, deferred, deferAction, deferOccurrence, version, responses, fallback: {request, units, pending}, fail, stderr, progress})}},
     };
     // The application log of the module, as console.warn writes it in GJS.

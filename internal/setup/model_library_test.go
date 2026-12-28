@@ -68,7 +68,7 @@ func TestLibraryListsOnlyModelFolders(t *testing.T) {
 	if err := os.Symlink(filepath.Join(outside, "config.json"), filepath.Join(root, "linked-config", "config.json")); err != nil {
 		t.Fatal(err)
 	}
-	models, err := libraryModels(context.Background(), []string{root, filepath.Join(root, "missing")})
+	models, err := libraryModels(context.Background(), []string{root, filepath.Join(root, "missing")}, "vllm")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -82,7 +82,7 @@ func TestLibraryNamesTheFolderOfModelsWithTheSameName(t *testing.T) {
 	base := t.TempDir()
 	serve := libraryModel(t, filepath.Join(base, "serve"), "Model")
 	candidate := libraryModel(t, filepath.Join(base, "candidates"), "Model")
-	models, err := libraryModels(context.Background(), []string{filepath.Join(base, "serve"), filepath.Join(base, "candidates")})
+	models, err := libraryModels(context.Background(), []string{filepath.Join(base, "serve"), filepath.Join(base, "candidates")}, "vllm")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -96,7 +96,7 @@ func TestLibraryStopsWhenCancelled(t *testing.T) {
 	libraryModel(t, root, "Model")
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
-	if _, err := libraryModels(ctx, []string{root}); err == nil {
+	if _, err := libraryModels(ctx, []string{root}, "vllm"); err == nil {
 		t.Fatal("a cancelled listing succeeded")
 	}
 	result := Discovery{}
@@ -275,5 +275,37 @@ func TestLibraryModelsGetArchitectureAdvice(t *testing.T) {
 	adviseLibraryModels(ctx, fakeVLLM(t, fakeRegistry("")), models)
 	if models[0].Architecture != "" {
 		t.Fatalf("advice without a registry or after a cancel: %+v", models[0])
+	}
+}
+
+func TestModelLibraryListsGGUFFoldersForLlamaCpp(t *testing.T) {
+	home, root := t.TempDir(), t.TempDir()
+	safetensors := libraryModel(t, root, "Model-A")
+	gguf := filepath.Join(root, "Model-GGUF")
+	if err := os.Mkdir(gguf, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(gguf, "model.Q6_K.gguf"), []byte("GGUF"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	// A folder that only has a GGUF file in a folder of its own is not a model folder.
+	if err := os.MkdirAll(filepath.Join(root, "Nested", "inner.gguf"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	for executable, want := range map[string]string{"/opt/llama.cpp/llama-server": gguf, "/opt/vllm/bin/vllm": safetensors, "": safetensors} {
+		got, err := SetModelLibrary(context.Background(), home, ModelLibraryRequest{Version: 1, Folder: root, Executable: executable})
+		if err != nil || !reflect.DeepEqual(modelIDs(got.Models), []string{want}) {
+			t.Fatalf("executable %q: models = %v, err = %v", executable, modelIDs(got.Models), err)
+		}
+	}
+	// Discovery offers each application its own model folders.
+	result := Discovery{Applications: []ApplicationCandidate{
+		{App: "vllm", Binding: &DraftBinding{Owned: &DraftOwnedLaunch{}}},
+		{App: control.RuntimeLlamaCpp, Binding: &DraftBinding{Owned: &DraftOwnedLaunch{}}},
+		{App: control.RuntimeLlamaCpp},
+	}}
+	offerLibraryModels(context.Background(), home, &result)
+	if !reflect.DeepEqual(modelIDs(result.Applications[0].Models), []string{safetensors}) || !reflect.DeepEqual(modelIDs(result.Applications[1].Models), []string{gguf}) || result.Applications[2].Models != nil {
+		t.Fatalf("models = %v, %v, %v", result.Applications[0].Models, result.Applications[1].Models, result.Applications[2].Models)
 	}
 }

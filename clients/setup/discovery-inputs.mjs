@@ -13,7 +13,7 @@ export function watchInstanceSelection({instance, instances, draft, endpoint, re
         else draft.cancel();
         setProbeGuidance(selected.endpoint || selected.reference ? null : selected.nextStep);
         setSync(true);
-        for (const key of ['unit', 'cgroup']) if (selected[key]) getBindingFields()[key].text = selected[key];
+        for (const key of ['unit', 'cgroup']) if (selected[key] && getBindingFields()[key]) getBindingFields()[key].text = selected[key];
         setSync(false);
         if (selected.binding || !draft.snapshot().binding?.owned) {
             const binding = selected.binding ?? {unit: selected.unit ?? '', cgroup: selected.cgroup ?? ''};
