@@ -374,10 +374,11 @@ class DraftEditor {
         const input = this.draft.snapshot();
         const chosen = input.model || input.binding?.owned?.modelPath;
         // The architecture of the model selects its tool call parser.
-        const architecture = this.models.find(item => item.id === chosen)?.architecture;
+        // A served alias is not a listed model. Then use the model folder.
+        const folder = this.models.find(item => item.id === input.binding?.owned?.modelPath);
+        const architecture = (this.models.find(item => item.id === chosen) ?? folder)?.architecture;
         if (typeof architecture === 'string') this.serving.offerTools(toolParserFor(architecture));
         // Discovery marks the model folders that have a compatible tokenizer.
-        const folder = this.models.find(item => item.id === input.binding?.owned?.modelPath);
         this.compatTokenizer.offer(folder?.tokenizerCompat === true);
         const applies = this.adviceIsCurrent();
         if (this.models.length && applies !== this.adviceApplies) { this.adviceApplies = applies; this.relabelModels(); }
