@@ -175,10 +175,15 @@ func toolChoiceNVFP4(raw json.RawMessage) bool {
 }
 
 func checkKeyFile(path string) error {
+	return checkNamedKeyFile(path, vllmkey.Name)
+}
+
+// checkNamedKeyFile requires a trusted key file that sets the variable name.
+func checkNamedKeyFile(path, name string) error {
 	if _, err := trustPath(path, kindFile); err != nil {
 		return markBindingRead(fmt.Errorf("%w: API key file: %s", ErrLaunchUnsupported, reasonText(err)), err)
 	}
-	if _, err := vllmkey.Read(path); err != nil {
+	if _, err := vllmkey.ReadNamed(path, name); err != nil {
 		return markBindingRead(fmt.Errorf("%w: %w", ErrLaunchUnsupported, err), err)
 	}
 	return nil
@@ -487,7 +492,7 @@ func hardenedSettings(flags serverFlags, unit parsedLaunchUnit) (template, diges
 // errEarlierOwnedBinding reports a supervisor-managed binding from an earlier
 // release. It has no hardened settings and never qualifies.
 func errEarlierOwnedBinding(n control.NativeModel) error {
-	if n.Owned != nil && !n.Hardened() {
+	if n.Owned != nil && n.Runtime != control.RuntimeLlamaCpp && !n.Hardened() {
 		return fmt.Errorf("%w: this supervisor-managed vLLM binding is from an earlier release; run setup again for this model or remove it", ErrLaunchUnsupported)
 	}
 	return nil

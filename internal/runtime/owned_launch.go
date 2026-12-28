@@ -68,28 +68,41 @@ func RenderOwnedUnit(p control.WorkloadProfile) ([]byte, error) {
 		}
 		b.WriteString("Environment=CUDA_VISIBLE_DEVICES=" + n.GPUUUID + "\n")
 	}
-	hardened := n.Hardened()
-	if hardened {
-		b.WriteString("Environment=" + offlineHubName + "=1\n")
-		b.WriteString("EnvironmentFile=" + n.EnvironmentFile + "\n")
-	}
-	executable := OwnedExecutable(*n)
-	if !control.ValidOwnedExecutable(n.Runtime, executable) {
-		return nil, fmt.Errorf("%w: unsupported executable", ErrOwnedRender)
-	}
-	if n.Runtime != "vllm" {
-		return nil, fmt.Errorf("%w: runtime %s", ErrOwnedRender, n.Runtime)
-	}
-	execStart, err := renderVLLMExecStart(*n, executable, hardened)
+	service, err := renderOwnedService(*n)
 	if err != nil {
 		return nil, err
 	}
-	launcher, err := sandboxLauncherPrefix(*n)
-	if err != nil {
-		return nil, fmt.Errorf(ownedRenderErrorFormat, ErrOwnedRender, err)
-	}
-	b.WriteString(execStartDirective + launcher + execStart + "\n")
+	b.WriteString(service)
 	return []byte(b.String()), nil
+}
+
+// renderOwnedService renders the key file lines and ExecStart of the
+// runtime of n.
+func renderOwnedService(n control.NativeModel) (string, error) {
+	if n.Runtime == control.RuntimeLlamaCpp {
+		return renderLlamaService(n)
+	}
+	lines := ""
+	hardened := n.Hardened()
+	if hardened {
+		lines = "Environment=" + offlineHubName + "=1\nEnvironmentFile=" + n.EnvironmentFile + "\n"
+	}
+	executable := OwnedExecutable(n)
+	if !control.ValidOwnedExecutable(n.Runtime, executable) {
+		return "", fmt.Errorf("%w: unsupported executable", ErrOwnedRender)
+	}
+	if n.Runtime != "vllm" {
+		return "", fmt.Errorf("%w: runtime %s", ErrOwnedRender, n.Runtime)
+	}
+	execStart, err := renderVLLMExecStart(n, executable, hardened)
+	if err != nil {
+		return "", err
+	}
+	launcher, err := sandboxLauncherPrefix(n)
+	if err != nil {
+		return "", fmt.Errorf(ownedRenderErrorFormat, ErrOwnedRender, err)
+	}
+	return lines + execStartDirective + launcher + execStart + "\n", nil
 }
 
 // renderVLLMExecStart renders the vLLM command line of an owned launch.
@@ -231,6 +244,13 @@ func parseOwnedLaunchUnit(raw []byte, n control.NativeModel) (parsedLaunchUnit, 
 	if n.Owned == nil {
 		return parseLaunchUnit(raw)
 	}
+	if err := equalsLlamaRender(raw, n); err != nil {
+		return parsedLaunchUnit{}, err
+	}
+	return parseOwnedUnit(raw, n)
+}
+
+func parseOwnedUnit(raw []byte, n control.NativeModel) (parsedLaunchUnit, error) {
 	unit := filepath.Base(n.LaunchFile)
 	original := raw
 	raw, err := removeOwnedDependencies(raw, unit, n.Owned.Conflicts)
