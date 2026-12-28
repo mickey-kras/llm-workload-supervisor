@@ -133,16 +133,19 @@ const CatalogVersionModelView = 8
 // CatalogVersionLlama is the first version with a llama-server launch.
 const CatalogVersionLlama = 9
 
+// CatalogVersionSleep is the first version with vLLM sleep mode.
+const CatalogVersionSleep = 10
+
 // ErrUnsupportedCatalogVersion rejects a catalog version that no reader knows.
 var ErrUnsupportedCatalogVersion = errors.New("unsupported catalog version")
 
 // SupportedCatalogVersion reports whether v is a known catalog version.
 func SupportedCatalogVersion(v int) bool {
-	return v == CatalogVersionLegacy || v == CatalogVersionOwned || v == CatalogVersionTrainer || v == CatalogVersionLimits || v == CatalogVersionServing || v == CatalogVersionArtifactSandbox || v == CatalogVersionModelView || v == CatalogVersionLlama
+	return v == CatalogVersionLegacy || v == CatalogVersionOwned || v == CatalogVersionTrainer || v == CatalogVersionLimits || v == CatalogVersionServing || v == CatalogVersionArtifactSandbox || v == CatalogVersionModelView || v == CatalogVersionLlama || v == CatalogVersionSleep
 }
 
 // LowestCatalogVersion is the one version rule for every catalog writer:
-// 9 with a llama-server launch, 8 with a model view, 7 with an artifact sandbox, 6 with serving options, 5 with limits, 4 with a
+// 10 with vLLM sleep mode, 9 with a llama-server launch, 8 with a model view, 7 with an artifact sandbox, 6 with serving options, 5 with limits, 4 with a
 // trainer binding, 2 with an owned launch, else 1.
 // The setup client mirrors it in clients/setup/review.mjs; the backend
 // recomputes the version before preview and apply.
@@ -150,8 +153,10 @@ func LowestCatalogVersion(c Catalog) int {
 	version := CatalogVersionLegacy
 	for _, p := range c.Profiles {
 		switch {
+		case p.HasSleepMode():
+			return CatalogVersionSleep
 		case p.HasLlama():
-			return CatalogVersionLlama
+			version = max(version, CatalogVersionLlama)
 		case p.HasModelView():
 			version = max(version, CatalogVersionModelView)
 		case p.HasArtifactSandbox():
@@ -302,6 +307,8 @@ func (c Catalog) validateSize() error {
 // predates.
 func validateProfileVersion(version int, p WorkloadProfile) error {
 	switch {
+	case version < CatalogVersionSleep && p.HasSleepMode():
+		return ErrSleepRequiresV10
 	case version < CatalogVersionLlama && p.HasLlama():
 		return errors.New("a llama-server launch requires catalog version 9 or later")
 	case version < CatalogVersionModelView && p.HasModelView():

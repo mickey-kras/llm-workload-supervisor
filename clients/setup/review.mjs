@@ -82,6 +82,8 @@ export function removedRuntime(profile) {
 // lowest catalog version that the profiles need. The backend recomputes it
 // before preview and apply.
 export function lowestCatalogVersion(profiles) {
+    if (profiles.some(profile => profile.nativeModel?.owned?.serving?.sleepMode === true))
+        return 10;
     if (profiles.some(profile => profile.nativeModel?.owned?.llama))
         return 9;
     if (profiles.some(profile => profile.nativeModel?.owned?.artifactSandbox === true && profile.nativeModel.owned.modelFiles))
