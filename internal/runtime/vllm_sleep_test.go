@@ -313,12 +313,18 @@ func TestAdmissionStopsASleeperThatDoesNotFit(t *testing.T) {
 	if err := u.m.admitStart(ctx, p, c); !errors.Is(err, ErrLimitMemory) || stopped(u) {
 		t.Fatalf("a stopped unit: %v, stopped %v", err, stopped(u))
 	}
-	plain := p
-	model := *p.NativeModel
-	owned := *model.Owned
-	owned.Serving.SleepMode = false
-	model.Owned, plain.NativeModel = &owned, &model
-	if err := u.m.admitStart(ctx, plain, c); !errors.Is(err, ErrLimitMemory) || stopped(u) {
-		t.Fatalf("a launch without sleep mode: %v, stopped %v", err, stopped(u))
+	// The sleeper of another model stops for a target without sleep mode.
+	u = newSleepUnit(t)
+	usage(u, 12*gib)
+	other := control.WorkloadProfile{ID: "other", Unit: "other.service", NativeModel: &control.NativeModel{Owned: &control.OwnedLaunch{Limits: limits}}}
+	if err := u.m.admitStart(ctx, other, c); !errors.Is(err, ErrLimitMemory) || !stopped(u) {
+		t.Fatalf("the sleeper of another model: %v, stopped %v", err, stopped(u))
+	}
+	// A unit state that cannot be read keeps the refusal.
+	u = newSleepUnit(t)
+	usage(u, 12*gib)
+	u.r.errs[show] = errors.New("exit status 1")
+	if err := u.m.admitStart(ctx, other, c); !errors.Is(err, ErrLimitMemory) || stopped(u) {
+		t.Fatalf("an unreadable unit: %v, stopped %v", err, stopped(u))
 	}
 }

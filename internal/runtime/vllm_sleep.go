@@ -134,24 +134,44 @@ func (m *SystemdManager) wakeRunning(ctx context.Context, p control.WorkloadProf
 	return false, nil
 }
 
-// admitStart runs the memory admission of a start. The admission counts the
-// full memory maximum of p on top of the use of the slice, and a sleeper
-// already holds its weights there. So when the admission refuses a running
-// unit with sleep mode, that unit stops and the admission runs again for a
-// cold start.
+// admitStart runs the memory admission of a start. A unit with sleep mode
+// holds its weights in the slice while it runs: the sleeper of another
+// model, or the unit of p itself, whose full memory maximum the admission
+// counts again. So when the admission refuses the start, each running unit
+// with sleep mode stops, and the admission runs again for a cold start.
 func (m *SystemdManager) admitStart(ctx context.Context, p control.WorkloadProfile, limitCap hostCap) error {
 	err := m.admitMemory(limitCap, p.NativeModel.Owned.Limits)
-	if err == nil || !sleepLaunch(p.NativeModel) {
-		return err
+	if err == nil {
+		return nil
 	}
-	state, stateErr := m.unitState(ctx, p.Unit)
-	if stateErr != nil || state.active != "active" {
-		return err
-	}
-	if stopErr := m.stopUnit(ctx, p.Unit); stopErr != nil {
+	stopped, stopErr := m.stopSleepUnits(ctx)
+	if stopErr != nil || !stopped {
 		return errors.Join(err, stopErr)
 	}
 	return m.admitMemory(limitCap, p.NativeModel.Owned.Limits)
+}
+
+// stopSleepUnits stops each running unit with sleep mode. It reports
+// whether it stopped a unit.
+func (m *SystemdManager) stopSleepUnits(ctx context.Context) (bool, error) {
+	stopped := false
+	for _, q := range m.config.Catalog.Profiles {
+		if !sleepLaunch(q.NativeModel) {
+			continue
+		}
+		state, err := m.unitState(ctx, q.Unit)
+		if err != nil {
+			return stopped, err
+		}
+		if state.active != "active" {
+			continue
+		}
+		if err := m.stopUnit(ctx, q.Unit); err != nil {
+			return stopped, UnitError(q, err)
+		}
+		stopped = true
+	}
+	return stopped, nil
 }
 
 func (m *SystemdManager) checkSleeping(ctx context.Context, p control.WorkloadProfile) error {
