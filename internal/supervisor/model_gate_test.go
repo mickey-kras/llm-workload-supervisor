@@ -325,9 +325,16 @@ func TestModelCheckGateForALlamaLaunch(t *testing.T) {
 				}
 				return
 			}
-			if !errors.Is(err, ErrModelRefused) || !strings.Contains(err.Error(), tc.refused) || slices.Contains(r.calls, "start speech") {
-				t.Fatalf("switch = %v, calls %v; want a refusal that names %q", err, r.calls, tc.refused)
-			}
+			requireModelRefusal(t, err, r.calls, tc.refused)
 		})
+	}
+}
+
+// requireModelRefusal requires a refusal that names the reason and no start
+// of the workload.
+func requireModelRefusal(t *testing.T, err error, calls []string, reason string) {
+	t.Helper()
+	if !errors.Is(err, ErrModelRefused) || !strings.Contains(err.Error(), reason) || slices.Contains(calls, "start speech") {
+		t.Fatalf("switch = %v, calls %v; want a refusal that names %q", err, calls, reason)
 	}
 }
