@@ -274,7 +274,7 @@ func conversationModel(t *testing.T, turns []conversationTurn, dispatched *atomi
 // sendTurn sends one streamed turn and returns the body of its response.
 func sendTurn(t *testing.T, client *http.Client, origin, token string, i int, history string) string {
 	t.Helper()
-	body := fmt.Sprintf(`{"model":%q,"stream":true,"messages":[%s],"tools":[%s],"tool_choice":"auto"}`, modelID, history, lookupTool)
+	body := fmt.Sprintf(`{"model":%q,"stream":true,"temperature":0,"messages":[%s],"tools":[%s],"tool_choice":"auto"}`, modelID, history, lookupTool)
 	r, err := http.NewRequestWithContext(t.Context(), http.MethodPost, origin+chatRoute, strings.NewReader(body))
 	if err != nil {
 		t.Fatal(err)

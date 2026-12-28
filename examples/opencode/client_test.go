@@ -356,6 +356,9 @@ func checkClientEvents(t *testing.T, out []byte, steps []clientStep, answer stri
 				t.Fatal("unexpected or failed tool")
 			}
 			seen++
+			// A model can write a note beside a tool call. The answer
+			// is the text after the last tool.
+			response = ""
 		case "text":
 			response += ev.Part.Text
 		}
