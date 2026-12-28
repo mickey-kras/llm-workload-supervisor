@@ -20,6 +20,7 @@ import (
 	"github.com/mickey-kras/llm-workload-supervisor/internal/lock"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/store"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/vllmkey"
 )
 
 const (
@@ -197,7 +198,7 @@ func upstreamTransport(config Config, native *control.NativeModel) http.RoundTri
 		transport = direct
 	}
 	if native != nil {
-		transport = upstreamKeyTransport{keyFile: native.EnvironmentFile, base: transport}
+		transport = upstreamKeyTransport{keyFile: native.EnvironmentFile, name: vllmkey.NameFor(native.Runtime), base: transport}
 	}
 	return transport
 }

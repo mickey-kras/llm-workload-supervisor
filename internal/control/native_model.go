@@ -19,6 +19,10 @@ import (
 
 const nativeRuntimeVLLM = "vllm"
 
+// RuntimeLlamaCpp names llama-server. The catalog does not accept it yet:
+// the checks of a launch are still those of vLLM.
+const RuntimeLlamaCpp = "llama.cpp"
+
 // NativeModel binds an existing per-model service to its runtime API identity.
 // Each model requires its own unit.
 type NativeModel struct {

@@ -147,3 +147,23 @@ func TestNativeProxyRefusesCustomTransport(t *testing.T) {
 		t.Fatalf("custom transport accepted: %v", err)
 	}
 }
+
+func TestUpstreamKeyTransportReadsTheVariableOfItsRuntime(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "llama.env")
+	if err := os.WriteFile(path, []byte(vllmkey.LlamaName+"="+proxyTestKey+"\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	base := &recordingTransport{}
+	request := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:9000/v1/models", nil)
+	llama := upstreamKeyTransport{keyFile: path, name: vllmkey.NameFor(control.RuntimeLlamaCpp), base: base}
+	if _, err := llama.RoundTrip(request); err != nil {
+		t.Fatal(err)
+	}
+	if len(base.headers) != 1 || base.headers[0].Get("Authorization") != "Bearer "+proxyTestKey {
+		t.Fatalf("upstream headers = %v", base.headers)
+	}
+	vllm := upstreamKeyTransport{keyFile: path, name: vllmkey.NameFor("vllm"), base: base}
+	if _, err := vllm.RoundTrip(request); !errors.Is(err, errUpstreamKey) || len(base.headers) != 1 {
+		t.Fatalf("a vLLM binding sent the key file of llama-server: %v", err)
+	}
+}
