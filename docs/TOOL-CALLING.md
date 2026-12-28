@@ -16,7 +16,7 @@ Each request must have one registration and one completion. A JSON response need
 
 ## Ubuntu GPU test
 
-**Status** — No hardware result yet for this test. The CPU test does not check a model, a driver or GPU release. The [test with a real model](GATEWAY.md#test-with-a-real-model) has results for the three tested models behind the gateway and the proxy, without the supervisor.
+**Status** — The test passed on one host on 2026-12-28 for three models. See the [results](#results). The CPU test does not check a model, a driver or GPU release.
 
 1. Use an isolated Ubuntu host and a private test state. Exclude other clients during the test. Record the Git commit, Ubuntu release, GPU, driver and exact vLLM build. Pin the wheel digest and model revision before the run.
 2. Configure a workload with a [tested model](OPERATIONS.md#vllm-kv-cache-and-batching-options), for example [Qwen3.8-27B NVFP4](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4). Use a context limit of 32768 tokens or more. Select automatic tool choice. Complete the [model checks](MODEL-CHECKS.md) and record the template digest.
@@ -60,3 +60,22 @@ The test uses the current fence. It sends six requests with different IDs and an
 | Release | The switch to Idle succeeds, the workload cgroup is empty and the model process no longer holds GPU memory |
 
 Completion can commit after the last response byte. If the count is positive, check the count again before you switch. If it stays positive, stop and [inspect the work](OPERATIONS.md#resolve-orphaned-work). Keep only the version data, limits, digests, times and results. Exclude request bodies, tool output, credentials and lease data.
+
+### Results
+
+The test ran with the installed release, the installed proxy and the deployment state of the host. Four desktop programs used 206 MiB of the GPU during each run.
+
+| Item | Value |
+| --- | --- |
+| Release | 0.1.27 |
+| Host | Ubuntu 26.04, NVIDIA RTX 5090 with 32 GB, driver 595.112.07 |
+| Context length | 65536 |
+| GPU memory after each run | 502 MiB, the same as before the run |
+
+| Model | Parsers | Switch | Six turns | Slowest turn | Result |
+| --- | --- | --- | --- | --- | --- |
+| Qwen3.8-27B NVFP4 | `qwen3_coder`, `qwen3` | 93 s | 4.4 s | 1.2 s | Pass |
+| Qwen4-35B-A3B NVFP4 | `qwen4`, `qwen4` | 123 s | 1.2 s | 0.3 s | Pass |
+| Muse Glimmer 1.5 30B NVFP4 | `muse_glimmer`, `muse_glimmer` | 113 s | 11.5 s | 2.7 s | Pass |
+
+Each run had zero unfinished requests before and after the test. Each switch to Idle took 1 second. This is one run for each model, thus it does not show how frequently a turn fails.
