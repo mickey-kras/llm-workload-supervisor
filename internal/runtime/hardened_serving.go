@@ -16,7 +16,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"syscall"
+
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
@@ -357,7 +358,7 @@ func hasStateLayerTypes(raw json.RawMessage) bool {
 // readModelMetadata opens without blocking and reads only a regular file, so
 // a FIFO or device in the model folder cannot stall readiness.
 func readModelMetadata(path string) ([]byte, error) {
-	file, err := os.OpenFile(path, os.O_RDONLY|syscall.O_NONBLOCK, 0)
+	file, err := os.OpenFile(path, os.O_RDONLY|platform.NonBlock, 0)
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, nil
 	}

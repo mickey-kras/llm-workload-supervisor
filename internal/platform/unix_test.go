@@ -47,3 +47,36 @@ func TestStopSignals(t *testing.T) {
 		t.Fatalf("signals = %v", signals)
 	}
 }
+
+func TestFileGroupReadsTheGID(t *testing.T) {
+	info, err := os.Lstat(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if gid, ok := FileGroup(info); !ok || gid != uint32(os.Getegid()) {
+		t.Fatalf("group = %d, %v", gid, ok)
+	}
+	if _, ok := FileGroup(plainInfo{info}); ok {
+		t.Fatal("file information without a system record has a group")
+	}
+}
+
+func TestNoFollowRefusesASymbolicLink(t *testing.T) {
+	dir := t.TempDir()
+	target, link := dir+"/target", dir+"/link"
+	if err := os.WriteFile(target, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(target, link); err != nil {
+		t.Fatal(err)
+	}
+	if file, err := os.OpenFile(link, os.O_RDONLY|NoFollow|NonBlock, 0); err == nil {
+		file.Close()
+		t.Fatal("the open followed a symbolic link")
+	}
+	file, err := os.OpenFile(target, os.O_RDONLY|NoFollow|NonBlock, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	file.Close()
+}

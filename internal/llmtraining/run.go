@@ -12,11 +12,13 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"syscall"
+
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
+
+	"golang.org/x/sys/unix"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
-	"golang.org/x/sys/unix"
 )
 
 //go:embed worker.py
@@ -260,7 +262,7 @@ func executeWorker(ctx context.Context, r Recipe, work, gpuUUID, phase string, p
 	cmd.Dir = work
 	// A stop forwards SIGTERM so the worker can save its checkpoint. The
 	// supervisor sends SIGKILL to the whole unit after its stop grace.
-	cmd.Cancel = func() error { return cmd.Process.Signal(syscall.SIGTERM) }
+	cmd.Cancel = func() error { return platform.RequestStop(cmd.Process) }
 	peaks.startPhase(phase)
 	stop := peaks.watch()
 	// Child output may contain private examples, paths or third-party tracebacks.
