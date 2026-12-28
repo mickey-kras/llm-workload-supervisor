@@ -27,10 +27,13 @@ The next start uses the normal release, external-process, capacity and limit che
 vLLM sleep mode is an optional setting of a supervisor-managed vLLM launch. It is off by default.
 vLLM sleep mode needs `VLLM_SERVER_DEV_MODE=1` for its HTTP endpoints.
 The [vLLM security guidance](https://docs.vllm.ai/en/latest/usage/security/) describes these unauthenticated development endpoints.
+
 Thus a launch with sleep mode gives vLLM a Unix socket in a private directory and no TCP listener.
 Only the service UID can open that socket, and the supervisor and the proxy check the peer UID.
+
 With sleep mode, a switch to another model moves the weights of the active model to host memory.
 The supervisor confirms the sleep with the vLLM status and with the GPU memory of the unit.
 A sleep that the supervisor cannot confirm becomes a cold stop.
 At most one model sleeps. A switch to Idle, a trainer, setup and recovery stop each unit.
+
 See [issue 629](https://github.com/mickey-kras/llm-workload-supervisor/issues/629).

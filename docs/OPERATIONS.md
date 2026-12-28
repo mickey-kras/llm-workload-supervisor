@@ -191,7 +191,7 @@ Sleep mode is off by default. With `sleepMode: true`, the model does not stop wh
 - At most one model sleeps. A switch to Idle, a training job, setup and recovery stop each unit.
 - The supervisor confirms each sleep. If it cannot confirm the sleep, it stops the unit.
 - If the next model does not fit with the sleeper, the supervisor stops the sleeper and tries again.
-- vLLM listens only on a Unix socket in a private directory. Clients use the supervisor proxy.
+- The vLLM server listens only on a Unix socket in a private directory. Clients use the supervisor proxy.
 
 A workload from an earlier release keeps its launch. To add the parser, open the settings of the workload, select **Use installation** and finish setup.
 
