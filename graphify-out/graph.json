@@ -20913,20 +20913,8 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L133",
+      "source_location": "L131",
       "target": "internal_proxy_proxy_validateconfig",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_proxy_proxy_newwithcontext",
-      "source_file": "internal/proxy/proxy.go",
-      "source_location": "L155",
-      "target": "internal_proxy_proxy_upstreamtransport",
       "weight": 1.0
     },
     {
@@ -20937,7 +20925,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_readonlyrouteset",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L272",
+      "source_location": "L251",
       "target": "internal_proxy_proxy_routeset",
       "weight": 1.0
     },
@@ -20949,7 +20937,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_readonlyrouteset",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L277",
+      "source_location": "L256",
       "target": "internal_proxy_proxy_issafemethod",
       "weight": 1.0
     },
@@ -20961,7 +20949,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_routeset",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L621",
+      "source_location": "L600",
       "target": "internal_proxy_proxy_canonicalpath",
       "weight": 1.0
     },
@@ -21405,7 +21393,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_validateconfig",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L216",
+      "source_location": "L195",
       "target": "internal_proxy_proxy_isloopbackhost",
       "weight": 1.0
     },
@@ -21417,7 +21405,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_validateconfig",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L222",
+      "source_location": "L201",
       "target": "internal_proxy_proxy_validateconfiguredheadernames",
       "weight": 1.0
     },
@@ -21429,7 +21417,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_validateconfig",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L225",
+      "source_location": "L204",
       "target": "internal_proxy_proxy_validatedistinctcontrolheaders",
       "weight": 1.0
     },
@@ -21441,7 +21429,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_validateconfig",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L228",
+      "source_location": "L207",
       "target": "internal_proxy_proxy_routeset",
       "weight": 1.0
     },
@@ -21453,7 +21441,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_validateconfig",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L232",
+      "source_location": "L211",
       "target": "internal_proxy_proxy_readonlyrouteset",
       "weight": 1.0
     },
@@ -21465,7 +21453,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_validateconfig",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L244",
+      "source_location": "L223",
       "target": "internal_proxy_proxy_canonicalpath",
       "weight": 1.0
     },
@@ -21477,7 +21465,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_validateconfig",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L248",
+      "source_location": "L227",
       "target": "internal_proxy_proxy_validateroutecollisions",
       "weight": 1.0
     },
@@ -21489,7 +21477,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_validateconfiguredheadernames",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L264",
+      "source_location": "L243",
       "target": "internal_proxy_proxy_validheadername",
       "weight": 1.0
     },
@@ -21501,7 +21489,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_validatedistinctcontrolheaders",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L331",
+      "source_location": "L310",
       "target": "internal_proxy_proxy_reservedtransportheader",
       "weight": 1.0
     },
@@ -22207,6 +22195,54 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "internal_proxy_sleep_socket_test_testnativeproxyreachesalaunchwithsleepmodethroughitssocket",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L49",
+      "target": "internal_proxy_sleep_socket_test_sleepnative",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_sleep_socket_test_testnativeproxyreachesalaunchwithsleepmodethroughitssocket",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L64",
+      "target": "internal_proxy_sleep_socket_test_sleephandler",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_sleep_socket_test_testnativeproxywithsleepmodeneedsthesocket",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L79",
+      "target": "internal_proxy_sleep_socket_test_sleepnative",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_sleep_socket_test_testnativeproxywithsleepmodeneedsthesocket",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L81",
+      "target": "internal_proxy_sleep_socket_test_sleephandler",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_proxy_tool_qualification_test_checkcolorturn",
       "source_file": "internal/proxy/tool_qualification_test.go",
       "source_location": "L192",
@@ -22391,6 +22427,18 @@
       "source_file": "internal/proxy/upstream_key_test.go",
       "source_location": "L40",
       "target": "internal_proxy_upstream_key_test_proxykeyfile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_upstream_transport_upstreamtransport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L23",
+      "target": "internal_proxy_upstream_transport_directtransport",
       "weight": 1.0
     },
     {
@@ -26133,7 +26181,7 @@
       "relation": "calls",
       "source": "internal_runtime_native_model_checkmodelentryfields",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L366",
+      "source_location": "L374",
       "target": "internal_runtime_native_model_modelobjectfields",
       "weight": 1.0
     },
@@ -26145,7 +26193,7 @@
       "relation": "calls",
       "source": "internal_runtime_native_model_decodemodellist",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L335",
+      "source_location": "L343",
       "target": "internal_runtime_native_model_modelobjectfields",
       "weight": 1.0
     },
@@ -26157,7 +26205,7 @@
       "relation": "calls",
       "source": "internal_runtime_native_model_decodemodellist",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L336",
+      "source_location": "L344",
       "target": "internal_runtime_native_model_checkmodelentryfields",
       "weight": 1.0
     },
@@ -26253,7 +26301,7 @@
       "relation": "calls",
       "source": "internal_runtime_native_model_verifymodellist",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L323",
+      "source_location": "L331",
       "target": "internal_runtime_native_model_decodemodellist",
       "weight": 1.0
     },
@@ -26265,7 +26313,7 @@
       "relation": "calls",
       "source": "internal_runtime_native_model_verifymodellist",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L327",
+      "source_location": "L335",
       "target": "internal_runtime_native_model_verifyservermodellist",
       "weight": 1.0
     },
@@ -27011,6 +27059,54 @@
       "source_file": "internal/runtime/owned_sleep_test.go",
       "source_location": "L60",
       "target": "internal_runtime_owned_sleep_test_withsleep",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_socket_client_test_testsleepingmodelisnotready",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L96",
+      "target": "internal_runtime_owned_socket_client_test_newsleepserver",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_socket_client_test_testsleeplaunchisreadythroughitssocket",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L78",
+      "target": "internal_runtime_owned_socket_client_test_newsleepserver",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_socket_client_test_testsocketrouteisonlyforalaunchwithsleepmode",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L123",
+      "target": "internal_runtime_owned_socket_client_test_newsleepserver",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_socket_client_withownedsockets",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L54",
+      "target": "internal_runtime_owned_socket_client_sleeplaunch",
       "weight": 1.0
     },
     {
@@ -43389,7 +43485,7 @@
       "relation": "calls",
       "source": "proxy_handler_execute",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L421",
+      "source_location": "L400",
       "target": "internal_proxy_proxy_writeerror",
       "weight": 1.0
     },
@@ -43437,7 +43533,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeuser",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L510",
+      "source_location": "L489",
       "target": "internal_proxy_proxy_writeerror",
       "weight": 1.0
     },
@@ -43449,7 +43545,7 @@
       "relation": "calls",
       "source": "proxy_handler_finish",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L543",
+      "source_location": "L522",
       "target": "internal_proxy_proxy_writeerror",
       "weight": 1.0
     },
@@ -43533,7 +43629,7 @@
       "relation": "calls",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L368",
+      "source_location": "L347",
       "target": "internal_proxy_proxy_canonicalpath",
       "weight": 1.0
     },
@@ -43545,7 +43641,7 @@
       "relation": "calls",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L369",
+      "source_location": "L348",
       "target": "internal_proxy_proxy_writeerror",
       "weight": 1.0
     },
@@ -43557,7 +43653,7 @@
       "relation": "calls",
       "source": "proxy_handler_writeworkerror",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L591",
+      "source_location": "L570",
       "target": "internal_proxy_proxy_writeerror",
       "weight": 1.0
     },
@@ -44721,7 +44817,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_nativeready",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L275",
+      "source_location": "L280",
       "target": "internal_runtime_native_model_verifymodellist",
       "weight": 1.0
     },
@@ -44901,7 +44997,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_start",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L148",
+      "source_location": "L152",
       "target": "internal_runtime_systemd_uniterror",
       "weight": 1.0
     },
@@ -54861,7 +54957,7 @@
       "relation": "references",
       "source": "proxy_config",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L47",
+      "source_location": "L45",
       "target": "proxy_requesterpolicy",
       "weight": 1.0
     },
@@ -54873,7 +54969,7 @@
       "relation": "references",
       "source": "proxy_config",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L48",
+      "source_location": "L46",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -54885,7 +54981,7 @@
       "relation": "references",
       "source": "proxy_config",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L48",
+      "source_location": "L46",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_fence",
       "weight": 1.0
     },
@@ -54897,7 +54993,7 @@
       "relation": "references",
       "source": "proxy_config",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L48",
+      "source_location": "L46",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -54909,7 +55005,7 @@
       "relation": "references",
       "source": "proxy_config",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L48",
+      "source_location": "L46",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -54921,7 +55017,7 @@
       "relation": "references",
       "source": "proxy_config",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L53",
+      "source_location": "L51",
       "target": "go_type_net_url_url",
       "weight": 1.0
     },
@@ -54933,7 +55029,7 @@
       "relation": "references",
       "source": "proxy_config",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L55",
+      "source_location": "L53",
       "target": "proxy_route",
       "weight": 1.0
     },
@@ -54945,7 +55041,7 @@
       "relation": "references",
       "source": "proxy_config",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L63",
+      "source_location": "L61",
       "target": "go_type_net_http_roundtripper",
       "weight": 1.0
     },
@@ -54957,7 +55053,7 @@
       "relation": "references",
       "source": "proxy_config",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L67",
+      "source_location": "L65",
       "target": "go_type_time_duration",
       "weight": 1.0
     },
@@ -54969,7 +55065,7 @@
       "relation": "references",
       "source": "proxy_config",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L74",
+      "source_location": "L72",
       "target": "proxy_nativecompletionfailure",
       "weight": 1.0
     },
@@ -55065,7 +55161,7 @@
       "relation": "references",
       "source": "proxy_finishrequest",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L113",
+      "source_location": "L111",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_fence",
       "weight": 1.0
     },
@@ -55077,7 +55173,7 @@
       "relation": "references",
       "source": "proxy_finishrequest",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L114",
+      "source_location": "L112",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_store_workoutcome",
       "weight": 1.0
     },
@@ -55089,7 +55185,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L84",
+      "source_location": "L82",
       "target": "proxy_requesterpolicy",
       "weight": 1.0
     },
@@ -55101,7 +55197,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L85",
+      "source_location": "L83",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -55113,7 +55209,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L85",
+      "source_location": "L83",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_fence",
       "weight": 1.0
     },
@@ -55125,7 +55221,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L85",
+      "source_location": "L83",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -55137,7 +55233,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L85",
+      "source_location": "L83",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -55149,7 +55245,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L86",
+      "source_location": "L84",
       "target": "go_type_time_duration",
       "weight": 1.0
     },
@@ -55161,7 +55257,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L88",
+      "source_location": "L86",
       "target": "proxy_nativefinishes",
       "weight": 1.0
     },
@@ -55173,7 +55269,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L89",
+      "source_location": "L87",
       "target": "internal_proxy_proxy_go_comfyuiadapter",
       "weight": 1.0
     },
@@ -55185,7 +55281,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L93",
+      "source_location": "L91",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -55197,7 +55293,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L95",
+      "source_location": "L93",
       "target": "proxy_statestore",
       "weight": 1.0
     },
@@ -55209,7 +55305,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L96",
+      "source_location": "L94",
       "target": "proxy_catalogstore",
       "weight": 1.0
     },
@@ -55221,7 +55317,7 @@
       "relation": "references",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L97",
+      "source_location": "L95",
       "target": "go_type_net_http_httputil_reverseproxy",
       "weight": 1.0
     },
@@ -56071,6 +56167,18 @@
       "confidence_score": 1.0,
       "context": "field",
       "relation": "references",
+      "source": "runtime_sleepserver",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L23",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "relation": "references",
       "source": "runtime_snapshot",
       "source_file": "internal/runtime/runtime.go",
       "source_location": "L16",
@@ -56087,6 +56195,18 @@
       "source_file": "internal/runtime/runtime.go",
       "source_location": "L16",
       "target": "runtime_workloadobservation",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "relation": "references",
+      "source": "runtime_socketrouter",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L30",
+      "target": "go_type_net_http_roundtripper",
       "weight": 1.0
     },
     {
@@ -83247,18 +83367,6 @@
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
       "source_location": "L19",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_httptransport",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "internal_proxy_proxy",
-      "source_file": "internal/proxy/proxy.go",
-      "source_location": "L20",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_lock",
       "weight": 1.0
     },
@@ -83270,7 +83378,7 @@
       "relation": "imports_from",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L21",
+      "source_location": "L20",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_store",
       "weight": 1.0
     },
@@ -83282,20 +83390,8 @@
       "relation": "imports_from",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L22",
+      "source_location": "L21",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_strictjson",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "internal_proxy_proxy",
-      "source_file": "internal/proxy/proxy.go",
-      "source_location": "L23",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_vllmkey",
       "weight": 1.0
     },
     {
@@ -84996,6 +85092,150 @@
       "confidence_score": 1.0,
       "context": "import",
       "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L10",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L11",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L12",
+      "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L13",
+      "target": "go_pkg_testing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L15",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L16",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_runtime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L4",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L5",
+      "target": "go_pkg_io",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_net",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L7",
+      "target": "go_pkg_net_http",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_net_http_httptest",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L9",
+      "target": "go_pkg_net_url",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
       "source": "internal_proxy_tool_qualification_test",
       "source_file": "internal/proxy/tool_qualification_test.go",
       "source_location": "L10",
@@ -85552,6 +85792,66 @@
       "source_file": "internal/proxy/upstream_key_test.go",
       "source_location": "L9",
       "target": "go_pkg_net_url",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_upstream_transport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L4",
+      "target": "go_pkg_net_http",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_upstream_transport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L6",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_upstream_transport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L7",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_httptransport",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_upstream_transport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L8",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_runtime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_proxy_upstream_transport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L9",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_vllmkey",
       "weight": 1.0
     },
     {
@@ -93004,6 +93304,270 @@
       "source_file": "internal/runtime/owned_socket.go",
       "source_location": "L8",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_httptransport",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L10",
+      "target": "go_pkg_net_url",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L12",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L13",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_httptransport",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L4",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L5",
+      "target": "go_pkg_encoding_json",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L6",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L7",
+      "target": "go_pkg_fmt",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L8",
+      "target": "go_pkg_io",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L9",
+      "target": "go_pkg_net_http",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L10",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L11",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L12",
+      "target": "go_pkg_strings",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L13",
+      "target": "go_pkg_testing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L14",
+      "target": "go_pkg_time",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L16",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L17",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_httptransport",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L4",
+      "target": "go_pkg_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L5",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_fmt",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L7",
+      "target": "go_pkg_net",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_net_http",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L9",
+      "target": "go_pkg_net_http_httptest",
       "weight": 1.0
     },
     {
@@ -130826,7 +131390,7 @@
       "relation": "references",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L117",
+      "source_location": "L115",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -130838,7 +131402,7 @@
       "relation": "references",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L117",
+      "source_location": "L115",
       "target": "proxy_config",
       "weight": 1.0
     },
@@ -130850,7 +131414,7 @@
       "relation": "references",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L117",
+      "source_location": "L115",
       "target": "proxy_statestore",
       "weight": 1.0
     },
@@ -130862,7 +131426,7 @@
       "relation": "references",
       "source": "internal_proxy_proxy_readonlyrouteset",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L271",
+      "source_location": "L250",
       "target": "proxy_route",
       "weight": 1.0
     },
@@ -130874,7 +131438,7 @@
       "relation": "references",
       "source": "internal_proxy_proxy_routeset",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L614",
+      "source_location": "L593",
       "target": "proxy_route",
       "weight": 1.0
     },
@@ -131148,33 +131712,9 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
-      "source": "internal_proxy_proxy_upstreamtransport",
-      "source_file": "internal/proxy/proxy.go",
-      "source_location": "L188",
-      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "relation": "references",
-      "source": "internal_proxy_proxy_upstreamtransport",
-      "source_file": "internal/proxy/proxy.go",
-      "source_location": "L188",
-      "target": "proxy_config",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "relation": "references",
       "source": "internal_proxy_proxy_validateconfig",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L206",
+      "source_location": "L185",
       "target": "proxy_config",
       "weight": 1.0
     },
@@ -131186,7 +131726,7 @@
       "relation": "references",
       "source": "internal_proxy_proxy_validateconfiguredheadernames",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L262",
+      "source_location": "L241",
       "target": "proxy_config",
       "weight": 1.0
     },
@@ -131198,7 +131738,7 @@
       "relation": "references",
       "source": "internal_proxy_proxy_validatedistinctcontrolheaders",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L315",
+      "source_location": "L294",
       "target": "proxy_config",
       "weight": 1.0
     },
@@ -131210,7 +131750,7 @@
       "relation": "references",
       "source": "internal_proxy_proxy_writeerror",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L640",
+      "source_location": "L619",
       "target": "go_type_net_http_responsewriter",
       "weight": 1.0
     },
@@ -132240,6 +132780,66 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_proxy_sleep_socket_test_sleephandler",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L41",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_sleep_socket_test_sleephandler",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L41",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_sleep_socket_test_sleepnative",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L21",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_sleep_socket_test_testnativeproxyreachesalaunchwithsleepmodethroughitssocket",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L48",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_sleep_socket_test_testnativeproxywithsleepmodeneedsthesocket",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L78",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_proxy_tool_qualification_test_checkcolorturn",
       "source_file": "internal/proxy/tool_qualification_test.go",
       "source_location": "L188",
@@ -132544,6 +133144,42 @@
       "source_file": "internal/proxy/upstream_key_test.go",
       "source_location": "L38",
       "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_upstream_transport_directtransport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L38",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_upstream_transport_upstreamtransport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L20",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_proxy_upstream_transport_upstreamtransport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L20",
+      "target": "internal_proxy_upstream_transport_go_config",
       "weight": 1.0
     },
     {
@@ -137930,7 +138566,7 @@
       "relation": "references",
       "source": "internal_runtime_native_model_verifymodellist",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L322",
+      "source_location": "L330",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -137966,7 +138602,7 @@
       "relation": "references",
       "source": "internal_runtime_native_model_verifyservermodellist",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L373",
+      "source_location": "L381",
       "target": "runtime_modellistpayload",
       "weight": 1.0
     },
@@ -138808,6 +139444,90 @@
       "source_file": "internal/runtime/owned_sleep_test.go",
       "source_location": "L69",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_socket_client_sleeplaunch",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L22",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_socket_client_test_newsleepserver",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L28",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_socket_client_test_testsleepingmodelisnotready",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L95",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_socket_client_test_testsleeplaunchisreadythroughitssocket",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L77",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_socket_client_test_testsocketrouteisonlyforalaunchwithsleepmode",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L122",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_socket_client_withownedsockets",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L51",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_catalog",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_socket_client_withownedsockets",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L51",
+      "target": "go_type_net_http_client",
       "weight": 1.0
     },
     {
@@ -140426,7 +141146,7 @@
       "relation": "references",
       "source": "internal_runtime_systemd_uniterror",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L196",
+      "source_location": "L200",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -168110,7 +168830,7 @@
       "relation": "references",
       "source": "proxy_handler_execute",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L415",
+      "source_location": "L394",
       "target": "go_type_net_http_request",
       "weight": 1.0
     },
@@ -168122,7 +168842,7 @@
       "relation": "references",
       "source": "proxy_handler_execute",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L415",
+      "source_location": "L394",
       "target": "go_type_net_http_responsewriter",
       "weight": 1.0
     },
@@ -168194,7 +168914,7 @@
       "relation": "references",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L461",
+      "source_location": "L440",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_fence",
       "weight": 1.0
     },
@@ -168206,7 +168926,7 @@
       "relation": "references",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L461",
+      "source_location": "L440",
       "target": "go_type_net_http_request",
       "weight": 1.0
     },
@@ -168218,7 +168938,7 @@
       "relation": "references",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L461",
+      "source_location": "L440",
       "target": "go_type_net_http_responsewriter",
       "weight": 1.0
     },
@@ -168254,7 +168974,7 @@
       "relation": "references",
       "source": "proxy_handler_executeuser",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L507",
+      "source_location": "L486",
       "target": "go_type_net_http_request",
       "weight": 1.0
     },
@@ -168266,7 +168986,7 @@
       "relation": "references",
       "source": "proxy_handler_executeuser",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L507",
+      "source_location": "L486",
       "target": "go_type_net_http_responsewriter",
       "weight": 1.0
     },
@@ -168278,7 +168998,7 @@
       "relation": "references",
       "source": "proxy_handler_finish",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L540",
+      "source_location": "L519",
       "target": "go_type_net_http_request",
       "weight": 1.0
     },
@@ -168290,7 +169010,7 @@
       "relation": "references",
       "source": "proxy_handler_finish",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L540",
+      "source_location": "L519",
       "target": "go_type_net_http_responsewriter",
       "weight": 1.0
     },
@@ -168386,7 +169106,7 @@
       "relation": "references",
       "source": "proxy_handler_readfence",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L561",
+      "source_location": "L540",
       "target": "go_type_net_http_request",
       "weight": 1.0
     },
@@ -168446,7 +169166,7 @@
       "relation": "references",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L353",
+      "source_location": "L332",
       "target": "go_type_net_http_request",
       "weight": 1.0
     },
@@ -168458,7 +169178,7 @@
       "relation": "references",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L353",
+      "source_location": "L332",
       "target": "go_type_net_http_responsewriter",
       "weight": 1.0
     },
@@ -168494,7 +169214,7 @@
       "relation": "references",
       "source": "proxy_handler_withoutcontrolheaders",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L571",
+      "source_location": "L550",
       "target": "go_type_net_http_request",
       "weight": 1.0
     },
@@ -168506,7 +169226,7 @@
       "relation": "references",
       "source": "proxy_handler_writeworkerror",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L589",
+      "source_location": "L568",
       "target": "go_type_net_http_responsewriter",
       "weight": 1.0
     },
@@ -168926,6 +169646,18 @@
       "relation": "references",
       "source": "proxy_statestore_acquireuserexecution",
       "source_file": "internal/proxy/proxy.go",
+      "source_location": "L33",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "proxy_statestore_admitworktoken",
+      "source_file": "internal/proxy/proxy.go",
       "source_location": "L35",
       "target": "go_type_context_context",
       "weight": 1.0
@@ -168938,19 +169670,7 @@
       "relation": "references",
       "source": "proxy_statestore_admitworktoken",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L37",
-      "target": "go_type_context_context",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "relation": "references",
-      "source": "proxy_statestore_admitworktoken",
-      "source_file": "internal/proxy/proxy.go",
-      "source_location": "L37",
+      "source_location": "L35",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_fence",
       "weight": 1.0
     },
@@ -168962,7 +169682,7 @@
       "relation": "references",
       "source": "proxy_statestore_admitworktoken",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L37",
+      "source_location": "L35",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -168974,7 +169694,7 @@
       "relation": "references",
       "source": "proxy_statestore_finishworktoken",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L38",
+      "source_location": "L36",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -168986,7 +169706,7 @@
       "relation": "references",
       "source": "proxy_statestore_finishworktoken",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L38",
+      "source_location": "L36",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_fence",
       "weight": 1.0
     },
@@ -168998,7 +169718,7 @@
       "relation": "references",
       "source": "proxy_statestore_finishworktoken",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L38",
+      "source_location": "L36",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -169010,7 +169730,7 @@
       "relation": "references",
       "source": "proxy_statestore_finishworktoken",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L38",
+      "source_location": "L36",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_store_workoutcome",
       "weight": 1.0
     },
@@ -169022,7 +169742,7 @@
       "relation": "references",
       "source": "proxy_statestore_state",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L36",
+      "source_location": "L34",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -169884,6 +170604,30 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "runtime_sleepserver_manager",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L67",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_socketrouter_roundtrip",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L34",
+      "target": "go_type_net_http_request",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "runtime_statusrunner_run",
       "source_file": "internal/runtime/observation_only_test.go",
       "source_location": "L18",
@@ -169980,6 +170724,30 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "runtime_systemdmanager_checkawake",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L81",
+      "target": "go_type_context_context",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "runtime_systemdmanager_checkawake",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L81",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "runtime_systemdmanager_checkgpufree",
       "source_file": "internal/runtime/gpu_processes.go",
       "source_location": "L360",
@@ -170030,7 +170798,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkhttpresponse",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L396",
+      "source_location": "L400",
       "target": "go_type_net_http_request",
       "weight": 1.0
     },
@@ -170366,7 +171134,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_fetchmodellist",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L278",
+      "source_location": "L283",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -170378,7 +171146,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_fetchmodellist",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L278",
+      "source_location": "L283",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
       "weight": 1.0
     },
@@ -170438,7 +171206,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_gethealthy",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L388",
+      "source_location": "L392",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -170702,7 +171470,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_managercgroup",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L274",
+      "source_location": "L278",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -170942,7 +171710,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_prepareprofilestart",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L179",
+      "source_location": "L183",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -170954,7 +171722,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_prepareprofilestart",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L179",
+      "source_location": "L183",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -170966,7 +171734,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_preparestart",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L363",
+      "source_location": "L367",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -170978,7 +171746,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_preparestart",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L363",
+      "source_location": "L367",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -171074,7 +171842,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_readunitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L302",
+      "source_location": "L306",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171182,7 +171950,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_releasedunit",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L220",
+      "source_location": "L224",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171242,7 +172010,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_requirestopped",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L325",
+      "source_location": "L329",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171278,7 +172046,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_resetstoppedfailure",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L347",
+      "source_location": "L351",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171290,7 +172058,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_resetstoppedfailure",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L347",
+      "source_location": "L351",
       "target": "runtime_systemdunitstate",
       "weight": 1.0
     },
@@ -171362,7 +172130,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_runsystemctl",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L380",
+      "source_location": "L384",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171458,7 +172226,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_start",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L135",
+      "source_location": "L139",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171470,7 +172238,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_start",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L135",
+      "source_location": "L139",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -171554,7 +172322,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_stopforrecovery",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L201",
+      "source_location": "L205",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171590,7 +172358,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_stopunit",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L373",
+      "source_location": "L377",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -171806,7 +172574,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_unitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L259",
+      "source_location": "L263",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -186734,7 +187502,7 @@
       "relation": "references",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L117",
+      "source_location": "L115",
       "target": "proxy_handler",
       "weight": 1.0
     },
@@ -186760,18 +187528,6 @@
       "source_file": "internal/proxy/proxy_test.go",
       "source_location": "L324",
       "target": "proxy_handler",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "return_type",
-      "relation": "references",
-      "source": "internal_proxy_proxy_upstreamtransport",
-      "source_file": "internal/proxy/proxy.go",
-      "source_location": "L188",
-      "target": "go_type_net_http_roundtripper",
       "weight": 1.0
     },
     {
@@ -186900,6 +187656,30 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "relation": "references",
+      "source": "internal_proxy_sleep_socket_test_sleephandler",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L41",
+      "target": "proxy_handler",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_proxy_sleep_socket_test_sleepnative",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L21",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
       "source": "internal_proxy_tool_qualification_test_newqualification",
       "source_file": "internal/proxy/tool_qualification_test.go",
       "source_location": "L45",
@@ -186964,6 +187744,30 @@
       "source_file": "internal/proxy/upstream_key_test.go",
       "source_location": "L113",
       "target": "proxy_handler",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_proxy_upstream_transport_directtransport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L38",
+      "target": "go_type_net_http_transport",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_proxy_upstream_transport_upstreamtransport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L20",
+      "target": "go_type_net_http_roundtripper",
       "weight": 1.0
     },
     {
@@ -187478,7 +188282,7 @@
       "relation": "references",
       "source": "internal_runtime_native_model_decodemodellist",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L330",
+      "source_location": "L338",
       "target": "runtime_modellistpayload",
       "weight": 1.0
     },
@@ -187490,7 +188294,7 @@
       "relation": "references",
       "source": "internal_runtime_native_model_modelobjectfields",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L342",
+      "source_location": "L350",
       "target": "go_type_encoding_json_rawmessage",
       "weight": 1.0
     },
@@ -187612,6 +188416,18 @@
       "source_file": "internal/runtime/owned_sleep_test.go",
       "source_location": "L16",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_runtime_owned_socket_client_test_newsleepserver",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L28",
+      "target": "runtime_sleepserver",
       "weight": 1.0
     },
     {
@@ -191522,7 +192338,7 @@
       "relation": "references",
       "source": "proxy_handler_readfence",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L561",
+      "source_location": "L540",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_fence",
       "weight": 1.0
     },
@@ -191666,7 +192482,7 @@
       "relation": "references",
       "source": "proxy_statestore_acquireuserexecution",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L35",
+      "source_location": "L33",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_lock_file",
       "weight": 1.0
     },
@@ -191678,7 +192494,7 @@
       "relation": "references",
       "source": "proxy_statestore_state",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L36",
+      "source_location": "L34",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_state",
       "weight": 1.0
     },
@@ -191904,6 +192720,30 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "relation": "references",
+      "source": "runtime_sleepserver_manager",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L67",
+      "target": "internal_runtime_owned_socket_client_test_go_systemdmanager",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "runtime_socketrouter_roundtrip",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L34",
+      "target": "go_type_net_http_response",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
       "source": "runtime_systemdmanager_checkhostprotection",
       "source_file": "internal/runtime/resource_limits.go",
       "source_location": "L244",
@@ -192074,7 +192914,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_profileforunit",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L250",
+      "source_location": "L254",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -192134,7 +192974,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_readunitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L302",
+      "source_location": "L306",
       "target": "runtime_systemdunitstate",
       "weight": 1.0
     },
@@ -192206,7 +193046,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_unitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L259",
+      "source_location": "L263",
       "target": "runtime_systemdunitstate",
       "weight": 1.0
     },
@@ -217535,7 +218375,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L110",
+      "source_location": "L108",
       "target": "proxy_finishrequest",
       "weight": 1.0
     },
@@ -217546,7 +218386,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L117",
+      "source_location": "L115",
       "target": "internal_proxy_proxy_newwithcontext",
       "weight": 1.0
     },
@@ -217557,18 +218397,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L188",
-      "target": "internal_proxy_proxy_upstreamtransport",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_proxy_proxy",
-      "source_file": "internal/proxy/proxy.go",
-      "source_location": "L206",
+      "source_location": "L185",
       "target": "internal_proxy_proxy_validateconfig",
       "weight": 1.0
     },
@@ -217579,7 +218408,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L254",
+      "source_location": "L233",
       "target": "internal_proxy_proxy_isloopbackhost",
       "weight": 1.0
     },
@@ -217590,7 +218419,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L262",
+      "source_location": "L241",
       "target": "internal_proxy_proxy_validateconfiguredheadernames",
       "weight": 1.0
     },
@@ -217601,7 +218430,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L271",
+      "source_location": "L250",
       "target": "internal_proxy_proxy_readonlyrouteset",
       "weight": 1.0
     },
@@ -217612,7 +218441,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L284",
+      "source_location": "L263",
       "target": "internal_proxy_proxy_validateroutecollisions",
       "weight": 1.0
     },
@@ -217623,7 +218452,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L302",
+      "source_location": "L281",
       "target": "internal_proxy_proxy_validheadername",
       "weight": 1.0
     },
@@ -217634,7 +218463,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L315",
+      "source_location": "L294",
       "target": "internal_proxy_proxy_validatedistinctcontrolheaders",
       "weight": 1.0
     },
@@ -217645,7 +218474,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L34",
+      "source_location": "L32",
       "target": "proxy_statestore",
       "weight": 1.0
     },
@@ -217656,7 +218485,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L343",
+      "source_location": "L322",
       "target": "internal_proxy_proxy_reservedtransportheader",
       "weight": 1.0
     },
@@ -217667,7 +218496,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L41",
+      "source_location": "L39",
       "target": "proxy_route",
       "weight": 1.0
     },
@@ -217678,7 +218507,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L46",
+      "source_location": "L44",
       "target": "proxy_config",
       "weight": 1.0
     },
@@ -217689,7 +218518,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L614",
+      "source_location": "L593",
       "target": "internal_proxy_proxy_routeset",
       "weight": 1.0
     },
@@ -217700,7 +218529,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L632",
+      "source_location": "L611",
       "target": "internal_proxy_proxy_canonicalpath",
       "weight": 1.0
     },
@@ -217711,7 +218540,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L636",
+      "source_location": "L615",
       "target": "internal_proxy_proxy_issafemethod",
       "weight": 1.0
     },
@@ -217722,7 +218551,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L640",
+      "source_location": "L619",
       "target": "internal_proxy_proxy_writeerror",
       "weight": 1.0
     },
@@ -217733,7 +218562,7 @@
       "relation": "contains",
       "source": "internal_proxy_proxy",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L83",
+      "source_location": "L81",
       "target": "proxy_handler",
       "weight": 1.0
     },
@@ -218974,6 +219803,50 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "contains",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L21",
+      "target": "internal_proxy_sleep_socket_test_sleepnative",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L41",
+      "target": "internal_proxy_sleep_socket_test_sleephandler",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L48",
+      "target": "internal_proxy_sleep_socket_test_testnativeproxyreachesalaunchwithsleepmodethroughitssocket",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_sleep_socket_test",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L78",
+      "target": "internal_proxy_sleep_socket_test_testnativeproxywithsleepmodeneedsthesocket",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
       "source": "internal_proxy_tool_qualification_test",
       "source_file": "internal/proxy/tool_qualification_test.go",
       "source_location": "L111",
@@ -219319,6 +220192,28 @@
       "source_file": "internal/proxy/upstream_key_test.go",
       "source_location": "L68",
       "target": "internal_proxy_upstream_key_test_testadapternativeproxykeepstrailersandsendsonlythekey",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_upstream_transport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L20",
+      "target": "internal_proxy_upstream_transport_upstreamtransport",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_proxy_upstream_transport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L38",
+      "target": "internal_proxy_upstream_transport_directtransport",
       "weight": 1.0
     },
     {
@@ -225917,19 +226812,8 @@
       "relation": "contains",
       "source": "internal_runtime_native_model",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L316",
+      "source_location": "L324",
       "target": "runtime_modellistpayload",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_runtime_native_model",
-      "source_file": "internal/runtime/native_model.go",
-      "source_location": "L322",
-      "target": "internal_runtime_native_model_verifymodellist",
       "weight": 1.0
     },
     {
@@ -225951,6 +226835,17 @@
       "source": "internal_runtime_native_model",
       "source_file": "internal/runtime/native_model.go",
       "source_location": "L330",
+      "target": "internal_runtime_native_model_verifymodellist",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_native_model",
+      "source_file": "internal/runtime/native_model.go",
+      "source_location": "L338",
       "target": "internal_runtime_native_model_decodemodellist",
       "weight": 1.0
     },
@@ -225961,7 +226856,7 @@
       "relation": "contains",
       "source": "internal_runtime_native_model",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L342",
+      "source_location": "L350",
       "target": "internal_runtime_native_model_modelobjectfields",
       "weight": 1.0
     },
@@ -225972,7 +226867,7 @@
       "relation": "contains",
       "source": "internal_runtime_native_model",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L357",
+      "source_location": "L365",
       "target": "internal_runtime_native_model_checkmodelentryfields",
       "weight": 1.0
     },
@@ -225983,7 +226878,7 @@
       "relation": "contains",
       "source": "internal_runtime_native_model",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L373",
+      "source_location": "L381",
       "target": "internal_runtime_native_model_verifyservermodellist",
       "weight": 1.0
     },
@@ -227052,6 +227947,94 @@
       "source_file": "internal/runtime/owned_socket.go",
       "source_location": "L19",
       "target": "internal_runtime_owned_socket_ownedsocketpath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L22",
+      "target": "internal_runtime_owned_socket_client_sleeplaunch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L29",
+      "target": "runtime_socketrouter",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_socket_client",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L51",
+      "target": "internal_runtime_owned_socket_client_withownedsockets",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L122",
+      "target": "internal_runtime_owned_socket_client_test_testsocketrouteisonlyforalaunchwithsleepmode",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L22",
+      "target": "runtime_sleepserver",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L28",
+      "target": "internal_runtime_owned_socket_client_test_newsleepserver",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L77",
+      "target": "internal_runtime_owned_socket_client_test_testsleeplaunchisreadythroughitssocket",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_runtime_owned_socket_client_test",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L95",
+      "target": "internal_runtime_owned_socket_client_test_testsleepingmodelisnotready",
       "weight": 1.0
     },
     {
@@ -228491,7 +229474,7 @@
       "relation": "contains",
       "source": "internal_runtime_systemd",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L196",
+      "source_location": "L200",
       "target": "internal_runtime_systemd_uniterror",
       "weight": 1.0
     },
@@ -228502,7 +229485,7 @@
       "relation": "contains",
       "source": "internal_runtime_systemd",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L243",
+      "source_location": "L247",
       "target": "runtime_systemdunitstate",
       "weight": 1.0
     },
@@ -228535,7 +229518,7 @@
       "relation": "contains",
       "source": "internal_runtime_systemd",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L413",
+      "source_location": "L417",
       "target": "runtime_safehttprequesterror",
       "weight": 1.0
     },
@@ -258708,7 +259691,7 @@
       "relation": "method",
       "source": "internal_runtime_native_model_go_runtime_systemdmanager",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L278",
+      "source_location": "L283",
       "target": "runtime_systemdmanager_fetchmodellist",
       "weight": 1.0
     },
@@ -258721,6 +259704,17 @@
       "source_file": "internal/runtime/owned_artifact_sandbox.go",
       "source_location": "L340",
       "target": "runtime_systemdmanager_sandboxstarterror",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_runtime_owned_socket_client_go_runtime_systemdmanager",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L81",
+      "target": "runtime_systemdmanager_checkawake",
       "weight": 1.0
     },
     {
@@ -259027,7 +260021,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L135",
+      "source_location": "L139",
       "target": "runtime_systemdmanager_start",
       "weight": 1.0
     },
@@ -259038,7 +260032,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L179",
+      "source_location": "L183",
       "target": "runtime_systemdmanager_prepareprofilestart",
       "weight": 1.0
     },
@@ -259049,7 +260043,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L201",
+      "source_location": "L205",
       "target": "runtime_systemdmanager_stopforrecovery",
       "weight": 1.0
     },
@@ -259060,7 +260054,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L220",
+      "source_location": "L224",
       "target": "runtime_systemdmanager_releasedunit",
       "weight": 1.0
     },
@@ -259071,7 +260065,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L250",
+      "source_location": "L254",
       "target": "runtime_systemdmanager_profileforunit",
       "weight": 1.0
     },
@@ -259082,7 +260076,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L259",
+      "source_location": "L263",
       "target": "runtime_systemdmanager_unitstate",
       "weight": 1.0
     },
@@ -259093,7 +260087,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L274",
+      "source_location": "L278",
       "target": "runtime_systemdmanager_managercgroup",
       "weight": 1.0
     },
@@ -259104,7 +260098,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L302",
+      "source_location": "L306",
       "target": "runtime_systemdmanager_readunitstate",
       "weight": 1.0
     },
@@ -259115,7 +260109,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L325",
+      "source_location": "L329",
       "target": "runtime_systemdmanager_requirestopped",
       "weight": 1.0
     },
@@ -259126,7 +260120,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L347",
+      "source_location": "L351",
       "target": "runtime_systemdmanager_resetstoppedfailure",
       "weight": 1.0
     },
@@ -259137,7 +260131,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L363",
+      "source_location": "L367",
       "target": "runtime_systemdmanager_preparestart",
       "weight": 1.0
     },
@@ -259148,7 +260142,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L373",
+      "source_location": "L377",
       "target": "runtime_systemdmanager_stopunit",
       "weight": 1.0
     },
@@ -259159,7 +260153,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L380",
+      "source_location": "L384",
       "target": "runtime_systemdmanager_runsystemctl",
       "weight": 1.0
     },
@@ -259170,7 +260164,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L388",
+      "source_location": "L392",
       "target": "runtime_systemdmanager_gethealthy",
       "weight": 1.0
     },
@@ -259181,7 +260175,7 @@
       "relation": "method",
       "source": "internal_runtime_systemd_go_runtime_systemdmanager",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L396",
+      "source_location": "L400",
       "target": "runtime_systemdmanager_checkhttpresponse",
       "weight": 1.0
     },
@@ -264043,7 +265037,7 @@
       "relation": "method",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L353",
+      "source_location": "L332",
       "target": "proxy_handler_servehttp",
       "weight": 1.0
     },
@@ -264054,7 +265048,7 @@
       "relation": "method",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L398",
+      "source_location": "L377",
       "target": "proxy_handler_allowedmethods",
       "weight": 1.0
     },
@@ -264065,7 +265059,7 @@
       "relation": "method",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L415",
+      "source_location": "L394",
       "target": "proxy_handler_execute",
       "weight": 1.0
     },
@@ -264076,7 +265070,7 @@
       "relation": "method",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L461",
+      "source_location": "L440",
       "target": "proxy_handler_executeregistered",
       "weight": 1.0
     },
@@ -264087,7 +265081,7 @@
       "relation": "method",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L507",
+      "source_location": "L486",
       "target": "proxy_handler_executeuser",
       "weight": 1.0
     },
@@ -264098,7 +265092,7 @@
       "relation": "method",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L540",
+      "source_location": "L519",
       "target": "proxy_handler_finish",
       "weight": 1.0
     },
@@ -264109,7 +265103,7 @@
       "relation": "method",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L561",
+      "source_location": "L540",
       "target": "proxy_handler_readfence",
       "weight": 1.0
     },
@@ -264120,7 +265114,7 @@
       "relation": "method",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L571",
+      "source_location": "L550",
       "target": "proxy_handler_withoutcontrolheaders",
       "weight": 1.0
     },
@@ -264131,7 +265125,7 @@
       "relation": "method",
       "source": "proxy_handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L589",
+      "source_location": "L568",
       "target": "proxy_handler_writeworkerror",
       "weight": 1.0
     },
@@ -264604,7 +265598,7 @@
       "relation": "method",
       "source": "proxy_statestore",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L35",
+      "source_location": "L33",
       "target": "proxy_statestore_acquireuserexecution",
       "weight": 1.0
     },
@@ -264615,7 +265609,7 @@
       "relation": "method",
       "source": "proxy_statestore",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L36",
+      "source_location": "L34",
       "target": "proxy_statestore_state",
       "weight": 1.0
     },
@@ -264626,7 +265620,7 @@
       "relation": "method",
       "source": "proxy_statestore",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L37",
+      "source_location": "L35",
       "target": "proxy_statestore_admitworktoken",
       "weight": 1.0
     },
@@ -264637,7 +265631,7 @@
       "relation": "method",
       "source": "proxy_statestore",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L38",
+      "source_location": "L36",
       "target": "proxy_statestore_finishworktoken",
       "weight": 1.0
     },
@@ -266342,7 +267336,7 @@
       "relation": "method",
       "source": "runtime_safehttprequesterror",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L417",
+      "source_location": "L421",
       "target": "runtime_safehttprequesterror_error",
       "weight": 1.0
     },
@@ -266353,7 +267347,7 @@
       "relation": "method",
       "source": "runtime_safehttprequesterror",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L435",
+      "source_location": "L439",
       "target": "runtime_safehttprequesterror_unwrap",
       "weight": 1.0
     },
@@ -266472,10 +267466,32 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "method",
+      "source": "runtime_sleepserver",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L67",
+      "target": "runtime_sleepserver_manager",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
       "source": "runtime_snapshot",
       "source_file": "internal/runtime/runtime.go",
       "source_location": "L19",
       "target": "runtime_snapshot_anyactive",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "runtime_socketrouter",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L34",
+      "target": "runtime_socketrouter_roundtrip",
       "weight": 1.0
     },
     {
@@ -266507,7 +267523,7 @@
       "relation": "method",
       "source": "runtime_systemdconfig",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L437",
+      "source_location": "L441",
       "target": "runtime_systemdconfig_prepareworkloads",
       "weight": 1.0
     },
@@ -266518,7 +267534,7 @@
       "relation": "method",
       "source": "runtime_systemdconfig",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L467",
+      "source_location": "L471",
       "target": "runtime_systemdconfig_measurescapacity",
       "weight": 1.0
     },
@@ -290116,7 +291132,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L147",
+      "source_location": "L145",
       "target": "internal_proxy_native_model_nativepolicy",
       "weight": 1.0
     },
@@ -290128,7 +291144,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L151",
+      "source_location": "L149",
       "target": "internal_proxy_requester_validatedemanddependencies",
       "weight": 1.0
     },
@@ -290140,7 +291156,19 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L157",
+      "source_location": "L153",
+      "target": "internal_proxy_upstream_transport_upstreamtransport",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_proxy_newwithcontext",
+      "source_file": "internal/proxy/proxy.go",
+      "source_location": "L158",
       "target": "internal_proxy_requester_requestersecrets",
       "weight": 1.0
     },
@@ -290152,7 +291180,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L160",
+      "source_location": "L161",
       "target": "internal_proxy_requester_clonerequesterpolicy",
       "weight": 1.0
     },
@@ -290164,7 +291192,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L172",
+      "source_location": "L173",
       "target": "proxy_handler_protectingressresponse",
       "weight": 1.0
     },
@@ -290176,7 +291204,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L175",
+      "source_location": "L176",
       "target": "proxy_handler_configurecomfyui",
       "weight": 1.0
     },
@@ -290188,7 +291216,7 @@
       "relation": "calls",
       "source": "internal_proxy_proxy_newwithcontext",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L179",
+      "source_location": "L180",
       "target": "internal_proxy_native_finish_newnativefinishes",
       "weight": 1.0
     },
@@ -290234,21 +291262,9 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_proxy_proxy_upstreamtransport",
-      "source_file": "internal/proxy/proxy.go",
-      "source_location": "L196",
-      "target": "internal_proxy_peer_ownedpeerdial",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
       "source": "internal_proxy_proxy_validateconfig",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L207",
+      "source_location": "L186",
       "target": "internal_proxy_ingress_validateingress",
       "weight": 1.0
     },
@@ -291338,6 +292354,42 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_proxy_sleep_socket_test_sleephandler",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L44",
+      "target": "internal_proxy_proxy_test_admittedstate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_sleep_socket_test_sleephandler",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L45",
+      "target": "internal_proxy_proxy_newwithcontext",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_sleep_socket_test_sleepnative",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L31",
+      "target": "internal_proxy_upstream_key_test_proxykeyfile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_proxy_tool_qualification_test_checkcolorturn",
       "source_file": "internal/proxy/tool_qualification_test.go",
       "source_location": "L196",
@@ -291666,6 +292718,18 @@
       "source_file": "internal/proxy/upstream_key_test.go",
       "source_location": "L43",
       "target": "proxy_upstreamkeytransport_roundtrip",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_proxy_upstream_transport_directtransport",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L48",
+      "target": "internal_proxy_peer_ownedpeerdial",
       "weight": 1.0
     },
     {
@@ -300662,6 +301726,66 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_runtime_owned_socket_client_test_newsleepserver",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L39",
+      "target": "internal_runtime_hardened_fixture_test_servingbinding",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_socket_client_test_newsleepserver",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L42",
+      "target": "internal_runtime_owned_socket_ownedsocketpath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_socket_client_test_newsleepserver",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L53",
+      "target": "internal_runtime_hardened_fixture_test_servingapi",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_socket_client_test_testsocketrouteisonlyforalaunchwithsleepmode",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L138",
+      "target": "internal_runtime_owned_socket_client_withownedsockets",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_owned_socket_client_withownedsockets",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L61",
+      "target": "internal_runtime_owned_socket_ownedsocketpath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_runtime_owned_socket_ownedsocketpath",
       "source_file": "internal/runtime/owned_socket.go",
       "source_location": "L23",
@@ -303172,7 +304296,19 @@
       "relation": "calls",
       "source": "internal_runtime_systemd_newsystemdmanager_8522fe",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L132",
+      "source_location": "L126",
+      "target": "internal_runtime_owned_socket_client_withownedsockets",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_runtime_systemd_newsystemdmanager_8522fe",
+      "source_file": "internal/runtime/systemd.go",
+      "source_location": "L136",
       "target": "internal_runtime_gpu_processes_defaultgpuprocesshost",
       "weight": 1.0
     },
@@ -303184,7 +304320,7 @@
       "relation": "calls",
       "source": "internal_runtime_systemd_newsystemdmanager_8522fe",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L132",
+      "source_location": "L136",
       "target": "internal_runtime_host_cap_defaultlimithost",
       "weight": 1.0
     },
@@ -303196,7 +304332,7 @@
       "relation": "calls",
       "source": "internal_runtime_systemd_newsystemdmanager_8522fe",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L132",
+      "source_location": "L136",
       "target": "internal_runtime_limit_reserve_effectivereserve",
       "weight": 1.0
     },
@@ -329800,7 +330936,7 @@
       "relation": "calls",
       "source": "proxy_handler_execute",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L416",
+      "source_location": "L395",
       "target": "proxy_handler_checknativerequest",
       "weight": 1.0
     },
@@ -329812,7 +330948,7 @@
       "relation": "calls",
       "source": "proxy_handler_execute",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L419",
+      "source_location": "L398",
       "target": "proxy_statestore_state",
       "weight": 1.0
     },
@@ -329824,7 +330960,7 @@
       "relation": "calls",
       "source": "proxy_handler_execute",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L429",
+      "source_location": "L408",
       "target": "proxy_handler_executeuser",
       "weight": 1.0
     },
@@ -329836,7 +330972,7 @@
       "relation": "calls",
       "source": "proxy_handler_execute",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L449",
+      "source_location": "L428",
       "target": "proxy_handler_readfence",
       "weight": 1.0
     },
@@ -329848,7 +330984,7 @@
       "relation": "calls",
       "source": "proxy_handler_execute",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L455",
+      "source_location": "L434",
       "target": "proxy_handler_executecomfyui",
       "weight": 1.0
     },
@@ -329860,7 +330996,7 @@
       "relation": "calls",
       "source": "proxy_handler_execute",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L458",
+      "source_location": "L437",
       "target": "proxy_handler_executeregistered",
       "weight": 1.0
     },
@@ -329944,7 +331080,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L464",
+      "source_location": "L443",
       "target": "proxy_nativefinishes_reserve",
       "weight": 1.0
     },
@@ -329956,7 +331092,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L466",
+      "source_location": "L445",
       "target": "proxy_handler_releaseunadmitteddemand",
       "weight": 1.0
     },
@@ -329968,7 +331104,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L469",
+      "source_location": "L448",
       "target": "internal_proxy_server_capacityunavailable",
       "weight": 1.0
     },
@@ -329980,7 +331116,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L475",
+      "source_location": "L454",
       "target": "proxy_nativefinishreservation_release",
       "weight": 1.0
     },
@@ -329992,7 +331128,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L480",
+      "source_location": "L459",
       "target": "proxy_handler_admitexecution",
       "weight": 1.0
     },
@@ -330004,7 +331140,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L485",
+      "source_location": "L464",
       "target": "proxy_handler_writeworkerror",
       "weight": 1.0
     },
@@ -330016,7 +331152,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L488",
+      "source_location": "L467",
       "target": "proxy_handler_withoutcontrolheaders",
       "weight": 1.0
     },
@@ -330028,7 +331164,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L500",
+      "source_location": "L479",
       "target": "proxy_handler_observenativeterminal",
       "weight": 1.0
     },
@@ -330040,7 +331176,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeregistered",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L501",
+      "source_location": "L480",
       "target": "proxy_handler_protectingressresponse",
       "weight": 1.0
     },
@@ -330100,7 +331236,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeuser",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L508",
+      "source_location": "L487",
       "target": "proxy_statestore_acquireuserexecution",
       "weight": 1.0
     },
@@ -330112,7 +331248,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeuser",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L514",
+      "source_location": "L493",
       "target": "proxy_handler_checknativecatalog",
       "weight": 1.0
     },
@@ -330124,7 +331260,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeuser",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L518",
+      "source_location": "L497",
       "target": "proxy_statestore_state",
       "weight": 1.0
     },
@@ -330136,7 +331272,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeuser",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L532",
+      "source_location": "L511",
       "target": "proxy_handler_executecomfyuiuser",
       "weight": 1.0
     },
@@ -330148,7 +331284,7 @@
       "relation": "calls",
       "source": "proxy_handler_executeuser",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L537",
+      "source_location": "L516",
       "target": "proxy_handler_withoutcontrolheaders",
       "weight": 1.0
     },
@@ -330160,7 +331296,7 @@
       "relation": "calls",
       "source": "proxy_handler_finish",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L554",
+      "source_location": "L533",
       "target": "proxy_statestore_finishworktoken",
       "weight": 1.0
     },
@@ -330172,7 +331308,7 @@
       "relation": "calls",
       "source": "proxy_handler_finish",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L555",
+      "source_location": "L534",
       "target": "proxy_handler_writeworkerror",
       "weight": 1.0
     },
@@ -330232,7 +331368,7 @@
       "relation": "calls",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L354",
+      "source_location": "L333",
       "target": "proxy_handler_requesterexecution",
       "weight": 1.0
     },
@@ -330244,7 +331380,7 @@
       "relation": "calls",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L355",
+      "source_location": "L334",
       "target": "proxy_handler_executerequester",
       "weight": 1.0
     },
@@ -330256,7 +331392,7 @@
       "relation": "calls",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L358",
+      "source_location": "L337",
       "target": "proxy_handler_authorizeingress",
       "weight": 1.0
     },
@@ -330268,7 +331404,7 @@
       "relation": "calls",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L362",
+      "source_location": "L341",
       "target": "proxy_handler_finish",
       "weight": 1.0
     },
@@ -330280,7 +331416,7 @@
       "relation": "calls",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L365",
+      "source_location": "L344",
       "target": "proxy_handler_checknativecatalog",
       "weight": 1.0
     },
@@ -330292,7 +331428,7 @@
       "relation": "calls",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L378",
+      "source_location": "L357",
       "target": "proxy_handler_execute",
       "weight": 1.0
     },
@@ -330304,7 +331440,7 @@
       "relation": "calls",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L382",
+      "source_location": "L361",
       "target": "proxy_handler_withoutcontrolheaders",
       "weight": 1.0
     },
@@ -330316,7 +331452,7 @@
       "relation": "calls",
       "source": "proxy_handler_servehttp",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L389",
+      "source_location": "L368",
       "target": "proxy_handler_allowedmethods",
       "weight": 1.0
     },
@@ -330328,7 +331464,7 @@
       "relation": "calls",
       "source": "proxy_handler_withoutcontrolheaders",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L575",
+      "source_location": "L554",
       "target": "internal_proxy_ingress_ingresstrailercontext",
       "weight": 1.0
     },
@@ -330340,7 +331476,7 @@
       "relation": "calls",
       "source": "proxy_handler_withoutcontrolheaders",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L576",
+      "source_location": "L555",
       "target": "internal_proxy_ingress_stripingressheaders",
       "weight": 1.0
     },
@@ -332114,9 +333250,21 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "runtime_sleepserver_manager",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L70",
+      "target": "internal_runtime_owned_socket_client_withownedsockets",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "runtime_systemdconfig_prepareworkloads",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L450",
+      "source_location": "L454",
       "target": "internal_runtime_gpu_identity_profilegpuuuid",
       "weight": 1.0
     },
@@ -332128,7 +333276,7 @@
       "relation": "calls",
       "source": "runtime_systemdconfig_prepareworkloads",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L461",
+      "source_location": "L465",
       "target": "runtime_systemdconfig_measurescapacity",
       "weight": 1.0
     },
@@ -332222,6 +333370,18 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "runtime_systemdmanager_fetchmodellist",
+      "source_file": "internal/runtime/native_model.go",
+      "source_location": "L291",
+      "target": "internal_runtime_owned_socket_client_sleeplaunch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "runtime_systemdmanager_gpudevice",
       "source_file": "internal/runtime/gpu_processes.go",
       "source_location": "L185",
@@ -332296,7 +333456,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_managercgroup",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L282",
+      "source_location": "L286",
       "target": "internal_runtime_cgroup_validatecgroup",
       "weight": 1.0
     },
@@ -332308,7 +333468,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_managercgroup",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L292",
+      "source_location": "L296",
       "target": "internal_runtime_owned_launch_ownedcgroup",
       "weight": 1.0
     },
@@ -332320,8 +333480,20 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_managercgroup",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L297",
+      "source_location": "L301",
       "target": "internal_runtime_errors_safeerror",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "runtime_systemdmanager_nativeready",
+      "source_file": "internal/runtime/native_model.go",
+      "source_location": "L271",
+      "target": "internal_runtime_owned_socket_client_sleeplaunch",
       "weight": 1.0
     },
     {
@@ -332392,7 +333564,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_readunitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L306",
+      "source_location": "L310",
       "target": "internal_runtime_errors_safeerror",
       "weight": 1.0
     },
@@ -332452,7 +333624,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_runsystemctl",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L383",
+      "source_location": "L387",
       "target": "internal_runtime_errors_safeerror",
       "weight": 1.0
     },
@@ -337330,10 +338502,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "854b672f146e3e10730270239a4c13740537bcb6a5b26a72d43acf72beedc0e9",
+    "content_sha256": "7c21017fe116c0ee8d225b231ebb85ad5469ea1cff1657ca53c4b9047378cef8",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "b19ec358df94b851a6bfca77823e390c02e51049cafb603ff1cd1b47cf85a8d2",
+    "source_sha256": "7bdf07b7cd232f9e4989368f447f0980fa121945b361700fd0b233cbcc1ddca5",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -338458,6 +339630,18 @@
       "norm_label": "systemdmanager",
       "source_file": "internal/runtime/owned_artifact_sandbox.go",
       "source_location": "L340"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_socket_client_go_runtime_systemdmanager",
+      "label": "SystemdManager",
+      "norm_label": "systemdmanager",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L81"
     },
     {
       "_callable": true,
@@ -340797,7 +341981,7 @@
       "label": "Config",
       "norm_label": "config",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L46"
+      "source_location": "L44"
     },
     {
       "_callable": true,
@@ -340933,7 +342117,7 @@
       "label": "finishRequest",
       "norm_label": "finishrequest",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L110"
+      "source_location": "L108"
     },
     {
       "_callable": true,
@@ -340957,7 +342141,7 @@
       "label": "Handler",
       "norm_label": "handler",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L83"
+      "source_location": "L81"
     },
     {
       "_callable": true,
@@ -341269,7 +342453,7 @@
       "label": "Route",
       "norm_label": "route",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L41"
+      "source_location": "L39"
     },
     {
       "_callable": true,
@@ -341309,7 +342493,7 @@
       },
       "norm_label": "statestore",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L34"
+      "source_location": "L32"
     },
     {
       "_callable": true,
@@ -342029,7 +343213,7 @@
       "label": "modelListPayload",
       "norm_label": "modellistpayload",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L316"
+      "source_location": "L324"
     },
     {
       "_callable": true,
@@ -342213,7 +343397,7 @@
       "label": "safeHTTPRequestError",
       "norm_label": "safehttprequesterror",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L413"
+      "source_location": "L417"
     },
     {
       "_callable": true,
@@ -342257,6 +343441,18 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "runtime_sleepserver",
+      "label": "sleepServer",
+      "norm_label": "sleepserver",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L22"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "runtime_slicememory",
       "label": "sliceMemory",
       "norm_label": "slicememory",
@@ -342274,6 +343470,18 @@
       "norm_label": "snapshot",
       "source_file": "internal/runtime/runtime.go",
       "source_location": "L15"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_socketrouter",
+      "label": "socketRouter",
+      "norm_label": "socketrouter",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L29"
     },
     {
       "_callable": true,
@@ -342321,7 +343529,7 @@
       "label": "systemdUnitState",
       "norm_label": "systemdunitstate",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L243"
+      "source_location": "L247"
     },
     {
       "_callable": true,
@@ -354441,7 +355649,7 @@
       "label": ".HasServingOptions()",
       "norm_label": ".hasservingoptions()",
       "source_file": "internal/control/serving_options.go",
-      "source_location": "L403"
+      "source_location": "L409"
     },
     {
       "_callable": true,
@@ -354585,6 +355793,17 @@
       "norm_label": ".hardened()",
       "source_file": "internal/control/native_model.go",
       "source_location": "L50"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "control_nativemodel_hassleepmode",
+      "label": ".HasSleepMode()",
+      "norm_label": ".hassleepmode()",
+      "source_file": "internal/control/serving_options.go",
+      "source_location": "L404"
     },
     {
       "_callable": true,
@@ -365276,7 +366495,7 @@
       "label": "CanonicalPath()",
       "norm_label": "canonicalpath()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L632"
+      "source_location": "L611"
     },
     {
       "_callable": true,
@@ -365331,7 +366550,7 @@
       "label": "isLoopbackHost()",
       "norm_label": "isloopbackhost()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L254"
+      "source_location": "L233"
     },
     {
       "_callable": true,
@@ -365342,7 +366561,7 @@
       "label": "isSafeMethod()",
       "norm_label": "issafemethod()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L636"
+      "source_location": "L615"
     },
     {
       "_callable": true,
@@ -365353,7 +366572,7 @@
       "label": "NewWithContext()",
       "norm_label": "newwithcontext()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L117"
+      "source_location": "L115"
     },
     {
       "_callable": true,
@@ -365364,7 +366583,7 @@
       "label": "readOnlyRouteSet()",
       "norm_label": "readonlyrouteset()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L271"
+      "source_location": "L250"
     },
     {
       "_callable": true,
@@ -365375,7 +366594,7 @@
       "label": "reservedTransportHeader()",
       "norm_label": "reservedtransportheader()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L343"
+      "source_location": "L322"
     },
     {
       "_callable": true,
@@ -365386,7 +366605,7 @@
       "label": "routeSet()",
       "norm_label": "routeset()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L614"
+      "source_location": "L593"
     },
     {
       "_callable": true,
@@ -365613,22 +366832,11 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
-      "id": "internal_proxy_proxy_upstreamtransport",
-      "label": "upstreamTransport()",
-      "norm_label": "upstreamtransport()",
-      "source_file": "internal/proxy/proxy.go",
-      "source_location": "L188"
-    },
-    {
-      "_callable": true,
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
       "id": "internal_proxy_proxy_validateconfig",
       "label": "validateConfig()",
       "norm_label": "validateconfig()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L206"
+      "source_location": "L185"
     },
     {
       "_callable": true,
@@ -365639,7 +366847,7 @@
       "label": "validateConfiguredHeaderNames()",
       "norm_label": "validateconfiguredheadernames()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L262"
+      "source_location": "L241"
     },
     {
       "_callable": true,
@@ -365650,7 +366858,7 @@
       "label": "validateDistinctControlHeaders()",
       "norm_label": "validatedistinctcontrolheaders()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L315"
+      "source_location": "L294"
     },
     {
       "_callable": true,
@@ -365661,7 +366869,7 @@
       "label": "validateRouteCollisions()",
       "norm_label": "validateroutecollisions()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L284"
+      "source_location": "L263"
     },
     {
       "_callable": true,
@@ -365672,7 +366880,7 @@
       "label": "validHeaderName()",
       "norm_label": "validheadername()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L302"
+      "source_location": "L281"
     },
     {
       "_callable": true,
@@ -365683,7 +366891,7 @@
       "label": "writeError()",
       "norm_label": "writeerror()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L640"
+      "source_location": "L619"
     },
     {
       "_callable": true,
@@ -366438,6 +367646,50 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_proxy_sleep_socket_test_sleephandler",
+      "label": "sleepHandler()",
+      "norm_label": "sleephandler()",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L41"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_sleep_socket_test_sleepnative",
+      "label": "sleepNative()",
+      "norm_label": "sleepnative()",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L21"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_sleep_socket_test_testnativeproxyreachesalaunchwithsleepmodethroughitssocket",
+      "label": "TestNativeProxyReachesALaunchWithSleepModeThroughItsSocket()",
+      "norm_label": "testnativeproxyreachesalaunchwithsleepmodethroughitssocket()",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L48"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_sleep_socket_test_testnativeproxywithsleepmodeneedsthesocket",
+      "label": "TestNativeProxyWithSleepModeNeedsTheSocket()",
+      "norm_label": "testnativeproxywithsleepmodeneedsthesocket()",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L78"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_proxy_tool_qualification_test_checkcolorturn",
       "label": "checkColorTurn()",
       "norm_label": "checkcolorturn()",
@@ -366696,6 +367948,28 @@
       "norm_label": "testupstreamkeytransportreplacesclientauthorization()",
       "source_file": "internal/proxy/upstream_key_test.go",
       "source_location": "L38"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_upstream_transport_directtransport",
+      "label": "directTransport()",
+      "norm_label": "directtransport()",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L38"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_upstream_transport_upstreamtransport",
+      "label": "upstreamTransport()",
+      "norm_label": "upstreamtransport()",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L20"
     },
     {
       "_callable": true,
@@ -372657,7 +373931,7 @@
       "label": "checkModelEntryFields()",
       "norm_label": "checkmodelentryfields()",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L357"
+      "source_location": "L365"
     },
     {
       "_callable": true,
@@ -372679,7 +373953,7 @@
       "label": "decodeModelList()",
       "norm_label": "decodemodellist()",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L330"
+      "source_location": "L338"
     },
     {
       "_callable": true,
@@ -372712,7 +373986,7 @@
       "label": "modelObjectFields()",
       "norm_label": "modelobjectfields()",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L342"
+      "source_location": "L350"
     },
     {
       "_callable": true,
@@ -372899,7 +374173,7 @@
       "label": "verifyModelList()",
       "norm_label": "verifymodellist()",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L322"
+      "source_location": "L330"
     },
     {
       "_callable": true,
@@ -372932,7 +374206,7 @@
       "label": "verifyServerModelList()",
       "norm_label": "verifyservermodellist()",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L373"
+      "source_location": "L381"
     },
     {
       "_callable": true,
@@ -373791,6 +375065,72 @@
       "norm_label": "withsleep()",
       "source_file": "internal/runtime/owned_sleep_test.go",
       "source_location": "L69"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_socket_client_sleeplaunch",
+      "label": "sleepLaunch()",
+      "norm_label": "sleeplaunch()",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L22"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_socket_client_test_newsleepserver",
+      "label": "newSleepServer()",
+      "norm_label": "newsleepserver()",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L28"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_socket_client_test_testsleepingmodelisnotready",
+      "label": "TestSleepingModelIsNotReady()",
+      "norm_label": "testsleepingmodelisnotready()",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L95"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_socket_client_test_testsleeplaunchisreadythroughitssocket",
+      "label": "TestSleepLaunchIsReadyThroughItsSocket()",
+      "norm_label": "testsleeplaunchisreadythroughitssocket()",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L77"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_socket_client_test_testsocketrouteisonlyforalaunchwithsleepmode",
+      "label": "TestSocketRouteIsOnlyForALaunchWithSleepMode()",
+      "norm_label": "testsocketrouteisonlyforalaunchwithsleepmode()",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L122"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_socket_client_withownedsockets",
+      "label": "withOwnedSockets()",
+      "norm_label": "withownedsockets()",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L51"
     },
     {
       "_callable": true,
@@ -375429,7 +376769,7 @@
       "label": "UnitError()",
       "norm_label": "uniterror()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L196"
+      "source_location": "L200"
     },
     {
       "_callable": true,
@@ -396890,7 +398230,7 @@
       "label": ".allowedMethods()",
       "norm_label": ".allowedmethods()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L398"
+      "source_location": "L377"
     },
     {
       "_callable": true,
@@ -397011,7 +398351,7 @@
       "label": ".execute()",
       "norm_label": ".execute()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L415"
+      "source_location": "L394"
     },
     {
       "_callable": true,
@@ -397044,7 +398384,7 @@
       "label": ".executeRegistered()",
       "norm_label": ".executeregistered()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L461"
+      "source_location": "L440"
     },
     {
       "_callable": true,
@@ -397066,7 +398406,7 @@
       "label": ".executeUser()",
       "norm_label": ".executeuser()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L507"
+      "source_location": "L486"
     },
     {
       "_callable": true,
@@ -397077,7 +398417,7 @@
       "label": ".finish()",
       "norm_label": ".finish()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L540"
+      "source_location": "L519"
     },
     {
       "_callable": true,
@@ -397121,7 +398461,7 @@
       "label": ".readFence()",
       "norm_label": ".readfence()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L561"
+      "source_location": "L540"
     },
     {
       "_callable": true,
@@ -397165,7 +398505,7 @@
       "label": ".ServeHTTP()",
       "norm_label": ".servehttp()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L353"
+      "source_location": "L332"
     },
     {
       "_callable": true,
@@ -397187,7 +398527,7 @@
       "label": ".withoutControlHeaders()",
       "norm_label": ".withoutcontrolheaders()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L571"
+      "source_location": "L550"
     },
     {
       "_callable": true,
@@ -397198,7 +398538,7 @@
       "label": ".writeWorkError()",
       "norm_label": ".writeworkerror()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L589"
+      "source_location": "L568"
     },
     {
       "_callable": true,
@@ -399453,7 +400793,7 @@
       "label": ".Error()",
       "norm_label": ".error()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L417"
+      "source_location": "L421"
     },
     {
       "_callable": true,
@@ -399464,7 +400804,7 @@
       "label": ".Unwrap()",
       "norm_label": ".unwrap()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L435"
+      "source_location": "L439"
     },
     {
       "_callable": true,
@@ -399581,11 +400921,33 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "runtime_sleepserver_manager",
+      "label": ".manager()",
+      "norm_label": ".manager()",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L67"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "runtime_snapshot_anyactive",
       "label": ".AnyActive()",
       "norm_label": ".anyactive()",
       "source_file": "internal/runtime/runtime.go",
       "source_location": "L19"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "runtime_socketrouter_roundtrip",
+      "label": ".RoundTrip()",
+      "norm_label": ".roundtrip()",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L34"
     },
     {
       "_callable": true,
@@ -399618,7 +400980,7 @@
       "label": ".measuresCapacity()",
       "norm_label": ".measurescapacity()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L467"
+      "source_location": "L471"
     },
     {
       "_callable": true,
@@ -399629,7 +400991,7 @@
       "label": ".prepareWorkloads()",
       "norm_label": ".prepareworkloads()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L437"
+      "source_location": "L441"
     },
     {
       "_callable": true,
@@ -399669,6 +401031,17 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "runtime_systemdmanager_checkawake",
+      "label": ".checkAwake()",
+      "norm_label": ".checkawake()",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L81"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "runtime_systemdmanager_checkgpufree",
       "label": ".CheckGPUFree()",
       "norm_label": ".checkgpufree()",
@@ -399695,7 +401068,7 @@
       "label": ".checkHTTPResponse()",
       "norm_label": ".checkhttpresponse()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L396"
+      "source_location": "L400"
     },
     {
       "_callable": true,
@@ -399882,7 +401255,7 @@
       "label": ".fetchModelList()",
       "norm_label": ".fetchmodellist()",
       "source_file": "internal/runtime/native_model.go",
-      "source_location": "L278"
+      "source_location": "L283"
     },
     {
       "_callable": true,
@@ -399915,7 +401288,7 @@
       "label": ".getHealthy()",
       "norm_label": ".gethealthy()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L388"
+      "source_location": "L392"
     },
     {
       "_callable": true,
@@ -400080,7 +401453,7 @@
       "label": ".managerCgroup()",
       "norm_label": ".managercgroup()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L274"
+      "source_location": "L278"
     },
     {
       "_callable": true,
@@ -400289,7 +401662,7 @@
       "label": ".prepareProfileStart()",
       "norm_label": ".prepareprofilestart()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L179"
+      "source_location": "L183"
     },
     {
       "_callable": true,
@@ -400300,7 +401673,7 @@
       "label": ".prepareStart()",
       "norm_label": ".preparestart()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L363"
+      "source_location": "L367"
     },
     {
       "_callable": true,
@@ -400311,7 +401684,7 @@
       "label": ".profileForUnit()",
       "norm_label": ".profileforunit()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L250"
+      "source_location": "L254"
     },
     {
       "_callable": true,
@@ -400399,7 +401772,7 @@
       "label": ".readUnitState()",
       "norm_label": ".readunitstate()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L302"
+      "source_location": "L306"
     },
     {
       "_callable": true,
@@ -400465,7 +401838,7 @@
       "label": ".releasedUnit()",
       "norm_label": ".releasedunit()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L220"
+      "source_location": "L224"
     },
     {
       "_callable": true,
@@ -400509,7 +401882,7 @@
       "label": ".requireStopped()",
       "norm_label": ".requirestopped()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L325"
+      "source_location": "L329"
     },
     {
       "_callable": true,
@@ -400531,7 +401904,7 @@
       "label": ".resetStoppedFailure()",
       "norm_label": ".resetstoppedfailure()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L347"
+      "source_location": "L351"
     },
     {
       "_callable": true,
@@ -400575,7 +401948,7 @@
       "label": ".runSystemctl()",
       "norm_label": ".runsystemctl()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L380"
+      "source_location": "L384"
     },
     {
       "_callable": true,
@@ -400641,7 +402014,7 @@
       "label": ".Start()",
       "norm_label": ".start()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L135"
+      "source_location": "L139"
     },
     {
       "_callable": true,
@@ -400685,7 +402058,7 @@
       "label": ".StopForRecovery()",
       "norm_label": ".stopforrecovery()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L201"
+      "source_location": "L205"
     },
     {
       "_callable": true,
@@ -400707,7 +402080,7 @@
       "label": ".stopUnit()",
       "norm_label": ".stopunit()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L373"
+      "source_location": "L377"
     },
     {
       "_callable": true,
@@ -400817,7 +402190,7 @@
       "label": ".unitState()",
       "norm_label": ".unitstate()",
       "source_file": "internal/runtime/systemd.go",
-      "source_location": "L259"
+      "source_location": "L263"
     },
     {
       "_callable": true,
@@ -412144,6 +413517,36 @@
     },
     {
       "_go_fields": {
+        "runtime_sleepserver": {
+          "binding": "github.com/mickey-kras/llm-workload-supervisor/internal/control.NativeModel"
+        }
+      },
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_socket_client_test",
+      "label": "owned_socket_client_test.go",
+      "norm_label": "owned_socket_client_test.go",
+      "source_file": "internal/runtime/owned_socket_client_test.go",
+      "source_location": "L1"
+    },
+    {
+      "_go_fields": {
+        "runtime_socketrouter": {
+          "direct": "net/http.RoundTripper"
+        }
+      },
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_socket_client",
+      "label": "owned_socket_client.go",
+      "norm_label": "owned_socket_client.go",
+      "source_file": "internal/runtime/owned_socket_client.go",
+      "source_location": "L1"
+    },
+    {
+      "_go_fields": {
         "runtime_systemdconfig": {
           "Catalog": "github.com/mickey-kras/llm-workload-supervisor/internal/control.Catalog",
           "HealthTimeout": "time.Duration",
@@ -418397,6 +419800,16 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_proxy_sleep_socket_test",
+      "label": "sleep_socket_test.go",
+      "norm_label": "sleep_socket_test.go",
+      "source_file": "internal/proxy/sleep_socket_test.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_proxy_tool_turns_test_go_contractfixture",
       "label": "contractFixture",
       "norm_label": "contractfixture",
@@ -418422,6 +419835,26 @@
       "norm_label": "upstream_key_test.go",
       "source_file": "internal/proxy/upstream_key_test.go",
       "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_upstream_transport",
+      "label": "upstream_transport.go",
+      "norm_label": "upstream_transport.go",
+      "source_file": "internal/proxy/upstream_transport.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_proxy_upstream_transport_go_config",
+      "label": "Config",
+      "norm_label": "config",
+      "source_file": "",
+      "source_location": ""
     },
     {
       "_origin": "ast",
@@ -419292,6 +420725,16 @@
       "norm_label": "owned_socket.go",
       "source_file": "internal/runtime/owned_socket.go",
       "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_runtime_owned_socket_client_test_go_systemdmanager",
+      "label": "SystemdManager",
+      "norm_label": "systemdmanager",
+      "source_file": "",
+      "source_location": ""
     },
     {
       "_origin": "ast",
@@ -422611,7 +424054,7 @@
       "label": ".AcquireUserExecution()",
       "norm_label": ".acquireuserexecution()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L35"
+      "source_location": "L33"
     },
     {
       "_origin": "ast",
@@ -422621,7 +424064,7 @@
       "label": ".AdmitWorkToken()",
       "norm_label": ".admitworktoken()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L37"
+      "source_location": "L35"
     },
     {
       "_origin": "ast",
@@ -422631,7 +424074,7 @@
       "label": ".FinishWorkToken()",
       "norm_label": ".finishworktoken()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L38"
+      "source_location": "L36"
     },
     {
       "_origin": "ast",
@@ -422641,7 +424084,7 @@
       "label": ".State()",
       "norm_label": ".state()",
       "source_file": "internal/proxy/proxy.go",
-      "source_location": "L36"
+      "source_location": "L34"
     },
     {
       "_origin": "ast",
