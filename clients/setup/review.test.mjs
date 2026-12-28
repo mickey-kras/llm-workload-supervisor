@@ -60,6 +60,9 @@ test('a llama-server launch needs catalog version 9 and is not a removed runtime
     const view = {nativeModel: {runtime: 'vllm', owned: {artifactSandbox: true, modelFiles: 'model.safetensors'}}};
     assert.equal(lowestCatalogVersion([view]), 8);
     assert.equal(lowestCatalogVersion([view, llama]), 9);
+    const sleep = {nativeModel: {runtime: 'vllm', owned: {artifactSandbox: true, serving: {version: 1, sleepMode: true}}}};
+    assert.equal(lowestCatalogVersion([llama, sleep]), 10);
+    assert.equal(lowestCatalogVersion([{nativeModel: {runtime: 'vllm', owned: {artifactSandbox: true, serving: {version: 1}}}}]), 7);
     assert.equal(removedRuntime(llama), false);
     assert.equal(removedRuntime({nativeModel: {runtime: 'llama.cpp', owned: {port: 8080}}}), true);
     assert.equal(removedRuntime({nativeModel: {runtime: 'llama.cpp'}}), true);

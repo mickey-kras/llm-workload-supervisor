@@ -141,6 +141,15 @@ func renderVLLMExecStart(n control.NativeModel, executable string, hardened bool
 	if serving := o.Serving.Args(); len(serving) > 0 {
 		execStart += " " + strings.Join(serving, " ")
 	}
+	if o.Serving.SleepMode {
+		// vLLM then opens no TCP port. The address of the launch stays its
+		// name for the clients of the supervisor.
+		socket, err := OwnedSocketPath(n)
+		if err != nil {
+			return "", fmt.Errorf(ownedRenderErrorFormat, ErrOwnedRender, err)
+		}
+		execStart += " " + control.FlagUDS + " " + socket
+	}
 	return execStart, nil
 }
 

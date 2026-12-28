@@ -391,6 +391,10 @@ func (n NativeModel) validateOwned() error {
 			return err
 		}
 	}
+	if o.Serving.SleepMode && !o.ArtifactSandbox {
+		// The socket is in the runtime directory that the sandbox makes.
+		return errors.New("owned sleep mode needs the artifact sandbox")
+	}
 	return n.validateOwnedBinding()
 }
 

@@ -349,20 +349,36 @@ type serverFlags struct {
 	// gpuMemoryPercent is an explicit --gpu-memory-utilization in percent;
 	// 0 when the launch does not set it.
 	gpuMemoryPercent uint32
+	// socket is the Unix socket of a launch with sleep mode, or empty. The
+	// parser then requires --enable-sleep-mode and --uds with this path.
+	// Without it, the parser refuses both options.
+	socket string
 }
 
 func parseServerCommand(args []string, runtimeName string) (serverFlags, error) {
-	return parseServerCommandWith(args, runtimeName, false)
+	return parseServerCommandWith(args, runtimeName, serverFlags{})
 }
 
 // parseModelServerCommand parses the launch of n. Only an owned launch with
 // an untested parser selection can name a parser that has no test.
 func parseModelServerCommand(args []string, n control.NativeModel) (serverFlags, error) {
-	return parseServerCommandWith(args, n.Runtime, n.Owned != nil && n.Owned.Serving.UntestedParsers)
+	expected := serverFlags{}
+	if n.Owned != nil {
+		expected.untestedParsers = n.Owned.Serving.UntestedParsers
+		if n.Owned.Serving.SleepMode {
+			socket, err := OwnedSocketPath(n)
+			if err != nil {
+				return expected, err
+			}
+			expected.socket = socket
+		}
+	}
+	return parseServerCommandWith(args, n.Runtime, expected)
 }
 
-func parseServerCommandWith(args []string, runtimeName string, untestedParsers bool) (serverFlags, error) {
-	flags := serverFlags{untestedParsers: untestedParsers}
+// parseServerCommandWith parses the command with the selections that the
+// record of the launch permits: untested parsers and the sleep mode socket.
+func parseServerCommandWith(args []string, runtimeName string, flags serverFlags) (serverFlags, error) {
 	if runtimeName != "vllm" || filepath.Base(args[0]) != "vllm" || len(args) < 3 || args[1] != "serve" {
 		return flags, ErrLaunchUnsupported
 	}
@@ -381,6 +397,8 @@ func (f *serverFlags) parserAllowed(name string, tested func(string) bool) bool 
 
 func (f *serverFlags) applySwitchFlag(key string) bool {
 	switch key {
+	case control.FlagEnableSleepMode:
+		return f.socket != ""
 	case control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching, control.FlagEnableChunkedPrefill, control.FlagEnableAutoToolChoice:
 		return true
 	}
@@ -408,16 +426,24 @@ func (f *serverFlags) parse(args []string) (serverFlags, error) {
 			return *f, fmt.Errorf("%w: unsupported option or value %s", err, diagnosticServerFlag(key))
 		}
 	}
+	return *f, f.checkTogether(seen)
+}
+
+// checkTogether applies the rules between the options of one command.
+func (f *serverFlags) checkTogether(seen map[string]bool) error {
 	if seen[control.FlagEnablePrefixCaching] && seen[control.FlagNoPrefixCaching] {
-		return *f, fmt.Errorf("%w: conflicting options %s and %s", ErrLaunchUnsupported, control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching)
+		return fmt.Errorf("%w: conflicting options %s and %s", ErrLaunchUnsupported, control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching)
 	}
 	if seen[control.FlagToolCallParser] && !f.untestedParsers && !control.ToolCallParserPairs(f.toolCallParser, f.reasoningParser) {
-		return *f, fmt.Errorf("%w: the tool call parser and the reasoning parser belong to different models", ErrLaunchUnsupported)
+		return fmt.Errorf("%w: the tool call parser and the reasoning parser belong to different models", ErrLaunchUnsupported)
+	}
+	if f.socket != "" && !(seen[control.FlagEnableSleepMode] && seen[control.FlagUDS]) {
+		return fmt.Errorf("%w: a launch with sleep mode needs %s and %s", ErrLaunchChanged, control.FlagEnableSleepMode, control.FlagUDS)
 	}
 	if seen[control.FlagEnableAutoToolChoice] != seen[control.FlagToolCallParser] {
-		return *f, fmt.Errorf("%w: %s and %s must be set together", ErrLaunchUnsupported, control.FlagEnableAutoToolChoice, control.FlagToolCallParser)
+		return fmt.Errorf("%w: %s and %s must be set together", ErrLaunchUnsupported, control.FlagEnableAutoToolChoice, control.FlagToolCallParser)
 	}
-	return *f, nil
+	return nil
 }
 
 func diagnosticServerFlag(key string) string {
@@ -425,7 +451,8 @@ func diagnosticServerFlag(key string) string {
 	case "--host", "--port", flagServedModelName, flagMaxModelLen, flagLoadFormat, flagChatTemplate,
 		control.FlagGPUMemoryUtilization, control.FlagKVCacheDType, control.FlagEnablePrefixCaching, control.FlagNoPrefixCaching,
 		control.FlagPrefixCachingHash, control.FlagEnableChunkedPrefill, control.FlagMaxNumSeqs, control.FlagMaxNumBatchedTokens,
-		control.FlagTokenizerMode, control.FlagEnableAutoToolChoice, control.FlagToolCallParser, control.FlagReasoningParser:
+		control.FlagTokenizerMode, control.FlagEnableAutoToolChoice, control.FlagToolCallParser, control.FlagReasoningParser,
+		control.FlagEnableSleepMode, control.FlagUDS:
 		return key
 	}
 	return "(unqualified option)"
@@ -453,6 +480,10 @@ func (f *serverFlags) apply(key, value string) error {
 			return ErrLaunchUnsupported
 		}
 		f.chatTemplate = value
+	case control.FlagUDS:
+		if f.socket == "" || value != f.socket {
+			return ErrLaunchUnsupported
+		}
 	default:
 		return f.applyServing(key, value)
 	}

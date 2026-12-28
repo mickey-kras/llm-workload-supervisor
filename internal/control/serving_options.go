@@ -40,7 +40,22 @@ const (
 	// FlagReasoningParser selects the built-in vLLM parser that moves the
 	// reasoning of a model out of the answer text.
 	FlagReasoningParser = "--reasoning-parser"
+	// FlagEnableSleepMode lets vLLM move the weights from the GPU to host
+	// memory and back. It is verified against vLLM 0.36.0rc1.
+	FlagEnableSleepMode = "--enable-sleep-mode"
+	// FlagUDS makes vLLM listen on a Unix socket and on no TCP port.
+	FlagUDS = "--uds"
 )
+
+// SleepModeEnvironment is the vLLM setting that opens the sleep and wake
+// routes. vLLM serves these routes, and other routes of its development
+// mode, without the API key. A launch with sleep mode therefore listens
+// only on a Unix socket in the private runtime directory of its unit.
+const SleepModeEnvironment = "VLLM_SERVER_DEV_MODE"
+
+// ErrSleepRequiresV10 rejects sleep mode in a catalog version that predates
+// it.
+var ErrSleepRequiresV10 = errors.New("vLLM sleep mode requires catalog version 10")
 
 // Bounds and defaults of the serving options. GPU memory utilization is a
 // whole percentage, so the rendered value is exact and a vLLM update cannot
@@ -169,6 +184,10 @@ type ServingOptions struct {
 	// with a real model. The owner then names both parsers, and setup
 	// derives none. The installed vLLM must list each name.
 	UntestedParsers bool `json:"untestedParsers,omitempty"`
+	// SleepMode starts vLLM with sleep mode on a Unix socket. The
+	// supervisor can then move the weights to host memory when a different
+	// workload needs the GPU, which is faster than a stop and a new start.
+	SleepMode bool `json:"sleepMode,omitempty"`
 }
 
 // UnmarshalJSON decodes the serving options strictly in every decoder and
@@ -352,6 +371,9 @@ func (s ServingOptions) Args() []string {
 	if s.ReasoningParser != "" {
 		args = append(args, FlagReasoningParser, s.ReasoningParser)
 	}
+	if s.SleepMode {
+		args = append(args, FlagEnableSleepMode)
+	}
 	return args
 }
 
@@ -369,6 +391,12 @@ func GPUReservationMiB(percent uint32, totalMiB uint64) uint64 {
 // mirrors it in clients/setup/review.mjs.
 func (p WorkloadProfile) HasServingOptions() bool {
 	return p.NativeModel != nil && p.NativeModel.Owned != nil && !p.NativeModel.Owned.Serving.IsZero()
+}
+
+// HasSleepMode reports whether the owned inference unit starts vLLM with
+// sleep mode. The setup client mirrors it in clients/setup/review.mjs.
+func (p WorkloadProfile) HasSleepMode() bool {
+	return p.HasServingOptions() && p.NativeModel.Owned.Serving.SleepMode
 }
 
 // HasServingOptions reports whether any owned launch carries serving options.

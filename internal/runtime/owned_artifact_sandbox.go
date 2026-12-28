@@ -38,7 +38,18 @@ func sandboxEnvironmentNames(kernelCacheDirs bool) []string {
 	return names
 }
 
+// ownedArtifactSandbox renders the sandbox block of an owned launch. For a
+// launch with sleep mode, the block ends with the vLLM setting that opens
+// the sleep and wake routes.
 func ownedArtifactSandbox(n control.NativeModel) (string, error) {
+	block, err := artifactSandboxDirectives(n)
+	if err != nil || !n.Owned.Serving.SleepMode {
+		return block, err
+	}
+	return block + "Environment=" + control.SleepModeEnvironment + "=1\n", nil
+}
+
+func artifactSandboxDirectives(n control.NativeModel) (string, error) {
 	model := n.Owned.ModelPath
 	if !n.Hardened() || !validSandboxPath(model) || filepath.Dir(n.ChatTemplate) != n.Owned.TemplateDirectory() {
 		return "", fmt.Errorf("%w: the artifact sandbox requires a local model directory with its pinned chat template", ErrLaunchUnsupported)
@@ -214,7 +225,17 @@ func (u *parsedLaunchUnit) recordOwnedArtifactSandbox(n control.NativeModel) err
 		u.loadedProperties[key] = value
 	}
 	u.modelView = view
-	return u.recordSandboxEnvironment(writable, cache, n.Owned.KernelCacheDirs)
+	if err := u.recordSandboxEnvironment(writable, cache, n.Owned.KernelCacheDirs); err != nil {
+		return err
+	}
+	if !n.Owned.Serving.SleepMode {
+		return nil
+	}
+	if _, found := u.environmentValues[control.SleepModeEnvironment]; found {
+		return environmentError(control.SleepModeEnvironment, "overrides the generated sleep mode setting")
+	}
+	u.environmentValues[control.SleepModeEnvironment] = "1"
+	return nil
 }
 
 // trustedSandboxModel resolves the model directory of n and requires the
