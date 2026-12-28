@@ -104,6 +104,8 @@ export function checkServing(serving) {
         return 'Maximum concurrent sequences must be 1 to 64.';
     if (serving.maxNumBatchedTokens !== undefined && (serving.maxNumBatchedTokens < 256 || serving.maxNumBatchedTokens > 65536))
         return 'Chunked prefill budget must be 256 to 65536 tokens.';
+    if (serving.kvCacheDType !== undefined && serving.kvCacheDType !== 'auto' && serving.kvCacheDType !== 'fp8')
+        return 'KV cache dtype must be auto or fp8.';
     if (serving.tokenizerMode !== undefined && serving.tokenizerMode !== 'hf')
         return 'Tokenizer mode must be hf or unset.';
     if (serving.untestedParsers) return checkUntestedParsers(serving);
@@ -134,12 +136,11 @@ export class ServingOptionsForm {
         this.error.add_css_class('setup-notice');
         this.rows = new Map();
         for (const field of servingFields) this.addRow(Adw, field);
-        // The KV cache dtype stays auto: fp8 needs a qualification run for
-        // the model and the GPU (#453), and no qualification evidence
-        // exists yet. The row stays visible, so the operator sees the pin.
+        // fp8 stores more context in the same memory. The backend allows it
+        // only for a model architecture that passed a run with it.
         this.dtype = new Adw.EntryRow({title: 'KV cache dtype', text: this.stored.kvCacheDType || 'auto'});
-        this.dtype.editable = false;
-        this.dtypeNote = new Gtk.Label({label: 'fp8 needs a qualification run for this model and GPU (#453). Until that run exists, the launch pins auto.', wrap: true, xalign: 0});
+        this.dtype.connect('changed', () => { if (!this.syncing) this.changed?.(); });
+        this.dtypeNote = new Gtk.Label({label: 'fp8 holds more context in the same GPU memory. Setup accepts it only for a model that passed a test with it: Qwen4 MoE.', wrap: true, xalign: 0});
         this.dtypeNote.add_css_class('dim-label');
         this.prefixCaching = wrappedCheckButton(Gtk, 'Disable prefix caching (diagnosis only)', {active: Boolean(initial?.disablePrefixCaching)});
         this.prefixCaching.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
@@ -247,6 +248,8 @@ export class ServingOptionsForm {
         const serving = {...this.stored, version: 1};
         const invalid = this.readFields(serving);
         if (invalid) return quiet ? invalid : this.fail(invalid.error);
+        const dtype = (this.dtype.text ?? '').trim();
+        if (dtype === '' || dtype === 'auto') delete serving.kvCacheDType; else serving.kvCacheDType = dtype;
         if (this.prefixCaching.active) serving.disablePrefixCaching = true; else delete serving.disablePrefixCaching;
         if (this.tokenizerMode.active) serving.tokenizerMode = 'hf'; else delete serving.tokenizerMode;
         this.readParsers(serving);

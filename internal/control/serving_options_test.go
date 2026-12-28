@@ -121,7 +121,8 @@ func TestServingOptionsBounds(t *testing.T) {
 		{"batched at maximum", ServingOptions{Version: 1, MaxNumBatchedTokens: MaxBatchedTokens}, true},
 		{"batched above", ServingOptions{Version: 1, MaxNumBatchedTokens: MaxBatchedTokens + 1}, false},
 		{"dtype auto", ServingOptions{Version: 1, KVCacheDType: "auto"}, true},
-		{"dtype fp8 unqualified", ServingOptions{Version: 1, KVCacheDType: "fp8"}, false},
+		{"dtype fp8", ServingOptions{Version: 1, KVCacheDType: "fp8"}, true},
+		{"dtype fp8 variant", ServingOptions{Version: 1, KVCacheDType: "fp8_e4m3"}, false},
 		{"dtype other", ServingOptions{Version: 1, KVCacheDType: "bfloat16"}, false},
 		{"tokenizer mode hf", ServingOptions{Version: 1, TokenizerMode: TokenizerModeHF}, true},
 		{"tokenizer mode auto", ServingOptions{Version: 1, TokenizerMode: "auto"}, false},
@@ -143,8 +144,11 @@ func TestServingOptionsBounds(t *testing.T) {
 			t.Fatalf("%s: Validate = %v, want ok %v", tc.name, err, tc.ok)
 		}
 	}
-	if err := ValidKVCacheDType("fp8"); err == nil || !strings.Contains(err.Error(), "#453") {
-		t.Fatalf("fp8 refusal = %v, want qualification reason", err)
+	if got := strings.Join((ServingOptions{Version: 1, KVCacheDType: "fp8"}).Args(), " "); !strings.Contains(got, "--kv-cache-dtype fp8 ") {
+		t.Fatalf("fp8 args = %s", got)
+	}
+	if !KVCacheFP8Tested("Qwen4MoeForConditionalGeneration") || KVCacheFP8Tested("Qwen3_5ForConditionalGeneration") || KVCacheFP8Tested("") {
+		t.Fatal("the fp8 KV cache is for the Qwen4 MoE architecture only")
 	}
 }
 

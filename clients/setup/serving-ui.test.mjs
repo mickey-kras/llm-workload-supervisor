@@ -141,6 +141,22 @@ test('the tokenizer mode check box sets hf and clearing it removes the field', (
     assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1}));
 });
 
+test('the KV cache dtype is auto or fp8', () => {
+    const {form} = formFixture({version: 1});
+    assert.equal(form.dtype.text, 'auto');
+    assert.equal(form.value(true).kvCacheDType, undefined);
+    form.dtype.text = ' fp8 ';
+    assert.equal(form.value(true).kvCacheDType, 'fp8');
+    form.dtype.text = 'fp8_e4m3';
+    assert.match(form.value().error, /KV cache dtype must be auto or fp8/);
+    form.dtype.text = '';
+    assert.equal(form.value(true).kvCacheDType, undefined);
+    form.sync({version: 1, kvCacheDType: 'fp8'});
+    assert.equal(form.dtype.text, 'fp8');
+    assert.equal(form.value(true).kvCacheDType, 'fp8');
+    assert.match(unitServing.servingSummary({nativeModel: {owned: {serving: {version: 1, kvCacheDType: 'fp8'}}}}), /KV cache fp8/);
+});
+
 test('an untested parser selection stays as the owner wrote it and shows as untested', () => {
     const untested = {version: 1, untestedParsers: true, toolCallParser: 'hermes', reasoningParser: 'deepseek_r1'};
     const plain = value => JSON.parse(JSON.stringify(value));
@@ -256,7 +272,6 @@ test('pinning the defaults on a managed draft reaches validate at catalog v6', a
     ui.by('Pin the KV cache and batching defaults').active = true;
     assert.equal(ui.by('GPU memory utilization').text, '0.90');
     assert.equal(ui.by('KV cache dtype').text, 'auto');
-    assert.equal(ui.by('KV cache dtype').editable, false);
     const request = await review(ui);
     assert.equal(request.catalog.version, 6);
     assert.deepEqual(request.catalog.profiles[0].nativeModel.owned.serving, {version: 1});
