@@ -121,6 +121,9 @@ test('llama.cpp: Check again checks the executable of a workload, not its addres
     const ui = await launch({profiles: [gguf], deferAction: 'unused', responses: {probe: installed({port: 8013, modelPath: '/models/gguf'}), 'render-owned': ownedProfile}});
     await ui.click('Settings for llama.cpp'); await ui.click('View details'); await ui.click('Check again');
     assert.deepEqual(JSON.parse(ui.calls.find(call => call.argv[1] === 'probe').input), {app: 'llama.cpp', reference: executable, referenceKind: 'application'});
+    // The address and the launch of the workload are not overrides.
+    assert.equal(ui.widgets.some(widget => ui.visible(widget) && widget.label?.includes?.('Open Change installation… to correct the saved address')), false);
+    assert.equal(ui.visible(ui.by('Configuration needs attention')), false);
     // The check keeps the launch of the workload.
     await ui.click('Back'); await ui.click('Advanced settings'); await ui.click('Launch details');
     assert.equal(ui.by('Launch port').text, '8013');
