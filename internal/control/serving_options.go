@@ -208,16 +208,20 @@ func (s ServingOptions) Validate() error {
 	if s.TokenizerMode != "" && s.TokenizerMode != TokenizerModeHF {
 		return errors.New("tokenizer mode must be hf or unset")
 	}
+	return s.validateParsers()
+}
+
+// Setup derives the reasoning parser from the model, so a draft can name
+// the tool call parser alone. The launch grammar needs the pair.
+func (s ServingOptions) validateParsers() error {
 	if s.ToolCallParser != "" && !ValidToolCallParser(s.ToolCallParser) {
 		return errors.New("tool call parser must be a tested built-in parser or unset")
 	}
-	// Setup derives the reasoning parser from the model, so a draft can
-	// name the tool call parser alone. The launch grammar needs the pair.
-	if s.ToolCallParser != "" && s.ReasoningParser != "" && !ToolCallParserPairs(s.ToolCallParser, s.ReasoningParser) {
-		return errors.New("the tool call parser and the reasoning parser belong to different models")
-	}
 	if s.ReasoningParser != "" && !ValidReasoningParser(s.ReasoningParser) {
 		return errors.New("reasoning parser must be a tested built-in parser or unset")
+	}
+	if s.ToolCallParser != "" && s.ReasoningParser != "" && !ToolCallParserPairs(s.ToolCallParser, s.ReasoningParser) {
+		return errors.New("the tool call parser and the reasoning parser belong to different models")
 	}
 	return nil
 }
