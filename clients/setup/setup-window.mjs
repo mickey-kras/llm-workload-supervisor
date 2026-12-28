@@ -127,7 +127,7 @@ class SetupWindow {
         const removalOnly = removedRuntime(current);
         const parent = this.profileContainer(current);
         const group = createProfileEditor({current, Adw, Gtk, GLib, units: this.units, field: this.field, invalidate: this.invalidate,
-            applicationRuntime: this.profileApps.get(current.id), removalOnly,
+            applicationRuntime: this.profileApps.get(current.id), removalOnly, keepOrRemove: Boolean(current.nativeModel?.owned?.llama),
             onLabelEdit: label => this.editedLabels.set(current, label),
             onRemove: group => {
                 this.profiles.splice(this.profiles.indexOf(current), 1);
@@ -140,7 +140,7 @@ class SetupWindow {
     }
 
     profileContainer(profile) {
-        return removedRuntime(profile) ? this.draftRows : this.rows;
+        return removedRuntime(profile) || profile.nativeModel?.owned?.llama ? this.draftRows : this.rows;
     }
 
     setStep(next) {
