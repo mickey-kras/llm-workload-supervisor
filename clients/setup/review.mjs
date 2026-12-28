@@ -42,9 +42,11 @@ function hasServingOptions(profile) {
     return serving !== null && typeof serving === 'object' && Object.values(serving).some(Boolean);
 }
 
-// Mirror of draftsVersion in internal/setup/drafts.go: 3 with serving
-// options, 2 with resource limits, 1 otherwise.
+// Mirror of draftsVersion in internal/setup/drafts.go: 4 with a llama.cpp
+// draft that has a managed launch, 3 with serving options, 2 with resource limits, 1 otherwise.
 export function draftsVersion(drafts) {
+    if (drafts.some(draft => draft.app === 'llama.cpp' && draft.binding?.owned))
+        return 4;
     if (drafts.some(draft => draft.binding?.owned?.serving))
         return 3;
     return drafts.some(draft => draft.binding?.owned?.limits) ? 2 : 1;

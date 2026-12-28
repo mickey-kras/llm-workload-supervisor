@@ -153,6 +153,9 @@ func OwnedProfile(d Draft, managerCgroup, home string) (control.WorkloadProfile,
 	if d.Binding.Instance == "" {
 		return control.WorkloadProfile{}, nil, errors.New("owned drafts require an instance")
 	}
+	if d.App == control.RuntimeLlamaCpp {
+		return llamaOwnedProfile(d, managerCgroup, home)
+	}
 	owned := control.OwnedLaunch{
 		Executable:      d.Binding.Owned.Executable,
 		ModelPath:       d.Binding.Owned.ModelPath,
@@ -300,9 +303,12 @@ func deriveOwnedBackstops(request Request) (Request, error) {
 			continue
 		}
 		p.NativeModel.Owned.Conflicts = request.Catalog.OwnedConflictUnits(*p)
-		p.NativeModel.Owned.ArtifactSandbox = p.NativeModel.Owned.ArtifactSandbox || p.NativeModel.Hardened()
-		p.NativeModel.Owned.SandboxLauncher = p.NativeModel.Owned.ArtifactSandbox
-		deriveModelView(p.NativeModel)
+		if !p.HasLlama() {
+			// A llama-server launch has no sandbox yet.
+			p.NativeModel.Owned.ArtifactSandbox = p.NativeModel.Owned.ArtifactSandbox || p.NativeModel.Hardened()
+			p.NativeModel.Owned.SandboxLauncher = p.NativeModel.Owned.ArtifactSandbox
+			deriveModelView(p.NativeModel)
+		}
 		raw, err := gpuruntime.RenderOwnedUnit(*p)
 		if err != nil {
 			return request, err

@@ -51,6 +51,12 @@ func (n NativeModel) Hardened() bool {
 	return n.ChatTemplate != "" && n.ChatTemplateSHA256 != "" && n.EnvironmentFile != ""
 }
 
+// NeedsKeyFile reports a binding whose launch reads its API key from the
+// private key file: a hardened vLLM launch and each llama-server launch.
+func (n NativeModel) NeedsKeyFile() bool {
+	return n.Hardened() || (n.Runtime == RuntimeLlamaCpp && n.EnvironmentFile != "")
+}
+
 func (n NativeModel) validateHardening() error {
 	if n.ChatTemplate == "" && n.ChatTemplateSHA256 == "" && n.EnvironmentFile == "" {
 		return nil

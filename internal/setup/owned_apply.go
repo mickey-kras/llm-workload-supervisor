@@ -620,7 +620,7 @@ func chatTemplateChanged(p control.WorkloadProfile) bool {
 // ownedKeyMissing reports an owned vLLM binding whose key file does not
 // exist. A key file that exists but is not usable still blocks.
 func ownedKeyMissing(p control.WorkloadProfile) bool {
-	if p.NativeModel == nil || p.NativeModel.Owned == nil || !p.NativeModel.Hardened() {
+	if p.NativeModel == nil || p.NativeModel.Owned == nil || !p.NativeModel.NeedsKeyFile() {
 		return false
 	}
 	return gpuruntime.KeyFileMissing(p.NativeModel.EnvironmentFile)

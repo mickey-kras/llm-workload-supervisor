@@ -19,18 +19,24 @@ func pinOwnedFiles(p control.WorkloadProfile, home string, plan unitPlan) error 
 	if p.NativeModel.LaunchFile != filepath.Join(ownedUnitDirectory(home), p.Unit) {
 		return fmt.Errorf(ownedUnitErrorFormat, ErrOwnedLaunchFileOutsideHome, p.Unit)
 	}
-	if !p.NativeModel.Hardened() {
+	if !p.NativeModel.NeedsKeyFile() {
 		return nil
 	}
 	if p.NativeModel.EnvironmentFile != OwnedEnvironmentFile(home, p.ID) {
 		return fmt.Errorf(ownedUnitErrorFormat, ErrOwnedEnvironmentFileOutsideHome, p.Unit)
 	}
 	plan.keys[p.Unit] = p.NativeModel.EnvironmentFile
+	if plan.keyNames != nil {
+		plan.keyNames[p.Unit] = vllmkey.NameFor(p.NativeModel.Runtime)
+	}
 	return nil
 }
 
-// ensureOwnedKey creates the private key file of an owned vLLM unit before
-// the unit that names it is written. It keeps a usable key file.
+// ensureOwnedKey creates the private key file of an owned unit before the
+// unit that names it is written. It keeps a usable key file. The file sets
+// the variable of the runtime of the unit. A file that sets the variable of
+// a different runtime is not usable: remove the workload first, which
+// removes its key file.
 func ensureOwnedKey(plan unitPlan, name string) error {
 	path, ok := plan.keys[name]
 	if !ok {
@@ -38,7 +44,11 @@ func ensureOwnedKey(plan unitPlan, name string) error {
 	}
 	_, err := os.Lstat(path)
 	missing := errors.Is(err, os.ErrNotExist)
-	ensureErr := vllmkey.Ensure(path)
+	variable := plan.keyNames[name]
+	if variable == "" {
+		variable = vllmkey.Name
+	}
+	ensureErr := vllmkey.EnsureNamed(path, variable)
 	// A key file that this apply created is recorded even when a later step
 	// of Ensure failed, so the rollback removes it.
 	if _, err := os.Lstat(path); missing && err == nil && plan.createdKeys != nil {

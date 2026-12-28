@@ -56,6 +56,8 @@ type unitPlan struct {
 	// so a rollback removes only the key files that this apply created.
 	keys        map[string]string
 	createdKeys map[string]bool
+	// keyNames maps an owned unit to the variable of its key file.
+	keyNames map[string]string
 }
 
 func (p unitPlan) empty() bool {
@@ -146,7 +148,7 @@ func (b Backend) planOwnedUnits(req Request, accepted control.CatalogSnapshot, h
 	if err := rejectLegacyOwnedReplacement(accepted.Catalog, req.Catalog); err != nil {
 		return unitPlan{}, err
 	}
-	plan := unitPlan{Writes: map[string][]byte{}, proven: map[string]string{}, prior: map[string][]byte{}, absent: map[string]bool{}, written: map[string]bool{}, keys: map[string]string{}, createdKeys: map[string]bool{}}
+	plan := unitPlan{Writes: map[string][]byte{}, proven: map[string]string{}, prior: map[string][]byte{}, absent: map[string]bool{}, written: map[string]bool{}, keys: map[string]string{}, createdKeys: map[string]bool{}, keyNames: map[string]string{}}
 	entries, err := acceptedOwnedUnitEntries(accepted.Catalog, home)
 	if err != nil {
 		return plan, err
