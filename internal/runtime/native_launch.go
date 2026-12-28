@@ -68,6 +68,9 @@ func qualifyParsedMainCommand(unit parsedLaunchUnit, n control.NativeModel, vali
 	if err != nil {
 		return ErrLaunchUnsupported
 	}
+	if n.Runtime == control.RuntimeLlamaCpp {
+		return qualifyLlamaLaunch(unit, n)
+	}
 	return qualifyServerLaunch(args, unit, n, endpoint)
 }
 

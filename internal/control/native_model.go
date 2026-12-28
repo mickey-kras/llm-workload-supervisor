@@ -156,6 +156,9 @@ type OwnedLaunch struct {
 	// one in that folder. Absent keeps the exact earlier unit bytes and
 	// fingerprint. Present needs ModelFiles.
 	TokenizerCompat bool `json:"tokenizerCompat,omitempty"`
+	// Llama are the options of a llama-server launch. A vLLM launch has
+	// none.
+	Llama *LlamaOptions `json:"llama,omitempty"`
 }
 
 // TokenizerCompatDirectory is the folder of a model directory that holds a
@@ -291,7 +294,7 @@ func rejectUnsupportedNativeRuntimes(raw []byte) error {
 }
 
 func (n NativeModel) validate() error {
-	if n.Runtime != nativeRuntimeVLLM {
+	if n.Runtime != nativeRuntimeVLLM && n.Runtime != RuntimeLlamaCpp {
 		return errors.New("unsupported native runtime")
 	}
 	if !ValidInstanceID(n.Instance) || !ValidNativeModelIdentity(n.Model) {
@@ -308,6 +311,20 @@ func (n NativeModel) validate() error {
 	}
 	if n.GPUUUID != "" && !ValidGPUUUID(n.GPUUUID) {
 		return errors.New("invalid physical GPU UUID evidence")
+	}
+	return n.validateRuntime()
+}
+
+// validateRuntime applies the rules of the runtime of the binding.
+func (n NativeModel) validateRuntime() error {
+	if n.Runtime == RuntimeLlamaCpp {
+		if err := n.validateLlama(); err != nil {
+			return err
+		}
+		return n.validateOwnedBinding()
+	}
+	if n.Owned != nil && n.Owned.Llama != nil {
+		return errors.New("a vLLM launch accepts no llama-server options")
 	}
 	if err := n.validateHardening(); err != nil {
 		return err
@@ -350,6 +367,18 @@ func (n NativeModel) validateOwned() error {
 	if o.Executable != "" && !ValidOwnedExecutable(n.Runtime, o.Executable) {
 		return errors.New("owned executable must be a supported absolute direct path")
 	}
+	if !o.Serving.IsZero() {
+		if err := o.Serving.Validate(); err != nil {
+			return err
+		}
+	}
+	return n.validateOwnedBinding()
+}
+
+// validateOwnedBinding checks the parts of an owned launch that each
+// runtime shares: the port, the endpoint, the limits and the model path.
+func (n NativeModel) validateOwnedBinding() error {
+	o := n.Owned
 	if o.Port < 1024 {
 		return errors.New("owned launch port must be an unprivileged TCP port")
 	}
@@ -358,11 +387,6 @@ func (n NativeModel) validateOwned() error {
 	}
 	if !o.Limits.IsZero() {
 		if err := o.Limits.Validate(); err != nil {
-			return err
-		}
-	}
-	if !o.Serving.IsZero() {
-		if err := o.Serving.Validate(); err != nil {
 			return err
 		}
 	}
@@ -466,7 +490,15 @@ func ValidateModelRequest(body []byte, model string) error {
 // ValidOwnedExecutable binds an explicit supported executable without allowing
 // command arguments or an interpreter in the executable field.
 func ValidOwnedExecutable(app, path string) bool {
-	return app == nativeRuntimeVLLM && filepath.IsAbs(path) && filepath.Clean(path) == path && LaunchGrammarExpressible(path) && filepath.Base(path) == nativeRuntimeVLLM
+	name := nativeRuntimeVLLM
+	switch app {
+	case nativeRuntimeVLLM:
+	case RuntimeLlamaCpp:
+		name = LlamaServerName
+	default:
+		return false
+	}
+	return filepath.IsAbs(path) && filepath.Clean(path) == path && LaunchGrammarExpressible(path) && filepath.Base(path) == name
 }
 
 func ValidGPUUUID(value string) bool {
