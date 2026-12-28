@@ -10,6 +10,8 @@ import (
 	"path/filepath"
 	"syscall"
 	"time"
+
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 // ErrUntrustedSocket reports a Unix socket that this user does not own
@@ -75,11 +77,11 @@ func CheckSocket(path string) error {
 
 // owner returns the user that owns the file, or -1.
 func owner(info os.FileInfo) int {
-	stat, ok := info.Sys().(*syscall.Stat_t)
+	uid, ok := platform.FileOwner(info)
 	if !ok {
 		return -1
 	}
-	return int(stat.Uid)
+	return int(uid)
 }
 
 // checkPeer requires that a process of this user holds the other end of

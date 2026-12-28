@@ -3,11 +3,10 @@ package main
 import (
 	"context"
 	"errors"
-	"os"
 	"os/signal"
-	"syscall"
 	"time"
 
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 	gpuruntime "github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/supervisor"
 )
@@ -21,7 +20,7 @@ func verifyHost(config gpuruntime.SystemdConfig, timeout time.Duration, newRunti
 	if err != nil {
 		return err
 	}
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	ctx, stop := signal.NotifyContext(context.Background(), platform.StopSignals()...)
 	defer stop()
 	probe, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()

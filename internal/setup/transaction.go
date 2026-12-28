@@ -12,9 +12,9 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
-	"syscall"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 type Transaction struct {
@@ -55,8 +55,8 @@ func TrustedDirectory(path string) error {
 		if err != nil {
 			return err
 		}
-		uid := info.Sys().(*syscall.Stat_t).Uid
-		if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 || (info.Mode().Perm()&0022 != 0 && !trustedStickyAncestor(info, current != path, uid)) || (uid != 0 && uid != uint32(os.Geteuid())) || (current == path && uid != uint32(os.Geteuid())) {
+		uid, owned := platform.FileOwner(info)
+		if !owned || !info.IsDir() || info.Mode()&os.ModeSymlink != 0 || (info.Mode().Perm()&0022 != 0 && !trustedStickyAncestor(info, current != path, uid)) || (uid != 0 && uid != uint32(os.Geteuid())) || (current == path && uid != uint32(os.Geteuid())) {
 			return fmt.Errorf("untrusted directory %s", current)
 		}
 		if current == "/" {

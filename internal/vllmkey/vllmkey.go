@@ -15,6 +15,8 @@ import (
 	"regexp"
 	"strings"
 	"syscall"
+
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 // Name is the only variable that the key file of vLLM can set.
@@ -123,8 +125,8 @@ func checkOwnership(info os.FileInfo, uid int) error {
 	if info.Mode().Perm() != 0o600 {
 		return errors.New("the file mode must be 0600")
 	}
-	stat, ok := info.Sys().(*syscall.Stat_t)
-	if !ok || int(stat.Uid) != uid {
+	owner, ok := platform.FileOwner(info)
+	if !ok || int(owner) != uid {
 		return errors.New("the current user must own the file")
 	}
 	return nil

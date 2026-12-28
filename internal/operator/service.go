@@ -3,14 +3,15 @@ package operator
 import (
 	"context"
 	"errors"
-	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
-	"github.com/mickey-kras/llm-workload-supervisor/internal/lock"
-	"github.com/mickey-kras/llm-workload-supervisor/internal/store"
-	"github.com/mickey-kras/llm-workload-supervisor/internal/supervisor"
-	"golang.org/x/sys/unix"
 	"path/filepath"
 	"strconv"
 	"time"
+
+	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/lock"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/store"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/supervisor"
 )
 
 type Backend interface {
@@ -288,7 +289,7 @@ func errorCode(err error) Code {
 		return InvalidRequest
 	case errors.Is(err, store.ErrNotIdle) || errors.Is(err, store.ErrUnresolvedWork):
 		return Deferred
-	case errors.Is(err, unix.EAGAIN) || errors.Is(err, unix.EWOULDBLOCK) || errors.Is(err, store.ErrTransitionRunning) || errors.Is(err, supervisor.ErrTransitionRunning):
+	case platform.WouldBlock(err) || errors.Is(err, store.ErrTransitionRunning) || errors.Is(err, supervisor.ErrTransitionRunning):
 		return Busy
 	case errors.Is(err, store.ErrUnstableState) || errors.Is(err, supervisor.ErrRecoveryRequired) || errors.Is(err, supervisor.ErrReconcileRequired):
 		return RecoveryRequired
