@@ -220,16 +220,20 @@ export class ServingOptionsForm {
         if (invalid) return quiet ? invalid : this.fail(invalid.error);
         if (this.prefixCaching.active) serving.disablePrefixCaching = true; else delete serving.disablePrefixCaching;
         if (this.tokenizerMode.active) serving.tokenizerMode = 'hf'; else delete serving.tokenizerMode;
-        // Keep unrecognized stored parsers visible to validation.
+        this.readParsers(serving);
+        const problem = checkServing(serving);
+        if (!problem) return serving;
+        return quiet ? {error: problem} : this.fail(problem);
+    }
+    // readParsers puts the tool choice in the serving object. It keeps an
+    // unrecognized stored parser visible to validation.
+    readParsers(serving) {
         if (this.toolCallParser.active && this.toolParser) serving.toolCallParser = this.toolParser;
         else if (testedToolParser(serving.toolCallParser)) delete serving.toolCallParser;
         // Setup derives the reasoning parser from the model. Drop a stored
         // one that belongs to the model before a change.
         if (serving.toolCallParser && testedReasoningParser(serving.reasoningParser) && !pairedParsers(serving.toolCallParser, serving.reasoningParser))
             delete serving.reasoningParser;
-        const problem = checkServing(serving);
-        if (!problem) return serving;
-        return quiet ? {error: problem} : this.fail(problem);
     }
     // readFields puts the edited field values in the serving object. It
     // returns the first field error, or null.
