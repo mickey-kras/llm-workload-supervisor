@@ -374,3 +374,24 @@ func TestUntestedParserNeedsListedToolCallParser(t *testing.T) {
 		t.Fatalf("help without a parser list = %v", err)
 	}
 }
+
+func TestCheckServingOptionsNeedsTheSleepAndSocketOptions(t *testing.T) {
+	backend, home, _ := fixture(t)
+	profile, _ := servingFixtureProfile(t, home, control.ServingOptions{Version: 1, SleepMode: true})
+	catalog := control.Catalog{Version: control.CatalogVersionSleep, Profiles: []control.WorkloadProfile{profile}}
+	var runs []string
+	sleepHelp := servingHelpFixture + "  --enable-sleep-mode, --disable-sleep-mode\n                        Enable sleep mode.\n  --uds UDS             Unix domain socket path.\n"
+	backend.runCommand = servingCommand(home, sleepHelp, nil, &runs)
+	if err := backend.checkServingOptions(context.Background(), catalog); err != nil {
+		t.Fatal(err)
+	}
+	for name, help := range map[string]string{
+		"no sleep option":  strings.Replace(sleepHelp, "--enable-sleep-mode, --disable-sleep-mode", "", 1),
+		"no socket option": strings.Replace(sleepHelp, "--uds UDS", "", 1),
+	} {
+		backend.runCommand = servingCommand(home, help, nil, &runs)
+		if err := backend.checkServingOptions(context.Background(), catalog); !errors.Is(err, ErrServingOptionUnsupported) {
+			t.Fatalf("%s = %v", name, err)
+		}
+	}
+}

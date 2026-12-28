@@ -405,3 +405,21 @@ test('turning the pin off after editing restores the legacy byte form', async ()
     assert.equal(request.catalog.version, 2);
     assert.equal(request.catalog.profiles[0].nativeModel.owned.serving, undefined);
 });
+
+test('the sleep mode check box sets sleepMode and clearing it removes the field', () => {
+    const {form} = formFixture(undefined);
+    form.sync({version: 1});
+    assert.equal(form.sleepMode.active, false);
+    form.sleepMode.active = true;
+    assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1, sleepMode: true}));
+    form.sync({version: 1, sleepMode: true, maxNumSeqs: 8});
+    assert.equal(form.sleepMode.active, true);
+    form.sleepMode.active = false;
+    assert.equal(JSON.stringify(form.value(true)), JSON.stringify({version: 1, maxNumSeqs: 8}));
+    // The check box follows the pin of the defaults.
+    form.enable.active = false;
+    form.toggled(false);
+    assert.equal(form.sleepMode.sensitive, false);
+    assert.equal(servingUI.servingSummary({nativeModel: {owned: {serving: {version: 1, sleepMode: true}}}}),
+        'KV cache auto · GPU memory 0.90 · chunked prefill · prefix caching (sha256) · sleeps in host memory while another model runs');
+});

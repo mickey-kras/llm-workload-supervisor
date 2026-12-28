@@ -149,6 +149,12 @@ export class ServingOptionsForm {
         // tokenizer files and the pinned chat template.
         this.tokenizerMode = wrappedCheckButton(Gtk, 'Use the Hugging Face tokenizer and the pinned chat template (--tokenizer-mode hf)', {active: initial?.tokenizerMode === 'hf'});
         this.tokenizerMode.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
+        // A sleeping vLLM keeps the weights in host memory, so a switch back
+        // to its model takes less than a second. It is off by default.
+        this.sleepMode = wrappedCheckButton(Gtk, 'Keep this model in host memory while another model runs (sleep mode)', {active: initial?.sleepMode === true});
+        this.sleepMode.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
+        this.sleepNote = new Gtk.Label({label: 'The model then starts again in about one second. It keeps its full size in host memory (17 to 24 GB for the tested models) and about 1.5 GB of GPU memory. A switch to Idle stops it. vLLM then listens only on a private socket, and the supervisor proxy is the only way to reach it.', wrap: true, xalign: 0});
+        this.sleepNote.add_css_class('dim-label');
         this.toolParser = testedToolParser(initial?.toolCallParser) || initial?.untestedParsers ? initial.toolCallParser : defaultToolParser;
         this.toolCallParser = wrappedCheckButton(Gtk, initial?.untestedParsers ? untestedLabel(initial) : toolsLabel(this.toolParser), {active: initial?.toolCallParser === this.toolParser});
         this.toolCallParser.connect('toggled', () => { if (!this.syncing) this.changed?.(); });
@@ -163,6 +169,8 @@ export class ServingOptionsForm {
         this.fields.add(this.tokenizerMode);
         this.fields.add(this.toolCallParser);
         this.fields.add(toolNote);
+        this.fields.add(this.sleepMode);
+        this.fields.add(this.sleepNote);
         for (const widget of [this.header, this.fields, this.error]) page.append(widget);
         this.enable.connect('toggled', () => { if (!this.syncing) this.toggled(); });
         this.toggled(false);
@@ -189,6 +197,7 @@ export class ServingOptionsForm {
         this.dtype.sensitive = active;
         this.prefixCaching.sensitive = active;
         this.tokenizerMode.sensitive = active;
+        this.sleepMode.sensitive = active;
         this.toolCallParser.sensitive = active && Boolean(this.toolParser);
         if (notify) this.changed?.();
     }
@@ -212,6 +221,7 @@ export class ServingOptionsForm {
         }
         this.prefixCaching.active = Boolean(value?.disablePrefixCaching);
         this.tokenizerMode.active = value?.tokenizerMode === 'hf';
+        this.sleepMode.active = value?.sleepMode === true;
         if (value?.untestedParsers) this.offerUntested(value);
         else if (testedToolParser(value?.toolCallParser)) this.offerTools(value.toolCallParser);
         else if (!testedToolParser(this.toolParser)) this.offerTools(defaultToolParser);
@@ -260,6 +270,7 @@ export class ServingOptionsForm {
         const dtype = (this.dtype.text ?? '').trim();
         if (dtype === '' || dtype === 'auto') delete serving.kvCacheDType; else serving.kvCacheDType = dtype;
         if (this.prefixCaching.active) serving.disablePrefixCaching = true; else delete serving.disablePrefixCaching;
+        if (this.sleepMode.active) serving.sleepMode = true; else delete serving.sleepMode;
         if (this.tokenizerMode.active) serving.tokenizerMode = 'hf'; else delete serving.tokenizerMode;
     }
     // readParsers puts the tool choice in the serving object. It keeps an
@@ -347,6 +358,7 @@ export function servingSummary(profile) {
     if (serving.tokenizerMode) parts.push(`tokenizer ${serving.tokenizerMode}`);
     if (serving.toolCallParser) parts.push(`automatic tool choice (${serving.toolCallParser}${serving.untestedParsers ? ', untested' : ''})`);
     if (serving.reasoningParser) parts.push(serving.untestedParsers ? `reasoning parser ${serving.reasoningParser} (untested)` : 'reasoning kept out of answers');
+    if (serving.sleepMode) parts.push('sleeps in host memory while another model runs');
     return parts.join(' · ');
 }
 
