@@ -459,7 +459,7 @@ app.connect('activate', () => {
             footerTop: footerBounds.get_y(), reportY: reportBounds.get_y(), reportHeight: reportBounds.get_height(),
             scrollValue: ui.scroll.get_vadjustment().value});
         ui.scroll.get_vadjustment().value = 0; ui.findApplication.grab_focus(); await delay(80);
-        assert(ui.applicationCards.size === 2, 'all application cards exist');
+        assert(ui.applicationCards.size === 3, 'all application cards exist');
         for (const card of ui.applicationCards.values()) {
             assert(card.select instanceof Gtk.CheckButton, 'selection is a native checkbox');
             assert(card.gear.tooltip_text?.length > 0, 'settings button has accessible description');

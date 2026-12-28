@@ -273,7 +273,7 @@ func TestDraftCommandsRecoverUnsupportedSelections(t *testing.T) {
 			if err := os.MkdirAll(root, 0700); err != nil {
 				t.Fatal(err)
 			}
-			data := `{"version":1,"drafts":[{"id":"old","label":"Old","app":"` + app + `"},{"id":"keep","label":"Keep","app":"comfyui"}]}`
+			data := `{"version":1,"drafts":[{"id":"old","label":"Old","app":"` + app + `","endpoint":"http://127.0.0.1:11434"},{"id":"keep","label":"Keep","app":"comfyui"}]}`
 			if err := os.WriteFile(root+"/drafts.json", []byte(data), 0600); err != nil {
 				t.Fatal(err)
 			}
