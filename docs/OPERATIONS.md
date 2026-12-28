@@ -613,8 +613,8 @@ The other processes are light desktop use when each has a known memory use and t
 | Example on the target GPU | Result |
 | --- | --- |
 | Four desktop programs that use 211 MiB in total | The start continues |
-| One program that uses 6000 MiB | The start is refused |
-| One program with an unknown memory use | The start is refused |
+| One program that uses 6000 MiB | The supervisor refuses the start |
+| One program with an unknown memory use | The supervisor refuses the start |
 
 The release checks use the same rule. Light desktop use does not fail a release check. A process in a supervised cgroup always fails it.
 
