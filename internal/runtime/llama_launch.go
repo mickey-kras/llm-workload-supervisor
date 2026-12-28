@@ -16,16 +16,21 @@ import (
 // llamaArguments renders the llama-server command line of an owned launch
 // after the executable. The order is fixed, so the unit has one form.
 //
+// llama-server divides --ctx-size between its slots. The command multiplies
+// the context size of the launch by the slots, so each request gets the
+// recorded context size, as for vLLM.
+//
 // --offline keeps llama-server from the network, and --no-webui leaves out
 // the web interface. The command names no built-in tool, so the server
 // cannot run a command or write a file for a client.
 func llamaArguments(n control.NativeModel) []string {
 	o := n.Owned
+	slots := o.Llama.EffectiveParallel()
 	args := []string{
 		"--model", filepath.Join(o.ModelPath, o.Llama.File), "--alias", o.Alias,
 		"--host", hardenedBindHost, "--port", strconv.Itoa(int(o.Port)),
-		"--ctx-size", strconv.FormatUint(uint64(o.MaxModelLen), 10),
-		"--parallel", strconv.FormatUint(uint64(o.Llama.EffectiveParallel()), 10),
+		"--ctx-size", strconv.FormatUint(uint64(o.MaxModelLen)*uint64(slots), 10),
+		"--parallel", strconv.FormatUint(uint64(slots), 10),
 	}
 	if o.Llama.GPULayers != "" {
 		args = append(args, "--n-gpu-layers", o.Llama.GPULayers)
@@ -36,9 +41,9 @@ func llamaArguments(n control.NativeModel) []string {
 	return append(args, "--jinja", "--offline", "--no-webui")
 }
 
-// renderLlamaService renders the key file line and ExecStart of a
-// llama-server launch. The key reaches the server only through the
-// EnvironmentFile.
+// renderLlamaService renders the library path, the key file line and
+// ExecStart of a llama-server launch. The key reaches the server only
+// through the EnvironmentFile.
 func renderLlamaService(n control.NativeModel) (string, error) {
 	o := n.Owned
 	if o.Llama == nil || o.Llama.Validate() != nil || o.Alias == "" || o.MaxModelLen == 0 || n.EnvironmentFile == "" {
@@ -56,7 +61,11 @@ func renderLlamaService(n control.NativeModel) (string, error) {
 			return "", fmt.Errorf("%w: a value of the llama-server launch is not expressible in the unit", ErrOwnedRender)
 		}
 	}
-	return "EnvironmentFile=" + n.EnvironmentFile + "\n" + execStartDirective + strings.Join(command, " ") + "\n", nil
+	lines := ""
+	if o.Llama.LibraryPath != "" {
+		lines = "Environment=LD_LIBRARY_PATH=" + o.Llama.LibraryPath + "\n"
+	}
+	return lines + "EnvironmentFile=" + n.EnvironmentFile + "\n" + execStartDirective + strings.Join(command, " ") + "\n", nil
 }
 
 // equalsLlamaRender requires the exact rendered unit of a llama-server

@@ -29,8 +29,12 @@ type LlamaOptions struct {
 	// free GPU memory.
 	GPULayers string `json:"gpuLayers,omitempty"`
 	// Parallel is the number of server slots, at most MaxLlamaParallel.
-	// Zero renders one slot.
+	// Zero renders one slot. Each slot gets the context size of the launch.
 	Parallel uint32 `json:"parallel,omitempty"`
+	// LibraryPath is one directory that the unit sets as LD_LIBRARY_PATH.
+	// A llama-server build that does not carry its GPU runtime libraries
+	// needs it: without them the server runs on the CPU. Empty sets none.
+	LibraryPath string `json:"libraryPath,omitempty"`
 }
 
 var llamaGPULayers = regexp.MustCompile(`^(all|0|[1-9][0-9]{0,3})$`)
@@ -42,6 +46,9 @@ func (l LlamaOptions) Validate() error {
 	}
 	if l.GPULayers != "" && !llamaGPULayers.MatchString(l.GPULayers) {
 		return errors.New("llama-server GPU layers must be all or a number from 0 to 9999")
+	}
+	if path := l.LibraryPath; path != "" && (!filepath.IsAbs(path) || filepath.Clean(path) != path || path == "/" || !grammarExpressible(path) || strings.ContainsAny(path, ":*?[]")) {
+		return errors.New("the llama-server library path must be one absolute clean literal directory")
 	}
 	if l.Parallel > MaxLlamaParallel {
 		return errors.New("llama-server accepts at most " + strconv.Itoa(MaxLlamaParallel) + " slots")

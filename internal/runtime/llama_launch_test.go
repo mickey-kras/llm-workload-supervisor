@@ -30,26 +30,29 @@ func TestRenderLlamaUnitGolden(t *testing.T) {
 	const head = "[Unit]\nDescription=Supervisor-owned llama.cpp launch for qwen-gguf\n"
 	const service = "\n[Service]\nType=simple\nRestart=no\n"
 	const key = "EnvironmentFile=/home/u/.config/llm-workload-supervisor/llama/qwen-gguf.env\n"
-	const command = "ExecStart=/opt/llama.cpp/llama-server --model /models/qwen-gguf/qwen-Q6_K.gguf --alias qwen-gguf --host 127.0.0.1 --port 9200 --ctx-size 65536"
+	const command = "ExecStart=/opt/llama.cpp/llama-server --model /models/qwen-gguf/qwen-Q6_K.gguf --alias qwen-gguf --host 127.0.0.1 --port 9200"
 	const tail = " --jinja --offline --no-webui\n"
 	uuid := "GPU-01234567-89ab-cdef-0123-456789abcdef"
 	cases := map[string]struct {
 		change func(*control.WorkloadProfile)
 		want   string
 	}{
-		"default": {func(*control.WorkloadProfile) {}, head + service + key + command + " --parallel 1" + tail},
+		"default": {func(*control.WorkloadProfile) {}, head + service + key + command + " --ctx-size 65536 --parallel 1" + tail},
 		"all layers and slots": {func(p *control.WorkloadProfile) {
 			p.NativeModel.Owned.Llama.GPULayers, p.NativeModel.Owned.Llama.Parallel = "all", 4
-		}, head + service + key + command + " --parallel 4 --n-gpu-layers all" + tail},
+		}, head + service + key + command + " --ctx-size 262144 --parallel 4 --n-gpu-layers all" + tail},
 		"split and template": {func(p *control.WorkloadProfile) {
 			p.NativeModel.Owned.Llama.GPULayers = "40"
 			p.NativeModel.ChatTemplate = "/models/qwen-gguf/chat_template.jinja"
-		}, head + service + key + command + " --parallel 1 --n-gpu-layers 40 --chat-template-file /models/qwen-gguf/chat_template.jinja" + tail},
+		}, head + service + key + command + " --ctx-size 65536 --parallel 1 --n-gpu-layers 40 --chat-template-file /models/qwen-gguf/chat_template.jinja" + tail},
+		"library path": {func(p *control.WorkloadProfile) {
+			p.NativeModel.Owned.Llama.LibraryPath = "/opt/llama.cpp/cuda"
+		}, head + service + "Environment=LD_LIBRARY_PATH=/opt/llama.cpp/cuda\n" + key + command + " --ctx-size 65536 --parallel 1" + tail},
 		"GPU and peers": {func(p *control.WorkloadProfile) {
 			p.NativeModel.GPUUUID = uuid
 			p.NativeModel.Owned.Conflicts = "lws-owned-a.service lws-owned-z.service"
 		}, head + "Conflicts=lws-owned-a.service lws-owned-z.service\nAfter=lws-owned-a.service\n" + service +
-			"Environment=CUDA_VISIBLE_DEVICES=" + uuid + "\n" + key + command + " --parallel 1" + tail},
+			"Environment=CUDA_VISIBLE_DEVICES=" + uuid + "\n" + key + command + " --ctx-size 65536 --parallel 1" + tail},
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -181,6 +184,26 @@ func TestLlamaUnitNeedsItsFiles(t *testing.T) {
 		}
 		if err := QualifyOwnedUnit(p); !failsWith(err, ErrLaunchChanged) {
 			t.Fatalf("changed template: %v", err)
+		}
+	})
+	t.Run("library path", func(t *testing.T) {
+		p := llamaDiskProfile(t)
+		libraries := filepath.Join(filepath.Dir(p.NativeModel.Owned.ModelPath), "cuda")
+		p.NativeModel.Owned.Llama.LibraryPath = libraries
+		if err := QualifyOwnedUnit(p); err == nil {
+			t.Fatal("a missing library directory qualified")
+		}
+		if err := os.Mkdir(libraries, 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := QualifyOwnedUnit(p); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chmod(libraries, 0o777); err != nil {
+			t.Fatal(err)
+		}
+		if err := QualifyOwnedUnit(p); err == nil {
+			t.Fatal("a library directory that each user can write qualified")
 		}
 	})
 	t.Run("missing GGUF file", func(t *testing.T) {
