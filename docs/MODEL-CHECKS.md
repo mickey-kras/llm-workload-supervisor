@@ -270,7 +270,7 @@ scan covers the model, not the template.
 
 The checks can also read a GGUF model folder for `llama-server`. The launch gate of a vLLM launch refuses a GGUF result.
 
-The launch gate of a `llama-server` launch accepts only a GGUF result. The result must be for the model folder, the GGUF file and the chat template of the launch. If the launch names the `chat_template.jinja` file, the check must have read that file. The gate then compares the fingerprints of the checked files. `llama-server` reads no other file of the folder, so a different file in the folder does not block the launch.
+The launch gate of a `llama-server` launch accepts only a GGUF result. The result must be for the model folder, the GGUF file and the chat template of the launch. If the launch names the `chat_template.jinja` file, the result must include that file. The gate then compares the fingerprints of the checked files. `llama-server` reads no other file of the folder, so a different file in the folder does not block the launch.
 
 Setup cannot create a `llama-server` launch yet.
 
