@@ -16,7 +16,7 @@ Each request must have one registration and one completion. A JSON response need
 
 ## Ubuntu GPU test
 
-**Status** — No hardware result yet. The CPU test does not check a model, a driver or GPU release.
+**Status** — No hardware result yet for this test. The CPU test does not check a model, a driver or GPU release. The [test with a real model](GATEWAY.md#test-with-a-real-model) has results for the three tested models behind the gateway and the proxy, without the supervisor.
 
 1. Use an isolated Ubuntu host and a private test state. Exclude other clients during the test. Record the Git commit, Ubuntu release, GPU, driver and exact vLLM build. Pin the wheel digest and model revision before the run.
 2. Configure a workload with a [tested model](OPERATIONS.md#vllm-kv-cache-and-batching-options), for example [Qwen3.8-27B NVFP4](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4). Use a context limit of 32768 tokens or more. Select automatic tool choice. Complete the [model checks](MODEL-CHECKS.md) and record the template digest.

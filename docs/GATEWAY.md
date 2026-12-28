@@ -37,6 +37,22 @@ go test -count=1 -v -run '^TestGatewayModel$' ./examples/opencode
 
 The test sends a plain turn, one tool call and its result. It runs no tool. The gateway must approve each answer of the model. With `LWS_OPENCODE_BIN` set, `TestOpenCodeCLI` uses the same server in place of the scripted model. See [Repeat the tests](OPENCODE.md#repeat-the-tests). Stop the server after the test.
 
+### Results
+
+**Status** — Passed on 2026-12-27 on Ubuntu 26.04 with one RTX 5090 (32 GB), driver 595.112.07 and OpenCode v2.6.7. Each server used an NVFP4 checkpoint, the chat template of the model, a context limit of 32768 tokens and the two parsers of the model. These results do not include the supervisor, GPU transitions or a second host.
+
+| Model | vLLM build | Load | Gateway turns | OpenCode read | OpenCode edit |
+| --- | --- | --- | --- | --- | --- |
+| Qwen3.8-27B | `0.36.0rc1.dev87+gb85b9a354` | 93 s | 5 of 5, 0.3 s to 0.9 s for each turn | 5 of 5, 3 s | 5 of 5, 7 s |
+| Qwen4-35B-A3B | `0.36.0rc1.dev87+gb85b9a354` | 120 s | 5 of 5, 0.1 s to 0.2 s for each turn | 12 of 13, 1 s to 2 s | 5 of 5, 4 s |
+| Muse Glimmer 1.5 30B | `0.36.0rc1.dev481+g5abeebdb5` | 89 s | 5 of 5, 0.6 s to 4.5 s for each turn | 5 of 5, 3 s to 4 s | 11 of 13, 9 s to 10 s |
+
+Qwen4 needs `--tokenizer-mode hf`. The three failed runs did not repeat in eight more runs of the same exercise. OpenCode sets no temperature, and the gateway refuses a tool call that is not exact. Thus a different answer from the model fails the run and changes no file.
+
+Muse Glimmer can write a short note beside a tool call. The answer is the text after the last tool.
+
+After each run, the server stopped and the GPU memory in use returned to the value before the run.
+
 ## Run on Ubuntu
 
 1. Complete the [tool test](TOOL-CALLING.md). Stop the trusted proxy. Keep the workload, the served model name and the same private state. Keep `LWS_WORKLOAD` and `LWS_MODEL` if you set them for the tool test. The gateway then accepts only that model and starts only that workload.
