@@ -6669,7 +6669,7 @@
       "relation": "calls",
       "source": "clients_setup_profile_ui_createprofileeditor",
       "source_file": "clients/setup/profile-ui.mjs",
-      "source_location": "L72",
+      "source_location": "L78",
       "target": "clients_setup_presentation_wrappedcheckbutton",
       "weight": 1.0
     },
@@ -6681,7 +6681,7 @@
       "relation": "calls",
       "source": "clients_setup_profile_ui_createprofileeditor",
       "source_file": "clients/setup/profile-ui.mjs",
-      "source_location": "L79",
+      "source_location": "L85",
       "target": "clients_setup_profile_ui_editableownedlaunch",
       "weight": 1.0
     },
@@ -8253,6 +8253,18 @@
       "relation": "calls",
       "source": "clients_setup_setup_window_setupwindow_addprofile",
       "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L127",
+      "target": "clients_setup_review_removedruntime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_addprofile",
+      "source_file": "clients/setup/setup-window.mjs",
       "source_location": "L128",
       "target": "clients_setup_setup_window_setupwindow_profilecontainer",
       "weight": 1.0
@@ -9143,6 +9155,18 @@
       "source_file": "clients/setup/setup-window.mjs",
       "source_location": "L355",
       "target": "clients_setup_setup_window_setupwindow_refuseadoptedsourcelimits",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "clients_setup_setup_window_setupwindow_profilecontainer",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L143",
+      "target": "clients_setup_review_removedruntime",
       "weight": 1.0
     },
     {
@@ -11277,7 +11301,7 @@
       "relation": "calls",
       "source": "control_catalog_validate",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L242",
+      "source_location": "L252",
       "target": "internal_control_catalog_supportedcatalogversion",
       "weight": 1.0
     },
@@ -11289,7 +11313,7 @@
       "relation": "calls",
       "source": "control_catalog_validateprofiles",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L313",
+      "source_location": "L325",
       "target": "internal_control_catalog_validateprofileversion",
       "weight": 1.0
     },
@@ -11301,7 +11325,7 @@
       "relation": "calls",
       "source": "control_catalog_validateprofiles",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L319",
+      "source_location": "L331",
       "target": "internal_control_catalog_validateprofileoverlap",
       "weight": 1.0
     },
@@ -11313,7 +11337,19 @@
       "relation": "calls",
       "source": "control_nativemodel_validate",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L300",
+      "source_location": "L310",
+      "target": "internal_control_native_model_supportednativeruntime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "control_nativemodel_validate",
+      "source_file": "internal/control/native_model.go",
+      "source_location": "L313",
       "target": "internal_control_native_model_validinstanceid",
       "weight": 1.0
     },
@@ -11325,7 +11361,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validate",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L300",
+      "source_location": "L313",
       "target": "internal_control_native_model_validnativemodelidentity",
       "weight": 1.0
     },
@@ -11337,7 +11373,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validate",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L303",
+      "source_location": "L316",
       "target": "internal_control_native_model_validatelaunchevidence",
       "weight": 1.0
     },
@@ -11349,7 +11385,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validate",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L306",
+      "source_location": "L319",
       "target": "internal_control_native_model_validatelaunchsources",
       "weight": 1.0
     },
@@ -11361,7 +11397,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validate",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L312",
+      "source_location": "L325",
       "target": "internal_control_native_model_validgpuuuid",
       "weight": 1.0
     },
@@ -11397,7 +11433,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validateowned",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L367",
+      "source_location": "L380",
       "target": "internal_control_native_model_validownedexecutable",
       "weight": 1.0
     },
@@ -11409,7 +11445,7 @@
       "relation": "calls",
       "source": "control_ownedlaunch_validatemodelpath",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L421",
+      "source_location": "L434",
       "target": "internal_control_native_model_grammarexpressible",
       "weight": 1.0
     },
@@ -11589,7 +11625,7 @@
       "relation": "calls",
       "source": "control_workloadprofile_validatenaming",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L424",
+      "source_location": "L436",
       "target": "internal_control_catalog_validworkloadid",
       "weight": 1.0
     },
@@ -11601,7 +11637,7 @@
       "relation": "calls",
       "source": "control_workloadprofile_validatenaming",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L427",
+      "source_location": "L439",
       "target": "internal_control_catalog_validworkloadlabel",
       "weight": 1.0
     },
@@ -11613,7 +11649,7 @@
       "relation": "calls",
       "source": "control_workloadprofile_validateownedplacement",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L407",
+      "source_location": "L419",
       "target": "internal_control_catalog_ownedunitname",
       "weight": 1.0
     },
@@ -11649,7 +11685,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_launchbindingcollision",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L500",
+      "source_location": "L512",
       "target": "internal_control_catalog_profileendpoint",
       "weight": 1.0
     },
@@ -11661,7 +11697,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_launchbindingcollision",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L501",
+      "source_location": "L513",
       "target": "internal_control_catalog_nativeendpointkey",
       "weight": 1.0
     },
@@ -11673,7 +11709,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_ownedendpointcollision",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L487",
+      "source_location": "L499",
       "target": "internal_control_catalog_nativeendpointkey",
       "weight": 1.0
     },
@@ -11685,19 +11721,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_decoderemovednative",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L119",
-      "target": "internal_control_catalog_recovery_decoderecoveryjson",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_control_catalog_recovery_decodestoredcatalog",
-      "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L41",
+      "source_location": "L132",
       "target": "internal_control_catalog_recovery_decoderecoveryjson",
       "weight": 1.0
     },
@@ -11710,6 +11734,18 @@
       "source": "internal_control_catalog_recovery_decodestoredcatalog",
       "source_file": "internal/control/catalog_recovery.go",
       "source_location": "L47",
+      "target": "internal_control_catalog_recovery_decoderecoveryjson",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_control_catalog_recovery_decodestoredcatalog",
+      "source_file": "internal/control/catalog_recovery.go",
+      "source_location": "L53",
       "target": "internal_control_catalog_recovery_decodestoredprofile",
       "weight": 1.0
     },
@@ -11721,7 +11757,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_decodestoredcatalog",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L57",
+      "source_location": "L63",
       "target": "internal_control_catalog_recovery_validaterecoverycatalog",
       "weight": 1.0
     },
@@ -11733,7 +11769,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_decodestoredprofile",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L102",
+      "source_location": "L115",
       "target": "internal_control_catalog_recovery_decoderemovednative",
       "weight": 1.0
     },
@@ -11745,7 +11781,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_decodestoredprofile",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L107",
+      "source_location": "L120",
       "target": "internal_control_catalog_recovery_validateremovedprofile",
       "weight": 1.0
     },
@@ -11757,7 +11793,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_decodestoredprofile",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L81",
+      "source_location": "L87",
       "target": "internal_control_catalog_recovery_decoderecoveryjson",
       "weight": 1.0
     },
@@ -11769,7 +11805,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validaterecoverycatalog",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L171",
+      "source_location": "L184",
       "target": "internal_control_catalog_recovery_legacysharedunit",
       "weight": 1.0
     },
@@ -11781,7 +11817,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validateremovedprofile",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L143",
+      "source_location": "L156",
       "target": "internal_control_catalog_recovery_validateremovedownedplacement",
       "weight": 1.0
     },
@@ -11877,7 +11913,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_validatenativeoverlap",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L541",
+      "source_location": "L553",
       "target": "internal_control_catalog_nativeendpointkey",
       "weight": 1.0
     },
@@ -11889,7 +11925,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_validateprofileoverlap",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L468",
+      "source_location": "L480",
       "target": "internal_control_catalog_validatenativeoverlap",
       "weight": 1.0
     },
@@ -11901,7 +11937,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_validateprofileoverlap",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L471",
+      "source_location": "L483",
       "target": "internal_control_catalog_ownedendpointcollision",
       "weight": 1.0
     },
@@ -11913,7 +11949,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_validateprofileoverlap",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L474",
+      "source_location": "L486",
       "target": "internal_control_catalog_launchbindingcollision",
       "weight": 1.0
     },
@@ -11925,7 +11961,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_validateprofileoverlap",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L477",
+      "source_location": "L489",
       "target": "internal_control_catalog_profilesoverlap",
       "weight": 1.0
     },
@@ -11959,6 +11995,18 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "internal_control_llama_options_test_testcatalogacceptsallamalaunchfromversion9",
+      "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L128",
+      "target": "internal_control_llama_options_test_llamaprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_control_llama_options_test_testllamabindingrules",
       "source_file": "internal/control/llama_options_test.go",
       "source_location": "L22",
@@ -11971,9 +12019,9 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
-      "source": "internal_control_llama_options_test_testllamaoptionsstayoutofvllmandthecatalog",
+      "source": "internal_control_llama_options_test_testllamaoptionsstayoutofvllm",
       "source_file": "internal/control/llama_options_test.go",
-      "source_location": "L117",
+      "source_location": "L112",
       "target": "internal_control_llama_options_test_llamabinding",
       "weight": 1.0
     },
@@ -11985,7 +12033,7 @@
       "relation": "calls",
       "source": "internal_control_native_model_launchgrammarexpressible",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L454",
+      "source_location": "L467",
       "target": "internal_control_native_model_grammarexpressible",
       "weight": 1.0
     },
@@ -11997,7 +12045,7 @@
       "relation": "calls",
       "source": "internal_control_native_model_rejectunsupportednativeruntimes",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L290",
+      "source_location": "L303",
       "target": "internal_control_native_model_unsupportednativeruntime",
       "weight": 1.0
     },
@@ -12021,7 +12069,7 @@
       "relation": "calls",
       "source": "internal_control_native_model_validgpuuuid",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L515",
+      "source_location": "L528",
       "target": "internal_control_native_model_ishexdigit",
       "weight": 1.0
     },
@@ -12033,7 +12081,7 @@
       "relation": "calls",
       "source": "internal_control_native_model_validownedexecutable",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L501",
+      "source_location": "L514",
       "target": "internal_control_native_model_launchgrammarexpressible",
       "weight": 1.0
     },
@@ -16665,7 +16713,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_test_testallowlaunchcomparesfilefingerprints",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L18",
+      "source_location": "L21",
       "target": "internal_modelcheck_fingerprint_test_readfile",
       "weight": 1.0
     },
@@ -16677,7 +16725,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_test_testallowlaunchcomparesfilefingerprints",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L18",
+      "source_location": "L21",
       "target": "internal_modelcheck_fingerprint_test_writefile",
       "weight": 1.0
     },
@@ -16809,6 +16857,42 @@
       "relation": "calls",
       "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
       "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L216",
+      "target": "internal_modelcheck_gguf_test_ggufmodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testgguftemplatefiletakestheplaceofthemetadata",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L101",
+      "target": "internal_modelcheck_gguf_test_ggufmodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testgguftemplatefiletakestheplaceofthemetadata",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L101",
+      "target": "internal_modelcheck_gguf_test_rungguf",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testllamalaunchgate",
+      "source_file": "internal/modelcheck/gguf_test.go",
       "source_location": "L182",
       "target": "internal_modelcheck_gguf_test_ggufmodel",
       "weight": 1.0
@@ -16819,21 +16903,9 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
-      "source": "internal_modelcheck_gguf_test_testgguftemplatefiletakestheplaceofthemetadata",
+      "source": "internal_modelcheck_gguf_test_testllamalaunchgate",
       "source_file": "internal/modelcheck/gguf_test.go",
-      "source_location": "L101",
-      "target": "internal_modelcheck_gguf_test_ggufmodel",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_modelcheck_gguf_test_testgguftemplatefiletakestheplaceofthemetadata",
-      "source_file": "internal/modelcheck/gguf_test.go",
-      "source_location": "L101",
+      "source_location": "L182",
       "target": "internal_modelcheck_gguf_test_rungguf",
       "weight": 1.0
     },
@@ -39139,6 +39211,30 @@
       "confidence_score": 1.0,
       "context": "call",
       "relation": "calls",
+      "source": "internal_supervisor_model_gate_test_testmodelcheckgateforallamalaunch",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L292",
+      "target": "internal_supervisor_model_gate_test_gaterecord",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_supervisor_model_gate_test_testmodelcheckgateforallamalaunch",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L314",
+      "target": "internal_supervisor_model_gate_test_llamagatecontroller",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_supervisor_model_gate_test_testmodelcheckgateotherworkloadsandreaderrors",
       "source_file": "internal/supervisor/model_gate_test.go",
       "source_location": "L117",
@@ -58659,6 +58755,18 @@
       "source": "clients_setup_review_test",
       "source_file": "clients/setup/review.test.mjs",
       "source_location": "L3",
+      "target": "clients_setup_review_removedruntime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports",
+      "source": "clients_setup_review_test",
+      "source_file": "clients/setup/review.test.mjs",
+      "source_location": "L3",
       "target": "clients_setup_review_reviewedconfiguration",
       "weight": 1.0
     },
@@ -59164,6 +59272,18 @@
       "source_file": "clients/setup/setup-window.mjs",
       "source_location": "L11",
       "target": "clients_setup_review_lowestcatalogversion",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports",
+      "source": "clients_setup_setup_window",
+      "source_file": "clients/setup/setup-window.mjs",
+      "source_location": "L11",
+      "target": "clients_setup_review_removedruntime",
       "weight": 1.0
     },
     {
@@ -75448,6 +75568,18 @@
       "source_file": "internal/modelcheck/launch.go",
       "source_location": "L6",
       "target": "go_pkg_slices",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_modelcheck_launch",
+      "source_file": "internal/modelcheck/launch.go",
+      "source_location": "L7",
+      "target": "go_pkg_strings",
       "weight": 1.0
     },
     {
@@ -118394,7 +118526,7 @@
       "relation": "references",
       "source": "control_catalog_ownedconflictunits",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L564",
+      "source_location": "L576",
       "target": "internal_control_catalog_go_control_workloadprofile",
       "weight": 1.0
     },
@@ -118406,7 +118538,7 @@
       "relation": "references",
       "source": "control_catalog_profile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L206",
+      "source_location": "L216",
       "target": "internal_control_catalog_go_workload",
       "weight": 1.0
     },
@@ -118454,7 +118586,7 @@
       "relation": "references",
       "source": "internal_control_catalog_launchbindingcollision",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L496",
+      "source_location": "L508",
       "target": "internal_control_catalog_go_control_workloadprofile",
       "weight": 1.0
     },
@@ -118466,7 +118598,7 @@
       "relation": "references",
       "source": "internal_control_catalog_lowestcatalogversion",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L146",
+      "source_location": "L149",
       "target": "internal_control_catalog_go_control_catalog",
       "weight": 1.0
     },
@@ -118478,7 +118610,7 @@
       "relation": "references",
       "source": "internal_control_catalog_ownedendpointcollision",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L486",
+      "source_location": "L498",
       "target": "internal_control_catalog_go_control_workloadprofile",
       "weight": 1.0
     },
@@ -118502,7 +118634,7 @@
       "relation": "references",
       "source": "internal_control_catalog_profileendpoint",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L507",
+      "source_location": "L519",
       "target": "internal_control_catalog_go_control_workloadprofile",
       "weight": 1.0
     },
@@ -118514,7 +118646,7 @@
       "relation": "references",
       "source": "internal_control_catalog_profilesoverlap",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L553",
+      "source_location": "L565",
       "target": "internal_control_catalog_go_control_workloadprofile",
       "weight": 1.0
     },
@@ -118562,7 +118694,7 @@
       "relation": "references",
       "source": "internal_control_catalog_recovery_validaterecoverycatalog",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L150",
+      "source_location": "L163",
       "target": "internal_control_catalog_go_control_catalog",
       "weight": 1.0
     },
@@ -118706,7 +118838,7 @@
       "relation": "references",
       "source": "internal_control_catalog_validatenativeoverlap",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L537",
+      "source_location": "L549",
       "target": "internal_control_native_model_go_control_nativemodel",
       "weight": 1.0
     },
@@ -118718,7 +118850,7 @@
       "relation": "references",
       "source": "internal_control_catalog_validateprofileoverlap",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L466",
+      "source_location": "L478",
       "target": "internal_control_catalog_go_control_workloadprofile",
       "weight": 1.0
     },
@@ -118730,7 +118862,7 @@
       "relation": "references",
       "source": "internal_control_catalog_validateprofileversion",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L293",
+      "source_location": "L303",
       "target": "internal_control_catalog_go_control_workloadprofile",
       "weight": 1.0
     },
@@ -118812,6 +118944,18 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_control_llama_options_test_testcatalogacceptsallamalaunchfromversion9",
+      "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L127",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_control_llama_options_test_testllamabindingrules",
       "source_file": "internal/control/llama_options_test.go",
       "source_location": "L21",
@@ -118824,7 +118968,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
-      "source": "internal_control_llama_options_test_testllamaoptionsstayoutofvllmandthecatalog",
+      "source": "internal_control_llama_options_test_testllamaoptionsstayoutofvllm",
       "source_file": "internal/control/llama_options_test.go",
       "source_location": "L90",
       "target": "go_type_testing_t",
@@ -122954,7 +123098,7 @@
       "relation": "references",
       "source": "internal_modelcheck_fingerprint_test_readfile",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L92",
+      "source_location": "L95",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -122978,7 +123122,7 @@
       "relation": "references",
       "source": "internal_modelcheck_fingerprint_test_testallowlaunchneedsfingerprint",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L70",
+      "source_location": "L73",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -122990,7 +123134,7 @@
       "relation": "references",
       "source": "internal_modelcheck_fingerprint_test_weightfile",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L83",
+      "source_location": "L86",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -123002,7 +123146,7 @@
       "relation": "references",
       "source": "internal_modelcheck_fingerprint_test_writefile",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L101",
+      "source_location": "L104",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -123170,7 +123314,7 @@
       "relation": "references",
       "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
       "source_file": "internal/modelcheck/gguf_test.go",
-      "source_location": "L181",
+      "source_location": "L215",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -123183,6 +123327,18 @@
       "source": "internal_modelcheck_gguf_test_testgguftemplatefiletakestheplaceofthemetadata",
       "source_file": "internal/modelcheck/gguf_test.go",
       "source_location": "L100",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_modelcheck_gguf_test_testllamalaunchgate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L181",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -158400,9 +158556,33 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "internal_supervisor_model_gate_test_llamagatecontroller",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L258",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "internal_supervisor_model_gate_test_testmodelcheckgate",
       "source_file": "internal/supervisor/model_gate_test.go",
       "source_location": "L63",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_supervisor_model_gate_test_testmodelcheckgateforallamalaunch",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L291",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -177132,6 +177312,30 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "supervisor_controller_refusellamamodelcheck",
+      "source_file": "internal/supervisor/model_gate.go",
+      "source_location": "L77",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "supervisor_controller_refusellamamodelcheck",
+      "source_file": "internal/supervisor/model_gate.go",
+      "source_location": "L77",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_modelcheck_record",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "supervisor_controller_refusemodelcheck",
       "source_file": "internal/supervisor/model_gate.go",
       "source_location": "L41",
@@ -182402,7 +182606,7 @@
       "relation": "references",
       "source": "control_catalog_clone",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L214",
+      "source_location": "L224",
       "target": "internal_control_catalog_go_control_catalog",
       "weight": 1.0
     },
@@ -182414,7 +182618,7 @@
       "relation": "references",
       "source": "control_catalog_profile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L206",
+      "source_location": "L216",
       "target": "internal_control_catalog_go_control_workloadprofile",
       "weight": 1.0
     },
@@ -182462,7 +182666,7 @@
       "relation": "references",
       "source": "internal_control_catalog_decodecatalogbytes",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L181",
+      "source_location": "L191",
       "target": "internal_control_catalog_go_control_catalog",
       "weight": 1.0
     },
@@ -182474,7 +182678,7 @@
       "relation": "references",
       "source": "internal_control_catalog_recovery_decoderemovednative",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L110",
+      "source_location": "L123",
       "target": "internal_control_native_model_go_control_nativemodel",
       "weight": 1.0
     },
@@ -182486,7 +182690,7 @@
       "relation": "references",
       "source": "internal_control_catalog_recovery_decodestoredcatalog",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L25",
+      "source_location": "L31",
       "target": "internal_control_catalog_go_control_catalog",
       "weight": 1.0
     },
@@ -182524,6 +182728,18 @@
       "source_file": "internal/control/llama_options_test.go",
       "source_location": "L9",
       "target": "internal_control_native_model_go_control_nativemodel",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_control_llama_options_test_llamaprofile",
+      "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L118",
+      "target": "internal_control_catalog_go_control_workloadprofile",
       "weight": 1.0
     },
     {
@@ -187684,6 +187900,42 @@
       "source_file": "internal/supervisor/model_gate_test.go",
       "source_location": "L21",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_modelcheck_record",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_supervisor_model_gate_test_llamagatecontroller",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L258",
+      "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_store_store",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_supervisor_model_gate_test_llamagatecontroller",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L258",
+      "target": "internal_supervisor_controller_go_supervisor_controller",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_supervisor_model_gate_test_llamagatecontroller",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L258",
+      "target": "internal_supervisor_model_gate_test_go_acceptanceruntime",
       "weight": 1.0
     },
     {
@@ -196658,7 +196910,18 @@
       "relation": "contains",
       "source": "clients_setup_review",
       "source_file": "clients/setup/review.mjs",
-      "source_location": "L56",
+      "source_location": "L57",
+      "target": "clients_setup_review_removedruntime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "clients_setup_review",
+      "source_file": "clients/setup/review.mjs",
+      "source_location": "L65",
       "target": "clients_setup_review_lowestcatalogversion",
       "weight": 1.0
     },
@@ -200981,7 +201244,7 @@
       "relation": "contains",
       "source": "docs_integration_architecture_and_integration",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L269",
+      "source_location": "L270",
       "target": "docs_integration_configure_the_execution_proxy",
       "weight": 1.0
     },
@@ -200992,7 +201255,7 @@
       "relation": "contains",
       "source": "docs_integration_architecture_and_integration",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L423",
+      "source_location": "L424",
       "target": "docs_integration_contract_for_execution_proxy_adapters",
       "weight": 1.0
     },
@@ -201003,7 +201266,7 @@
       "relation": "contains",
       "source": "docs_integration_architecture_and_integration",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L490",
+      "source_location": "L491",
       "target": "docs_integration_orchestrator_decision",
       "weight": 1.0
     },
@@ -201025,7 +201288,7 @@
       "relation": "contains",
       "source": "docs_integration_configure_the_execution_proxy",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L284",
+      "source_location": "L285",
       "target": "docs_integration_admission",
       "weight": 1.0
     },
@@ -201036,7 +201299,7 @@
       "relation": "contains",
       "source": "docs_integration_configure_the_execution_proxy",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L302",
+      "source_location": "L303",
       "target": "docs_integration_report_completion",
       "weight": 1.0
     },
@@ -201047,7 +201310,7 @@
       "relation": "contains",
       "source": "docs_integration_configure_the_execution_proxy",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L334",
+      "source_location": "L335",
       "target": "docs_integration_retention",
       "weight": 1.0
     },
@@ -201058,7 +201321,7 @@
       "relation": "contains",
       "source": "docs_integration_configure_the_execution_proxy",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L340",
+      "source_location": "L341",
       "target": "docs_integration_route_and_listener_boundary",
       "weight": 1.0
     },
@@ -201069,7 +201332,7 @@
       "relation": "contains",
       "source": "docs_integration_configure_the_execution_proxy",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L360",
+      "source_location": "L361",
       "target": "docs_integration_trusted_adapter_ingress",
       "weight": 1.0
     },
@@ -201080,7 +201343,7 @@
       "relation": "contains",
       "source": "docs_integration_configure_the_execution_proxy",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L382",
+      "source_location": "L383",
       "target": "docs_integration_connection_limits",
       "weight": 1.0
     },
@@ -201091,7 +201354,7 @@
       "relation": "contains",
       "source": "docs_integration_configure_the_execution_proxy",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L413",
+      "source_location": "L414",
       "target": "docs_integration_shutdown",
       "weight": 1.0
     },
@@ -201102,7 +201365,7 @@
       "relation": "contains",
       "source": "docs_integration_configured_workloads",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L160",
+      "source_location": "L161",
       "target": "docs_integration_native_model_bindings",
       "weight": 1.0
     },
@@ -201113,7 +201376,7 @@
       "relation": "contains",
       "source": "docs_integration_configured_workloads",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L224",
+      "source_location": "L225",
       "target": "docs_integration_hardened_vllm_launch",
       "weight": 1.0
     },
@@ -201124,7 +201387,7 @@
       "relation": "contains",
       "source": "docs_integration_configured_workloads",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L265",
+      "source_location": "L266",
       "target": "docs_integration_comfyui_execution_completion",
       "weight": 1.0
     },
@@ -201135,7 +201398,7 @@
       "relation": "contains",
       "source": "docs_integration_contract_for_execution_proxy_adapters",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L427",
+      "source_location": "L428",
       "target": "docs_integration_route_inventory_and_migration",
       "weight": 1.0
     },
@@ -201146,7 +201409,7 @@
       "relation": "contains",
       "source": "docs_integration_contract_for_execution_proxy_adapters",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L435",
+      "source_location": "L436",
       "target": "docs_integration_admission_and_completion",
       "weight": 1.0
     },
@@ -201157,7 +201420,7 @@
       "relation": "contains",
       "source": "docs_integration_contract_for_execution_proxy_adapters",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L450",
+      "source_location": "L451",
       "target": "docs_integration_opt_in_comfyui_asynchronous_execution",
       "weight": 1.0
     },
@@ -201168,7 +201431,7 @@
       "relation": "contains",
       "source": "docs_integration_contract_for_execution_proxy_adapters",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L478",
+      "source_location": "L479",
       "target": "docs_integration_failure_restart_and_ownership",
       "weight": 1.0
     },
@@ -201179,7 +201442,7 @@
       "relation": "contains",
       "source": "docs_integration_contract_for_execution_proxy_adapters",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L484",
+      "source_location": "L485",
       "target": "docs_integration_deployment_qualification_record",
       "weight": 1.0
     },
@@ -201454,7 +201717,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L290",
+      "source_location": "L294",
       "target": "docs_model_checks_results",
       "weight": 1.0
     },
@@ -201476,7 +201739,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L344",
+      "source_location": "L348",
       "target": "docs_model_checks_status_display",
       "weight": 1.0
     },
@@ -201487,7 +201750,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L439",
+      "source_location": "L443",
       "target": "docs_model_checks_running_checks",
       "weight": 1.0
     },
@@ -201498,7 +201761,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L515",
+      "source_location": "L519",
       "target": "docs_model_checks_model_view",
       "weight": 1.0
     },
@@ -201509,7 +201772,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L562",
+      "source_location": "L566",
       "target": "docs_model_checks_launch_gate",
       "weight": 1.0
     },
@@ -201531,7 +201794,7 @@
       "relation": "contains",
       "source": "docs_model_checks_model_view",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L551",
+      "source_location": "L555",
       "target": "docs_model_checks_keep_caches_between_runs",
       "weight": 1.0
     },
@@ -202917,7 +203180,7 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L137",
+      "source_location": "L140",
       "target": "internal_control_catalog_supportedcatalogversion",
       "weight": 1.0
     },
@@ -202928,7 +203191,7 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L146",
+      "source_location": "L149",
       "target": "internal_control_catalog_lowestcatalogversion",
       "weight": 1.0
     },
@@ -202939,7 +203202,7 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L181",
+      "source_location": "L191",
       "target": "internal_control_catalog_decodecatalogbytes",
       "weight": 1.0
     },
@@ -202961,7 +203224,7 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L293",
+      "source_location": "L303",
       "target": "internal_control_catalog_validateprofileversion",
       "weight": 1.0
     },
@@ -202972,7 +203235,7 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L327",
+      "source_location": "L339",
       "target": "internal_control_catalog_validworkloadlabel",
       "weight": 1.0
     },
@@ -203005,19 +203268,8 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L466",
+      "source_location": "L478",
       "target": "internal_control_catalog_validateprofileoverlap",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_control_catalog",
-      "source_file": "internal/control/catalog.go",
-      "source_location": "L486",
-      "target": "internal_control_catalog_ownedendpointcollision",
       "weight": 1.0
     },
     {
@@ -203038,7 +203290,18 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L496",
+      "source_location": "L498",
+      "target": "internal_control_catalog_ownedendpointcollision",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_control_catalog",
+      "source_file": "internal/control/catalog.go",
+      "source_location": "L508",
       "target": "internal_control_catalog_launchbindingcollision",
       "weight": 1.0
     },
@@ -203049,7 +203312,7 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L507",
+      "source_location": "L519",
       "target": "internal_control_catalog_profileendpoint",
       "weight": 1.0
     },
@@ -203060,7 +203323,7 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L521",
+      "source_location": "L533",
       "target": "internal_control_catalog_nativeendpointkey",
       "weight": 1.0
     },
@@ -203071,7 +203334,7 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L537",
+      "source_location": "L549",
       "target": "internal_control_catalog_validatenativeoverlap",
       "weight": 1.0
     },
@@ -203082,7 +203345,7 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L553",
+      "source_location": "L565",
       "target": "internal_control_catalog_profilesoverlap",
       "weight": 1.0
     },
@@ -203093,7 +203356,7 @@
       "relation": "contains",
       "source": "internal_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L600",
+      "source_location": "L612",
       "target": "internal_control_catalog_validownedconflicts",
       "weight": 1.0
     },
@@ -203137,7 +203400,7 @@
       "relation": "contains",
       "source": "internal_control_catalog_recovery",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L110",
+      "source_location": "L123",
       "target": "internal_control_catalog_recovery_decoderemovednative",
       "weight": 1.0
     },
@@ -203148,7 +203411,7 @@
       "relation": "contains",
       "source": "internal_control_catalog_recovery",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L129",
+      "source_location": "L142",
       "target": "internal_control_catalog_recovery_validateremovedprofile",
       "weight": 1.0
     },
@@ -203159,7 +203422,7 @@
       "relation": "contains",
       "source": "internal_control_catalog_recovery",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L150",
+      "source_location": "L163",
       "target": "internal_control_catalog_recovery_validaterecoverycatalog",
       "weight": 1.0
     },
@@ -203170,7 +203433,7 @@
       "relation": "contains",
       "source": "internal_control_catalog_recovery",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L181",
+      "source_location": "L194",
       "target": "internal_control_catalog_recovery_legacysharedunit",
       "weight": 1.0
     },
@@ -203181,7 +203444,7 @@
       "relation": "contains",
       "source": "internal_control_catalog_recovery",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L191",
+      "source_location": "L204",
       "target": "internal_control_catalog_recovery_validateremovedownedplacement",
       "weight": 1.0
     },
@@ -203192,7 +203455,7 @@
       "relation": "contains",
       "source": "internal_control_catalog_recovery",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L25",
+      "source_location": "L31",
       "target": "internal_control_catalog_recovery_decodestoredcatalog",
       "weight": 1.0
     },
@@ -203203,7 +203466,7 @@
       "relation": "contains",
       "source": "internal_control_catalog_recovery",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L63",
+      "source_location": "L69",
       "target": "internal_control_catalog_recovery_decoderecoveryjson",
       "weight": 1.0
     },
@@ -203214,7 +203477,7 @@
       "relation": "contains",
       "source": "internal_control_catalog_recovery",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L76",
+      "source_location": "L82",
       "target": "internal_control_catalog_recovery_decodestoredprofile",
       "weight": 1.0
     },
@@ -203478,6 +203741,28 @@
       "relation": "contains",
       "source": "internal_control_llama_options_test",
       "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L118",
+      "target": "internal_control_llama_options_test_llamaprofile",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_control_llama_options_test",
+      "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L127",
+      "target": "internal_control_llama_options_test_testcatalogacceptsallamalaunchfromversion9",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_control_llama_options_test",
+      "source_file": "internal/control/llama_options_test.go",
       "source_location": "L21",
       "target": "internal_control_llama_options_test_testllamabindingrules",
       "weight": 1.0
@@ -203501,7 +203786,7 @@
       "source": "internal_control_llama_options_test",
       "source_file": "internal/control/llama_options_test.go",
       "source_location": "L90",
-      "target": "internal_control_llama_options_test_testllamaoptionsstayoutofvllmandthecatalog",
+      "target": "internal_control_llama_options_test_testllamaoptionsstayoutofvllm",
       "weight": 1.0
     },
     {
@@ -203566,8 +203851,8 @@
       "relation": "contains",
       "source": "internal_control_native_model",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L276",
-      "target": "internal_control_native_model_rejectunsupportednativeruntimes",
+      "source_location": "L273",
+      "target": "internal_control_native_model_supportednativeruntime",
       "weight": 1.0
     },
     {
@@ -203588,7 +203873,18 @@
       "relation": "contains",
       "source": "internal_control_native_model",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L337",
+      "source_location": "L280",
+      "target": "internal_control_native_model_rejectunsupportednativeruntimes",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_control_native_model",
+      "source_file": "internal/control/native_model.go",
+      "source_location": "L350",
       "target": "internal_control_native_model_validatelaunchevidence",
       "weight": 1.0
     },
@@ -203599,7 +203895,7 @@
       "relation": "contains",
       "source": "internal_control_native_model",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L430",
+      "source_location": "L443",
       "target": "internal_control_native_model_validinstanceid",
       "weight": 1.0
     },
@@ -203610,7 +203906,7 @@
       "relation": "contains",
       "source": "internal_control_native_model",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L453",
+      "source_location": "L466",
       "target": "internal_control_native_model_launchgrammarexpressible",
       "weight": 1.0
     },
@@ -203621,7 +203917,7 @@
       "relation": "contains",
       "source": "internal_control_native_model",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L462",
+      "source_location": "L475",
       "target": "internal_control_native_model_grammarexpressible",
       "weight": 1.0
     },
@@ -203632,7 +203928,7 @@
       "relation": "contains",
       "source": "internal_control_native_model",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L470",
+      "source_location": "L483",
       "target": "internal_control_native_model_validatemodelrequest",
       "weight": 1.0
     },
@@ -203643,7 +203939,7 @@
       "relation": "contains",
       "source": "internal_control_native_model",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L492",
+      "source_location": "L505",
       "target": "internal_control_native_model_validownedexecutable",
       "weight": 1.0
     },
@@ -203654,7 +203950,7 @@
       "relation": "contains",
       "source": "internal_control_native_model",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L504",
+      "source_location": "L517",
       "target": "internal_control_native_model_validgpuuuid",
       "weight": 1.0
     },
@@ -203665,7 +203961,7 @@
       "relation": "contains",
       "source": "internal_control_native_model",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L522",
+      "source_location": "L535",
       "target": "internal_control_native_model_ishexdigit",
       "weight": 1.0
     },
@@ -208978,7 +209274,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_fingerprint_test",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L101",
+      "source_location": "L104",
       "target": "internal_modelcheck_fingerprint_test_writefile",
       "weight": 1.0
     },
@@ -209000,7 +209296,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_fingerprint_test",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L70",
+      "source_location": "L73",
       "target": "internal_modelcheck_fingerprint_test_testallowlaunchneedsfingerprint",
       "weight": 1.0
     },
@@ -209011,7 +209307,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_fingerprint_test",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L83",
+      "source_location": "L86",
       "target": "internal_modelcheck_fingerprint_test_weightfile",
       "weight": 1.0
     },
@@ -209022,7 +209318,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_fingerprint_test",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L92",
+      "source_location": "L95",
       "target": "internal_modelcheck_fingerprint_test_readfile",
       "weight": 1.0
     },
@@ -209144,6 +209440,17 @@
       "source": "internal_modelcheck_gguf_test",
       "source_file": "internal/modelcheck/gguf_test.go",
       "source_location": "L181",
+      "target": "internal_modelcheck_gguf_test_testllamalaunchgate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_modelcheck_gguf_test",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L215",
       "target": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
       "weight": 1.0
     },
@@ -243694,6 +244001,28 @@
       "relation": "contains",
       "source": "internal_supervisor_model_gate_test",
       "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L258",
+      "target": "internal_supervisor_model_gate_test_llamagatecontroller",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_supervisor_model_gate_test",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L291",
+      "target": "internal_supervisor_model_gate_test_testmodelcheckgateforallamalaunch",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_supervisor_model_gate_test",
+      "source_file": "internal/supervisor/model_gate_test.go",
       "source_location": "L40",
       "target": "internal_supervisor_model_gate_test_gatecontroller",
       "weight": 1.0
@@ -253418,7 +253747,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L206",
+      "source_location": "L216",
       "target": "control_catalog_profile",
       "weight": 1.0
     },
@@ -253429,7 +253758,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L214",
+      "source_location": "L224",
       "target": "control_catalog_clone",
       "weight": 1.0
     },
@@ -253440,7 +253769,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L238",
+      "source_location": "L248",
       "target": "control_catalog_validate",
       "weight": 1.0
     },
@@ -253451,7 +253780,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L257",
+      "source_location": "L267",
       "target": "control_catalog_validatesize",
       "weight": 1.0
     },
@@ -253462,7 +253791,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L311",
+      "source_location": "L323",
       "target": "control_catalog_validateprofiles",
       "weight": 1.0
     },
@@ -253473,7 +253802,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L564",
+      "source_location": "L576",
       "target": "control_catalog_ownedconflictunits",
       "weight": 1.0
     },
@@ -253484,7 +253813,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_catalog",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L579",
+      "source_location": "L591",
       "target": "control_catalog_validateownedconflicts",
       "weight": 1.0
     },
@@ -253495,7 +253824,18 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_workloadprofile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L169",
+      "source_location": "L173",
+      "target": "control_workloadprofile_hasllama",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "internal_control_catalog_go_control_workloadprofile",
+      "source_file": "internal/control/catalog.go",
+      "source_location": "L179",
       "target": "control_workloadprofile_hasmodelview",
       "weight": 1.0
     },
@@ -253506,7 +253846,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_workloadprofile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L174",
+      "source_location": "L184",
       "target": "control_workloadprofile_hasartifactsandbox",
       "weight": 1.0
     },
@@ -253517,7 +253857,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_workloadprofile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L333",
+      "source_location": "L345",
       "target": "control_workloadprofile_validate",
       "weight": 1.0
     },
@@ -253528,7 +253868,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_workloadprofile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L358",
+      "source_location": "L370",
       "target": "control_workloadprofile_validatenativebinding",
       "weight": 1.0
     },
@@ -253539,7 +253879,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_workloadprofile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L377",
+      "source_location": "L389",
       "target": "control_workloadprofile_validateapplicationbinding",
       "weight": 1.0
     },
@@ -253550,7 +253890,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_workloadprofile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L403",
+      "source_location": "L415",
       "target": "control_workloadprofile_validateownedplacement",
       "weight": 1.0
     },
@@ -253561,7 +253901,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_workloadprofile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L410",
+      "source_location": "L422",
       "target": "control_workloadprofile_validateownedplacementforunit",
       "weight": 1.0
     },
@@ -253572,7 +253912,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_workloadprofile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L423",
+      "source_location": "L435",
       "target": "control_workloadprofile_validatenaming",
       "weight": 1.0
     },
@@ -253583,7 +253923,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_workloadprofile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L439",
+      "source_location": "L451",
       "target": "control_workloadprofile_validateplacement",
       "weight": 1.0
     },
@@ -253594,7 +253934,7 @@
       "relation": "method",
       "source": "internal_control_catalog_go_control_workloadprofile",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L449",
+      "source_location": "L461",
       "target": "control_workloadprofile_validateendpoints",
       "weight": 1.0
     },
@@ -253616,7 +253956,7 @@
       "relation": "method",
       "source": "internal_control_native_model_go_control_nativemodel",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L296",
+      "source_location": "L309",
       "target": "control_nativemodel_validate",
       "weight": 1.0
     },
@@ -253627,7 +253967,7 @@
       "relation": "method",
       "source": "internal_control_native_model_go_control_nativemodel",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L319",
+      "source_location": "L332",
       "target": "control_nativemodel_validateruntime",
       "weight": 1.0
     },
@@ -253638,7 +253978,7 @@
       "relation": "method",
       "source": "internal_control_native_model_go_control_nativemodel",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L356",
+      "source_location": "L369",
       "target": "control_nativemodel_validateowned",
       "weight": 1.0
     },
@@ -253649,7 +253989,7 @@
       "relation": "method",
       "source": "internal_control_native_model_go_control_nativemodel",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L380",
+      "source_location": "L393",
       "target": "control_nativemodel_validateownedbinding",
       "weight": 1.0
     },
@@ -253660,7 +254000,7 @@
       "relation": "method",
       "source": "internal_control_native_model_go_control_nativemodel",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L396",
+      "source_location": "L409",
       "target": "control_nativemodel_validateownedmodel",
       "weight": 1.0
     },
@@ -253737,7 +254077,7 @@
       "relation": "method",
       "source": "internal_control_native_model_go_control_ownedlaunch",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L410",
+      "source_location": "L423",
       "target": "control_ownedlaunch_servedmodelname",
       "weight": 1.0
     },
@@ -253748,7 +254088,7 @@
       "relation": "method",
       "source": "internal_control_native_model_go_control_ownedlaunch",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L417",
+      "source_location": "L430",
       "target": "control_ownedlaunch_validatemodelpath",
       "weight": 1.0
     },
@@ -268752,7 +269092,7 @@
       "relation": "references",
       "source": "docs_integration",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L346",
+      "source_location": "L347",
       "target": "security",
       "weight": 1.0
     },
@@ -268763,7 +269103,7 @@
       "relation": "references",
       "source": "docs_integration",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L362",
+      "source_location": "L363",
       "target": "docs_gateway",
       "weight": 1.0
     },
@@ -268807,7 +269147,7 @@
       "relation": "references",
       "source": "docs_model_checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L341",
+      "source_location": "L345",
       "target": "security",
       "weight": 1.0
     },
@@ -270530,7 +270870,7 @@
       "relation": "indirect_call",
       "source": "clients_setup_review_lowestcatalogversion",
       "source_file": "clients/setup/review.mjs",
-      "source_location": "L61",
+      "source_location": "L72",
       "target": "clients_setup_review_hasservingoptions",
       "weight": 1.0
     },
@@ -270542,7 +270882,7 @@
       "relation": "indirect_call",
       "source": "clients_setup_review_lowestcatalogversion",
       "source_file": "clients/setup/review.mjs",
-      "source_location": "L63",
+      "source_location": "L74",
       "target": "clients_setup_review_haslimits",
       "weight": 1.0
     },
@@ -274382,7 +274722,7 @@
       "relation": "calls",
       "source": "control_catalog_validate",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L239",
+      "source_location": "L249",
       "target": "control_catalog_validatesize",
       "weight": 1.0
     },
@@ -274394,7 +274734,7 @@
       "relation": "calls",
       "source": "control_catalog_validate",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L254",
+      "source_location": "L264",
       "target": "control_catalog_validateprofiles",
       "weight": 1.0
     },
@@ -274406,7 +274746,7 @@
       "relation": "calls",
       "source": "control_catalog_validateownedconflicts",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L590",
+      "source_location": "L602",
       "target": "control_catalog_ownedconflictunits",
       "weight": 1.0
     },
@@ -274418,7 +274758,7 @@
       "relation": "calls",
       "source": "control_catalog_validateprofiles",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L323",
+      "source_location": "L335",
       "target": "control_catalog_validateownedconflicts",
       "weight": 1.0
     },
@@ -274430,7 +274770,7 @@
       "relation": "calls",
       "source": "control_catalog_validatesize",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L265",
+      "source_location": "L275",
       "target": "control_catalog_clone",
       "weight": 1.0
     },
@@ -274466,7 +274806,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validate",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L315",
+      "source_location": "L328",
       "target": "control_nativemodel_validateruntime",
       "weight": 1.0
     },
@@ -274514,7 +274854,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validateowned",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L361",
+      "source_location": "L374",
       "target": "control_nativemodel_hardened",
       "weight": 1.0
     },
@@ -274526,7 +274866,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validateowned",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L364",
+      "source_location": "L377",
       "target": "control_nativemodel_validatemodelview",
       "weight": 1.0
     },
@@ -274538,7 +274878,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validateowned",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L375",
+      "source_location": "L388",
       "target": "control_nativemodel_validateownedbinding",
       "weight": 1.0
     },
@@ -274550,7 +274890,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validateownedbinding",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L393",
+      "source_location": "L406",
       "target": "control_nativemodel_validateownedmodel",
       "weight": 1.0
     },
@@ -274562,7 +274902,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validateruntime",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L324",
+      "source_location": "L337",
       "target": "control_nativemodel_validateownedbinding",
       "weight": 1.0
     },
@@ -274574,7 +274914,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validateruntime",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L329",
+      "source_location": "L342",
       "target": "control_nativemodel_validatehardening",
       "weight": 1.0
     },
@@ -274586,7 +274926,7 @@
       "relation": "calls",
       "source": "control_nativemodel_validateruntime",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L332",
+      "source_location": "L345",
       "target": "control_nativemodel_validateowned",
       "weight": 1.0
     },
@@ -274838,7 +275178,7 @@
       "relation": "calls",
       "source": "control_workloadprofile_hasmodelview",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L170",
+      "source_location": "L180",
       "target": "control_workloadprofile_hasartifactsandbox",
       "weight": 1.0
     },
@@ -274848,46 +275188,10 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "control_workloadprofile_validate",
-      "source_file": "internal/control/catalog.go",
-      "source_location": "L337",
-      "target": "control_workloadprofile_validatenativebinding",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "control_workloadprofile_validate",
-      "source_file": "internal/control/catalog.go",
-      "source_location": "L340",
-      "target": "control_workloadprofile_validateownedplacement",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "control_workloadprofile_validate",
-      "source_file": "internal/control/catalog.go",
-      "source_location": "L343",
-      "target": "control_workloadprofile_validatenaming",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "control_workloadprofile_validate",
-      "source_file": "internal/control/catalog.go",
-      "source_location": "L346",
-      "target": "control_workloadprofile_validateplacement",
+      "source": "control_workloadprofile_removedruntime",
+      "source_file": "internal/control/catalog_recovery.go",
+      "source_location": "L20",
+      "target": "control_workloadprofile_hasllama",
       "weight": 1.0
     },
     {
@@ -274899,6 +275203,54 @@
       "source": "control_workloadprofile_validate",
       "source_file": "internal/control/catalog.go",
       "source_location": "L349",
+      "target": "control_workloadprofile_validatenativebinding",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "control_workloadprofile_validate",
+      "source_file": "internal/control/catalog.go",
+      "source_location": "L352",
+      "target": "control_workloadprofile_validateownedplacement",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "control_workloadprofile_validate",
+      "source_file": "internal/control/catalog.go",
+      "source_location": "L355",
+      "target": "control_workloadprofile_validatenaming",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "control_workloadprofile_validate",
+      "source_file": "internal/control/catalog.go",
+      "source_location": "L358",
+      "target": "control_workloadprofile_validateplacement",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "control_workloadprofile_validate",
+      "source_file": "internal/control/catalog.go",
+      "source_location": "L361",
       "target": "control_workloadprofile_validateendpoints",
       "weight": 1.0
     },
@@ -274910,7 +275262,7 @@
       "relation": "calls",
       "source": "control_workloadprofile_validateapplicationbinding",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L380",
+      "source_location": "L392",
       "target": "internal_control_native_model_validgpuuuid",
       "weight": 1.0
     },
@@ -274922,7 +275274,7 @@
       "relation": "calls",
       "source": "control_workloadprofile_validateapplicationbinding",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L386",
+      "source_location": "L398",
       "target": "internal_control_native_model_validatelaunchevidence",
       "weight": 1.0
     },
@@ -274934,7 +275286,7 @@
       "relation": "calls",
       "source": "control_workloadprofile_validateapplicationbinding",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L389",
+      "source_location": "L401",
       "target": "internal_control_native_model_validatelaunchsources",
       "weight": 1.0
     },
@@ -274946,7 +275298,7 @@
       "relation": "calls",
       "source": "control_workloadprofile_validatenativebinding",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L362",
+      "source_location": "L374",
       "target": "control_workloadprofile_validateapplicationbinding",
       "weight": 1.0
     },
@@ -274958,7 +275310,19 @@
       "relation": "calls",
       "source": "control_workloadprofile_validatenativebinding",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L372",
+      "source_location": "L383",
+      "target": "internal_control_native_model_supportednativeruntime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "control_workloadprofile_validatenativebinding",
+      "source_file": "internal/control/catalog.go",
+      "source_location": "L384",
       "target": "internal_control_native_model_unsupportednativeruntime",
       "weight": 1.0
     },
@@ -274970,7 +275334,7 @@
       "relation": "calls",
       "source": "control_workloadprofile_validateownedplacement",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L407",
+      "source_location": "L419",
       "target": "control_workloadprofile_validateownedplacementforunit",
       "weight": 1.0
     },
@@ -275018,7 +275382,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_decodecatalogbytes",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L192",
+      "source_location": "L202",
       "target": "internal_control_native_model_rejectunsupportednativeruntimes",
       "weight": 1.0
     },
@@ -275030,7 +275394,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_decodecatalogbytes",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L204",
+      "source_location": "L214",
       "target": "control_catalog_validate",
       "weight": 1.0
     },
@@ -275042,7 +275406,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_profilesoverlap",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L554",
+      "source_location": "L566",
       "target": "internal_control_training_traineroutputcollision",
       "weight": 1.0
     },
@@ -275054,7 +275418,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_decodestoredcatalog",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L29",
+      "source_location": "L35",
       "target": "internal_control_catalog_decodecatalogbytes",
       "weight": 1.0
     },
@@ -275138,7 +275502,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validaterecoverycatalog",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L154",
+      "source_location": "L167",
       "target": "control_catalog_validatesize",
       "weight": 1.0
     },
@@ -275150,7 +275514,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validaterecoverycatalog",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L157",
+      "source_location": "L170",
       "target": "control_catalog_validateownedconflicts",
       "weight": 1.0
     },
@@ -275162,7 +275526,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validaterecoverycatalog",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L178",
+      "source_location": "L191",
       "target": "control_catalog_validate",
       "weight": 1.0
     },
@@ -275174,7 +275538,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validateremovedownedplacement",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L195",
+      "source_location": "L208",
       "target": "internal_control_catalog_ownedunitname",
       "weight": 1.0
     },
@@ -275186,7 +275550,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validateremovedownedplacement",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L199",
+      "source_location": "L212",
       "target": "control_workloadprofile_validateownedplacementforunit",
       "weight": 1.0
     },
@@ -275198,7 +275562,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validateremovedprofile",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L131",
+      "source_location": "L144",
       "target": "internal_control_native_model_validgpuuuid",
       "weight": 1.0
     },
@@ -275210,7 +275574,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validateremovedprofile",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L131",
+      "source_location": "L144",
       "target": "internal_control_native_model_validinstanceid",
       "weight": 1.0
     },
@@ -275222,7 +275586,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validateremovedprofile",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L131",
+      "source_location": "L144",
       "target": "internal_control_native_model_validnativemodelidentity",
       "weight": 1.0
     },
@@ -275234,7 +275598,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validateremovedprofile",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L134",
+      "source_location": "L147",
       "target": "internal_control_native_model_validatelaunchevidence",
       "weight": 1.0
     },
@@ -275246,7 +275610,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validateremovedprofile",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L137",
+      "source_location": "L150",
       "target": "internal_control_native_model_validatelaunchsources",
       "weight": 1.0
     },
@@ -275258,7 +275622,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_recovery_validateremovedprofile",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L147",
+      "source_location": "L160",
       "target": "control_workloadprofile_validate",
       "weight": 1.0
     },
@@ -275366,7 +275730,19 @@
       "relation": "calls",
       "source": "internal_control_catalog_validateprofileversion",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L295",
+      "source_location": "L305",
+      "target": "control_workloadprofile_hasllama",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_control_catalog_validateprofileversion",
+      "source_file": "internal/control/catalog.go",
+      "source_location": "L307",
       "target": "control_workloadprofile_hasmodelview",
       "weight": 1.0
     },
@@ -275378,7 +275754,7 @@
       "relation": "calls",
       "source": "internal_control_catalog_validateprofileversion",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L297",
+      "source_location": "L309",
       "target": "control_workloadprofile_hasartifactsandbox",
       "weight": 1.0
     },
@@ -275448,6 +275824,66 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_control_llama_options_test_llamaprofile",
+      "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L119",
+      "target": "internal_control_catalog_ownedunitname",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_control_llama_options_test_testcatalogacceptsallamalaunchfromversion9",
+      "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L131",
+      "target": "control_catalog_validate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_control_llama_options_test_testcatalogacceptsallamalaunchfromversion9",
+      "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L134",
+      "target": "internal_control_catalog_lowestcatalogversion",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_control_llama_options_test_testcatalogacceptsallamalaunchfromversion9",
+      "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L158",
+      "target": "internal_control_catalog_decodecatalogbytes",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_control_llama_options_test_testcatalogacceptsallamalaunchfromversion9",
+      "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L161",
+      "target": "internal_control_catalog_recovery_decodestoredcatalog",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_control_llama_options_test_testllamabindingrules",
       "source_file": "internal/control/llama_options_test.go",
       "source_location": "L32",
@@ -275460,7 +275896,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_control_llama_options_test_testllamaoptionsstayoutofvllmandthecatalog",
+      "source": "internal_control_llama_options_test_testllamaoptionsstayoutofvllm",
       "source_file": "internal/control/llama_options_test.go",
       "source_location": "L104",
       "target": "control_nativemodel_validate",
@@ -275472,19 +275908,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
-      "source": "internal_control_llama_options_test_testllamaoptionsstayoutofvllmandthecatalog",
-      "source_file": "internal/control/llama_options_test.go",
-      "source_location": "L113",
-      "target": "control_workloadprofile_validatenativebinding",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "relation": "calls",
-      "source": "internal_control_llama_options_test_testllamaoptionsstayoutofvllmandthecatalog",
+      "source": "internal_control_llama_options_test_testllamaoptionsstayoutofvllm",
       "source_file": "internal/control/llama_options_test.go",
       "source_location": "L91",
       "target": "internal_control_native_model_validownedexecutable",
@@ -275618,7 +276042,7 @@
       "relation": "calls",
       "source": "internal_control_native_model_validatelaunchevidence",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L343",
+      "source_location": "L356",
       "target": "control_workloadprofile_validateendpoints",
       "weight": 1.0
     },
@@ -281618,7 +282042,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_test_testallowlaunchcomparesfilefingerprints",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L54",
+      "source_location": "L57",
       "target": "internal_modelcheck_launch_test_launchrecord",
       "weight": 1.0
     },
@@ -281630,7 +282054,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_test_testallowlaunchneedsfingerprint",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L71",
+      "source_location": "L74",
       "target": "internal_modelcheck_launch_test_launchrecord",
       "weight": 1.0
     },
@@ -281966,7 +282390,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
       "source_file": "internal/modelcheck/gguf_test.go",
-      "source_location": "L182",
+      "source_location": "L216",
       "target": "internal_modelcheck_check_test_writemodel",
       "weight": 1.0
     },
@@ -281978,7 +282402,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
       "source_file": "internal/modelcheck/gguf_test.go",
-      "source_location": "L183",
+      "source_location": "L217",
       "target": "internal_modelcheck_check_test_testchecker",
       "weight": 1.0
     },
@@ -281990,7 +282414,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
       "source_file": "internal/modelcheck/gguf_test.go",
-      "source_location": "L188",
+      "source_location": "L222",
       "target": "internal_modelcheck_record_current",
       "weight": 1.0
     },
@@ -282002,7 +282426,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_gguf_test_testggufresultfollowsitsfiles",
       "source_file": "internal/modelcheck/gguf_test.go",
-      "source_location": "L194",
+      "source_location": "L228",
       "target": "internal_modelcheck_check_test_write",
       "weight": 1.0
     },
@@ -282016,6 +282440,54 @@
       "source_file": "internal/modelcheck/gguf_test.go",
       "source_location": "L102",
       "target": "internal_modelcheck_template_pintemplate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testllamalaunchgate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L204",
+      "target": "internal_modelcheck_check_test_modelfiles",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testllamalaunchgate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L204",
+      "target": "internal_modelcheck_check_test_run",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testllamalaunchgate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L204",
+      "target": "internal_modelcheck_check_test_testchecker",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_modelcheck_gguf_test_testllamalaunchgate",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L204",
+      "target": "internal_modelcheck_check_test_writemodel",
       "weight": 1.0
     },
     {
@@ -320940,6 +321412,18 @@
       "confidence_score": 0.85,
       "context": "call",
       "relation": "calls",
+      "source": "internal_supervisor_model_gate_test_llamagatecontroller",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L260",
+      "target": "internal_supervisor_catalog_acceptance_test_acceptancecontroller",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
       "source": "internal_supervisor_model_gate_test_testmodelcheckgaterefusesmanagedlaunchwithoutresult",
       "source_file": "internal/supervisor/model_gate_test.go",
       "source_location": "L234",
@@ -324338,7 +324822,7 @@
       "relation": "calls",
       "source": "modelcheck_record_allowlaunchrecord",
       "source_file": "internal/modelcheck/launch.go",
-      "source_location": "L52",
+      "source_location": "L53",
       "target": "modelcheck_record_validate",
       "weight": 1.0
     },
@@ -324350,8 +324834,20 @@
       "relation": "calls",
       "source": "modelcheck_record_allowlaunchrecord",
       "source_file": "internal/modelcheck/launch.go",
-      "source_location": "L71",
+      "source_location": "L72",
       "target": "internal_modelcheck_files_sortednames",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "modelcheck_record_allowllamalaunchrecord",
+      "source_file": "internal/modelcheck/launch.go",
+      "source_location": "L85",
+      "target": "modelcheck_record_validate",
       "weight": 1.0
     },
     {
@@ -324362,7 +324858,7 @@
       "relation": "calls",
       "source": "modelcheck_record_filesunchanged",
       "source_file": "internal/modelcheck/launch.go",
-      "source_location": "L44",
+      "source_location": "L45",
       "target": "internal_modelcheck_fingerprint_filesunchanged",
       "weight": 1.0
     },
@@ -324374,7 +324870,7 @@
       "relation": "calls",
       "source": "modelcheck_record_filesunchanged",
       "source_file": "internal/modelcheck/launch.go",
-      "source_location": "L44",
+      "source_location": "L45",
       "target": "modelcheck_record_layout",
       "weight": 1.0
     },
@@ -332366,7 +332862,7 @@
       "relation": "references",
       "source": "docs_integration_configured_workloads",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L121",
+      "source_location": "L122",
       "target": "internal_modelcheck_template_chattemplate",
       "weight": 1.0
     },
@@ -332378,7 +332874,7 @@
       "relation": "references",
       "source": "docs_integration_native_model_bindings",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L162",
+      "source_location": "L163",
       "target": "internal_modelcheck_template_chattemplate",
       "weight": 1.0
     },
@@ -332564,10 +333060,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "5079db7940f558c338219133b2e593478383770dee549aeab667f13e91032783",
+    "content_sha256": "e813533a728f803e7bd002f9f5b571d2b1877455de5960de9924cd2370c03368",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "f27cafd4a3d9f2e4142a0b4734a2b3282eb02c18be6111b5cd92108ecd7f8f2a",
+    "source_sha256": "32af1eb5706bb154b06e5d7df224efa6cff585546f90b433778f25aa5153b8bb",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -345220,7 +345716,18 @@
       "label": "lowestCatalogVersion()",
       "norm_label": "lowestcatalogversion()",
       "source_file": "clients/setup/review.mjs",
-      "source_location": "L56"
+      "source_location": "L65"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "clients_setup_review_removedruntime",
+      "label": "removedRuntime()",
+      "norm_label": "removedruntime()",
+      "source_file": "clients/setup/review.mjs",
+      "source_location": "L57"
     },
     {
       "_callable": true,
@@ -349466,7 +349973,7 @@
       "label": ".Clone()",
       "norm_label": ".clone()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L214"
+      "source_location": "L224"
     },
     {
       "_callable": true,
@@ -349510,7 +350017,7 @@
       "label": ".OwnedConflictUnits()",
       "norm_label": ".ownedconflictunits()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L564"
+      "source_location": "L576"
     },
     {
       "_callable": true,
@@ -349521,7 +350028,7 @@
       "label": ".Profile()",
       "norm_label": ".profile()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L206"
+      "source_location": "L216"
     },
     {
       "_callable": true,
@@ -349532,7 +350039,7 @@
       "label": ".Validate()",
       "norm_label": ".validate()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L238"
+      "source_location": "L248"
     },
     {
       "_callable": true,
@@ -349543,7 +350050,7 @@
       "label": ".validateOwnedConflicts()",
       "norm_label": ".validateownedconflicts()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L579"
+      "source_location": "L591"
     },
     {
       "_callable": true,
@@ -349554,7 +350061,7 @@
       "label": ".validateProfiles()",
       "norm_label": ".validateprofiles()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L311"
+      "source_location": "L323"
     },
     {
       "_callable": true,
@@ -349565,7 +350072,7 @@
       "label": ".validateSize()",
       "norm_label": ".validatesize()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L257"
+      "source_location": "L267"
     },
     {
       "_callable": true,
@@ -349642,7 +350149,7 @@
       "label": ".validate()",
       "norm_label": ".validate()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L296"
+      "source_location": "L309"
     },
     {
       "_callable": true,
@@ -349708,7 +350215,7 @@
       "label": ".validateOwned()",
       "norm_label": ".validateowned()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L356"
+      "source_location": "L369"
     },
     {
       "_callable": true,
@@ -349719,7 +350226,7 @@
       "label": ".validateOwnedBinding()",
       "norm_label": ".validateownedbinding()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L380"
+      "source_location": "L393"
     },
     {
       "_callable": true,
@@ -349730,7 +350237,7 @@
       "label": ".validateOwnedModel()",
       "norm_label": ".validateownedmodel()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L396"
+      "source_location": "L409"
     },
     {
       "_callable": true,
@@ -349741,7 +350248,7 @@
       "label": ".validateRuntime()",
       "norm_label": ".validateruntime()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L319"
+      "source_location": "L332"
     },
     {
       "_callable": true,
@@ -349763,7 +350270,7 @@
       "label": ".servedModelName()",
       "norm_label": ".servedmodelname()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L410"
+      "source_location": "L423"
     },
     {
       "_callable": true,
@@ -349785,7 +350292,7 @@
       "label": ".validateModelPath()",
       "norm_label": ".validatemodelpath()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L417"
+      "source_location": "L430"
     },
     {
       "_callable": true,
@@ -350104,7 +350611,7 @@
       "label": ".AdoptedOwnedFile()",
       "norm_label": ".adoptedownedfile()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L442"
+      "source_location": "L455"
     },
     {
       "_callable": true,
@@ -350115,7 +350622,7 @@
       "label": ".HasArtifactSandbox()",
       "norm_label": ".hasartifactsandbox()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L174"
+      "source_location": "L184"
     },
     {
       "_callable": true,
@@ -350133,11 +350640,22 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "control_workloadprofile_hasllama",
+      "label": ".HasLlama()",
+      "norm_label": ".hasllama()",
+      "source_file": "internal/control/catalog.go",
+      "source_location": "L173"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "control_workloadprofile_hasmodelview",
       "label": ".HasModelView()",
       "norm_label": ".hasmodelview()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L169"
+      "source_location": "L179"
     },
     {
       "_callable": true,
@@ -350159,7 +350677,7 @@
       "label": ".RemovedRuntime()",
       "norm_label": ".removedruntime()",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L13"
+      "source_location": "L16"
     },
     {
       "_callable": true,
@@ -350170,7 +350688,7 @@
       "label": ".RetiredBinding()",
       "norm_label": ".retiredbinding()",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L20"
+      "source_location": "L26"
     },
     {
       "_callable": true,
@@ -350181,7 +350699,7 @@
       "label": ".validate()",
       "norm_label": ".validate()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L333"
+      "source_location": "L345"
     },
     {
       "_callable": true,
@@ -350192,7 +350710,7 @@
       "label": ".validateApplicationBinding()",
       "norm_label": ".validateapplicationbinding()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L377"
+      "source_location": "L389"
     },
     {
       "_callable": true,
@@ -350203,7 +350721,7 @@
       "label": ".validateEndpoints()",
       "norm_label": ".validateendpoints()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L449"
+      "source_location": "L461"
     },
     {
       "_callable": true,
@@ -350214,7 +350732,7 @@
       "label": ".validateNaming()",
       "norm_label": ".validatenaming()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L423"
+      "source_location": "L435"
     },
     {
       "_callable": true,
@@ -350225,7 +350743,7 @@
       "label": ".validateNativeBinding()",
       "norm_label": ".validatenativebinding()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L358"
+      "source_location": "L370"
     },
     {
       "_callable": true,
@@ -350236,7 +350754,7 @@
       "label": ".validateOwnedPlacement()",
       "norm_label": ".validateownedplacement()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L403"
+      "source_location": "L415"
     },
     {
       "_callable": true,
@@ -350247,7 +350765,7 @@
       "label": ".validateOwnedPlacementForUnit()",
       "norm_label": ".validateownedplacementforunit()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L410"
+      "source_location": "L422"
     },
     {
       "_callable": true,
@@ -350258,7 +350776,7 @@
       "label": ".validatePlacement()",
       "norm_label": ".validateplacement()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L439"
+      "source_location": "L451"
     },
     {
       "_callable": true,
@@ -350324,7 +350842,7 @@
       "label": "DecodeCatalogBytes()",
       "norm_label": "decodecatalogbytes()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L181"
+      "source_location": "L191"
     },
     {
       "_callable": true,
@@ -350335,7 +350853,7 @@
       "label": "launchBindingCollision()",
       "norm_label": "launchbindingcollision()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L496"
+      "source_location": "L508"
     },
     {
       "_callable": true,
@@ -350346,7 +350864,7 @@
       "label": "LowestCatalogVersion()",
       "norm_label": "lowestcatalogversion()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L146"
+      "source_location": "L149"
     },
     {
       "_callable": true,
@@ -350357,7 +350875,7 @@
       "label": "nativeEndpointKey()",
       "norm_label": "nativeendpointkey()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L521"
+      "source_location": "L533"
     },
     {
       "_callable": true,
@@ -350368,7 +350886,7 @@
       "label": "ownedEndpointCollision()",
       "norm_label": "ownedendpointcollision()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L486"
+      "source_location": "L498"
     },
     {
       "_callable": true,
@@ -350390,7 +350908,7 @@
       "label": "profileEndpoint()",
       "norm_label": "profileendpoint()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L507"
+      "source_location": "L519"
     },
     {
       "_callable": true,
@@ -350401,7 +350919,7 @@
       "label": "profilesOverlap()",
       "norm_label": "profilesoverlap()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L553"
+      "source_location": "L565"
     },
     {
       "_callable": true,
@@ -350412,7 +350930,7 @@
       "label": "decodeRecoveryJSON()",
       "norm_label": "decoderecoveryjson()",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L63"
+      "source_location": "L69"
     },
     {
       "_callable": true,
@@ -350423,7 +350941,7 @@
       "label": "decodeRemovedNative()",
       "norm_label": "decoderemovednative()",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L110"
+      "source_location": "L123"
     },
     {
       "_callable": true,
@@ -350434,7 +350952,7 @@
       "label": "DecodeStoredCatalog()",
       "norm_label": "decodestoredcatalog()",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L25"
+      "source_location": "L31"
     },
     {
       "_callable": true,
@@ -350445,7 +350963,7 @@
       "label": "decodeStoredProfile()",
       "norm_label": "decodestoredprofile()",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L76"
+      "source_location": "L82"
     },
     {
       "_callable": true,
@@ -350456,7 +350974,7 @@
       "label": "legacySharedUnit()",
       "norm_label": "legacysharedunit()",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L181"
+      "source_location": "L194"
     },
     {
       "_callable": true,
@@ -350500,7 +351018,7 @@
       "label": "validateRecoveryCatalog()",
       "norm_label": "validaterecoverycatalog()",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L150"
+      "source_location": "L163"
     },
     {
       "_callable": true,
@@ -350511,7 +351029,7 @@
       "label": "validateRemovedOwnedPlacement()",
       "norm_label": "validateremovedownedplacement()",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L191"
+      "source_location": "L204"
     },
     {
       "_callable": true,
@@ -350522,7 +351040,7 @@
       "label": "validateRemovedProfile()",
       "norm_label": "validateremovedprofile()",
       "source_file": "internal/control/catalog_recovery.go",
-      "source_location": "L129"
+      "source_location": "L142"
     },
     {
       "_callable": true,
@@ -350533,7 +351051,7 @@
       "label": "SupportedCatalogVersion()",
       "norm_label": "supportedcatalogversion()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L137"
+      "source_location": "L140"
     },
     {
       "_callable": true,
@@ -350676,7 +351194,7 @@
       "label": "validateNativeOverlap()",
       "norm_label": "validatenativeoverlap()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L537"
+      "source_location": "L549"
     },
     {
       "_callable": true,
@@ -350687,7 +351205,7 @@
       "label": "validateProfileOverlap()",
       "norm_label": "validateprofileoverlap()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L466"
+      "source_location": "L478"
     },
     {
       "_callable": true,
@@ -350698,7 +351216,7 @@
       "label": "validateProfileVersion()",
       "norm_label": "validateprofileversion()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L293"
+      "source_location": "L303"
     },
     {
       "_callable": true,
@@ -350709,7 +351227,7 @@
       "label": "ValidOwnedConflicts()",
       "norm_label": "validownedconflicts()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L600"
+      "source_location": "L612"
     },
     {
       "_callable": true,
@@ -350731,7 +351249,7 @@
       "label": "ValidWorkloadLabel()",
       "norm_label": "validworkloadlabel()",
       "source_file": "internal/control/catalog.go",
-      "source_location": "L327"
+      "source_location": "L339"
     },
     {
       "_callable": true,
@@ -350815,6 +351333,28 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_control_llama_options_test_llamaprofile",
+      "label": "llamaProfile()",
+      "norm_label": "llamaprofile()",
+      "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L118"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_control_llama_options_test_testcatalogacceptsallamalaunchfromversion9",
+      "label": "TestCatalogAcceptsALlamaLaunchFromVersion9()",
+      "norm_label": "testcatalogacceptsallamalaunchfromversion9()",
+      "source_file": "internal/control/llama_options_test.go",
+      "source_location": "L127"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_control_llama_options_test_testllamabindingrules",
       "label": "TestLlamaBindingRules()",
       "norm_label": "testllamabindingrules()",
@@ -350826,9 +351366,9 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
-      "id": "internal_control_llama_options_test_testllamaoptionsstayoutofvllmandthecatalog",
-      "label": "TestLlamaOptionsStayOutOfVLLMAndTheCatalog()",
-      "norm_label": "testllamaoptionsstayoutofvllmandthecatalog()",
+      "id": "internal_control_llama_options_test_testllamaoptionsstayoutofvllm",
+      "label": "TestLlamaOptionsStayOutOfVLLM()",
+      "norm_label": "testllamaoptionsstayoutofvllm()",
       "source_file": "internal/control/llama_options_test.go",
       "source_location": "L90"
     },
@@ -350841,7 +351381,7 @@
       "label": "grammarExpressible()",
       "norm_label": "grammarexpressible()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L462"
+      "source_location": "L475"
     },
     {
       "_callable": true,
@@ -350852,7 +351392,7 @@
       "label": "isHexDigit()",
       "norm_label": "ishexdigit()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L522"
+      "source_location": "L535"
     },
     {
       "_callable": true,
@@ -350863,7 +351403,7 @@
       "label": "LaunchGrammarExpressible()",
       "norm_label": "launchgrammarexpressible()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L453"
+      "source_location": "L466"
     },
     {
       "_callable": true,
@@ -350874,7 +351414,18 @@
       "label": "rejectUnsupportedNativeRuntimes()",
       "norm_label": "rejectunsupportednativeruntimes()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L276"
+      "source_location": "L280"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_control_native_model_supportednativeruntime",
+      "label": "supportedNativeRuntime()",
+      "norm_label": "supportednativeruntime()",
+      "source_file": "internal/control/native_model.go",
+      "source_location": "L273"
     },
     {
       "_callable": true,
@@ -350984,7 +351535,7 @@
       "label": "validateLaunchEvidence()",
       "norm_label": "validatelaunchevidence()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L337"
+      "source_location": "L350"
     },
     {
       "_callable": true,
@@ -351006,7 +351557,7 @@
       "label": "ValidateModelRequest()",
       "norm_label": "validatemodelrequest()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L470"
+      "source_location": "L483"
     },
     {
       "_callable": true,
@@ -351017,7 +351568,7 @@
       "label": "ValidGPUUUID()",
       "norm_label": "validgpuuuid()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L504"
+      "source_location": "L517"
     },
     {
       "_callable": true,
@@ -351028,7 +351579,7 @@
       "label": "ValidInstanceID()",
       "norm_label": "validinstanceid()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L430"
+      "source_location": "L443"
     },
     {
       "_callable": true,
@@ -351061,7 +351612,7 @@
       "label": "ValidOwnedExecutable()",
       "norm_label": "validownedexecutable()",
       "source_file": "internal/control/native_model.go",
-      "source_location": "L492"
+      "source_location": "L505"
     },
     {
       "_callable": true,
@@ -355659,7 +356210,7 @@
       "label": "readFile()",
       "norm_label": "readfile()",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L92"
+      "source_location": "L95"
     },
     {
       "_callable": true,
@@ -355681,7 +356232,7 @@
       "label": "TestAllowLaunchNeedsFingerprint()",
       "norm_label": "testallowlaunchneedsfingerprint()",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L70"
+      "source_location": "L73"
     },
     {
       "_callable": true,
@@ -355692,7 +356243,7 @@
       "label": "weightFile()",
       "norm_label": "weightfile()",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L83"
+      "source_location": "L86"
     },
     {
       "_callable": true,
@@ -355703,7 +356254,7 @@
       "label": "writeFile()",
       "norm_label": "writefile()",
       "source_file": "internal/modelcheck/fingerprint_test.go",
-      "source_location": "L101"
+      "source_location": "L104"
     },
     {
       "_callable": true,
@@ -355824,7 +356375,7 @@
       "label": "TestGGUFResultFollowsItsFiles()",
       "norm_label": "testggufresultfollowsitsfiles()",
       "source_file": "internal/modelcheck/gguf_test.go",
-      "source_location": "L181"
+      "source_location": "L215"
     },
     {
       "_callable": true,
@@ -355836,6 +356387,17 @@
       "norm_label": "testgguftemplatefiletakestheplaceofthemetadata()",
       "source_file": "internal/modelcheck/gguf_test.go",
       "source_location": "L100"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_modelcheck_gguf_test_testllamalaunchgate",
+      "label": "TestLlamaLaunchGate()",
+      "norm_label": "testllamalaunchgate()",
+      "source_file": "internal/modelcheck/gguf_test.go",
+      "source_location": "L181"
     },
     {
       "_callable": true,
@@ -386444,11 +387006,33 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_supervisor_model_gate_test_llamagatecontroller",
+      "label": "llamaGateController()",
+      "norm_label": "llamagatecontroller()",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L258"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_supervisor_model_gate_test_testmodelcheckgate",
       "label": "TestModelCheckGate()",
       "norm_label": "testmodelcheckgate()",
       "source_file": "internal/supervisor/model_gate_test.go",
       "source_location": "L63"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_supervisor_model_gate_test_testmodelcheckgateforallamalaunch",
+      "label": "TestModelCheckGateForALlamaLaunch()",
+      "norm_label": "testmodelcheckgateforallamalaunch()",
+      "source_file": "internal/supervisor/model_gate_test.go",
+      "source_location": "L291"
     },
     {
       "_callable": true,
@@ -390364,7 +390948,7 @@
       "label": ".AllowLaunch()",
       "norm_label": ".allowlaunch()",
       "source_file": "internal/modelcheck/launch.go",
-      "source_location": "L32"
+      "source_location": "L33"
     },
     {
       "_callable": true,
@@ -390375,7 +390959,18 @@
       "label": ".AllowLaunchRecord()",
       "norm_label": ".allowlaunchrecord()",
       "source_file": "internal/modelcheck/launch.go",
-      "source_location": "L51"
+      "source_location": "L52"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_record_allowllamalaunchrecord",
+      "label": ".AllowLlamaLaunchRecord()",
+      "norm_label": ".allowllamalaunchrecord()",
+      "source_file": "internal/modelcheck/launch.go",
+      "source_location": "L84"
     },
     {
       "_callable": true,
@@ -390386,7 +390981,7 @@
       "label": ".FilesUnchanged()",
       "norm_label": ".filesunchanged()",
       "source_file": "internal/modelcheck/launch.go",
-      "source_location": "L43"
+      "source_location": "L44"
     },
     {
       "_callable": true,
@@ -390398,6 +390993,17 @@
       "norm_label": ".layout()",
       "source_file": "internal/modelcheck/record.go",
       "source_location": "L288"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "modelcheck_record_passedwithpin",
+      "label": ".passedWithPin()",
+      "norm_label": ".passedwithpin()",
+      "source_file": "internal/modelcheck/launch.go",
+      "source_location": "L104"
     },
     {
       "_callable": true,
@@ -399495,6 +400101,17 @@
       "norm_label": ".refuselimitedtarget()",
       "source_file": "internal/supervisor/transitions.go",
       "source_location": "L330"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "supervisor_controller_refusellamamodelcheck",
+      "label": ".refuseLlamaModelCheck()",
+      "norm_label": ".refusellamamodelcheck()",
+      "source_file": "internal/supervisor/model_gate.go",
+      "source_location": "L77"
     },
     {
       "_callable": true,
@@ -418181,7 +418798,7 @@
       "node_kind": "heading",
       "norm_label": "admission",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L284"
+      "source_location": "L285"
     },
     {
       "_origin": "ast",
@@ -418192,7 +418809,7 @@
       "node_kind": "heading",
       "norm_label": "admission and completion",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L435"
+      "source_location": "L436"
     },
     {
       "_origin": "ast",
@@ -418236,7 +418853,7 @@
       "node_kind": "heading",
       "norm_label": "comfyui execution completion",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L265"
+      "source_location": "L266"
     },
     {
       "_origin": "ast",
@@ -418247,7 +418864,7 @@
       "node_kind": "heading",
       "norm_label": "configure the execution proxy",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L269"
+      "source_location": "L270"
     },
     {
       "_origin": "ast",
@@ -418269,7 +418886,7 @@
       "node_kind": "heading",
       "norm_label": "connection limits",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L382"
+      "source_location": "L383"
     },
     {
       "_origin": "ast",
@@ -418280,7 +418897,7 @@
       "node_kind": "heading",
       "norm_label": "contract for execution proxy adapters",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L423"
+      "source_location": "L424"
     },
     {
       "_origin": "ast",
@@ -418291,7 +418908,7 @@
       "node_kind": "heading",
       "norm_label": "deployment qualification record",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L484"
+      "source_location": "L485"
     },
     {
       "_origin": "ast",
@@ -418302,7 +418919,7 @@
       "node_kind": "heading",
       "norm_label": "failure, restart and ownership",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L478"
+      "source_location": "L479"
     },
     {
       "_origin": "ast",
@@ -418313,7 +418930,7 @@
       "node_kind": "heading",
       "norm_label": "hardened vllm launch",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L224"
+      "source_location": "L225"
     },
     {
       "_origin": "ast",
@@ -418335,7 +418952,7 @@
       "node_kind": "heading",
       "norm_label": "native model bindings",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L160"
+      "source_location": "L161"
     },
     {
       "_origin": "ast",
@@ -418346,7 +418963,7 @@
       "node_kind": "heading",
       "norm_label": "opt-in comfyui asynchronous execution",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L450"
+      "source_location": "L451"
     },
     {
       "_origin": "ast",
@@ -418357,7 +418974,7 @@
       "node_kind": "heading",
       "norm_label": "orchestrator decision",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L490"
+      "source_location": "L491"
     },
     {
       "_origin": "ast",
@@ -418379,7 +418996,7 @@
       "node_kind": "heading",
       "norm_label": "report completion",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L302"
+      "source_location": "L303"
     },
     {
       "_origin": "ast",
@@ -418390,7 +419007,7 @@
       "node_kind": "heading",
       "norm_label": "retention",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L334"
+      "source_location": "L335"
     },
     {
       "_origin": "ast",
@@ -418401,7 +419018,7 @@
       "node_kind": "heading",
       "norm_label": "route and listener boundary",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L340"
+      "source_location": "L341"
     },
     {
       "_origin": "ast",
@@ -418412,7 +419029,7 @@
       "node_kind": "heading",
       "norm_label": "route inventory and migration",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L427"
+      "source_location": "L428"
     },
     {
       "_origin": "ast",
@@ -418423,7 +419040,7 @@
       "node_kind": "heading",
       "norm_label": "shutdown",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L413"
+      "source_location": "L414"
     },
     {
       "_origin": "ast",
@@ -418467,7 +419084,7 @@
       "node_kind": "heading",
       "norm_label": "trusted adapter ingress",
       "source_file": "docs/INTEGRATION.md",
-      "source_location": "L360"
+      "source_location": "L361"
     },
     {
       "_origin": "ast",
@@ -418676,7 +419293,7 @@
       "node_kind": "heading",
       "norm_label": "keep caches between runs",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L551"
+      "source_location": "L555"
     },
     {
       "_origin": "ast",
@@ -418687,7 +419304,7 @@
       "node_kind": "heading",
       "norm_label": "launch gate",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L562"
+      "source_location": "L566"
     },
     {
       "_origin": "ast",
@@ -418720,7 +419337,7 @@
       "node_kind": "heading",
       "norm_label": "model view",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L515"
+      "source_location": "L519"
     },
     {
       "_origin": "ast",
@@ -418742,7 +419359,7 @@
       "node_kind": "heading",
       "norm_label": "results",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L290"
+      "source_location": "L294"
     },
     {
       "_origin": "ast",
@@ -418764,7 +419381,7 @@
       "node_kind": "heading",
       "norm_label": "running checks",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L439"
+      "source_location": "L443"
     },
     {
       "_origin": "ast",
@@ -418775,7 +419392,7 @@
       "node_kind": "heading",
       "norm_label": "status display",
       "source_file": "docs/MODEL-CHECKS.md",
-      "source_location": "L344"
+      "source_location": "L348"
     },
     {
       "_origin": "ast",
