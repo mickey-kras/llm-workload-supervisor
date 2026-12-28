@@ -211,8 +211,10 @@ func validateDraft(d Draft, ids map[string]bool) error {
 		// Setup starts llama.cpp with a managed launch only. A draft of an
 		// earlier release that names an address or a service of the owner
 		// stays a draft of a removed application, which the operator can
-		// replace. A draft with no launch yet is a draft in progress.
-		if d.Endpoint != "" || d.ReferenceKind == "configuration" || (d.Binding != nil && d.Binding.Owned == nil) {
+		// replace. A draft with no launch yet is a draft in progress. A
+		// draft with a managed launch can carry the address of its workload.
+		managed := d.Binding != nil && d.Binding.Owned != nil
+		if !managed && (d.Endpoint != "" || d.ReferenceKind == "configuration" || d.Binding != nil) {
 			return fmt.Errorf("%w: draft %s uses application %q without a managed launch", ErrUnsupportedDraftApplication, d.ID, d.App)
 		}
 	default:

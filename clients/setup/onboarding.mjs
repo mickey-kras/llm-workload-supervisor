@@ -11,10 +11,12 @@ export function managedOnly(app) { return app === 'llama.cpp'; }
 // Mirror of validateDraft in internal/setup/drafts.go: a draft of an
 // application that setup does not support, or a llama.cpp draft of an
 // earlier release that names an address or a service of the owner. Setup
-// can only remove such a draft.
+// can only remove such a draft. A draft with a managed launch can carry the
+// address of its workload.
 export function unsupportedDraft(draft) {
     if (!applications.some(app => app.id === draft.app)) return true;
-    return managedOnly(draft.app) && Boolean(draft.endpoint || draft.referenceKind === 'configuration' || (draft.binding && !draft.binding.owned));
+    if (!managedOnly(draft.app) || draft.binding?.owned) return false;
+    return Boolean(draft.endpoint || draft.referenceKind === 'configuration' || draft.binding);
 }
 
 // Discovery is evidence for an editable draft, never permission to start work.

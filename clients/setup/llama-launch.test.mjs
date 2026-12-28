@@ -92,7 +92,7 @@ test('llama.cpp: the models folder lists GGUF folders and names what a model fol
 });
 
 test('llama.cpp: a workload opens in the editor with its llama-server options and keeps them', async () => {
-    const gguf = {id: 'gguf', label: 'GGUF', adapter: 'systemd', bootPolicy: 'stop-to-idle', unit: 'lws-owned-gguf.service', nativeModel: {runtime: 'llama.cpp', instance: 'gguf', model: 'gguf',
+    const gguf = {id: 'gguf', label: 'GGUF', adapter: 'systemd', bootPolicy: 'stop-to-idle', unit: 'lws-owned-gguf.service', nativeModel: {runtime: 'llama.cpp', instance: 'gguf', model: 'gguf', endpoint: 'http://127.0.0.1:8013',
         owned: {executable, modelPath: '/models/gguf', port: 8013, maxModelLen: 4096, alias: 'gguf', llama: {file: 'model.gguf', gpuLayers: '40', parallel: 2}}}};
     const ui = await launch({profiles: [gguf], deferAction: 'unused', responses: {'render-owned': ownedProfile}});
     await ui.click('Settings for llama.cpp'); await ui.click('Advanced settings'); await ui.click('Launch details');
@@ -105,12 +105,21 @@ test('llama.cpp: a workload opens in the editor with its llama-server options an
     const rendered = JSON.parse(ui.calls.find(call => call.argv[1] === 'render-owned').input).draft;
     assert.equal(rendered.id, 'gguf');
     assert.deepEqual(rendered.binding.owned, {executable, modelPath: '/models/gguf', port: 8013, maxModelLen: 4096, alias: 'gguf', llama: {gpuLayers: '40', parallel: 4}});
+    // The draft of the workload carries its address. Setup continues with it.
+    assert.equal(rendered.endpoint, 'http://127.0.0.1:8013');
+    const again = await launch({profiles: [gguf], deferAction: 'unused', responses: {'render-owned': ownedProfile}});
+    await again.click('Settings for llama.cpp'); await again.click('Advanced settings'); await again.click('Launch details');
+    again.edit(again.by('Requests at the same time (slots)'), 'text', '4');
+    await again.leaveSettings(); await again.click('Continue');
+    assert.equal(again.widgets.some(widget => /Remove unsupported saved selections/.test(widget.label ?? '') && again.visible(widget)), false);
+    assert.equal(JSON.parse(again.calls.find(call => call.argv[1] === 'render-owned').input).draft.binding.owned.llama.parallel, 4);
 });
 
 test('llama.cpp: a draft in progress opens in the editor, and a draft of an earlier release can only be removed', async () => {
     assert.equal(unsupportedDraft({id: 'a', app: 'llama.cpp'}), false);
     assert.equal(unsupportedDraft({id: 'a', app: 'llama.cpp', reference: executable, referenceKind: 'application', binding: {instance: 'local', owned: {executable, port: 8080}}}), false);
     assert.equal(unsupportedDraft({id: 'a', app: 'llama.cpp', endpoint: 'http://127.0.0.1:8080'}), true);
+    assert.equal(unsupportedDraft({id: 'a', app: 'llama.cpp', endpoint: 'http://127.0.0.1:8080', binding: {instance: 'a', owned: {executable, port: 8080}}}), false);
     assert.equal(unsupportedDraft({id: 'a', app: 'llama.cpp', binding: {unit: 'llama.service'}}), true);
     assert.equal(unsupportedDraft({id: 'a', app: 'llama.cpp', reference: '/etc/llama.service', referenceKind: 'configuration'}), true);
     assert.equal(unsupportedDraft({id: 'a', app: 'ollama'}), true);

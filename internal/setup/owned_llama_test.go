@@ -191,6 +191,12 @@ func TestLlamaDraftRules(t *testing.T) {
 			t.Fatalf("setup made a launch from a draft with %s", name)
 		}
 	}
+	// The draft of a workload that the owner edits carries its address.
+	edited := valid
+	edited.Endpoint = "http://127.0.0.1:9200"
+	if err := validateDrafts(draftsVersionLlama, []Draft{edited}); err != nil {
+		t.Fatalf("a managed draft with the address of its workload: %v", err)
+	}
 	// A draft of an earlier release that names an address or a service of
 	// the owner stays replaceable.
 	for name, old := range map[string]Draft{
