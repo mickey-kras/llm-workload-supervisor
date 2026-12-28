@@ -195,7 +195,7 @@ func (m *SystemdManager) prepareProfileStart(ctx context.Context, p control.Work
 		if err != nil {
 			return err
 		}
-		if err := m.admitMemory(limitCap, p.NativeModel.Owned.Limits); err != nil {
+		if err := m.admitStart(ctx, p, limitCap); err != nil {
 			return err
 		}
 	} else if err := m.verifyNativeBinding(ctx, p); err != nil {

@@ -6,10 +6,14 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
+	"golang.org/x/sys/unix"
 )
 
 const sleepAppsCommand = "/usr/bin/true --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits -i " + ownedGPU
@@ -264,5 +268,57 @@ func TestStartWakesARunningSleeper(t *testing.T) {
 	awake, _ := newOwnedFixture(t, "http://127.0.0.1:9111", true)
 	if woke, err := awake.wakeRunning(ctx, awake.config.Catalog.Profiles[0]); err != nil || woke {
 		t.Fatalf("launch without sleep mode: %v, %v", woke, err)
+	}
+}
+
+// A sleeper holds its weights in the slice, and the admission counts its
+// full memory maximum again. The unit then stops for a cold start.
+func TestAdmissionStopsASleeperThatDoesNotFit(t *testing.T) {
+	ctx := context.Background()
+	const slice = "user.test/app.slice"
+	limits := control.ResourceLimits{Version: 1, MemoryMaxMiB: 8192}
+	c := hostCap{slice: "/" + slice, memoryHigh: 16 * gib, memoryMax: 16 * gib}
+	usage := func(u *sleepUnit, current uint64) {
+		u.m.host = limitHost{owner: uint32(os.Getuid()), ownerOf: func(stat unix.Stat_t) uint32 { return stat.Uid },
+			hasXattr: func(int, string) (bool, error) { return false, nil }}
+		dir := filepath.Join(u.m.cgroups.root, slice)
+		for name, content := range map[string]string{"memory.current": strconv.FormatUint(current, 10) + "\n", "memory.stat": "active_file 0\ninactive_file 0\n"} {
+			if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	stopped := func(u *sleepUnit) bool {
+		return strings.Contains(strings.Join(u.r.calls, "\n"), "--user stop -- lws-owned-text.service")
+	}
+	u := newSleepUnit(t)
+	p := u.m.config.Catalog.Profiles[0]
+	p.NativeModel.Owned.Limits = limits
+	usage(u, 2*gib)
+	if err := u.m.admitStart(ctx, p, c); err != nil || stopped(u) {
+		t.Fatalf("a sleeper that fits: %v, stopped %v", err, stopped(u))
+	}
+	// The slice stays full after the stop in this fixture, so the second
+	// admission refuses too. The unit is stopped first.
+	usage(u, 12*gib)
+	if err := u.m.admitStart(ctx, p, c); !errors.Is(err, ErrLimitMemory) || !stopped(u) {
+		t.Fatalf("a sleeper that does not fit: %v, stopped %v", err, stopped(u))
+	}
+	// A unit that is not running and a launch without sleep mode keep the
+	// refusal and stop nothing.
+	u = newSleepUnit(t)
+	usage(u, 12*gib)
+	show := "/usr/bin/true --user show --property=LoadState --property=ActiveState --property=SubState --property=ControlGroup -- lws-owned-text.service"
+	u.r.outputs[show] = []byte("LoadState=loaded\nActiveState=inactive\nSubState=dead\nControlGroup=\n")
+	if err := u.m.admitStart(ctx, p, c); !errors.Is(err, ErrLimitMemory) || stopped(u) {
+		t.Fatalf("a stopped unit: %v, stopped %v", err, stopped(u))
+	}
+	plain := p
+	model := *p.NativeModel
+	owned := *model.Owned
+	owned.Serving.SleepMode = false
+	model.Owned, plain.NativeModel = &owned, &model
+	if err := u.m.admitStart(ctx, plain, c); !errors.Is(err, ErrLimitMemory) || stopped(u) {
+		t.Fatalf("a launch without sleep mode: %v, stopped %v", err, stopped(u))
 	}
 }

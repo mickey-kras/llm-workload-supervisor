@@ -134,6 +134,26 @@ func (m *SystemdManager) wakeRunning(ctx context.Context, p control.WorkloadProf
 	return false, nil
 }
 
+// admitStart runs the memory admission of a start. The admission counts the
+// full memory maximum of p on top of the use of the slice, and a sleeper
+// already holds its weights there. So when the admission refuses a running
+// unit with sleep mode, that unit stops and the admission runs again for a
+// cold start.
+func (m *SystemdManager) admitStart(ctx context.Context, p control.WorkloadProfile, limitCap hostCap) error {
+	err := m.admitMemory(limitCap, p.NativeModel.Owned.Limits)
+	if err == nil || !sleepLaunch(p.NativeModel) {
+		return err
+	}
+	state, stateErr := m.unitState(ctx, p.Unit)
+	if stateErr != nil || state.active != "active" {
+		return err
+	}
+	if stopErr := m.stopUnit(ctx, p.Unit); stopErr != nil {
+		return errors.Join(err, stopErr)
+	}
+	return m.admitMemory(limitCap, p.NativeModel.Owned.Limits)
+}
+
 func (m *SystemdManager) checkSleeping(ctx context.Context, p control.WorkloadProfile) error {
 	sleeping, err := m.sleepStatus(ctx, *p.NativeModel)
 	if err != nil || !sleeping {
