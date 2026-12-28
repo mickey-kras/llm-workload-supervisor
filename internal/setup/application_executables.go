@@ -27,8 +27,8 @@ func executableDiscoveryPaths(path string) []ProbeRequest {
 			continue
 		}
 		seen[directory] = true
-		for _, app := range []string{"vllm"} {
-			name := app
+		for _, app := range nativeApplications {
+			name := executableName(app)
 			requests = append(requests, ProbeRequest{App: app, Reference: filepath.Join(directory, name), ReferenceKind: "application"})
 		}
 	}
@@ -108,15 +108,15 @@ func inspectInstalledExecutables(ctx context.Context, requests []ProbeRequest, s
 func relevantExecutablePaths(home string) []ProbeRequest {
 	paths := []ProbeRequest{}
 	if filepath.IsAbs(home) && filepath.Clean(home) == home {
-		for _, app := range []string{"vllm"} {
-			name := app
+		for _, app := range nativeApplications {
+			name := executableName(app)
 			paths = append(paths, ProbeRequest{App: app, Reference: filepath.Join(home, ".local/bin", name), ReferenceKind: "application"})
 		}
 		paths = append(paths, savedExecutablePaths(home)...)
 		paths = append(paths, localAIExecutablePaths(home)...)
 	}
-	for _, app := range []string{"vllm"} {
-		name := app
+	for _, app := range nativeApplications {
+		name := executableName(app)
 		for _, dir := range []string{filepath.Join("/opt", app), filepath.Join("/opt", app, "bin")} {
 			paths = append(paths, ProbeRequest{App: app, Reference: filepath.Join(dir, name), ReferenceKind: "application"})
 		}

@@ -328,6 +328,7 @@ const adoptWithServingText = 'KV cache and batching options need a launch that S
 // checkFormServing refuses an invalid form, and serving options on a draft
 // without an owned launch.
 export function checkFormServing(form, input) {
+    if (!form) return;
     const serving = form.value();
     if (serving?.error) throw new PlainLimitError(serving.error);
     if (serving && !input.binding?.owned) throw new PlainLimitError(adoptWithServingText);

@@ -146,6 +146,13 @@ func addFailedUnitInspection(result *Discovery, unit string, values map[string]s
 }
 
 func addUnsupportedUnit(result *Discovery, unit string) {
+	// The managed unit of a llama.cpp workload is not an adopted launch.
+	// Its installation comes from the executable of the catalog profile.
+	for _, p := range result.Request.Catalog.Profiles {
+		if p.Unit == unit && p.HasLlama() {
+			return
+		}
+	}
 	app := catalogApplicationIdentity(unit, result.Request.Catalog.Profiles)
 	if app == "" && !catalogContainsUnit(unit, result.Request.Catalog.Profiles) {
 		return

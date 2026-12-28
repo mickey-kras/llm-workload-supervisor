@@ -208,10 +208,11 @@ func validateDraft(d Draft, ids map[string]bool) error {
 	switch d.App {
 	case "comfyui", "vllm":
 	case control.RuntimeLlamaCpp:
-		// A llama.cpp draft of an earlier release has no managed launch.
-		// It stays a draft of a removed application, which the operator
-		// can replace.
-		if d.Binding == nil || d.Binding.Owned == nil {
+		// Setup starts llama.cpp with a managed launch only. A draft of an
+		// earlier release that names an address or a service of the owner
+		// stays a draft of a removed application, which the operator can
+		// replace. A draft with no launch yet is a draft in progress.
+		if d.Endpoint != "" || d.ReferenceKind == "configuration" || (d.Binding != nil && d.Binding.Owned == nil) {
 			return fmt.Errorf("%w: draft %s uses application %q without a managed launch", ErrUnsupportedDraftApplication, d.ID, d.App)
 		}
 	default:
@@ -313,9 +314,6 @@ func validateDraftLlama(app string, o *DraftOwnedLaunch) error {
 			return errors.New("only a llama.cpp launch accepts llama-server options")
 		}
 		return nil
-	}
-	if o.Executable == "" {
-		return errors.New("a llama.cpp launch needs the llama-server executable")
 	}
 	if o.hasServing() || o.KeepCache || o.TokenizerCompat {
 		return errors.New("a llama.cpp launch accepts no vLLM serving, cache or tokenizer option")

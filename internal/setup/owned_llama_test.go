@@ -148,7 +148,6 @@ func TestLlamaDraftRules(t *testing.T) {
 		t.Fatal("drafts version 3 accepted a llama.cpp draft")
 	}
 	refused := map[string]func(*Draft){
-		"no executable":   func(d *Draft) { d.Binding.Owned.Executable = "" },
 		"vLLM executable": func(d *Draft) { d.Binding.Owned.Executable = "/opt/vllm/bin/vllm" },
 		"serving options": func(d *Draft) {
 			d.Binding.Owned.Serving = control.ServingOptions{Version: control.ServingOptionsVersion, MaxNumSeqs: 4}
@@ -166,6 +165,42 @@ func TestLlamaDraftRules(t *testing.T) {
 				t.Fatal("accepted")
 			}
 		})
+	}
+	// A draft in progress has no launch, no executable or no model folder
+	// yet. Setup can save it, and it does not raise the drafts version
+	// before it has a managed launch.
+	bare := Draft{ID: "draft-1", Label: "llama.cpp", App: control.RuntimeLlamaCpp}
+	if err := validateDrafts(1, []Draft{bare}); err != nil {
+		t.Fatalf("a llama.cpp draft with no launch: %v", err)
+	}
+	chosen := bare
+	chosen.Reference, chosen.ReferenceKind = "/opt/llama.cpp/llama-server", "application"
+	if err := validateDrafts(1, []Draft{chosen}); err != nil {
+		t.Fatalf("a llama.cpp draft with a chosen executable: %v", err)
+	}
+	for name, owned := range map[string]DraftOwnedLaunch{
+		"no executable":   {Port: 8080, ModelPath: valid.Binding.Owned.ModelPath},
+		"no model folder": {Port: 8080, Executable: "/opt/llama.cpp/llama-server", Llama: &control.LlamaOptions{GPULayers: "all"}},
+	} {
+		d := bare
+		d.Binding = &DraftBinding{Instance: "local", Owned: &owned}
+		if err := validateDrafts(draftsVersionLlama, []Draft{d}); err != nil {
+			t.Fatalf("draft in progress with %s: %v", name, err)
+		}
+		if _, _, err := OwnedProfile(d, testManagerCgroup, t.TempDir()); err == nil {
+			t.Fatalf("setup made a launch from a draft with %s", name)
+		}
+	}
+	// A draft of an earlier release that names an address or a service of
+	// the owner stays replaceable.
+	for name, old := range map[string]Draft{
+		"address":   {ID: "old", Label: "Old", App: control.RuntimeLlamaCpp, Endpoint: "http://127.0.0.1:8080"},
+		"service":   {ID: "old", Label: "Old", App: control.RuntimeLlamaCpp, Binding: &DraftBinding{Unit: "llama.service"}},
+		"unit file": {ID: "old", Label: "Old", App: control.RuntimeLlamaCpp, Reference: "/etc/systemd/user/llama.service", ReferenceKind: "configuration"},
+	} {
+		if err := validateDrafts(1, []Draft{old}); !errors.Is(err, ErrUnsupportedDraftApplication) {
+			t.Fatalf("old draft with %s: %v", name, err)
+		}
 	}
 	vllm := ownedDraft("vision", 9100)
 	vllm.Binding.Owned.Llama = &control.LlamaOptions{}
@@ -261,5 +296,72 @@ func TestLlamaModelStatusUsesTheGGUFResult(t *testing.T) {
 	}
 	if launch.allows(record) {
 		t.Fatal("a rewritten GGUF file kept its launch")
+	}
+}
+
+func TestProbeRecognizesLlamaServer(t *testing.T) {
+	dir := t.TempDir()
+	executable := filepath.Join(dir, "bin", control.LlamaServerName)
+	if err := os.MkdirAll(filepath.Dir(executable), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(executable, []byte("#!/bin/false\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	accept := func(app, path string) error {
+		if !control.ValidOwnedExecutable(app, path) {
+			return errors.New("not a supported executable")
+		}
+		return nil
+	}
+	request := ProbeRequest{App: control.RuntimeLlamaCpp, Reference: executable, ReferenceKind: "application"}
+	if err := request.validate(); err != nil {
+		t.Fatal(err)
+	}
+	found := probeSelectedExecutable(request, candidate(request), accept)
+	owned := found.Binding.Owned
+	if !found.Recognized || found.Label != "llama.cpp" || owned.Executable != executable || owned.Port != defaultLlamaPort || owned.hasServing() || owned.Llama == nil || owned.Llama.GPULayers != "all" {
+		t.Fatalf("candidate = %+v, owned = %+v", found, owned)
+	}
+	// The draft of the candidate is valid as soon as it has a model folder.
+	draft := llamaDraft(t, "qwen-gguf", 9200)
+	owned.ModelPath = draft.Binding.Owned.ModelPath
+	draft.Binding = found.Binding
+	if err := validateDrafts(draftsVersionLlama, []Draft{draft}); err != nil {
+		t.Fatal(err)
+	}
+	// A folder is searched for llama-server, not for a file with the name
+	// of the runtime.
+	inFolder := probeExecutableDirectory(t.Context(), ProbeRequest{App: control.RuntimeLlamaCpp, Reference: dir, ReferenceKind: referenceApplicationDirectory}, accept)
+	if !inFolder.Recognized || inFolder.Binding.Owned.Executable != executable {
+		t.Fatalf("folder candidate = %+v", inFolder)
+	}
+	// A vLLM executable is not a llama.cpp installation.
+	wrong := ProbeRequest{App: control.RuntimeLlamaCpp, Reference: filepath.Join(dir, "bin", "vllm"), ReferenceKind: "application"}
+	if got := probeSelectedExecutable(wrong, candidate(wrong), accept); got.Recognized || got.Binding != nil {
+		t.Fatalf("a vLLM executable passed as llama-server: %+v", got)
+	}
+	// Discovery looks for llama-server in the fixed folders.
+	names := map[string]bool{}
+	for _, r := range relevantExecutablePaths("/home/u") {
+		names[r.App+" "+filepath.Base(r.Reference)] = true
+	}
+	if !names["llama.cpp llama-server"] || !names["vllm vllm"] || names["llama.cpp llama.cpp"] {
+		t.Fatalf("searched executables = %v", names)
+	}
+}
+
+func TestDiscoveryDoesNotReportAManagedLlamaUnitAsUnsupported(t *testing.T) {
+	profile, _, err := OwnedProfile(llamaDraft(t, "qwen-gguf", 9200), testManagerCgroup, t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	result := Discovery{Request: Request{Catalog: control.Catalog{Version: control.CatalogVersionLlama, Profiles: []control.WorkloadProfile{profile}}}}
+	addUnsupportedUnit(&result, profile.Unit)
+	if len(result.Applications) != 0 {
+		t.Fatalf("applications = %+v", result.Applications)
+	}
+	if paths := configuredExecutablePaths(result.Request.Catalog); len(paths) != 1 || paths[0].App != control.RuntimeLlamaCpp || paths[0].Reference != profile.NativeModel.Owned.Executable {
+		t.Fatalf("configured executables = %+v", paths)
 	}
 }

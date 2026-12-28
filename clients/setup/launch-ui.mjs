@@ -1,5 +1,6 @@
-import {applications, profileIDFromModel, recordFingerprint} from './onboarding.mjs';
+import {applications, managedOnly, profileIDFromModel, recordFingerprint} from './onboarding.mjs';
 import {PlainLimitError} from './limits-ui.mjs';
+import {ownedNumbersProblem} from './review.mjs';
 import {wrappedCheckButton} from './presentation.mjs';
 
 const keepCacheLabel = 'Keep vLLM caches between runs';
@@ -35,16 +36,43 @@ export function compatTokenizerField(Gtk) {
 // box that is off stores nothing.
 const ownedChoices = new Set(['keepCache', 'tokenizerCompat']);
 
+// The llama-server options of the owned launch. The launch stores them in
+// its llama object.
+export const llamaKeys = ['gpuLayers', 'parallel', 'libraryPath'];
+const llamaOptions = [['gpuLayers', 'GPU layers (all, or a number)'], ['parallel', 'Requests at the same time (slots)'], ['libraryPath', 'Folder of the CUDA libraries (optional)']];
+const llamaNote = 'llama-server keeps the layers that do not fit on the GPU in system memory. Each slot gets the full context size, so more slots use more memory. Set the folder of the CUDA libraries when they are not in the folder of llama-server.';
+const numberKeys = ['port', 'maxModelLen', 'parallel'];
+
 // ownedValues reads the owned launch from its fields. An empty field
 // stores nothing.
 function ownedValues(fields) {
     const owned = {};
+    const llama = {};
     for (const [key, field] of Object.entries(fields).filter(([, field]) => typeof field !== 'function')) {
-        if (key === 'instance' || field.text === '') continue;
+        const text = llamaKeys.includes(key) ? field.text.trim() : field.text;
+        if (key === 'instance' || text === '') continue;
         if (ownedChoices.has(key)) owned[key] = true;
-        else owned[key] = ['port', 'maxModelLen'].includes(key) ? Number(field.text) : field.text;
+        else (llamaKeys.includes(key) ? llama : owned)[key] = numberKeys.includes(key) ? Number(text) : text;
     }
+    if (Object.keys(llama).length) owned.llama = llama;
     return owned;
+}
+
+// checkOwnedNumbers refuses a launch number that is not a whole number,
+// and llama-server options that the backend refuses.
+export function checkOwnedNumbers(input) {
+    const problem = ownedNumbersProblem(input);
+    if (problem) throw new PlainLimitError(problem);
+}
+
+// ownedDefaults gives the first field values of the owned launch. A new
+// llama.cpp launch puts all layers on the GPU and uses the default port of
+// llama-server.
+function ownedDefaults(initial, llama) {
+    const owned = initial.binding?.owned;
+    const fresh = llama ? {port: 8080, ...(owned ? {} : {gpuLayers: 'all'})} : {port: 8000};
+    return {executable: initial.referenceKind === 'application' ? initial.reference ?? '' : '', instance: initial.binding?.instance ?? 'local',
+        modelPath: initial.referenceKind === 'model-directory' ? initial.reference ?? '' : '', ...fresh, ...owned, ...owned?.llama};
 }
 
 export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, checkLimits, command, bind, changed, taken, status, reportError, parent, removed, isSyncing, edited, compatTokenizer}) {
@@ -53,11 +81,11 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
     group.add(launch);
     const fields = {};
     const expectedModelReference = 'model-directory';
-    const defaults = {executable: initial.referenceKind === 'application' ? initial.reference ?? '' : '', instance: initial.binding?.instance ?? 'local', port: 8000,
-        modelPath: initial.referenceKind === expectedModelReference ? initial.reference ?? '' : '', ...initial.binding?.owned};
+    const llama = managedOnly(initial.app);
+    const defaults = ownedDefaults(initial, llama);
     const entries = [['executable', 'Installed executable'], ['instance', 'Instance name'], ['port', 'Launch port'], ['modelPath', 'Model directory']];
     const advanced = new Adw.PreferencesGroup({title: 'Launch options'});
-    const options = [['maxModelLen', 'Maximum model length'], ['alias', 'Served model name']];
+    const options = llama ? [['maxModelLen', 'Context size (tokens)'], ['alias', 'Served model name'], ...llamaOptions] : [['maxModelLen', 'Maximum model length'], ['alias', 'Served model name']];
     let resetting = false;
     let compatModel;
     // The compatible tokenizer is a choice for one model folder. A picker
@@ -89,14 +117,20 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
         if (options.some(([option]) => option === key)) advanced.add(row); else launch.add(row);
         row.connect('changed', () => save());
     }
+    if (llama) {
+        const note = new Gtk.Label({label: llamaNote, wrap: true, xalign: 0});
+        note.add_css_class('dim-label'); advanced.add(note);
+    } else addCacheChoice();
     // The service can write only its own runtime directory, which systemd
     // removes when it stops. Keeping the caches saves the compiled kernels
     // for the next start, in a cache directory of this launch only.
-    fields.keepCache = keepCacheField(Gtk, defaults.keepCache === true);
-    const cacheNote = new Gtk.Label({label: 'vLLM can write only its own temporary folder, which is removed when it stops. Turn this on to keep its compiled kernels in a cache folder for this model, so the next start is faster. Leave it off for a model that you do not fully trust.', wrap: true, xalign: 0});
-    cacheNote.add_css_class('dim-label');
-    advanced.add(fields.keepCache.button); advanced.add(cacheNote);
-    fields.keepCache.button.connect('toggled', () => save());
+    function addCacheChoice() {
+        fields.keepCache = keepCacheField(Gtk, defaults.keepCache === true);
+        const cacheNote = new Gtk.Label({label: 'vLLM can write only its own temporary folder, which is removed when it stops. Turn this on to keep its compiled kernels in a cache folder for this model, so the next start is faster. Leave it off for a model that you do not fully trust.', wrap: true, xalign: 0});
+        cacheNote.add_css_class('dim-label');
+        advanced.add(fields.keepCache.button); advanced.add(cacheNote);
+        fields.keepCache.button.connect('toggled', () => save());
+    }
     if (compatTokenizer) {
         fields.tokenizerCompat = compatTokenizer;
         compatTokenizer.text = defaults.tokenizerCompat === true ? 'true' : '';
@@ -111,9 +145,7 @@ export function addOwnedEditor({Adw, Gtk, group, draftGroup, draft, initial, che
             save(false);
             const input = draft.snapshot();
             checkLimits(input);
-            for (const [key, value] of Object.entries(input.binding.owned))
-                if (['port', 'maxModelLen'].includes(key) && (!Number.isSafeInteger(value) || value < 0))
-                    throw new Error('Launch numbers must be nonnegative whole numbers.');
+            checkOwnedNumbers(input);
             const proposed = profileIDFromModel(input.app, input.model || input.binding.owned.modelPath);
             if (input.id.startsWith('draft-') && proposed && !taken().includes(proposed)) input.id = proposed;
             const appLabel = applications.find(app => app.id === input.app).label;

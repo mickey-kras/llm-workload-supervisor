@@ -50,6 +50,12 @@ export function roundedCard(Gtk, orientation = Gtk.Orientation.VERTICAL, spacing
 function applicationIcon(Gtk, appID) {
     const tile = new Gtk.Box({valign: Gtk.Align.CENTER});
     tile.add_css_class('setup-icon-tile');
+    // An application with no artwork of its own gets a plain theme icon.
+    if (!icons[appID]) {
+        tile.append(new Gtk.Image({icon_name: 'application-x-executable-symbolic', pixel_size: 32, width_request: 44, height_request: 44,
+            halign: Gtk.Align.CENTER, valign: Gtk.Align.CENTER, accessible_role: Gtk.AccessibleRole.PRESENTATION}));
+        return tile;
+    }
     const source = Gio.File.new_for_uri(import.meta.url).get_parent().get_child(`icons/${icons[appID]}`);
     if (!source.query_exists(null)) throw new Error(`Application icon is missing: ${icons[appID]}`);
     const icon = new Gio.FileIcon({file: source});

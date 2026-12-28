@@ -57,10 +57,13 @@ func libraryRoot(model string) string {
 // types only. It never follows a link, opens a model file or loads a model;
 // the model check still runs before a launch. A root that cannot be read
 // lists nothing.
-func libraryModels(ctx context.Context, roots []string) ([]ModelCandidate, error) {
+// libraryModels lists the model folders of the roots for one application:
+// a folder with a config.json file for vLLM, or a folder with a GGUF file
+// for llama.cpp.
+func libraryModels(ctx context.Context, roots []string, app string) ([]ModelCandidate, error) {
 	paths := []string{}
 	for _, root := range roots {
-		found, err := libraryFolder(ctx, root)
+		found, err := libraryFolder(ctx, root, app)
 		if err != nil {
 			return nil, err
 		}
@@ -72,7 +75,7 @@ func libraryModels(ctx context.Context, roots []string) ([]ModelCandidate, error
 	return libraryCandidates(paths), nil
 }
 
-func libraryFolder(ctx context.Context, root string) ([]string, error) {
+func libraryFolder(ctx context.Context, root, app string) ([]string, error) {
 	if info, err := os.Lstat(root); err != nil || !info.IsDir() {
 		return nil, nil
 	}
@@ -97,12 +100,36 @@ func libraryFolder(ctx context.Context, root string) ([]string, error) {
 			continue
 		}
 		path := filepath.Join(root, entry.Name())
-		if info, err := os.Lstat(filepath.Join(path, "config.json")); err == nil && info.Mode().IsRegular() && validModelID(path) {
+		if validModelID(path) && libraryModelFolder(path, app) {
 			found = append(found, path)
 		}
 	}
 	sort.Strings(found)
 	return found, nil
+}
+
+// libraryModelFolder reports a folder that holds a model for the
+// application. It reads the names and types of the entries only.
+func libraryModelFolder(path, app string) bool {
+	if app != control.RuntimeLlamaCpp {
+		info, err := os.Lstat(filepath.Join(path, "config.json"))
+		return err == nil && info.Mode().IsRegular()
+	}
+	folder, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer folder.Close()
+	entries, err := folder.ReadDir(maxDiscoveryModels + 1)
+	if err != nil && !errors.Is(err, io.EOF) {
+		return false
+	}
+	for _, entry := range entries {
+		if entry.Type().IsRegular() && strings.HasSuffix(entry.Name(), ".gguf") {
+			return true
+		}
+	}
+	return false
 }
 
 // libraryCandidates names each folder by its own name. Folders with the same
@@ -144,14 +171,19 @@ func addLibraryModels(ctx context.Context, chosen string, result *Discovery) err
 		return nil
 	}
 	result.ModelLibraries = roots
-	models, err := libraryModels(ctx, roots)
-	if err != nil || len(models) == 0 {
-		return err
-	}
-	for i := range result.Applications {
-		found := &result.Applications[i]
-		if found.App == "vllm" && found.Binding != nil && found.Binding.Owned != nil {
-			found.Models = mergeModels(found.Models, models)
+	for _, app := range nativeApplications {
+		models, err := libraryModels(ctx, roots, app)
+		if err != nil {
+			return err
+		}
+		if len(models) == 0 {
+			continue
+		}
+		for i := range result.Applications {
+			found := &result.Applications[i]
+			if found.App == app && found.Binding != nil && found.Binding.Owned != nil {
+				found.Models = mergeModels(found.Models, models)
+			}
 		}
 	}
 	return nil
@@ -203,7 +235,9 @@ const modelLibraryFile = ".config/llm-workload-supervisor/model-library.json"
 const MaxModelLibraryRequestBytes = 16384
 
 // ModelLibraryRequest names the folder that holds the models of the user.
-// Executable is optional: the vLLM of the launch, for architecture advice.
+// Executable is optional: the executable of the launch. A llama-server
+// executable lists the GGUF model folders. A vLLM executable lists the
+// safetensors model folders, with architecture advice.
 type ModelLibraryRequest struct {
 	Version    int    `json:"version"`
 	Folder     string `json:"folder"`
@@ -243,12 +277,18 @@ func SetModelLibrary(ctx context.Context, home string, request ModelLibraryReque
 	if !usableLibrary(request.Folder) {
 		return ModelLibrary{}, errors.New("choose an existing folder; a link is not accepted")
 	}
-	models, err := libraryModels(ctx, []string{request.Folder})
+	app := "vllm"
+	if filepath.Base(request.Executable) == control.LlamaServerName {
+		app = control.RuntimeLlamaCpp
+	}
+	models, err := libraryModels(ctx, []string{request.Folder}, app)
 	if err != nil {
 		return ModelLibrary{}, err
 	}
-	adviseLibraryModels(ctx, request.Executable, models)
-	markTokenizerCompat(ctx, models)
+	if app == "vllm" {
+		adviseLibraryModels(ctx, request.Executable, models)
+		markTokenizerCompat(ctx, models)
+	}
 	root := filepath.Join(home, filepath.Dir(modelLibraryFile))
 	if err := mkdirTrusted(root); err != nil {
 		return ModelLibrary{}, err

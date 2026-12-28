@@ -1,8 +1,8 @@
 import {applicationHeader, wrappedCheckButton} from './presentation.mjs';
 import {InstallationSettings, installationChoiceLabel} from './settings-pages.mjs';
 import {watchInstanceSelection, addRefreshButton, addFilePickers} from './discovery-inputs.mjs';
-import {addOwnedEditor, addBindingEditor, compatTokenizerField} from './launch-ui.mjs';
-import {ApplicationDraft, applications, candidateChoice, candidateIdentity, profileIDFromModel} from './onboarding.mjs';
+import {addOwnedEditor, addBindingEditor, checkOwnedNumbers, compatTokenizerField, llamaKeys} from './launch-ui.mjs';
+import {ApplicationDraft, applications, candidateChoice, candidateIdentity, managedOnly, profileIDFromModel} from './onboarding.mjs';
 import {PlainLimitError, UnitLimitsForm, checkFormLimits, withFormLimits} from './limits-ui.mjs';
 import {ServingOptionsForm, checkFormServing, toolParserFor, withFormServing} from './serving-ui.mjs';
 import {architectureWarning, choiceLabel} from './model-architecture.mjs';
@@ -159,6 +159,8 @@ class DraftEditor {
         });
         const addressPicker = new this.Gtk.Button({label: 'Choose application address…'}); this.settings.selection.add(addressPicker);
         addressPicker.connect('clicked', () => { this.endpoint.grab_focus(); });
+        // Setup does not adopt a running server of this application.
+        if (managedOnly(this.initial.app)) { this.endpoint.visible = false; addressPicker.visible = false; }
     }
     buildModels() {
         this.modelGroup = this.modelParent ? new this.Adw.PreferencesGroup() : this.settings.selection;
@@ -188,9 +190,11 @@ class DraftEditor {
             this.architectureNote.add_css_class('setup-guidance'); this.architectureNote.add_css_class('warning');
             this.modelGroup.add(this.architectureNote);
             // The compatible tokenizer shows only for a model folder that
-            // has a tokenizer-compat folder.
-            this.compatTokenizer = compatTokenizerField(this.Gtk);
-            this.modelGroup.add(this.compatTokenizer.button); this.modelGroup.add(this.compatTokenizer.note);
+            // has a tokenizer-compat folder. It is a vLLM choice.
+            if (!managedOnly(this.initial.app)) {
+                this.compatTokenizer = compatTokenizerField(this.Gtk);
+                this.modelGroup.add(this.compatTokenizer.button); this.modelGroup.add(this.compatTokenizer.note);
+            }
         }
         this.models = [];
         this.buildModelSource();
@@ -252,7 +256,7 @@ class DraftEditor {
         this.sayLibrary(`Looking for models in ${folder}…`);
         try {
             const library = JSON.parse(await this.command(['/usr/bin/llm-setup', 'model-library'], JSON.stringify({version: 1, folder, ...(executable ? {executable} : {})})));
-            this.sayLibrary(libraryStatus(library, this.showLibrary(library)));
+            this.sayLibrary(libraryStatus(library, this.showLibrary(library), this.initial.app));
         } catch (error) {
             this.sayLibrary('Setup could not read the models folder. Choose another folder.');
             this.reportError('Setup could not read the models folder. Choose another folder.', error);
@@ -377,9 +381,9 @@ class DraftEditor {
         // A served alias is not a listed model. Then use the model folder.
         const folder = this.models.find(item => item.id === input.binding?.owned?.modelPath);
         const architecture = (this.models.find(item => item.id === chosen) ?? folder)?.architecture;
-        if (typeof architecture === 'string') this.serving.offerTools(toolParserFor(architecture));
+        if (typeof architecture === 'string') this.serving?.offerTools(toolParserFor(architecture));
         // Discovery marks the model folders that have a compatible tokenizer.
-        this.compatTokenizer.offer(folder?.tokenizerCompat === true);
+        this.compatTokenizer?.offer(folder?.tokenizerCompat === true);
         const applies = this.adviceIsCurrent();
         if (this.models.length && applies !== this.adviceApplies) { this.adviceApplies = applies; this.relabelModels(); }
         const text = applies ? architectureWarning(this.models.find(item => item.id === chosen)) : '';
@@ -444,6 +448,7 @@ class DraftEditor {
                     if (typeof field === 'function') continue;
                     let value = '';
                     if (key === 'instance') value = binding.instance ?? '';
+                    else if (llamaKeys.includes(key)) value = binding.owned.llama?.[key] ?? '';
                     else if (key !== 'model') value = binding.owned[key] ?? '';
                     field.text = String(value);
                 }
@@ -451,7 +456,7 @@ class DraftEditor {
                 // The candidate carries the serving defaults the probe seeded
                 // for a new managed launch; adopt them before the field
                 // rebuild of selectLaunch, which would drop them.
-                this.serving.sync(binding.owned?.serving);
+                this.serving?.sync(binding.owned?.serving);
                 this.ownedFields.selectLaunch();
             },
             setProbeGuidance: guidance => this.probeGuidance = guidance, clearOwnedReference: () => this.clearOwnedReference(), selectOwnedReference: (path, kind) => this.selectOwnedReference(path, kind)});
@@ -464,11 +469,11 @@ class DraftEditor {
         addFilePickers({Gtk: this.Gtk, window: this.window, group: this.settings.selection, advancedGroup: this.settings.selection, draft: this.draft, reference: this.reference, endpoint: this.endpoint, status: this.status, changed: this.changed, clearBinding: () => this.clearBinding(), clearModels: () => this.clearModels(), clearOwnedReference: () => this.clearOwnedReference(), setSync: value => this.syncing = value, selectedReference: (path, kind) => this.selectOwnedReference(path, kind), selectedExecutable: path => this.selectExecutable(path), modelGroup: this.modelParent ? this.modelGroup : null, selectionChanged: () => this.resetSelection(), chooseLibrary: folder => this.useModelLibrary(folder), sayLibrary: text => this.sayLibrary(text)});
         this.addLibraryNote();
         this.addSetUpLater();
-        if (this.draft.needsModel) this.ownedFields = addOwnedEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, command: this.command, bind: this.bind, changed: value => { this.showArchitecture(); this.changed(value); }, taken: this.taken, status: this.status, isSyncing: () => this.syncing, edited: changedSource => {
-            if (changedSource) this.serving.toolCallParser.active = false;
+        if (this.draft.needsModel) this.ownedFields = addOwnedEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { this.check(input); }, command: this.command, bind: this.bind, changed: value => { this.showArchitecture(); this.changed(value); }, taken: this.taken, status: this.status, isSyncing: () => this.syncing, edited: changedSource => {
+            if (changedSource && this.serving) this.serving.toolCallParser.active = false;
             this.installationEvidence = null; this.settings.invalidate();
         }, reportError: this.reportError, parent: this.parent, removed: this.removed, compatTokenizer: this.compatTokenizer});
-        this.bindingFields = addBindingEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { checkFormLimits(this.limits, input); checkFormServing(this.serving, input); }, status: this.status, parent: this.parent, removed: this.removed, bind: this.bind, command: this.command, changed: this.changed, taken: this.taken, reportError: this.reportError, isSyncing: () => this.syncing, edited: key => {
+        if (!managedOnly(this.initial.app)) this.bindingFields = addBindingEditor({Adw: this.Adw, Gtk: this.Gtk, group: this.details, draftGroup: this.group, draft: this.draft, initial: this.initial, checkLimits: input => { this.check(input); }, status: this.status, parent: this.parent, removed: this.removed, bind: this.bind, command: this.command, changed: this.changed, taken: this.taken, reportError: this.reportError, isSyncing: () => this.syncing, edited: key => {
                 this.bindingEdits.add(key); this.installationEvidence = null; this.settings.invalidate();
                 this.syncing = true; this.health.text = this.draft.snapshot().binding?.healthURL ?? ''; this.syncing = false;
                 this.settings.showIdentity({...this.draft.snapshot(), ...this.draft.snapshot().binding});
@@ -489,7 +494,14 @@ class DraftEditor {
             this.overrides.bootPolicy = this.retain.active ? 'retain' : 'stop-to-idle'; this.draft.edit({bootPolicy: this.overrides.bootPolicy}); this.changed(this.draft.snapshot());
         });
         this.limits = new UnitLimitsForm({Adw: this.Adw, Gtk: this.Gtk, page: this.settings.pages.get('resources'), initial: this.initial.binding?.owned?.limits, changed: () => this.changed(this.draft.snapshot())});
-        this.serving = new ServingOptionsForm({Adw: this.Adw, Gtk: this.Gtk, page: this.settings.pages.get('launch'), initial: this.initial.binding?.owned?.serving, changed: () => this.changed(this.draft.snapshot())});
+        // The serving options are vLLM options.
+        this.serving = managedOnly(this.initial.app) ? null : new ServingOptionsForm({Adw: this.Adw, Gtk: this.Gtk, page: this.settings.pages.get('launch'), initial: this.initial.binding?.owned?.serving, changed: () => this.changed(this.draft.snapshot())});
+    }
+    // check refuses the values of the forms that the backend refuses.
+    check(input) {
+        checkFormLimits(this.limits, input);
+        checkFormServing(this.serving, input);
+        checkOwnedNumbers(input);
     }
     addActions() {
         const save = new this.Gtk.Button({label: 'Save selections for later'}); this.details.add(save); save.connect('clicked', () => this.saveSelections());
@@ -504,8 +516,7 @@ class DraftEditor {
             const generation = this.draft.generation;
             this.finish.sensitive = false; this.settings.checking(true);
             try {
-                checkFormLimits(this.limits, input);
-                checkFormServing(this.serving, input);
+                this.check(input);
                 const action = input.binding?.owned ? 'render-owned' : 'prepare';
                 const result = JSON.parse(await this.command(['/usr/bin/llm-setup', action], JSON.stringify({draft: input})));
                 if (generation !== this.draft.generation) return;
@@ -573,7 +584,7 @@ class DraftEditor {
             },
             settingsBack: () => this.settings.back(),
             settingsOverrides: () => this.overrides,
-            setHostUsage: usage => this.limits.setUsage(usage), checkLimits: () => { checkFormLimits(this.limits, this.draft.snapshot()); checkFormServing(this.serving, this.draft.snapshot()); },
+            setHostUsage: usage => this.limits.setUsage(usage), checkLimits: () => this.check(this.draft.snapshot()),
             showProblem: this.reportError,
             cancel: () => this.draft.cancel(),
             stopDownload: () => this.downloader?.cancel(),
@@ -605,8 +616,7 @@ class DraftEditor {
         const generation = this.draft.generation;
         const selectedModel = this.draft.needsModel ? input.model || input.binding?.owned?.modelPath || '' : '';
         if (this.draft.needsModel && !selectedModel) throw new Error(modelMissing);
-        checkFormLimits(this.limits, input);
-        checkFormServing(this.serving, input);
+        this.check(input);
         const value = this.modelInput(input, selectedModel);
         const result = JSON.parse(await this.command(['/usr/bin/llm-setup', input.binding?.owned ? 'render-owned' : 'prepare'], JSON.stringify({draft: value})));
         if (generation !== this.draft.generation) throw new Error('Application changed while checking it. Continue again.');

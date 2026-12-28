@@ -120,7 +120,7 @@ export function createApplicationCards(ui) {
         const named = item => workload === null || item.id === workload;
         const editor = ui.draftEditors.find(editor => editor.app === app && named(editor) && ui.drafts.some(draft => draft.id === editor.id));
         if (editor) { ui.openApplicationSettings(editor, origin); return; }
-        const current = ui.profiles.find(profile => ui.runtimeOf(profile) === app && named(profile));
+        const current = ui.profiles.find(profile => ui.cardOf(profile) === app && named(profile));
         if (!current) return;
         const binding = current.nativeModel?.owned ? {instance: current.nativeModel.instance, owned: editableOwnedLaunch(current.nativeModel.owned)} : {
             unit: current.unit, cgroup: current.cgroup, healthURL: current.healthURL, instance: current.nativeModel?.instance,
@@ -129,7 +129,7 @@ export function createApplicationCards(ui) {
             endpoint: current.nativeModel?.endpoint ?? current.launchBinding?.endpoint, binding}, current);
         if (created) ui.openApplicationSettings(created, origin);
     };
-    for (const choice of ['comfyui', 'vllm'].map(id => applications.find(choice => choice.id === id))) {
+    for (const choice of applications) {
         const card = roundedCard(Gtk, Gtk.Orientation.HORIZONTAL, 16);
         const detection = new Gtk.Label({label: 'Checking installation…', wrap: true, xalign: 0}); detection.add_css_class('dim-label'); detection.add_css_class('setup-detection');
         const select = new Gtk.CheckButton({active: false, sensitive: false, valign: Gtk.Align.CENTER});
@@ -143,13 +143,13 @@ export function createApplicationCards(ui) {
             else {
                 const appDrafts = ui.drafts.filter(draft => draft.app === choice.id);
                 ui.suspendedApplications.set(choice.id, {
-                    profiles: ui.profiles.filter(profile => ui.runtimeOf(profile) === choice.id).map(profile => ({profile, row: ui.profileRows.get(profile)})),
+                    profiles: ui.profiles.filter(profile => ui.cardOf(profile) === choice.id).map(profile => ({profile, row: ui.profileRows.get(profile)})),
                     drafts: appDrafts,
                     editors: ui.draftEditors.filter(editor => appDrafts.some(draft => draft.id === editor.id)),
                 });
                 for (const editor of ui.draftEditors.filter(editor => editor.app === choice.id)) { editor.cancel(); editor.stopDownload(); editor.group.visible = false; editor.modelGroup.visible = false; }
                 ui.drafts = ui.drafts.filter(draft => draft.app !== choice.id);
-                for (const profile of [...ui.profiles].filter(profile => ui.runtimeOf(profile) === choice.id)) {
+                for (const profile of [...ui.profiles].filter(profile => ui.cardOf(profile) === choice.id)) {
                     ui.profiles.splice(ui.profiles.indexOf(profile), 1); ui.rows.remove(ui.profileRows.get(profile)); ui.profileRows.delete(profile);
                 }
                 ui.draftGeneration++; ui.saveDrafts.sensitive = !ui.pending;

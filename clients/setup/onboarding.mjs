@@ -1,7 +1,21 @@
 export const applications = Object.freeze([
     {id: 'comfyui', label: 'ComfyUI'},
     {id: 'vllm', label: 'vLLM'},
+    {id: 'llama.cpp', label: 'llama.cpp'},
 ]);
+
+// managedOnly names an application that setup starts with a managed launch
+// only. Setup does not adopt its running server or a service of the owner.
+export function managedOnly(app) { return app === 'llama.cpp'; }
+
+// Mirror of validateDraft in internal/setup/drafts.go: a draft of an
+// application that setup does not support, or a llama.cpp draft of an
+// earlier release that names an address or a service of the owner. Setup
+// can only remove such a draft.
+export function unsupportedDraft(draft) {
+    if (!applications.some(app => app.id === draft.app)) return true;
+    return managedOnly(draft.app) && Boolean(draft.endpoint || draft.referenceKind === 'configuration' || (draft.binding && !draft.binding.owned));
+}
 
 // Discovery is evidence for an editable draft, never permission to start work.
 export class ApplicationDraft {
