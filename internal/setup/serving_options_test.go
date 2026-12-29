@@ -396,3 +396,31 @@ func TestCheckServingOptionsNeedsTheSleepAndSocketOptions(t *testing.T) {
 		}
 	}
 }
+
+// TestOwnedProfileChecksToolParserModel verifies that the preview refuses a
+// tested tool call parser on a model that the launch check refuses.
+func TestOwnedProfileChecksToolParserModel(t *testing.T) {
+	const nvfp4 = `,"quantization_config":{"quant_algo":"NVFP4"}`
+	for name, tc := range map[string]struct {
+		config  string
+		serving control.ServingOptions
+		refused bool
+	}{
+		"parser of the model": {`{"architectures":["Qwen4MoeForConditionalGeneration"]` + nvfp4 + `}`, control.ServingOptions{Version: 1, ToolCallParser: "qwen4"}, false},
+		"other architecture":  {`{"architectures":["Qwen3_5ForConditionalGeneration"]` + nvfp4 + `}`, control.ServingOptions{Version: 1, ToolCallParser: "qwen4"}, true},
+		"no NVFP4 build":      {`{"architectures":["Qwen4MoeForConditionalGeneration"]}`, control.ServingOptions{Version: 1, ToolCallParser: "qwen4"}, true},
+		"untested selection":  {`{"architectures":["Qwen4MoeForConditionalGeneration"]}`, control.ServingOptions{Version: 1, UntestedParsers: true, ToolCallParser: "hermes"}, false},
+		"no tool call parser": {`{"architectures":["Qwen3_5ForConditionalGeneration"]}`, control.ServingOptions{Version: 1}, false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			draft := servingDraft("vision", 9100, tc.serving)
+			if err := os.WriteFile(filepath.Join(draft.Binding.Owned.ModelPath, "config.json"), []byte(tc.config), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			_, _, err := OwnedProfile(draft, "/user.slice/user-1000.slice/user@1000.service", t.TempDir())
+			if refused := errors.Is(err, gpuruntime.ErrLaunchUnsupported); refused != tc.refused || (err != nil && !refused) {
+				t.Fatalf("preview = %v, want refusal %t", err, tc.refused)
+			}
+		})
+	}
+}
