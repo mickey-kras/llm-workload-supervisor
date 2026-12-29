@@ -8,11 +8,10 @@ import (
 	"os/user"
 	"path/filepath"
 	"strconv"
-	"strings"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/deployment"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
-	"golang.org/x/sys/unix"
 )
 
 // Profile contains deployment paths and resource limits, never the live catalog.
@@ -27,75 +26,67 @@ func LoadProfile() (Profile, error) {
 	if !filepath.IsAbs(u.HomeDir) || filepath.Clean(u.HomeDir) != u.HomeDir {
 		return Profile{}, errors.New("invalid account home")
 	}
-	fd, e := openDirectoryChain(u.HomeDir, os.Geteuid())
+	home, e := openDirectoryChain(u.HomeDir, os.Geteuid())
 	if e != nil {
 		return Profile{}, e
 	}
-	return loadProfileFD(fd, os.Geteuid())
+	return loadProfileFrom(home, os.Geteuid())
 }
-func trustedFD(fd, uid int, dir bool) error {
-	var st unix.Stat_t
-	if e := unix.Fstat(fd, &st); e != nil {
+
+// trusted checks the owner, the mode and the type of an open profile file
+// or of a directory above it.
+func trusted(file *os.File, uid int, dir bool) error {
+	info, e := file.Stat()
+	if e != nil {
 		return e
 	}
-	kind := uint32(unix.S_IFREG)
+	return trustedInfo(info, uid, dir)
+}
+
+func trustedInfo(info os.FileInfo, uid int, dir bool) error {
+	owner, ok := platform.FileOwner(info)
+	kind := info.Mode().IsRegular()
 	if dir {
-		kind = unix.S_IFDIR
+		kind = info.IsDir()
 	}
-	if st.Mode&unix.S_IFMT != kind || st.Mode&0022 != 0 || int(st.Uid) != uid && (!dir || st.Uid != 0) {
+	if !ok || !kind || info.Mode().Perm()&0o022 != 0 || int(owner) != uid && (!dir || owner != 0) {
 		return errors.New("untrusted profile owner, mode or type")
 	}
 	return nil
 }
-func openDirectoryChain(path string, uid int) (int, error) {
-	fd, e := unix.Open("/", unix.O_RDONLY|unix.O_DIRECTORY|unix.O_CLOEXEC, 0)
-	if e != nil {
-		return -1, e
-	}
-	for _, part := range strings.Split(strings.TrimPrefix(path, "/"), "/") {
-		if part == "" {
-			continue
-		}
-		next, e := unix.Openat(fd, part, unix.O_RDONLY|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
-		unix.Close(fd)
-		if e != nil {
-			return -1, e
-		}
-		fd = next
-		if e = trustedFD(fd, uid, true); e != nil {
-			unix.Close(fd)
-			return -1, e
-		}
-	}
-	return fd, nil
+
+func openDirectoryChain(path string, uid int) (*os.File, error) {
+	return platform.OpenPath(path, true, func(info os.FileInfo, _ bool) error { return trustedInfo(info, uid, true) })
 }
-func loadProfileFD(fd, uid int) (Profile, error) {
+
+// loadProfileFrom reads the profile below the open home directory. It
+// closes home.
+func loadProfileFrom(home *os.File, uid int) (Profile, error) {
 	var p Profile
-	var e error
-	if e = trustedFD(fd, uid, true); e != nil {
-		unix.Close(fd)
+	current := home
+	if e := trusted(current, uid, true); e != nil {
+		current.Close()
 		return p, e
 	}
 	for _, part := range []string{".config", "llm-workload-supervisor"} {
-		next, e := unix.Openat(fd, part, unix.O_RDONLY|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
-		unix.Close(fd)
+		next, e := platform.OpenAt(current, part, true)
+		current.Close()
 		if e != nil {
 			return p, e
 		}
-		fd = next
-		if e = trustedFD(fd, uid, true); e != nil {
-			unix.Close(fd)
+		current = next
+		if e = trusted(current, uid, true); e != nil {
+			current.Close()
 			return p, e
 		}
 	}
-	fileFD, e := unix.Openat(fd, "operator.json", unix.O_RDONLY|unix.O_NONBLOCK|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
-	unix.Close(fd)
+	f, e := platform.OpenAt(current, "operator.json", false)
+	current.Close()
 	if e != nil {
 		return p, e
 	}
-	f := os.NewFile(uintptr(fileFD), "operator.json")
 	defer f.Close()
-	if e = trustedFD(fileFD, uid, false); e != nil {
+	if e = trusted(f, uid, false); e != nil {
 		return p, e
 	}
 	b, e := io.ReadAll(io.LimitReader(f, MaxRequestBytes+1))

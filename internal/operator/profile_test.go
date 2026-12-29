@@ -10,16 +10,15 @@ import (
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	gpuruntime "github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
-	"golang.org/x/sys/unix"
 )
 
 func loadProfileHome(t *testing.T, home string, uid int) (Profile, error) {
 	t.Helper()
-	fd, err := unix.Open(home, unix.O_RDONLY|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
+	dir, err := os.Open(home)
 	if err != nil {
 		return Profile{}, err
 	}
-	return loadProfileFD(fd, uid)
+	return loadProfileFrom(dir, uid)
 }
 
 func TestPrivateProfileTrust(t *testing.T) {
@@ -84,13 +83,13 @@ func TestProfileRejectsUnsafeAncestorsAndJSON(t *testing.T) {
 	if _, e := openDirectoryChain("/nonexistent/operator", os.Geteuid()); e == nil {
 		t.Fatal("missing ancestor")
 	}
-	fd, e := openDirectoryChain("/usr", os.Geteuid())
+	usr, e := openDirectoryChain("/usr", os.Geteuid())
 	if e != nil {
 		t.Fatal(e)
 	}
-	os.NewFile(uintptr(fd), "usr").Close()
-	if trustedFD(-1, os.Geteuid(), true) == nil {
-		t.Fatal("invalid descriptor")
+	usr.Close()
+	if trusted(usr, os.Geteuid(), true) == nil {
+		t.Fatal("closed directory")
 	}
 	t.Setenv("HOME", root)
 	t.Setenv("XDG_CONFIG_HOME", root)

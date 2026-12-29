@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"golang.org/x/sys/unix"
 	"os"
 	"path/filepath"
-	"strings"
 	"time"
+
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	gpuruntime "github.com/mickey-kras/llm-workload-supervisor/internal/runtime"
@@ -209,44 +209,24 @@ func AtomicWrite(path string, data []byte) error {
 // OpenPrivate walks trusted directories with no-follow descriptors and returns a
 // verified regular file. It neither follows a swapped symlink nor blocks on FIFOs.
 func OpenPrivate(path string) (*os.File, error) {
-	if !filepath.IsAbs(path) || filepath.Clean(path) != path {
-		return nil, errors.New("path must be absolute and clean")
-	}
-	fd, err := unix.Open("/", unix.O_RDONLY|unix.O_DIRECTORY|unix.O_CLOEXEC, 0)
-	if err != nil {
-		return nil, err
-	}
-	parts := strings.Split(strings.TrimPrefix(path, "/"), "/")
-	for i, part := range parts {
-		flags := unix.O_RDONLY | unix.O_CLOEXEC | unix.O_NOFOLLOW | unix.O_NONBLOCK
-		if i < len(parts)-1 {
-			flags |= unix.O_DIRECTORY
+	return platform.OpenPath(path, false, func(info os.FileInfo, last bool) error {
+		if !trustedPrivate(info, last) {
+			return errors.New("untrusted private file or directory")
 		}
-		next, err := unix.Openat(fd, part, flags, 0)
-		unix.Close(fd)
-		if err != nil {
-			return nil, err
-		}
-		fd = next
-		var stat unix.Stat_t
-		if err := unix.Fstat(fd, &stat); err != nil {
-			unix.Close(fd)
-			return nil, err
-		}
-		if !trustedPrivateStat(stat, i == len(parts)-1) {
-			unix.Close(fd)
-			return nil, errors.New("untrusted private file or directory")
-		}
-	}
-	return os.NewFile(uintptr(fd), path), nil
+		return nil
+	})
 }
 
-func trustedPrivateStat(stat unix.Stat_t, private bool) bool {
-	writable := stat.Mode&0022 != 0
-	if !private && stat.Uid == 0 && stat.Mode&unix.S_ISVTX != 0 {
+func trustedPrivate(info os.FileInfo, private bool) bool {
+	uid, ok := platform.FileOwner(info)
+	if !ok {
+		return false
+	}
+	writable := info.Mode().Perm()&0o022 != 0
+	if !private && uid == 0 && info.Mode()&os.ModeSticky != 0 {
 		writable = false
 	}
-	ownerTrusted := stat.Uid == uint32(os.Geteuid()) || !private && stat.Uid == 0
-	privateMode := !private || stat.Mode&unix.S_IFMT == unix.S_IFREG && stat.Mode&0077 == 0
+	ownerTrusted := uid == uint32(os.Geteuid()) || !private && uid == 0
+	privateMode := !private || info.Mode().IsRegular() && info.Mode().Perm()&0o077 == 0
 	return ownerTrusted && !writable && privateMode
 }
