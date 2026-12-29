@@ -120,6 +120,16 @@ func checkKVCacheModel(owned control.OwnedLaunch) error {
 	return nil
 }
 
+// checkToolParserModel refuses a tested tool call parser that is not the
+// parser of the model, before setup renders a unit. The launch check has the
+// same rule. An untested selection has no model rule.
+func checkToolParserModel(owned control.OwnedLaunch) error {
+	if owned.Serving.ToolCallParser == "" || owned.Serving.UntestedParsers {
+		return nil
+	}
+	return gpuruntime.CheckToolCallModel(owned.ModelPath, owned.Serving.ToolCallParser)
+}
+
 // ErrNoCompatTokenizer refuses a launch with the compatible tokenizer for a
 // model folder that has no usable tokenizer-compat folder.
 var ErrNoCompatTokenizer = errors.New("the model folder has no usable tokenizer-compat folder with a chat template; turn off the compatible tokenizer, or choose a model that has one")
@@ -175,7 +185,7 @@ func OwnedProfile(d Draft, managerCgroup, home string) (control.WorkloadProfile,
 	proposeStateModelServing(&owned)
 	proposeCompatTokenizerMode(&owned)
 	setReasoningParser(&owned)
-	if err := checkKVCacheModel(owned); err != nil {
+	if err := errors.Join(checkKVCacheModel(owned), checkToolParserModel(owned)); err != nil {
 		return control.WorkloadProfile{}, nil, err
 	}
 	model := ownedProfileModel(owned)
