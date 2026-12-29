@@ -1,6 +1,7 @@
 package runtime
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -8,12 +9,14 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
 
-	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 	"golang.org/x/sys/unix"
+
+	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
 )
 
 const sleepAppsCommand = "/usr/bin/true --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits -i " + ownedGPU
@@ -358,5 +361,53 @@ func TestAdmissionStopsASleeperThatBlocksGPUCapacity(t *testing.T) {
 	err := u.m.admitStart(ctx, p, nil)
 	if err == nil || !strings.Contains(strings.Join(u.r.calls, "\n"), "--user stop -- lws-owned-text.service") {
 		t.Fatalf("a start without GPU capacity: %v, calls %q", err, u.r.calls)
+	}
+}
+
+// freeingRunner reports free GPU memory after the stop of one unit.
+type freeingRunner struct {
+	CommandRunner
+	unit string
+	free func()
+}
+
+func (r *freeingRunner) Run(ctx context.Context, name string, args ...string) ([]byte, error) {
+	if slices.Contains(args, "stop") && slices.Contains(args, r.unit) {
+		r.free()
+	}
+	return r.CommandRunner.Run(ctx, name, args...)
+}
+
+// The start of a sleeping model beside the sleeper of another model: the
+// other sleeper stops, and the unit of the target stays for the wake.
+func TestAdmissionKeepsTheSleeperOfTheTarget(t *testing.T) {
+	ctx := context.Background()
+	u := newSleepUnit(t)
+	u.sleeping = "true"
+	p := u.m.config.Catalog.Profiles[0]
+	other := p
+	model := *p.NativeModel
+	other.ID, other.Unit, other.NativeModel = "other", "lws-owned-other.service", &model
+	other.Cgroup = "/user.test/app.slice/" + other.Unit
+	u.m.config.Catalog.Profiles = append(u.m.config.Catalog.Profiles, other)
+	// The other unit answers each systemctl query as the unit of p does.
+	for call, output := range u.r.outputs {
+		if query, ok := strings.CutSuffix(call, " -- "+p.Unit); ok {
+			u.r.outputs[query+" -- "+other.Unit] = bytes.ReplaceAll(output, []byte(p.Cgroup), []byte(other.Cgroup))
+		}
+	}
+	capacity := "/usr/bin/true --query-gpu=memory.free,memory.total --format=csv,noheader,nounits -i " + ownedGPU
+	u.r.outputs[capacity] = []byte("1024, 32768\n")
+	show := "/usr/bin/true --user show --property=LoadState --property=ActiveState --property=SubState --property=ControlGroup -- " + other.Unit
+	u.m.runner = &freeingRunner{CommandRunner: u.m.runner, unit: other.Unit, free: func() {
+		u.r.outputs[capacity] = []byte("32768, 32768\n")
+		u.r.outputs[show] = []byte("LoadState=loaded\nActiveState=inactive\nSubState=dead\nControlGroup=\n")
+	}}
+	if err := u.m.admitStart(ctx, p, nil); err != nil {
+		t.Fatalf("admission after the stop of the other sleeper: %v", err)
+	}
+	calls := strings.Join(u.r.calls, "\n")
+	if !strings.Contains(calls, "--user stop -- "+other.Unit) || strings.Contains(calls, "--user stop -- "+p.Unit) {
+		t.Fatalf("stops = %q", u.r.calls)
 	}
 }
