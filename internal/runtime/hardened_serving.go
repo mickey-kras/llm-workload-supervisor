@@ -133,6 +133,13 @@ func checkParserSelection(flags serverFlags, n control.NativeModel) error {
 	return nil
 }
 
+// CheckToolCallModel applies the launch rule of a tested tool call parser to
+// the model folder dir, so that setup can refuse a wrong selection before it
+// renders a unit.
+func CheckToolCallModel(dir, parser string) error {
+	return checkToolCallModel(dir, parser)
+}
+
 // The served alias is arbitrary. Check the actual model's architecture and
 // quantization after mapping a managed model view back to its source.
 func checkToolCallModel(dir, parser string) error {
