@@ -137,19 +137,29 @@ func (m *SystemdManager) wakeRunning(ctx context.Context, p control.WorkloadProf
 // admitStart admits the start of p: the memory admission of a unit with
 // limits (limitCap is then set), the release of the other workloads and
 // the GPU capacity. A unit with sleep mode keeps host memory and some GPU
-// memory while it runs: the sleeper of another model, or the unit of p
-// itself. So when the admission refuses the start, each running unit with
-// sleep mode stops, and the admission runs again for a cold start.
+// memory while it runs. So when the admission refuses the start, the
+// running sleep units of the other models stop first, and the admission
+// runs again: a sleeping unit of p then wakes, which is faster than a
+// start. When the admission still refuses, the unit of p stops too, and
+// the admission runs again for a cold start.
 func (m *SystemdManager) admitStart(ctx context.Context, p control.WorkloadProfile, limitCap *hostCap) error {
 	err := m.admitOnce(ctx, p, limitCap)
 	if err == nil {
 		return nil
 	}
-	stopped, stopErr := m.stopSleepUnits(ctx)
-	if stopErr != nil || !stopped {
-		return errors.Join(err, stopErr)
+	for _, own := range []bool{false, true} {
+		stopped, stopErr := m.stopSleepUnits(ctx, p.Unit, own)
+		if stopErr != nil {
+			return errors.Join(err, stopErr)
+		}
+		if !stopped {
+			continue
+		}
+		if err = m.admitOnce(ctx, p, limitCap); err == nil {
+			return nil
+		}
 	}
-	return m.admitOnce(ctx, p, limitCap)
+	return err
 }
 
 func (m *SystemdManager) admitOnce(ctx context.Context, p control.WorkloadProfile, limitCap *hostCap) error {
@@ -161,12 +171,13 @@ func (m *SystemdManager) admitOnce(ctx context.Context, p control.WorkloadProfil
 	return m.prepareStart(ctx, p.ID)
 }
 
-// stopSleepUnits stops each running unit with sleep mode. It reports
-// whether it stopped a unit.
-func (m *SystemdManager) stopSleepUnits(ctx context.Context) (bool, error) {
+// stopSleepUnits stops running units with sleep mode: with own, only the
+// unit named target, and without own, each other unit. It reports whether
+// it stopped a unit.
+func (m *SystemdManager) stopSleepUnits(ctx context.Context, target string, own bool) (bool, error) {
 	stopped := false
 	for _, q := range m.config.Catalog.Profiles {
-		if !sleepLaunch(q.NativeModel) {
+		if !sleepLaunch(q.NativeModel) || (q.Unit == target) != own {
 			continue
 		}
 		state, err := m.unitState(ctx, q.Unit)
