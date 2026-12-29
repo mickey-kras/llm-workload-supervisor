@@ -101,7 +101,9 @@ func verifyOwnedSpecMode(p control.WorkloadProfile, validate func(string) error,
 }
 
 func (m *SystemdManager) verifyNativeBinding(ctx context.Context, p control.WorkloadProfile) error {
-	if p.NativeModel != nil && p.NativeModel.Owned != nil && !p.HasArtifactSandbox() {
+	// A llama.cpp launch has no model view, so the rule of the vLLM model
+	// artifact protection does not apply to it.
+	if p.NativeModel != nil && p.NativeModel.Owned != nil && !p.HasArtifactSandbox() && !p.HasLlama() {
 		return fmt.Errorf("%w: this supervisor-managed vLLM binding predates model artifact protection; run setup again for this model", ErrLaunchUnsupported)
 	}
 	return m.verifyUnitBinding(ctx, p)
