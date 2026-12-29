@@ -9,10 +9,10 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
-	"syscall"
 	"time"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
 )
 
@@ -232,11 +232,8 @@ func (p *peakRecorder) watch() func() {
 func (p *peakRecorder) finishWorker(state *os.ProcessState, progressPath string) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	if state != nil {
-		if usage, ok := state.SysUsage().(*syscall.Rusage); ok && usage.Maxrss > 0 {
-			// Linux reports ru_maxrss in KiB.
-			raisePeak(&p.peaks.RAMPeakBytes, uint64(usage.Maxrss)*1024)
-		}
+	if peak := platform.PeakMemory(state); peak > 0 {
+		raisePeak(&p.peaks.RAMPeakBytes, peak)
 	}
 	raw, err := readJobInput(progressPath, 4096, true)
 	if err != nil {

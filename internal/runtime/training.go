@@ -14,8 +14,8 @@ import (
 	"strings"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
-	"golang.org/x/sys/unix"
 )
 
 const systemctlUserFlag string = "--user"
@@ -162,7 +162,7 @@ func qualifyTrainingOutputs(t control.TrainerBinding) error {
 		if err := qualifyEnvironmentPath(filepath.Dir(path), false); err != nil {
 			return err
 		}
-		if err := unix.Faccessat(unix.AT_FDCWD, filepath.Dir(path), unix.W_OK|unix.X_OK, unix.AT_EACCESS); err != nil {
+		if !platform.CanCreateIn(filepath.Dir(path)) {
 			return ErrLaunchUnsupported
 		}
 		if _, err := os.Lstat(path); os.IsNotExist(err) {
