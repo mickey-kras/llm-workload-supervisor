@@ -12873,7 +12873,7 @@
       "relation": "calls",
       "source": "internal_httptransport_unix_checksocket",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L65",
+      "source_location": "L64",
       "target": "internal_httptransport_unix_owner",
       "weight": 1.0
     },
@@ -12885,7 +12885,7 @@
       "relation": "calls",
       "source": "internal_httptransport_unix_newunix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L38",
+      "source_location": "L37",
       "target": "internal_httptransport_unix_checksocket",
       "weight": 1.0
     },
@@ -12897,7 +12897,7 @@
       "relation": "calls",
       "source": "internal_httptransport_unix_newunix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L45",
+      "source_location": "L44",
       "target": "internal_httptransport_unix_checkpeer",
       "weight": 1.0
     },
@@ -14349,7 +14349,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_prepare_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L39",
+      "source_location": "L38",
       "target": "internal_llmtraining_prepare_available",
       "weight": 1.0
     },
@@ -14361,7 +14361,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_prepare_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L51",
+      "source_location": "L50",
       "target": "internal_llmtraining_prepare_publishplan",
       "weight": 1.0
     },
@@ -14373,7 +14373,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_prepare_publishplan",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L55",
+      "source_location": "L54",
       "target": "internal_llmtraining_prepare_publishplanwithdirectorysync",
       "weight": 1.0
     },
@@ -14385,7 +14385,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_prepare_publishplanwithdirectorysync",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L68",
+      "source_location": "L67",
       "target": "internal_llmtraining_prepare_cleanupplanpublication",
       "weight": 1.0
     },
@@ -23769,7 +23769,7 @@
       "relation": "calls",
       "source": "internal_runtime_gpu_processes_parsecomputeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L225",
+      "source_location": "L203",
       "target": "internal_runtime_gpu_processes_gpucheckfailure",
       "weight": 1.0
     },
@@ -43209,7 +43209,7 @@
       "relation": "calls",
       "source": "llmtraining_peakrecorder_finalsample",
       "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L259",
+      "source_location": "L256",
       "target": "internal_llmtraining_peaks_cgroupmemorypeak",
       "weight": 1.0
     },
@@ -43221,7 +43221,7 @@
       "relation": "calls",
       "source": "llmtraining_peakrecorder_finalsample",
       "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L261",
+      "source_location": "L258",
       "target": "internal_llmtraining_peaks_raisepeak",
       "weight": 1.0
     },
@@ -43233,7 +43233,7 @@
       "relation": "calls",
       "source": "llmtraining_peakrecorder_finishworker",
       "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L238",
+      "source_location": "L236",
       "target": "internal_llmtraining_peaks_raisepeak",
       "weight": 1.0
     },
@@ -44793,7 +44793,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_checkprofilegpufree",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L373",
+      "source_location": "L351",
       "target": "internal_runtime_gpu_processes_lightgpuuse",
       "weight": 1.0
     },
@@ -44865,7 +44865,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_computeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L195",
+      "source_location": "L173",
       "target": "internal_runtime_gpu_processes_gpucheckfailure",
       "weight": 1.0
     },
@@ -44877,7 +44877,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_computeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L210",
+      "source_location": "L188",
       "target": "internal_runtime_gpu_processes_parsecomputeapps",
       "weight": 1.0
     },
@@ -45033,7 +45033,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_gpuidle",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L456",
+      "source_location": "L434",
       "target": "internal_runtime_gpu_processes_lightgpuuse",
       "weight": 1.0
     },
@@ -45045,7 +45045,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_gpuprocesses",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L333",
+      "source_location": "L311",
       "target": "internal_runtime_gpu_processes_gpucheckfailure",
       "weight": 1.0
     },
@@ -73623,18 +73623,6 @@
       "source": "internal_httptransport_unix",
       "source_file": "internal/httptransport/unix.go",
       "source_location": "L11",
-      "target": "go_pkg_syscall",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "internal_httptransport_unix",
-      "source_file": "internal/httptransport/unix.go",
-      "source_location": "L12",
       "target": "go_pkg_time",
       "weight": 1.0
     },
@@ -73646,7 +73634,7 @@
       "relation": "imports_from",
       "source": "internal_httptransport_unix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L14",
+      "source_location": "L13",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
@@ -75039,18 +75027,6 @@
       "source": "internal_llmtraining_peaks",
       "source_file": "internal/llmtraining/peaks.go",
       "source_location": "L12",
-      "target": "go_pkg_syscall",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "internal_llmtraining_peaks",
-      "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L13",
       "target": "go_pkg_time",
       "weight": 1.0
     },
@@ -75062,8 +75038,20 @@
       "relation": "imports_from",
       "source": "internal_llmtraining_peaks",
       "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L15",
+      "source_location": "L14",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_control",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_llmtraining_peaks",
+      "source_file": "internal/llmtraining/peaks.go",
+      "source_location": "L15",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -75290,18 +75278,6 @@
       "relation": "imports_from",
       "source": "internal_llmtraining_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L10",
-      "target": "go_pkg_golang_org_x_sys_unix",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "internal_llmtraining_prepare",
-      "source_file": "internal/llmtraining/prepare.go",
       "source_location": "L4",
       "target": "go_pkg_encoding_json",
       "weight": 1.0
@@ -75327,18 +75303,6 @@
       "source": "internal_llmtraining_prepare",
       "source_file": "internal/llmtraining/prepare.go",
       "source_location": "L6",
-      "target": "go_pkg_math",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "relation": "imports_from",
-      "source": "internal_llmtraining_prepare",
-      "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L7",
       "target": "go_pkg_os",
       "weight": 1.0
     },
@@ -75350,8 +75314,20 @@
       "relation": "imports_from",
       "source": "internal_llmtraining_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L8",
+      "source_location": "L7",
       "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_llmtraining_prepare",
+      "source_file": "internal/llmtraining/prepare.go",
+      "source_location": "L9",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -80484,6 +80460,150 @@
       "confidence_score": 1.0,
       "context": "import",
       "relation": "imports_from",
+      "source": "internal_platform_host_linux",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L10",
+      "target": "go_pkg_syscall",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_host_linux",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L12",
+      "target": "go_pkg_golang_org_x_sys_unix",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_host_linux",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L6",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_host_linux",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L7",
+      "target": "go_pkg_math",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_host_linux",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L8",
+      "target": "go_pkg_net",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_host_linux",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L9",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_host_linux_test",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L10",
+      "target": "go_pkg_testing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_host_linux_test",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L11",
+      "target": "go_pkg_time",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_host_linux_test",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_net",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_host_linux_test",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L7",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_host_linux_test",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_os_exec",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_host_linux_test",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L9",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
       "source": "internal_platform_lock_unix",
       "source_file": "internal/platform/lock_unix.go",
       "source_location": "L6",
@@ -80644,6 +80764,42 @@
       "source_file": "internal/platform/path_unix_test.go",
       "source_location": "L9",
       "target": "go_pkg_testing",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_process_linux",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L6",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_process_linux",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L7",
+      "target": "go_pkg_time",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_process_linux",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L9",
+      "target": "go_pkg_golang_org_x_sys_unix",
       "weight": 1.0
     },
     {
@@ -89391,7 +89547,7 @@
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
       "source_location": "L17",
-      "target": "go_pkg_golang_org_x_sys_unix",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -96591,7 +96747,7 @@
       "source": "internal_runtime_training",
       "source_file": "internal/runtime/training.go",
       "source_location": "L17",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_strictjson",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -96603,7 +96759,7 @@
       "source": "internal_runtime_training",
       "source_file": "internal/runtime/training.go",
       "source_location": "L18",
-      "target": "go_pkg_golang_org_x_sys_unix",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_strictjson",
       "weight": 1.0
     },
     {
@@ -123578,7 +123734,7 @@
       "relation": "references",
       "source": "internal_httptransport_unix_checkpeer",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L89",
+      "source_location": "L88",
       "target": "go_type_net_conn",
       "weight": 1.0
     },
@@ -123590,7 +123746,7 @@
       "relation": "references",
       "source": "internal_httptransport_unix_owner",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L79",
+      "source_location": "L78",
       "target": "go_type_os_fileinfo",
       "weight": 1.0
     },
@@ -125102,7 +125258,7 @@
       "relation": "references",
       "source": "internal_llmtraining_prepare_cleanupplanpublication",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L96",
+      "source_location": "L95",
       "target": "go_type_os_fileinfo",
       "weight": 1.0
     },
@@ -129339,6 +129495,66 @@
       "source": "internal_platform_file_unix_test_testopennofollowrefusesalinkandthewrongtype",
       "source_file": "internal/platform/file_unix_test.go",
       "source_location": "L13",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_host_linux_peakmemory",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L31",
+      "target": "go_type_os_processstate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_host_linux_peeruid",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L44",
+      "target": "go_type_net_unixconn",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_host_linux_test_testhostcapacityandaccess",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L48",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_host_linux_test_testpeeruid",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L62",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_host_linux_test_testprocesshandlestopsoneprocess",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L14",
       "target": "go_type_testing_t",
       "weight": 1.0
     },
@@ -136274,7 +136490,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_lightgpuuse",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L343",
+      "source_location": "L321",
       "target": "runtime_gpuprocess",
       "weight": 1.0
     },
@@ -169596,6 +169812,18 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "relation": "references",
+      "source": "platform_processhandle_waitexit",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L33",
+      "target": "go_type_time_duration",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
       "source": "proxy_ambiguousadmissionstore_admitworktokenatcatalog",
       "source_file": "internal/proxy/requester_reservation_test.go",
       "source_location": "L199",
@@ -172130,7 +172358,7 @@
       "relation": "references",
       "source": "runtime_gpuprocesshost_describe",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L296",
+      "source_location": "L274",
       "target": "runtime_computeapp",
       "weight": 1.0
     },
@@ -172420,18 +172648,6 @@
       "source_file": "internal/runtime/owned_artifact_sandbox.go",
       "source_location": "L197",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_nativemodel",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "parameter_type",
-      "relation": "references",
-      "source": "runtime_pidfd_waitexit",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L156",
-      "target": "go_type_time_duration",
       "weight": 1.0
     },
     {
@@ -172742,7 +172958,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkgpufree",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L360",
+      "source_location": "L338",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -172754,7 +172970,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkgpufree",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L360",
+      "source_location": "L338",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -172838,7 +173054,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkprofilegpufree",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L368",
+      "source_location": "L346",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -172850,7 +173066,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_checkprofilegpufree",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L368",
+      "source_location": "L346",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -173042,7 +173258,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_closegpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L385",
+      "source_location": "L363",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -173054,7 +173270,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_closegpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L385",
+      "source_location": "L363",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workload",
       "weight": 1.0
     },
@@ -173078,7 +173294,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_computeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L193",
+      "source_location": "L171",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -173198,7 +173414,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_findgpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L435",
+      "source_location": "L413",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -173210,7 +173426,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_findgpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L435",
+      "source_location": "L413",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -173234,7 +173450,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_gpudevice",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L184",
+      "source_location": "L162",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -173246,7 +173462,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_gpuidle",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L451",
+      "source_location": "L429",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -173258,7 +173474,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_gpuidle",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L451",
+      "source_location": "L429",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -173270,7 +173486,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_gpuprocesses",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L320",
+      "source_location": "L298",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -173282,7 +173498,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_gpuprocesses",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L320",
+      "source_location": "L298",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -174794,7 +175010,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_unsupervisedgpuprocesses",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L313",
+      "source_location": "L291",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -174806,7 +175022,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_unsupervisedgpuprocesses",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L313",
+      "source_location": "L291",
       "target": "go_type_github_com_mickey_kras_llm_workload_supervisor_internal_control_workloadprofile",
       "weight": 1.0
     },
@@ -188378,7 +188594,7 @@
       "relation": "references",
       "source": "internal_httptransport_unix_newunix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L34",
+      "source_location": "L33",
       "target": "go_type_net_http_transport",
       "weight": 1.0
     },
@@ -189552,6 +189768,18 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "relation": "references",
+      "source": "internal_platform_process_linux_openprocess",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L18",
+      "target": "platform_processhandle",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
       "source": "internal_platform_process_unix_test_helper",
       "source_file": "internal/platform/process_unix_test.go",
       "source_location": "L34",
@@ -190370,7 +190598,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_openpidfd",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L146",
+      "source_location": "L144",
       "target": "runtime_pidhandle",
       "weight": 1.0
     },
@@ -190382,7 +190610,7 @@
       "relation": "references",
       "source": "internal_runtime_gpu_processes_parsecomputeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L215",
+      "source_location": "L193",
       "target": "runtime_computeapp",
       "weight": 1.0
     },
@@ -195062,7 +195290,7 @@
       "relation": "references",
       "source": "runtime_gpuprocesshost_describe",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L296",
+      "source_location": "L274",
       "target": "runtime_gpuprocess",
       "weight": 1.0
     },
@@ -195218,7 +195446,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_computeapps",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L193",
+      "source_location": "L171",
       "target": "runtime_computeapp",
       "weight": 1.0
     },
@@ -195242,7 +195470,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_findgpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L435",
+      "source_location": "L413",
       "target": "runtime_gpuprocess",
       "weight": 1.0
     },
@@ -195254,7 +195482,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_gpuprocesses",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L320",
+      "source_location": "L298",
       "target": "runtime_gpuprocess",
       "weight": 1.0
     },
@@ -195518,7 +195746,7 @@
       "relation": "references",
       "source": "runtime_systemdmanager_unsupervisedgpuprocesses",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L313",
+      "source_location": "L291",
       "target": "runtime_gpuprocess",
       "weight": 1.0
     },
@@ -211408,7 +211636,7 @@
       "relation": "contains",
       "source": "internal_httptransport_unix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L34",
+      "source_location": "L33",
       "target": "internal_httptransport_unix_newunix",
       "weight": 1.0
     },
@@ -211419,7 +211647,7 @@
       "relation": "contains",
       "source": "internal_httptransport_unix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L59",
+      "source_location": "L58",
       "target": "internal_httptransport_unix_checksocket",
       "weight": 1.0
     },
@@ -211430,7 +211658,7 @@
       "relation": "contains",
       "source": "internal_httptransport_unix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L79",
+      "source_location": "L78",
       "target": "internal_httptransport_unix_owner",
       "weight": 1.0
     },
@@ -211441,7 +211669,7 @@
       "relation": "contains",
       "source": "internal_httptransport_unix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L89",
+      "source_location": "L88",
       "target": "internal_httptransport_unix_checkpeer",
       "weight": 1.0
     },
@@ -213245,7 +213473,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L114",
+      "source_location": "L113",
       "target": "internal_llmtraining_prepare_available",
       "weight": 1.0
     },
@@ -213256,7 +213484,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L15",
+      "source_location": "L14",
       "target": "internal_llmtraining_prepare_prepare",
       "weight": 1.0
     },
@@ -213267,7 +213495,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L54",
+      "source_location": "L53",
       "target": "internal_llmtraining_prepare_publishplan",
       "weight": 1.0
     },
@@ -213278,7 +213506,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L58",
+      "source_location": "L57",
       "target": "internal_llmtraining_prepare_publishplanwithdirectorysync",
       "weight": 1.0
     },
@@ -213289,7 +213517,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L88",
+      "source_location": "L87",
       "target": "internal_llmtraining_prepare_syncplandirectory",
       "weight": 1.0
     },
@@ -213300,7 +213528,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L96",
+      "source_location": "L95",
       "target": "internal_llmtraining_prepare_cleanupplanpublication",
       "weight": 1.0
     },
@@ -218204,6 +218432,83 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "relation": "contains",
+      "source": "internal_platform_host_linux",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L17",
+      "target": "internal_platform_host_linux_freememoryanddisk",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_host_linux",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L31",
+      "target": "internal_platform_host_linux_peakmemory",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_host_linux",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L44",
+      "target": "internal_platform_host_linux_peeruid",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_host_linux",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L63",
+      "target": "internal_platform_host_linux_cancreatein",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_host_linux_test",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L14",
+      "target": "internal_platform_host_linux_test_testprocesshandlestopsoneprocess",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_host_linux_test",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L48",
+      "target": "internal_platform_host_linux_test_testhostcapacityandaccess",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_host_linux_test",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L62",
+      "target": "internal_platform_host_linux_test_testpeeruid",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
       "source": "internal_platform_lock_unix",
       "source_file": "internal/platform/lock_unix.go",
       "source_location": "L13",
@@ -218340,6 +218645,39 @@
       "source_file": "internal/platform/path_unix_test.go",
       "source_location": "L82",
       "target": "internal_platform_path_unix_test_testopenpathneedsanabsolutecleanpath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_process_linux",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L14",
+      "target": "platform_processhandle",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_process_linux",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L18",
+      "target": "internal_platform_process_linux_openprocess",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_process_linux",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L53",
+      "target": "internal_platform_process_linux_noprocess",
       "weight": 1.0
     },
     {
@@ -225423,17 +225761,6 @@
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
       "source_location": "L144",
-      "target": "runtime_pidfd",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "contains",
-      "source": "internal_runtime_gpu_processes",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L146",
       "target": "internal_runtime_gpu_processes_openpidfd",
       "weight": 1.0
     },
@@ -225444,7 +225771,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L175",
+      "source_location": "L153",
       "target": "runtime_computeapp",
       "weight": 1.0
     },
@@ -225455,7 +225782,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L215",
+      "source_location": "L193",
       "target": "internal_runtime_gpu_processes_parsecomputeapps",
       "weight": 1.0
     },
@@ -225466,7 +225793,7 @@
       "relation": "contains",
       "source": "internal_runtime_gpu_processes",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L343",
+      "source_location": "L321",
       "target": "internal_runtime_gpu_processes_lightgpuuse",
       "weight": 1.0
     },
@@ -262228,7 +262555,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L184",
+      "source_location": "L162",
       "target": "runtime_systemdmanager_gpudevice",
       "weight": 1.0
     },
@@ -262239,7 +262566,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L193",
+      "source_location": "L171",
       "target": "runtime_systemdmanager_computeapps",
       "weight": 1.0
     },
@@ -262250,7 +262577,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L245",
+      "source_location": "L223",
       "target": "runtime_systemdmanager_supervisedcgroup",
       "weight": 1.0
     },
@@ -262261,7 +262588,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L313",
+      "source_location": "L291",
       "target": "runtime_systemdmanager_unsupervisedgpuprocesses",
       "weight": 1.0
     },
@@ -262272,7 +262599,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L320",
+      "source_location": "L298",
       "target": "runtime_systemdmanager_gpuprocesses",
       "weight": 1.0
     },
@@ -262283,7 +262610,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L360",
+      "source_location": "L338",
       "target": "runtime_systemdmanager_checkgpufree",
       "weight": 1.0
     },
@@ -262294,7 +262621,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L368",
+      "source_location": "L346",
       "target": "runtime_systemdmanager_checkprofilegpufree",
       "weight": 1.0
     },
@@ -262305,7 +262632,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L385",
+      "source_location": "L363",
       "target": "runtime_systemdmanager_closegpuprocess",
       "weight": 1.0
     },
@@ -262316,7 +262643,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L435",
+      "source_location": "L413",
       "target": "runtime_systemdmanager_findgpuprocess",
       "weight": 1.0
     },
@@ -262327,7 +262654,7 @@
       "relation": "method",
       "source": "internal_runtime_gpu_processes_go_runtime_systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L451",
+      "source_location": "L429",
       "target": "runtime_systemdmanager_gpuidle",
       "weight": 1.0
     },
@@ -266892,7 +267219,7 @@
       "relation": "method",
       "source": "llmtraining_peakrecorder",
       "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L255",
+      "source_location": "L252",
       "target": "llmtraining_peakrecorder_finalsample",
       "weight": 1.0
     },
@@ -266903,7 +267230,7 @@
       "relation": "method",
       "source": "llmtraining_peakrecorder",
       "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L269",
+      "source_location": "L266",
       "target": "llmtraining_peakrecorder_write",
       "weight": 1.0
     },
@@ -267774,6 +268101,39 @@
       "source_file": "internal/platform/unix_test.go",
       "source_location": "L16",
       "target": "platform_plaininfo_sys",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "platform_processhandle",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L27",
+      "target": "platform_processhandle_terminate",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "platform_processhandle",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L33",
+      "target": "platform_processhandle_waitexit",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "method",
+      "source": "platform_processhandle",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L50",
+      "target": "platform_processhandle_close",
       "weight": 1.0
     },
     {
@@ -269741,7 +270101,7 @@
       "relation": "method",
       "source": "runtime_gpuprocesshost",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L255",
+      "source_location": "L233",
       "target": "runtime_gpuprocesshost_processcgroup",
       "weight": 1.0
     },
@@ -269752,7 +270112,7 @@
       "relation": "method",
       "source": "runtime_gpuprocesshost",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L269",
+      "source_location": "L247",
       "target": "runtime_gpuprocesshost_processuids",
       "weight": 1.0
     },
@@ -269763,7 +270123,7 @@
       "relation": "method",
       "source": "runtime_gpuprocesshost",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L296",
+      "source_location": "L274",
       "target": "runtime_gpuprocesshost_describe",
       "weight": 1.0
     },
@@ -270480,39 +270840,6 @@
       "source_file": "internal/runtime/path_hops_test.go",
       "source_location": "L116",
       "target": "runtime_pathownershipinfo_sys",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "runtime_pidfd",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L154",
-      "target": "runtime_pidfd_terminate",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "runtime_pidfd",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L156",
-      "target": "runtime_pidfd_waitexit",
-      "weight": 1.0
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "relation": "method",
-      "source": "runtime_pidfd",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L172",
-      "target": "runtime_pidfd_close",
       "weight": 1.0
     },
     {
@@ -277472,7 +277799,7 @@
       "relation": "dispatches_to",
       "source": "supervisor_gpuprocessruntime_checkgpufree",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L184",
+      "source_location": "L162",
       "target": "runtime_systemdmanager_checkgpufree",
       "weight": 1.0
     },
@@ -277520,7 +277847,7 @@
       "relation": "dispatches_to",
       "source": "supervisor_gpuprocessruntime_closegpuprocess",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L184",
+      "source_location": "L162",
       "target": "runtime_systemdmanager_closegpuprocess",
       "weight": 1.0
     },
@@ -278251,9 +278578,9 @@
       "context": "call",
       "relation": "dispatches_to",
       "source": "runtime_pidhandle_close",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L144",
-      "target": "runtime_pidfd_close",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L14",
+      "target": "platform_processhandle_close",
       "weight": 1.0
     },
     {
@@ -278275,9 +278602,9 @@
       "context": "call",
       "relation": "dispatches_to",
       "source": "runtime_pidhandle_terminate",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L144",
-      "target": "runtime_pidfd_terminate",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L14",
+      "target": "platform_processhandle_terminate",
       "weight": 1.0
     },
     {
@@ -278299,9 +278626,9 @@
       "context": "call",
       "relation": "dispatches_to",
       "source": "runtime_pidhandle_waitexit",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L144",
-      "target": "runtime_pidfd_waitexit",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L14",
+      "target": "platform_processhandle_waitexit",
       "weight": 1.0
     },
     {
@@ -284888,7 +285215,7 @@
       "relation": "calls",
       "source": "internal_httptransport_unix_newunix",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L35",
+      "source_location": "L34",
       "target": "internal_httptransport_direct_newdirect",
       "weight": 1.0
     },
@@ -287348,7 +287675,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_prepare_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L16",
+      "source_location": "L15",
       "target": "internal_llmtraining_recipe_absolute",
       "weight": 1.0
     },
@@ -287360,7 +287687,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_prepare_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L19",
+      "source_location": "L18",
       "target": "internal_llmtraining_inspect_nolinks",
       "weight": 1.0
     },
@@ -287372,7 +287699,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_prepare_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L25",
+      "source_location": "L24",
       "target": "internal_llmtraining_inspect_openregular",
       "weight": 1.0
     },
@@ -287384,7 +287711,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_prepare_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L30",
+      "source_location": "L29",
       "target": "internal_llmtraining_recipe_readrecipe",
       "weight": 1.0
     },
@@ -287396,7 +287723,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_prepare_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L35",
+      "source_location": "L34",
       "target": "internal_llmtraining_inspect_within",
       "weight": 1.0
     },
@@ -287408,7 +287735,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_prepare_prepare",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L43",
+      "source_location": "L42",
       "target": "internal_llmtraining_compile_compile",
       "weight": 1.0
     },
@@ -292570,6 +292897,78 @@
       "source_file": "internal/platform/file_unix_test.go",
       "source_location": "L22",
       "target": "internal_platform_file_unix_opennofollow",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_host_linux_test_testhostcapacityandaccess",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L50",
+      "target": "internal_platform_host_linux_freememoryanddisk",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_host_linux_test_testhostcapacityandaccess",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L57",
+      "target": "internal_platform_host_linux_cancreatein",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_host_linux_test_testpeeruid",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L72",
+      "target": "internal_platform_host_linux_peeruid",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_host_linux_test_testprocesshandlestopsoneprocess",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L19",
+      "target": "internal_platform_process_linux_openprocess",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_host_linux_test_testprocesshandlestopsoneprocess",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L34",
+      "target": "internal_platform_process_linux_noprocess",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_host_linux_test_testprocesshandlestopsoneprocess",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L40",
+      "target": "internal_platform_host_linux_peakmemory",
       "weight": 1.0
     },
     {
@@ -333236,7 +333635,7 @@
       "relation": "calls",
       "source": "llmtraining_peakrecorder_finalsample",
       "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L258",
+      "source_location": "L255",
       "target": "llmtraining_peakrecorder_boundedsample",
       "weight": 1.0
     },
@@ -333248,7 +333647,7 @@
       "relation": "calls",
       "source": "llmtraining_peakrecorder_finishworker",
       "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L241",
+      "source_location": "L238",
       "target": "internal_llmtraining_job_readjobinput",
       "weight": 1.0
     },
@@ -333284,7 +333683,7 @@
       "relation": "calls",
       "source": "llmtraining_peakrecorder_write",
       "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L277",
+      "source_location": "L274",
       "target": "internal_llmtraining_run_publishprivatefile",
       "weight": 1.0
     },
@@ -336368,7 +336767,7 @@
       "relation": "calls",
       "source": "runtime_gpuprocesshost_describe",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L298",
+      "source_location": "L276",
       "target": "runtime_gpuprocesshost_processuids",
       "weight": 1.0
     },
@@ -337280,7 +337679,7 @@
       "relation": "calls",
       "source": "runtime_systemdmanager_gpudevice",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L185",
+      "source_location": "L163",
       "target": "internal_runtime_gpu_identity_profilegpuuuid",
       "weight": 1.0
     },
@@ -342482,10 +342881,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "1db6d8d60a8ba9bf942d5ea03f13a032cd6e41f918e8f9064af228bfd64c501c",
+    "content_sha256": "ef1c72399e419c8c6f0fb0840883df49cadf32cfdc422c8548af0e21948e1fc8",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "0f9e94e16b9e531a1809219fa436e276e752eba735bc30f5f326937926d7cf0d",
+    "source_sha256": "2790043eef56670dfcc54752e5b810eab0cb765b0e6a079eaeafd46c09f0267e",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -343477,7 +343876,7 @@
       "label": "SystemdManager",
       "norm_label": "systemdmanager",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L184"
+      "source_location": "L162"
     },
     {
       "_callable": true,
@@ -345697,6 +346096,18 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "platform_processhandle",
+      "label": "ProcessHandle",
+      "norm_label": "processhandle",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L14"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "proxy_admissionresult",
       "label": "admissionResult",
       "norm_label": "admissionresult",
@@ -346745,7 +347156,7 @@
       "label": "computeApp",
       "norm_label": "computeapp",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L175"
+      "source_location": "L153"
     },
     {
       "_callable": true,
@@ -347326,18 +347737,6 @@
       "norm_label": "pathownershipinfo",
       "source_file": "internal/runtime/path_hops_test.go",
       "source_location": "L111"
-    },
-    {
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
-      "id": "runtime_pidfd",
-      "label": "pidfd",
-      "norm_label": "pidfd",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L144"
     },
     {
       "_callable": true,
@@ -362500,7 +362899,7 @@
       "label": "checkPeer()",
       "norm_label": "checkpeer()",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L89"
+      "source_location": "L88"
     },
     {
       "_callable": true,
@@ -362511,7 +362910,7 @@
       "label": "CheckSocket()",
       "norm_label": "checksocket()",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L59"
+      "source_location": "L58"
     },
     {
       "_callable": true,
@@ -362522,7 +362921,7 @@
       "label": "NewUnix()",
       "norm_label": "newunix()",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L34"
+      "source_location": "L33"
     },
     {
       "_callable": true,
@@ -362533,7 +362932,7 @@
       "label": "owner()",
       "norm_label": "owner()",
       "source_file": "internal/httptransport/unix.go",
-      "source_location": "L79"
+      "source_location": "L78"
     },
     {
       "_callable": true,
@@ -364139,7 +364538,7 @@
       "label": "available()",
       "norm_label": "available()",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L114"
+      "source_location": "L113"
     },
     {
       "_callable": true,
@@ -364150,7 +364549,7 @@
       "label": "cleanupPlanPublication()",
       "norm_label": "cleanupplanpublication()",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L96"
+      "source_location": "L95"
     },
     {
       "_callable": true,
@@ -364161,7 +364560,7 @@
       "label": "Prepare()",
       "norm_label": "prepare()",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L15"
+      "source_location": "L14"
     },
     {
       "_callable": true,
@@ -364172,7 +364571,7 @@
       "label": "publishPlan()",
       "norm_label": "publishplan()",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L54"
+      "source_location": "L53"
     },
     {
       "_callable": true,
@@ -364183,7 +364582,7 @@
       "label": "publishPlanWithDirectorySync()",
       "norm_label": "publishplanwithdirectorysync()",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L58"
+      "source_location": "L57"
     },
     {
       "_callable": true,
@@ -364194,7 +364593,7 @@
       "label": "syncPlanDirectory()",
       "norm_label": "syncplandirectory()",
       "source_file": "internal/llmtraining/prepare.go",
-      "source_location": "L88"
+      "source_location": "L87"
     },
     {
       "_callable": true,
@@ -368414,6 +368813,83 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_platform_host_linux_cancreatein",
+      "label": "CanCreateIn()",
+      "norm_label": "cancreatein()",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L63"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_host_linux_freememoryanddisk",
+      "label": "FreeMemoryAndDisk()",
+      "norm_label": "freememoryanddisk()",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L17"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_host_linux_peakmemory",
+      "label": "PeakMemory()",
+      "norm_label": "peakmemory()",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L31"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_host_linux_peeruid",
+      "label": "PeerUID()",
+      "norm_label": "peeruid()",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L44"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_host_linux_test_testhostcapacityandaccess",
+      "label": "TestHostCapacityAndAccess()",
+      "norm_label": "testhostcapacityandaccess()",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L48"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_host_linux_test_testpeeruid",
+      "label": "TestPeerUID()",
+      "norm_label": "testpeeruid()",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L62"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_host_linux_test_testprocesshandlestopsoneprocess",
+      "label": "TestProcessHandleStopsOneProcess()",
+      "norm_label": "testprocesshandlestopsoneprocess()",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L14"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_platform_lock_unix_openlockfile",
       "label": "OpenLockFile()",
       "norm_label": "openlockfile()",
@@ -368551,6 +369027,28 @@
       "norm_label": "testopenpathneedsanabsolutecleanpath()",
       "source_file": "internal/platform/path_unix_test.go",
       "source_location": "L82"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_process_linux_noprocess",
+      "label": "NoProcess()",
+      "norm_label": "noprocess()",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L53"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_process_linux_openprocess",
+      "label": "OpenProcess()",
+      "norm_label": "openprocess()",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L18"
     },
     {
       "_callable": true,
@@ -374523,7 +375021,7 @@
       "label": "lightGPUUse()",
       "norm_label": "lightgpuuse()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L343"
+      "source_location": "L321"
     },
     {
       "_callable": true,
@@ -374545,7 +375043,7 @@
       "label": "openPidfd()",
       "norm_label": "openpidfd()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L146"
+      "source_location": "L144"
     },
     {
       "_callable": true,
@@ -374556,7 +375054,7 @@
       "label": "parseComputeApps()",
       "norm_label": "parsecomputeapps()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L215"
+      "source_location": "L193"
     },
     {
       "_callable": true,
@@ -401440,7 +401938,7 @@
       "label": ".finalSample()",
       "norm_label": ".finalsample()",
       "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L255"
+      "source_location": "L252"
     },
     {
       "_callable": true,
@@ -401495,7 +401993,7 @@
       "label": ".write()",
       "norm_label": ".write()",
       "source_file": "internal/llmtraining/peaks.go",
-      "source_location": "L269"
+      "source_location": "L266"
     },
     {
       "_callable": true,
@@ -402420,6 +402918,39 @@
       "norm_label": ".sys()",
       "source_file": "internal/platform/unix_test.go",
       "source_location": "L16"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "platform_processhandle_close",
+      "label": ".Close()",
+      "norm_label": ".close()",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L50"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "platform_processhandle_terminate",
+      "label": ".Terminate()",
+      "norm_label": ".terminate()",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L27"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "platform_processhandle_waitexit",
+      "label": ".WaitExit()",
+      "norm_label": ".waitexit()",
+      "source_file": "internal/platform/process_linux.go",
+      "source_location": "L33"
     },
     {
       "_callable": true,
@@ -404355,7 +404886,7 @@
       "label": ".describe()",
       "norm_label": ".describe()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L296"
+      "source_location": "L274"
     },
     {
       "_callable": true,
@@ -404366,7 +404897,7 @@
       "label": ".processCgroup()",
       "norm_label": ".processcgroup()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L255"
+      "source_location": "L233"
     },
     {
       "_callable": true,
@@ -404377,7 +404908,7 @@
       "label": ".processUIDs()",
       "norm_label": ".processuids()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L269"
+      "source_location": "L247"
     },
     {
       "_callable": true,
@@ -405319,39 +405850,6 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
-      "id": "runtime_pidfd_close",
-      "label": ".Close()",
-      "norm_label": ".close()",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L172"
-    },
-    {
-      "_callable": true,
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
-      "id": "runtime_pidfd_terminate",
-      "label": ".Terminate()",
-      "norm_label": ".terminate()",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L154"
-    },
-    {
-      "_callable": true,
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
-      "id": "runtime_pidfd_waitexit",
-      "label": ".WaitExit()",
-      "norm_label": ".waitexit()",
-      "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L156"
-    },
-    {
-      "_callable": true,
-      "_origin": "ast",
-      "community": null,
-      "file_type": "code",
       "id": "runtime_recoveryrunner_run",
       "label": ".Run()",
       "norm_label": ".run()",
@@ -405818,7 +406316,7 @@
       "label": ".CheckGPUFree()",
       "norm_label": ".checkgpufree()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L360"
+      "source_location": "L338"
     },
     {
       "_callable": true,
@@ -405862,7 +406360,7 @@
       "label": ".checkProfileGPUFree()",
       "norm_label": ".checkprofilegpufree()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L368"
+      "source_location": "L346"
     },
     {
       "_callable": true,
@@ -405961,7 +406459,7 @@
       "label": ".CloseGPUProcess()",
       "norm_label": ".closegpuprocess()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L385"
+      "source_location": "L363"
     },
     {
       "_callable": true,
@@ -405983,7 +406481,7 @@
       "label": ".computeApps()",
       "norm_label": ".computeapps()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L193"
+      "source_location": "L171"
     },
     {
       "_callable": true,
@@ -406060,7 +406558,7 @@
       "label": ".findGPUProcess()",
       "norm_label": ".findgpuprocess()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L435"
+      "source_location": "L413"
     },
     {
       "_callable": true,
@@ -406082,7 +406580,7 @@
       "label": ".gpuDevice()",
       "norm_label": ".gpudevice()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L184"
+      "source_location": "L162"
     },
     {
       "_callable": true,
@@ -406104,7 +406602,7 @@
       "label": ".gpuIdle()",
       "norm_label": ".gpuidle()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L451"
+      "source_location": "L429"
     },
     {
       "_callable": true,
@@ -406115,7 +406613,7 @@
       "label": ".gpuProcesses()",
       "norm_label": ".gpuprocesses()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L320"
+      "source_location": "L298"
     },
     {
       "_callable": true,
@@ -406973,7 +407471,7 @@
       "label": ".supervisedCgroup()",
       "norm_label": ".supervisedcgroup()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L245"
+      "source_location": "L223"
     },
     {
       "_callable": true,
@@ -407083,7 +407581,7 @@
       "label": ".unsupervisedGPUProcesses()",
       "norm_label": ".unsupervisedgpuprocesses()",
       "source_file": "internal/runtime/gpu_processes.go",
-      "source_location": "L313"
+      "source_location": "L291"
     },
     {
       "_callable": true,
@@ -423203,6 +423701,16 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "go_type_net_unixconn",
+      "label": "net.UnixConn",
+      "norm_label": "net.unixconn",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "go_type_net_url_url",
       "label": "net/url.URL",
       "norm_label": "net/url.url",
@@ -424363,6 +424871,26 @@
       "_origin": "ast",
       "community": null,
       "file_type": "code",
+      "id": "internal_platform_host_linux",
+      "label": "host_linux.go",
+      "norm_label": "host_linux.go",
+      "source_file": "internal/platform/host_linux.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_host_linux_test",
+      "label": "host_linux_test.go",
+      "norm_label": "host_linux_test.go",
+      "source_file": "internal/platform/host_linux_test.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
       "id": "internal_platform_lock_unix",
       "label": "lock_unix.go",
       "norm_label": "lock_unix.go",
@@ -424407,6 +424935,16 @@
       "label": "platform.go",
       "norm_label": "platform.go",
       "source_file": "internal/platform/platform.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_process_linux",
+      "label": "process_linux.go",
+      "norm_label": "process_linux.go",
+      "source_file": "internal/platform/process_linux.go",
       "source_location": "L1"
     },
     {
