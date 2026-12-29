@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"golang.org/x/sys/unix"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 // FileStat is the file system identity of one model file at check time. The
@@ -22,13 +22,17 @@ type FileStat struct {
 }
 
 func statOf(f *os.File) (FileStat, error) {
-	var st unix.Stat_t
-	if err := unix.Fstat(int(f.Fd()), &st); err != nil {
+	info, err := f.Stat()
+	if err != nil {
 		return FileStat{}, err
 	}
+	identity, ok := platform.IdentityOf(info)
+	if !ok {
+		return FileStat{}, errors.New("the file has no host identity")
+	}
 	return FileStat{
-		Size: st.Size, Device: st.Dev, Inode: st.Ino,
-		ModifiedNs: st.Mtim.Nano(), ChangedNs: st.Ctim.Nano(),
+		Size: info.Size(), Device: identity.Device, Inode: identity.Inode,
+		ModifiedNs: info.ModTime().UnixNano(), ChangedNs: identity.ChangedNs,
 	}, nil
 }
 

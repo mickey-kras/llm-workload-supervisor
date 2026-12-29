@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"golang.org/x/sys/unix"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 // Inventory bounds.
@@ -315,14 +315,13 @@ var errTooManyEntries = errors.New("model directory has too many entries")
 // readDirectory reads at most limit entries of one directory without
 // following a link. Entries come in name order.
 func readDirectory(path string, limit int) ([]os.DirEntry, error) {
-	fd, err := unix.Open(path, unix.O_RDONLY|unix.O_CLOEXEC|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_NONBLOCK, 0)
-	if errors.Is(err, unix.ENOENT) {
+	f, err := platform.OpenNoFollow(path, true)
+	if errors.Is(err, os.ErrNotExist) {
 		return nil, os.ErrNotExist
 	}
 	if err != nil {
 		return nil, errors.New("model directory is unreadable or a link")
 	}
-	f := os.NewFile(uintptr(fd), path)
 	defer f.Close()
 	entries, err := f.ReadDir(limit + 1)
 	if err != nil && !errors.Is(err, io.EOF) {
