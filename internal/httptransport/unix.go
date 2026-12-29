@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
-	"syscall"
 	"time"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
@@ -91,18 +90,8 @@ func checkPeer(conn net.Conn) error {
 	if !ok {
 		return fmt.Errorf("%w: not a Unix connection", ErrUntrustedSocket)
 	}
-	raw, err := unixConn.SyscallConn()
+	peer, err := platform.PeerUID(unixConn)
 	if err != nil {
-		return fmt.Errorf("%w: %v", ErrUntrustedSocket, err)
-	}
-	peer := -1
-	var credErr error
-	if err := raw.Control(func(fd uintptr) {
-		var cred *syscall.Ucred
-		if cred, credErr = syscall.GetsockoptUcred(int(fd), syscall.SOL_SOCKET, syscall.SO_PEERCRED); credErr == nil {
-			peer = int(cred.Uid)
-		}
-	}); err != nil || credErr != nil {
 		return fmt.Errorf("%w: the peer of the socket is unknown", ErrUntrustedSocket)
 	}
 	if peer != currentUID() {
