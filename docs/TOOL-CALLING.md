@@ -63,19 +63,31 @@ Completion can commit after the last response byte. If the count is positive, ch
 
 ### Results
 
-The test ran with the installed release, the installed proxy and the deployment state of the host. Four desktop programs used 206 MiB of the GPU during each run.
+The test ran on 2026-12-28 with the installed release, the installed proxy and the deployment state of the host. The test code is from commit `948ea65`. Two desktop programs used 64 MiB of the GPU during each run.
 
 | Item | Value |
 | --- | --- |
-| Release | 0.1.27 |
+| Release | 0.1.29 |
 | Host | Ubuntu 26.04, NVIDIA RTX 5090 with 32 GB, driver 595.112.07 |
 | Context length | 65536 |
-| GPU memory after each run | 502 MiB, the same as before the run |
+| GPU memory after each run | 342 MiB or 343 MiB. The value before the run was 342 MiB |
 
-| Model | Parsers | Switch | Six turns | Slowest turn | Result |
-| --- | --- | --- | --- | --- | --- |
-| Qwen3.8-27B NVFP4 | `qwen3_coder`, `qwen3` | 93 s | 4.4 s | 1.2 s | Pass |
-| Qwen4-35B-A3B NVFP4 | `qwen4`, `qwen4` | 123 s | 1.2 s | 0.3 s | Pass |
-| Muse Glimmer 1.5 30B NVFP4 | `muse_glimmer`, `muse_glimmer` | 113 s | 11.5 s | 2.7 s | Pass |
+| Model | Revision | vLLM build | Template SHA-256 | Parsers |
+| --- | --- | --- | --- | --- |
+| Qwen3.8-27B NVFP4 | `482ca0f38322` | 0.36.0rc1.dev87+gb85b9a354 | `c3cf9e34abf4` | `qwen3_coder`, `qwen3` |
+| Qwen4-35B-A3B NVFP4 | `00b1f612ea8c` | 0.36.0rc1.dev87+gb85b9a354 | `33d8fe1cbc49` | `qwen4`, `qwen4` |
+| Muse Glimmer 1.5 30B NVFP4 | `10be8b0abc62` | 0.36.0rc1.dev481+g5abeebdb5 | `ea996e9c9830` | `muse_glimmer`, `muse_glimmer` |
 
-Each run had zero unfinished requests before and after the test. Each switch to Idle took 1 second. This is one run for each model, thus it does not show how often a turn fails.
+The revision is the start of the model revision in the name of the model folder. The template value is the start of the digest that the model check recorded. The record does not include the digest of the vLLM wheel.
+
+Each turn returned status 200. The times are in seconds, in the sequence text, tool, result.
+
+| Model | Switch | JSON turns | Stream turns | Result |
+| --- | --- | --- | --- | --- |
+| Qwen3.8-27B NVFP4 | 89 s | 0.39, 1.19, 0.79 | 0.39, 0.90, 0.71 | Pass |
+| Qwen4-35B-A3B NVFP4 | 123 s | 0.27, 0.21, 0.13 | 0.26, 0.21, 0.11 | Pass |
+| Muse Glimmer 1.5 30B NVFP4 | 111 s | 1.79, 1.70, 0.78 | 2.25, 1.68, 0.78 | Pass |
+
+Each run had zero unfinished requests before and after the test. Each switch to Idle took 2 seconds or less. After each switch, the cgroup of the unit had no process and no model process held GPU memory. This is one run for each model, thus it does not show how often a turn fails.
+
+An earlier run on the same day with release 0.1.27 also passed for the three models.
