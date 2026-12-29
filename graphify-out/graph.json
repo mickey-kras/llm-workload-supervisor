@@ -13329,7 +13329,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_checkshardindex",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L262",
+      "source_location": "L261",
       "target": "internal_llmtraining_inspect_openregular",
       "weight": 1.0
     },
@@ -13341,7 +13341,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectconfig",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L336",
+      "source_location": "L335",
       "target": "internal_llmtraining_inspect_readjsonobject",
       "weight": 1.0
     },
@@ -13353,7 +13353,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectconfig",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L340",
+      "source_location": "L339",
       "target": "internal_llmtraining_inspect_inspectloaderkeys",
       "weight": 1.0
     },
@@ -13365,7 +13365,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectconfig",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L349",
+      "source_location": "L348",
       "target": "internal_llmtraining_inspect_inspectarchitecture",
       "weight": 1.0
     },
@@ -13377,7 +13377,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectdataset",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L436",
+      "source_location": "L435",
       "target": "internal_llmtraining_inspect_openregular",
       "weight": 1.0
     },
@@ -13389,7 +13389,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectdataset",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L450",
+      "source_location": "L449",
       "target": "internal_llmtraining_inspect_recorddigest",
       "weight": 1.0
     },
@@ -13401,7 +13401,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectdatasets",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L427",
+      "source_location": "L426",
       "target": "internal_llmtraining_inspect_inspectdataset",
       "weight": 1.0
     },
@@ -13413,7 +13413,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectloaderkeys",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L370",
+      "source_location": "L369",
       "target": "internal_llmtraining_inspect_inspectsubconfigkeys",
       "weight": 1.0
     },
@@ -13425,7 +13425,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectmodelsnapshotnames",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L204",
+      "source_location": "L203",
       "target": "internal_llmtraining_inspect_modelsnapshotfile",
       "weight": 1.0
     },
@@ -13437,7 +13437,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectmodelsnapshotnames",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L205",
+      "source_location": "L204",
       "target": "internal_llmtraining_inspect_snapshotentryname",
       "weight": 1.0
     },
@@ -13449,7 +13449,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectpaths",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L403",
+      "source_location": "L402",
       "target": "internal_llmtraining_inspect_nolinks",
       "weight": 1.0
     },
@@ -13461,7 +13461,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectpaths",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L406",
+      "source_location": "L405",
       "target": "internal_llmtraining_inspect_boundeddirectoryentries",
       "weight": 1.0
     },
@@ -13473,7 +13473,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectpaths",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L413",
+      "source_location": "L412",
       "target": "internal_llmtraining_inspect_within",
       "weight": 1.0
     },
@@ -13485,7 +13485,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectshardindex",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L255",
+      "source_location": "L254",
       "target": "internal_llmtraining_inspect_checkshardindex",
       "weight": 1.0
     },
@@ -13497,7 +13497,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectshardindexes",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L236",
+      "source_location": "L235",
       "target": "internal_llmtraining_inspect_inspectshardindex",
       "weight": 1.0
     },
@@ -13509,7 +13509,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectsnapshots",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L160",
+      "source_location": "L159",
       "target": "internal_llmtraining_inspect_hassafetensors",
       "weight": 1.0
     },
@@ -13521,7 +13521,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectsnapshots",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L163",
+      "source_location": "L162",
       "target": "internal_llmtraining_inspect_inspectshardindexes",
       "weight": 1.0
     },
@@ -13533,7 +13533,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectsnapshots",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L166",
+      "source_location": "L165",
       "target": "internal_llmtraining_inspect_inspectconfig",
       "weight": 1.0
     },
@@ -13545,7 +13545,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectsnapshots",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L169",
+      "source_location": "L168",
       "target": "internal_llmtraining_inspect_inspectmodelsnapshotnames",
       "weight": 1.0
     },
@@ -13557,7 +13557,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectsnapshots",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L178",
+      "source_location": "L177",
       "target": "internal_llmtraining_inspect_inspecttokenizersnapshotnames",
       "weight": 1.0
     },
@@ -13569,7 +13569,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspecttokenizersnapshotnames",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L187",
+      "source_location": "L186",
       "target": "internal_llmtraining_inspect_snapshotentryname",
       "weight": 1.0
     },
@@ -13581,7 +13581,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_matchfile",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L131",
+      "source_location": "L130",
       "target": "internal_llmtraining_inspect_openregular",
       "weight": 1.0
     },
@@ -13593,7 +13593,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_readjsonobject",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L299",
+      "source_location": "L298",
       "target": "internal_llmtraining_inspect_openregular",
       "weight": 1.0
     },
@@ -13605,7 +13605,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_readjsonobject",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L308",
+      "source_location": "L307",
       "target": "internal_llmtraining_inspect_parsejsonobject",
       "weight": 1.0
     },
@@ -13667,6 +13667,30 @@
       "source_file": "internal/llmtraining/job.go",
       "source_location": "L58",
       "target": "internal_llmtraining_job_compilejobrecipe",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_llmtraining_job_privatejobdirectory",
+      "source_file": "internal/llmtraining/job.go",
+      "source_location": "L138",
+      "target": "internal_llmtraining_job_trustedowner",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_llmtraining_job_readjobinput",
+      "source_file": "internal/llmtraining/job.go",
+      "source_location": "L164",
+      "target": "internal_llmtraining_job_trustedowner",
       "weight": 1.0
     },
     {
@@ -17037,7 +17061,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L294",
+      "source_location": "L293",
       "target": "internal_modelcheck_files_allowed",
       "weight": 1.0
     },
@@ -17049,7 +17073,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L294",
+      "source_location": "L293",
       "target": "internal_modelcheck_files_bindablename",
       "weight": 1.0
     },
@@ -17061,7 +17085,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L294",
+      "source_location": "L293",
       "target": "internal_modelcheck_files_leftout",
       "weight": 1.0
     },
@@ -17073,7 +17097,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L299",
+      "source_location": "L298",
       "target": "internal_modelcheck_files_compatviewnames",
       "weight": 1.0
     },
@@ -17085,7 +17109,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_checkedfilesunchanged",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L88",
+      "source_location": "L92",
       "target": "internal_modelcheck_fingerprint_statpath",
       "weight": 1.0
     },
@@ -17097,7 +17121,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_filesunchanged",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L47",
+      "source_location": "L51",
       "target": "internal_modelcheck_fingerprint_checkedfilesunchanged",
       "weight": 1.0
     },
@@ -17109,7 +17133,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_filesunchanged",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L66",
+      "source_location": "L70",
       "target": "internal_modelcheck_fingerprint_statpath",
       "weight": 1.0
     },
@@ -17121,7 +17145,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_statpath",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L101",
+      "source_location": "L105",
       "target": "internal_modelcheck_fingerprint_statof",
       "weight": 1.0
     },
@@ -74187,7 +74211,7 @@
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
       "source_location": "L20",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_strictjson",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -74199,7 +74223,7 @@
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
       "source_location": "L21",
-      "target": "go_pkg_golang_org_x_sys_unix",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_strictjson",
       "weight": 1.0
     },
     {
@@ -74379,7 +74403,7 @@
       "source": "internal_llmtraining_job",
       "source_file": "internal/llmtraining/job.go",
       "source_location": "L15",
-      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_strictjson",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -74391,7 +74415,7 @@
       "source": "internal_llmtraining_job",
       "source_file": "internal/llmtraining/job.go",
       "source_location": "L16",
-      "target": "go_pkg_golang_org_x_sys_unix",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_strictjson",
       "weight": 1.0
     },
     {
@@ -76923,7 +76947,7 @@
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
       "source_location": "L24",
-      "target": "go_pkg_golang_org_x_sys_unix",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -76995,7 +77019,7 @@
       "source": "internal_modelcheck_fingerprint",
       "source_file": "internal/modelcheck/fingerprint.go",
       "source_location": "L9",
-      "target": "go_pkg_golang_org_x_sys_unix",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -77295,7 +77319,7 @@
       "source": "internal_modelcheck_inventory",
       "source_file": "internal/modelcheck/inventory.go",
       "source_location": "L12",
-      "target": "go_pkg_golang_org_x_sys_unix",
+      "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_platform",
       "weight": 1.0
     },
     {
@@ -80296,6 +80320,114 @@
       "source_file": "internal/operator/service_test.go",
       "source_location": "L9",
       "target": "go_pkg_github_com_mickey_kras_llm_workload_supervisor_internal_runtime",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_file_linux",
+      "source_file": "internal/platform/file_linux.go",
+      "source_location": "L4",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_file_linux",
+      "source_file": "internal/platform/file_linux.go",
+      "source_location": "L5",
+      "target": "go_pkg_syscall",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_file_unix",
+      "source_file": "internal/platform/file_unix.go",
+      "source_location": "L6",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_file_unix",
+      "source_file": "internal/platform/file_unix.go",
+      "source_location": "L8",
+      "target": "go_pkg_golang_org_x_sys_unix",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_file_unix_test",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L10",
+      "target": "go_pkg_time",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_file_unix_test",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L6",
+      "target": "go_pkg_errors",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_file_unix_test",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L7",
+      "target": "go_pkg_os",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_file_unix_test",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L8",
+      "target": "go_pkg_path_filepath",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "relation": "imports_from",
+      "source": "internal_platform_file_unix_test",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L9",
+      "target": "go_pkg_testing",
       "weight": 1.0
     },
     {
@@ -123830,7 +123962,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_checkshardindex",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L261",
+      "source_location": "L260",
       "target": "go_type_context_context",
       "weight": 1.0
     },
@@ -123842,7 +123974,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_checkshardindex",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L261",
+      "source_location": "L260",
       "target": "llmtraining_inventory",
       "weight": 1.0
     },
@@ -123854,7 +123986,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_inspectarchitecture",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L321",
+      "source_location": "L320",
       "target": "go_type_encoding_json_rawmessage",
       "weight": 1.0
     },
@@ -123866,7 +123998,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_inspectdataset",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L435",
+      "source_location": "L434",
       "target": "llmtraining_dataset",
       "weight": 1.0
     },
@@ -123878,7 +124010,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_inspectdatasets",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L425",
+      "source_location": "L424",
       "target": "llmtraining_dataset",
       "weight": 1.0
     },
@@ -123890,7 +124022,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_inspectloaderkeys",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L354",
+      "source_location": "L353",
       "target": "go_type_encoding_json_rawmessage",
       "weight": 1.0
     },
@@ -123902,7 +124034,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_inspectmodelsnapshotnames",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L202",
+      "source_location": "L201",
       "target": "llmtraining_inventory",
       "weight": 1.0
     },
@@ -123914,7 +124046,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_inspectpaths",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L402",
+      "source_location": "L401",
       "target": "llmtraining_recipe",
       "weight": 1.0
     },
@@ -123926,7 +124058,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_inspectshardindex",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L254",
+      "source_location": "L253",
       "target": "llmtraining_inventory",
       "weight": 1.0
     },
@@ -123938,7 +124070,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_inspectshardindexes",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L233",
+      "source_location": "L232",
       "target": "llmtraining_inventory",
       "weight": 1.0
     },
@@ -123950,7 +124082,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_inspectsnapshots",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L148",
+      "source_location": "L147",
       "target": "llmtraining_recipe",
       "weight": 1.0
     },
@@ -123962,7 +124094,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_inspectsubconfigkeys",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L378",
+      "source_location": "L377",
       "target": "go_type_encoding_json_rawmessage",
       "weight": 1.0
     },
@@ -123974,7 +124106,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_inspecttokenizersnapshotnames",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L184",
+      "source_location": "L183",
       "target": "llmtraining_inventory",
       "weight": 1.0
     },
@@ -124204,6 +124336,18 @@
       "source_file": "internal/llmtraining/job_test.go",
       "source_location": "L33",
       "target": "llmtraining_jobenvelope",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_llmtraining_job_trustedowner",
+      "source_file": "internal/llmtraining/job.go",
+      "source_location": "L145",
+      "target": "go_type_os_fileinfo",
       "weight": 1.0
     },
     {
@@ -126578,7 +126722,7 @@
       "relation": "references",
       "source": "internal_modelcheck_fingerprint_checkedfilesunchanged",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L79",
+      "source_location": "L83",
       "target": "modelcheck_filestat",
       "weight": 1.0
     },
@@ -126590,7 +126734,7 @@
       "relation": "references",
       "source": "internal_modelcheck_fingerprint_checkedfilesunchanged",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L79",
+      "source_location": "L83",
       "target": "modelcheck_layout",
       "weight": 1.0
     },
@@ -126602,7 +126746,7 @@
       "relation": "references",
       "source": "internal_modelcheck_fingerprint_filesunchanged",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L44",
+      "source_location": "L48",
       "target": "modelcheck_filestat",
       "weight": 1.0
     },
@@ -126614,7 +126758,7 @@
       "relation": "references",
       "source": "internal_modelcheck_fingerprint_filesunchanged",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L44",
+      "source_location": "L48",
       "target": "modelcheck_layout",
       "weight": 1.0
     },
@@ -126698,7 +126842,7 @@
       "relation": "references",
       "source": "internal_modelcheck_fingerprint_validfilestats",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L105",
+      "source_location": "L109",
       "target": "modelcheck_filestat",
       "weight": 1.0
     },
@@ -129088,6 +129232,42 @@
       "source_file": "internal/operator/service.go",
       "source_location": "L245",
       "target": "operator_session",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_file_linux_identityof",
+      "source_file": "internal/platform/file_linux.go",
+      "source_location": "L19",
+      "target": "go_type_os_fileinfo",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_file_unix_test_testidentityofchangeswithareplacement",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L43",
+      "target": "go_type_testing_t",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "relation": "references",
+      "source": "internal_platform_file_unix_test_testopennofollowrefusesalinkandthewrongtype",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L13",
+      "target": "go_type_testing_t",
       "weight": 1.0
     },
     {
@@ -188210,7 +188390,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_openregular",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L481",
+      "source_location": "L480",
       "target": "go_type_os_file",
       "weight": 1.0
     },
@@ -188222,7 +188402,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_parsejsonobject",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L313",
+      "source_location": "L312",
       "target": "go_type_encoding_json_rawmessage",
       "weight": 1.0
     },
@@ -188234,7 +188414,7 @@
       "relation": "references",
       "source": "internal_llmtraining_inspect_readjsonobject",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L298",
+      "source_location": "L297",
       "target": "go_type_encoding_json_rawmessage",
       "weight": 1.0
     },
@@ -188570,7 +188750,7 @@
       "relation": "references",
       "source": "internal_modelcheck_fingerprint_statpath",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L95",
+      "source_location": "L99",
       "target": "modelcheck_filestat",
       "weight": 1.0
     },
@@ -189196,6 +189376,30 @@
       "source_file": "internal/operator/service.go",
       "source_location": "L211",
       "target": "operator_settingsresponse",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_platform_file_linux_identityof",
+      "source_file": "internal/platform/file_linux.go",
+      "source_location": "L19",
+      "target": "platform_fileidentity",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "relation": "references",
+      "source": "internal_platform_file_unix_opennofollow",
+      "source_file": "internal/platform/file_unix.go",
+      "source_location": "L14",
+      "target": "go_type_os_file",
       "weight": 1.0
     },
     {
@@ -211612,7 +211816,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L120",
+      "source_location": "L119",
       "target": "internal_llmtraining_inspect_nolinks",
       "weight": 1.0
     },
@@ -211623,7 +211827,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L130",
+      "source_location": "L129",
       "target": "internal_llmtraining_inspect_matchfile",
       "weight": 1.0
     },
@@ -211634,7 +211838,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L148",
+      "source_location": "L147",
       "target": "internal_llmtraining_inspect_inspectsnapshots",
       "weight": 1.0
     },
@@ -211645,7 +211849,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L184",
+      "source_location": "L183",
       "target": "internal_llmtraining_inspect_inspecttokenizersnapshotnames",
       "weight": 1.0
     },
@@ -211656,7 +211860,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L193",
+      "source_location": "L192",
       "target": "internal_llmtraining_inspect_hassafetensors",
       "weight": 1.0
     },
@@ -211667,7 +211871,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L202",
+      "source_location": "L201",
       "target": "internal_llmtraining_inspect_inspectmodelsnapshotnames",
       "weight": 1.0
     },
@@ -211678,7 +211882,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L214",
+      "source_location": "L213",
       "target": "internal_llmtraining_inspect_snapshotentryname",
       "weight": 1.0
     },
@@ -211689,7 +211893,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L228",
+      "source_location": "L227",
       "target": "internal_llmtraining_inspect_modelsnapshotfile",
       "weight": 1.0
     },
@@ -211700,7 +211904,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L233",
+      "source_location": "L232",
       "target": "internal_llmtraining_inspect_inspectshardindexes",
       "weight": 1.0
     },
@@ -211711,7 +211915,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L254",
+      "source_location": "L253",
       "target": "internal_llmtraining_inspect_inspectshardindex",
       "weight": 1.0
     },
@@ -211722,7 +211926,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L261",
+      "source_location": "L260",
       "target": "internal_llmtraining_inspect_checkshardindex",
       "weight": 1.0
     },
@@ -211733,7 +211937,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L298",
+      "source_location": "L297",
       "target": "internal_llmtraining_inspect_readjsonobject",
       "weight": 1.0
     },
@@ -211744,7 +211948,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L313",
+      "source_location": "L312",
       "target": "internal_llmtraining_inspect_parsejsonobject",
       "weight": 1.0
     },
@@ -211755,7 +211959,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L321",
+      "source_location": "L320",
       "target": "internal_llmtraining_inspect_inspectarchitecture",
       "weight": 1.0
     },
@@ -211766,7 +211970,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L335",
+      "source_location": "L334",
       "target": "internal_llmtraining_inspect_inspectconfig",
       "weight": 1.0
     },
@@ -211777,7 +211981,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L354",
+      "source_location": "L353",
       "target": "internal_llmtraining_inspect_inspectloaderkeys",
       "weight": 1.0
     },
@@ -211788,7 +211992,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L378",
+      "source_location": "L377",
       "target": "internal_llmtraining_inspect_inspectsubconfigkeys",
       "weight": 1.0
     },
@@ -211799,7 +212003,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L402",
+      "source_location": "L401",
       "target": "internal_llmtraining_inspect_inspectpaths",
       "weight": 1.0
     },
@@ -211810,7 +212014,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L420",
+      "source_location": "L419",
       "target": "internal_llmtraining_inspect_within",
       "weight": 1.0
     },
@@ -211821,7 +212025,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L425",
+      "source_location": "L424",
       "target": "internal_llmtraining_inspect_inspectdatasets",
       "weight": 1.0
     },
@@ -211832,7 +212036,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L435",
+      "source_location": "L434",
       "target": "internal_llmtraining_inspect_inspectdataset",
       "weight": 1.0
     },
@@ -211843,7 +212047,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L471",
+      "source_location": "L470",
       "target": "internal_llmtraining_inspect_recorddigest",
       "weight": 1.0
     },
@@ -211854,7 +212058,7 @@
       "relation": "contains",
       "source": "internal_llmtraining_inspect",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L481",
+      "source_location": "L480",
       "target": "internal_llmtraining_inspect_openregular",
       "weight": 1.0
     },
@@ -211997,7 +212201,18 @@
       "relation": "contains",
       "source": "internal_llmtraining_job",
       "source_file": "internal/llmtraining/job.go",
-      "source_location": "L144",
+      "source_location": "L145",
+      "target": "internal_llmtraining_job_trustedowner",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_llmtraining_job",
+      "source_file": "internal/llmtraining/job.go",
+      "source_location": "L150",
       "target": "internal_llmtraining_job_readjobinput",
       "weight": 1.0
     },
@@ -215011,7 +215226,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L276",
+      "source_location": "L275",
       "target": "internal_modelcheck_files_viewnames",
       "weight": 1.0
     },
@@ -215022,7 +215237,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_files",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L311",
+      "source_location": "L310",
       "target": "internal_modelcheck_files_compatviewnames",
       "weight": 1.0
     },
@@ -215033,7 +215248,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_fingerprint",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L105",
+      "source_location": "L109",
       "target": "internal_modelcheck_fingerprint_validfilestats",
       "weight": 1.0
     },
@@ -215066,7 +215281,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_fingerprint",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L44",
+      "source_location": "L48",
       "target": "internal_modelcheck_fingerprint_filesunchanged",
       "weight": 1.0
     },
@@ -215077,7 +215292,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_fingerprint",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L79",
+      "source_location": "L83",
       "target": "internal_modelcheck_fingerprint_checkedfilesunchanged",
       "weight": 1.0
     },
@@ -215088,7 +215303,7 @@
       "relation": "contains",
       "source": "internal_modelcheck_fingerprint",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L95",
+      "source_location": "L99",
       "target": "internal_modelcheck_fingerprint_statpath",
       "weight": 1.0
     },
@@ -217807,6 +218022,61 @@
       "source_file": "internal/operator/service_test.go",
       "source_location": "L86",
       "target": "internal_operator_service_test_testservicemutationsandfailureboundary",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_file_linux",
+      "source_file": "internal/platform/file_linux.go",
+      "source_location": "L11",
+      "target": "platform_fileidentity",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_file_linux",
+      "source_file": "internal/platform/file_linux.go",
+      "source_location": "L19",
+      "target": "internal_platform_file_linux_identityof",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_file_unix",
+      "source_file": "internal/platform/file_unix.go",
+      "source_location": "L14",
+      "target": "internal_platform_file_unix_opennofollow",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_file_unix_test",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L13",
+      "target": "internal_platform_file_unix_test_testopennofollowrefusesalinkandthewrongtype",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "relation": "contains",
+      "source": "internal_platform_file_unix_test",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L43",
+      "target": "internal_platform_file_unix_test_testidentityofchangeswithareplacement",
       "weight": 1.0
     },
     {
@@ -285165,7 +285435,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_checkshardindex",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L267",
+      "source_location": "L266",
       "target": "internal_llmtraining_materialize_contextreader",
       "weight": 1.0
     },
@@ -285177,7 +285447,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_checkshardindex",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L289",
+      "source_location": "L288",
       "target": "internal_llmtraining_recipe_relative",
       "weight": 1.0
     },
@@ -285189,7 +285459,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectarchitecture",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L329",
+      "source_location": "L328",
       "target": "internal_llmtraining_processor_stringis",
       "weight": 1.0
     },
@@ -285201,7 +285471,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectconfig",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L346",
+      "source_location": "L345",
       "target": "internal_llmtraining_loader_scan_deeploaderkey",
       "weight": 1.0
     },
@@ -285213,7 +285483,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectloaderkeys",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L356",
+      "source_location": "L355",
       "target": "internal_llmtraining_loader_scan_toplevelkey",
       "weight": 1.0
     },
@@ -285225,7 +285495,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectloaderkeys",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L364",
+      "source_location": "L363",
       "target": "internal_llmtraining_loader_keys_validfilepathvalues",
       "weight": 1.0
     },
@@ -285237,7 +285507,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectsnapshots",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L172",
+      "source_location": "L171",
       "target": "internal_llmtraining_processor_inspectprocessors",
       "weight": 1.0
     },
@@ -285249,7 +285519,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectsubconfigkeys",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L379",
+      "source_location": "L378",
       "target": "internal_llmtraining_loader_scan_deeploaderkey",
       "weight": 1.0
     },
@@ -285261,7 +285531,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectsubconfigkeys",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L379",
+      "source_location": "L378",
       "target": "internal_llmtraining_processor_deepkeyproblem",
       "weight": 1.0
     },
@@ -285273,7 +285543,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectsubconfigkeys",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L392",
+      "source_location": "L391",
       "target": "internal_llmtraining_loader_scan_toplevelkey",
       "weight": 1.0
     },
@@ -285285,7 +285555,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectsubconfigkeys",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L393",
+      "source_location": "L392",
       "target": "internal_llmtraining_processor_loaderkeyproblem",
       "weight": 1.0
     },
@@ -285297,7 +285567,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_inspect_inspectsubconfigkeys",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L395",
+      "source_location": "L394",
       "target": "internal_llmtraining_loader_keys_validfilepathvalues",
       "weight": 1.0
     },
@@ -285549,7 +285819,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_job_readjobinput",
       "source_file": "internal/llmtraining/job.go",
-      "source_location": "L145",
+      "source_location": "L151",
       "target": "internal_llmtraining_inspect_nolinks",
       "weight": 1.0
     },
@@ -285561,7 +285831,7 @@
       "relation": "calls",
       "source": "internal_llmtraining_job_readjobinput",
       "source_file": "internal/llmtraining/job.go",
-      "source_location": "L148",
+      "source_location": "L154",
       "target": "internal_llmtraining_inspect_openregular",
       "weight": 1.0
     },
@@ -289413,7 +289683,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_compatviewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L316",
+      "source_location": "L315",
       "target": "internal_modelcheck_inventory_readdirectory",
       "weight": 1.0
     },
@@ -289437,7 +289707,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L277",
+      "source_location": "L276",
       "target": "internal_modelcheck_check_cleanabsolute",
       "weight": 1.0
     },
@@ -289449,7 +289719,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L280",
+      "source_location": "L279",
       "target": "internal_modelcheck_inventory_noparentlinks",
       "weight": 1.0
     },
@@ -289461,7 +289731,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L283",
+      "source_location": "L282",
       "target": "internal_modelcheck_inventory_readdirectory",
       "weight": 1.0
     },
@@ -289473,7 +289743,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_files_viewnames",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L294",
+      "source_location": "L293",
       "target": "modelcheck_layout_leavesout",
       "weight": 1.0
     },
@@ -289485,7 +289755,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_checkedfilesunchanged",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L80",
+      "source_location": "L84",
       "target": "internal_modelcheck_inventory_noparentlinks",
       "weight": 1.0
     },
@@ -289497,7 +289767,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_checkedfilesunchanged",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L88",
+      "source_location": "L92",
       "target": "modelcheck_layout_path",
       "weight": 1.0
     },
@@ -289509,7 +289779,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_filesunchanged",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L49",
+      "source_location": "L53",
       "target": "internal_modelcheck_inventory_noparentlinks",
       "weight": 1.0
     },
@@ -289521,7 +289791,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_filesunchanged",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L52",
+      "source_location": "L56",
       "target": "internal_modelcheck_inventory_readdirectory",
       "weight": 1.0
     },
@@ -289533,7 +289803,7 @@
       "relation": "calls",
       "source": "internal_modelcheck_fingerprint_statpath",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L96",
+      "source_location": "L100",
       "target": "internal_modelcheck_files_openregular",
       "weight": 1.0
     },
@@ -292079,6 +292349,30 @@
       "source_file": "internal/operator/service.go",
       "source_location": "L251",
       "target": "internal_operator_protocol_workloadid",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_file_unix_test_testidentityofchangeswithareplacement",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L53",
+      "target": "internal_platform_file_linux_identityof",
+      "weight": 1.0
+    },
+    {
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "relation": "calls",
+      "source": "internal_platform_file_unix_test_testopennofollowrefusesalinkandthewrongtype",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L22",
+      "target": "internal_platform_file_unix_opennofollow",
       "weight": 1.0
     },
     {
@@ -341979,10 +342273,10 @@
     }
   ],
   "graph": {
-    "content_sha256": "81ef3136e0f571c14f3eb882e231ab62e76a45cc74a01ba61efe5dfc5f157ab4",
+    "content_sha256": "1ef97d705ce1f4df07d1341acee982455f7303618d179e5cc9314c8236ea9e83",
     "graphify_version": "0.9.105",
     "scope": "Application code, tests and authored Markdown documentation",
-    "source_sha256": "59d20232090bc6e137b43f4029e3c82fbab130ae23b0a1e398121e66f44a4774",
+    "source_sha256": "88b54b0b78722a1830478deb9a04f598784764055ff02978447dd5f6d578c5e9",
     "tool_sha256": "165bc875ce63148e53e539714174b83612e5c2efccd74ef793f03cc39175b4f0"
   },
   "hyperedges": [],
@@ -345163,6 +345457,18 @@
       "norm_label": "workload",
       "source_file": "internal/operator/protocol.go",
       "source_location": "L79"
+    },
+    {
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "platform_fileidentity",
+      "label": "FileIdentity",
+      "norm_label": "fileidentity",
+      "source_file": "internal/platform/file_linux.go",
+      "source_location": "L11"
     },
     {
       "_callable": true,
@@ -362424,7 +362730,7 @@
       "label": "CheckShardIndex()",
       "norm_label": "checkshardindex()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L261"
+      "source_location": "L260"
     },
     {
       "_callable": true,
@@ -362435,7 +362741,7 @@
       "label": "hasSafetensors()",
       "norm_label": "hassafetensors()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L193"
+      "source_location": "L192"
     },
     {
       "_callable": true,
@@ -362446,7 +362752,7 @@
       "label": "inspectArchitecture()",
       "norm_label": "inspectarchitecture()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L321"
+      "source_location": "L320"
     },
     {
       "_callable": true,
@@ -362457,7 +362763,7 @@
       "label": "inspectConfig()",
       "norm_label": "inspectconfig()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L335"
+      "source_location": "L334"
     },
     {
       "_callable": true,
@@ -362468,7 +362774,7 @@
       "label": "inspectDataset()",
       "norm_label": "inspectdataset()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L435"
+      "source_location": "L434"
     },
     {
       "_callable": true,
@@ -362479,7 +362785,7 @@
       "label": "inspectDatasets()",
       "norm_label": "inspectdatasets()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L425"
+      "source_location": "L424"
     },
     {
       "_callable": true,
@@ -362490,7 +362796,7 @@
       "label": "inspectLoaderKeys()",
       "norm_label": "inspectloaderkeys()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L354"
+      "source_location": "L353"
     },
     {
       "_callable": true,
@@ -362501,7 +362807,7 @@
       "label": "inspectModelSnapshotNames()",
       "norm_label": "inspectmodelsnapshotnames()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L202"
+      "source_location": "L201"
     },
     {
       "_callable": true,
@@ -362512,7 +362818,7 @@
       "label": "inspectPaths()",
       "norm_label": "inspectpaths()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L402"
+      "source_location": "L401"
     },
     {
       "_callable": true,
@@ -362523,7 +362829,7 @@
       "label": "inspectShardIndex()",
       "norm_label": "inspectshardindex()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L254"
+      "source_location": "L253"
     },
     {
       "_callable": true,
@@ -362534,7 +362840,7 @@
       "label": "inspectShardIndexes()",
       "norm_label": "inspectshardindexes()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L233"
+      "source_location": "L232"
     },
     {
       "_callable": true,
@@ -362545,7 +362851,7 @@
       "label": "inspectSnapshots()",
       "norm_label": "inspectsnapshots()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L148"
+      "source_location": "L147"
     },
     {
       "_callable": true,
@@ -362556,7 +362862,7 @@
       "label": "inspectSubConfigKeys()",
       "norm_label": "inspectsubconfigkeys()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L378"
+      "source_location": "L377"
     },
     {
       "_callable": true,
@@ -362567,7 +362873,7 @@
       "label": "inspectTokenizerSnapshotNames()",
       "norm_label": "inspecttokenizersnapshotnames()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L184"
+      "source_location": "L183"
     },
     {
       "_callable": true,
@@ -362578,7 +362884,7 @@
       "label": "matchFile()",
       "norm_label": "matchfile()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L130"
+      "source_location": "L129"
     },
     {
       "_callable": true,
@@ -362589,7 +362895,7 @@
       "label": "modelSnapshotFile()",
       "norm_label": "modelsnapshotfile()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L228"
+      "source_location": "L227"
     },
     {
       "_callable": true,
@@ -362600,7 +362906,7 @@
       "label": "noLinks()",
       "norm_label": "nolinks()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L120"
+      "source_location": "L119"
     },
     {
       "_callable": true,
@@ -362611,7 +362917,7 @@
       "label": "openRegular()",
       "norm_label": "openregular()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L481"
+      "source_location": "L480"
     },
     {
       "_callable": true,
@@ -362622,7 +362928,7 @@
       "label": "parseJSONObject()",
       "norm_label": "parsejsonobject()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L313"
+      "source_location": "L312"
     },
     {
       "_callable": true,
@@ -362633,7 +362939,7 @@
       "label": "readJSONObject()",
       "norm_label": "readjsonobject()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L298"
+      "source_location": "L297"
     },
     {
       "_callable": true,
@@ -362644,7 +362950,7 @@
       "label": "recordDigest()",
       "norm_label": "recorddigest()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L471"
+      "source_location": "L470"
     },
     {
       "_callable": true,
@@ -362655,7 +362961,7 @@
       "label": "snapshotEntryName()",
       "norm_label": "snapshotentryname()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L214"
+      "source_location": "L213"
     },
     {
       "_callable": true,
@@ -362765,7 +363071,7 @@
       "label": "within()",
       "norm_label": "within()",
       "source_file": "internal/llmtraining/inspect.go",
-      "source_location": "L420"
+      "source_location": "L419"
     },
     {
       "_callable": true,
@@ -362820,7 +363126,7 @@
       "label": "readJobInput()",
       "norm_label": "readjobinput()",
       "source_file": "internal/llmtraining/job.go",
-      "source_location": "L144"
+      "source_location": "L150"
     },
     {
       "_callable": true,
@@ -362909,6 +363215,17 @@
       "norm_label": "writejobfixture()",
       "source_file": "internal/llmtraining/job_test.go",
       "source_location": "L33"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_llmtraining_job_trustedowner",
+      "label": "trustedOwner()",
+      "norm_label": "trustedowner()",
+      "source_file": "internal/llmtraining/job.go",
+      "source_location": "L145"
     },
     {
       "_callable": true,
@@ -365471,7 +365788,7 @@
       "label": "compatViewNames()",
       "norm_label": "compatviewnames()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L311"
+      "source_location": "L310"
     },
     {
       "_callable": true,
@@ -365548,7 +365865,7 @@
       "label": "ViewNames()",
       "norm_label": "viewnames()",
       "source_file": "internal/modelcheck/files.go",
-      "source_location": "L276"
+      "source_location": "L275"
     },
     {
       "_callable": true,
@@ -365559,7 +365876,7 @@
       "label": "checkedFilesUnchanged()",
       "norm_label": "checkedfilesunchanged()",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L79"
+      "source_location": "L83"
     },
     {
       "_callable": true,
@@ -365570,7 +365887,7 @@
       "label": "filesUnchanged()",
       "norm_label": "filesunchanged()",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L44"
+      "source_location": "L48"
     },
     {
       "_callable": true,
@@ -365592,7 +365909,7 @@
       "label": "statPath()",
       "norm_label": "statpath()",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L95"
+      "source_location": "L99"
     },
     {
       "_callable": true,
@@ -365658,7 +365975,7 @@
       "label": "validFileStats()",
       "norm_label": "validfilestats()",
       "source_file": "internal/modelcheck/fingerprint.go",
-      "source_location": "L105"
+      "source_location": "L109"
     },
     {
       "_callable": true,
@@ -367826,6 +368143,50 @@
       "norm_label": "validcatalog()",
       "source_file": "internal/operator/service.go",
       "source_location": "L245"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_file_linux_identityof",
+      "label": "IdentityOf()",
+      "norm_label": "identityof()",
+      "source_file": "internal/platform/file_linux.go",
+      "source_location": "L19"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_file_unix_opennofollow",
+      "label": "OpenNoFollow()",
+      "norm_label": "opennofollow()",
+      "source_file": "internal/platform/file_unix.go",
+      "source_location": "L14"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_file_unix_test_testidentityofchangeswithareplacement",
+      "label": "TestIdentityOfChangesWithAReplacement()",
+      "norm_label": "testidentityofchangeswithareplacement()",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L43"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_file_unix_test_testopennofollowrefusesalinkandthewrongtype",
+      "label": "TestOpenNoFollowRefusesALinkAndTheWrongType()",
+      "norm_label": "testopennofollowrefusesalinkandthewrongtype()",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L13"
     },
     {
       "_callable": true,
@@ -423691,6 +424052,36 @@
       "norm_label": "request",
       "source_file": "",
       "source_location": ""
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_file_linux",
+      "label": "file_linux.go",
+      "norm_label": "file_linux.go",
+      "source_file": "internal/platform/file_linux.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_file_unix",
+      "label": "file_unix.go",
+      "norm_label": "file_unix.go",
+      "source_file": "internal/platform/file_unix.go",
+      "source_location": "L1"
+    },
+    {
+      "_origin": "ast",
+      "community": null,
+      "file_type": "code",
+      "id": "internal_platform_file_unix_test",
+      "label": "file_unix_test.go",
+      "norm_label": "file_unix_test.go",
+      "source_file": "internal/platform/file_unix_test.go",
+      "source_location": "L1"
     },
     {
       "_origin": "ast",
