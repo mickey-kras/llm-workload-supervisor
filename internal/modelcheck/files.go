@@ -21,7 +21,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"golang.org/x/sys/unix"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 // MaxJSONFileBytes bounds each JSON file that the checks read, shard indexes
@@ -248,11 +248,10 @@ func sortedKeys(names map[string]bool) []string {
 // openRegular opens one regular file without following a final link and
 // without blocking on a FIFO.
 func openRegular(file string) (*os.File, error) {
-	fd, err := unix.Open(file, unix.O_RDONLY|unix.O_CLOEXEC|unix.O_NONBLOCK|unix.O_NOFOLLOW, 0)
+	f, err := platform.OpenNoFollow(file, false)
 	if err != nil {
 		return nil, errUnreadable
 	}
-	f := os.NewFile(uintptr(fd), file)
 	info, err := f.Stat()
 	if err != nil || !info.Mode().IsRegular() {
 		_ = f.Close()

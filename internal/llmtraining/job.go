@@ -12,8 +12,8 @@ import (
 	"unicode/utf8"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
-	"golang.org/x/sys/unix"
 )
 
 type jobEnvelope struct {
@@ -134,11 +134,17 @@ func privateJobDirectory(path string) error {
 	if err := noLinks(path); err != nil {
 		return err
 	}
-	var stat unix.Stat_t
-	if unix.Lstat(path, &stat) != nil || stat.Mode&unix.S_IFMT != unix.S_IFDIR || stat.Mode&0077 != 0 || (stat.Uid != 0 && stat.Uid != uint32(os.Geteuid())) {
+	info, err := os.Lstat(path)
+	if err != nil || !info.IsDir() || info.Mode().Perm()&0o077 != 0 || !trustedOwner(info) {
 		return errors.New("job preparation directory must be trusted and private")
 	}
 	return nil
+}
+
+// trustedOwner reports a file of root or of the effective user.
+func trustedOwner(info os.FileInfo) bool {
+	uid, ok := platform.FileOwner(info)
+	return ok && (uid == 0 || uid == uint32(os.Geteuid()))
 }
 
 func readJobInput(path string, limit int64, private bool) ([]byte, error) {
@@ -150,12 +156,12 @@ func readJobInput(path string, limit int64, private bool) ([]byte, error) {
 		return nil, err
 	}
 	defer f.Close()
-	var stat unix.Stat_t
-	forbidden := uint32(0022)
+	forbidden := os.FileMode(0o022)
 	if private {
-		forbidden = 0077
+		forbidden = 0o077
 	}
-	if unix.Fstat(int(f.Fd()), &stat) != nil || stat.Mode&forbidden != 0 || (stat.Uid != 0 && stat.Uid != uint32(os.Geteuid())) {
+	info, err := f.Stat()
+	if err != nil || info.Mode().Perm()&forbidden != 0 || !trustedOwner(info) {
 		return nil, errors.New("training job input ownership or permissions are unsafe")
 	}
 	raw, err := io.ReadAll(io.LimitReader(f, limit+1))

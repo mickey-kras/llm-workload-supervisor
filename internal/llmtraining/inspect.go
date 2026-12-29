@@ -17,8 +17,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 	"github.com/mickey-kras/llm-workload-supervisor/internal/strictjson"
-	"golang.org/x/sys/unix"
 )
 
 // Adapters must match the architecture (module layout) of the primary model,
@@ -101,11 +101,10 @@ func (i Inventory) inspectEntries(directory string, entries []fs.DirEntry) ([]st
 // Read at most the remaining global budget plus one overflow witness. Opening
 // only directories without following a leaf link also avoids blocking on FIFOs.
 func boundedDirectoryEntries(path string, remaining int) ([]fs.DirEntry, error) {
-	fd, err := unix.Open(path, unix.O_RDONLY|unix.O_CLOEXEC|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_NONBLOCK, 0)
+	f, err := platform.OpenNoFollow(path, true)
 	if err != nil {
 		return nil, errors.New("candidate directory is unreadable")
 	}
-	f := os.NewFile(uintptr(fd), path)
 	entries, readErr := f.ReadDir(remaining + 1)
 	closeErr := f.Close()
 	if (readErr != nil && !errors.Is(readErr, io.EOF)) || closeErr != nil {
@@ -479,11 +478,10 @@ func recordDigest(raw []byte) ([32]byte, error) {
 // Nonblocking opens avoid waiting on FIFOs before checking their type. Reject
 // leaf links as well; parent directories are only inspected, never locked.
 func openRegular(path string) (*os.File, error) {
-	fd, err := unix.Open(path, unix.O_RDONLY|unix.O_CLOEXEC|unix.O_NONBLOCK|unix.O_NOFOLLOW, 0)
+	f, err := platform.OpenNoFollow(path, false)
 	if err != nil {
 		return nil, errors.New("candidate file is unreadable")
 	}
-	f := os.NewFile(uintptr(fd), path)
 	info, err := f.Stat()
 	if err != nil || !info.Mode().IsRegular() {
 		f.Close()
