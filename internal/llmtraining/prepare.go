@@ -3,11 +3,10 @@ package llmtraining
 import (
 	"encoding/json"
 	"errors"
-	"math"
 	"os"
 	"path/filepath"
 
-	"golang.org/x/sys/unix"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 // Prepare writes a private plan without replacing existing files. The config
@@ -112,13 +111,9 @@ func cleanupPlanPublication(temporary, destination string, staged os.FileInfo, p
 }
 
 func available(output string) (uint64, uint64, error) {
-	var memory unix.Sysinfo_t
-	var disk unix.Statfs_t
-	if unix.Sysinfo(&memory) != nil || unix.Statfs(output, &disk) != nil || disk.Bsize <= 0 || memory.Unit == 0 {
+	memory, disk, err := platform.FreeMemoryAndDisk(output)
+	if err != nil {
 		return 0, 0, errors.New("candidate resource availability could not be read")
 	}
-	if memory.Freeram > math.MaxUint64/uint64(memory.Unit) || disk.Bavail > math.MaxUint64/uint64(disk.Bsize) {
-		return 0, 0, errors.New("candidate resource availability overflows")
-	}
-	return memory.Freeram * uint64(memory.Unit), disk.Bavail * uint64(disk.Bsize), nil
+	return memory, disk, nil
 }

@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"github.com/mickey-kras/llm-workload-supervisor/internal/control"
-	"golang.org/x/sys/unix"
+	"github.com/mickey-kras/llm-workload-supervisor/internal/platform"
 )
 
 // ErrGPUInUse marks a start that a process outside the supervised cgroups
@@ -141,35 +141,13 @@ func lookupUserName(uid int) string {
 	return u.Username
 }
 
-type pidfd struct{ fd int }
-
 func openPidfd(pid int) (pidHandle, error) {
-	fd, err := unix.PidfdOpen(pid, 0)
+	handle, err := platform.OpenProcess(pid)
 	if err != nil {
 		return nil, err
 	}
-	return &pidfd{fd: fd}, nil
+	return handle, nil
 }
-
-func (p *pidfd) Terminate() error { return unix.PidfdSendSignal(p.fd, unix.SIGTERM, nil, 0) }
-
-func (p *pidfd) WaitExit(timeout time.Duration) (bool, error) {
-	fds := []unix.PollFd{{Fd: int32(p.fd), Events: unix.POLLIN}}
-	deadline := time.Now().Add(timeout)
-	for {
-		remaining := time.Until(deadline)
-		if remaining <= 0 {
-			return false, nil
-		}
-		n, err := unix.Poll(fds, int(remaining.Milliseconds())+1)
-		if errors.Is(err, unix.EINTR) {
-			continue
-		}
-		return n > 0, err
-	}
-}
-
-func (p *pidfd) Close() error { return unix.Close(p.fd) }
 
 // computeApp is one row of the compute process query.
 type computeApp struct {
@@ -402,7 +380,7 @@ func (m *SystemdManager) CloseGPUProcess(ctx context.Context, workload control.W
 		return ErrGPUProcessNotOwned
 	}
 	handle, err := m.gpuHost.open(pid)
-	if errors.Is(err, unix.ESRCH) {
+	if platform.NoProcess(err) {
 		return m.checkProfileGPUFree(ctx, p)
 	}
 	if err != nil {
@@ -421,7 +399,7 @@ func (m *SystemdManager) CloseGPUProcess(ctx context.Context, workload control.W
 	if !again.Closable || again.Name != target.Name {
 		return ErrGPUProcessNotOwned
 	}
-	if err := handle.Terminate(); err != nil && !errors.Is(err, unix.ESRCH) {
+	if err := handle.Terminate(); err != nil && !platform.NoProcess(err) {
 		return fmt.Errorf("send SIGTERM to GPU process %d: %w", pid, err)
 	}
 	if _, err := handle.WaitExit(m.gpuHost.grace); err != nil {
